@@ -1,59 +1,70 @@
 <html>
 <title>Modifier ma description RP</title>
 <body>
-    <!-- Fenêtre d'édition -->
-    <table border=0 cellpadding=0 cellspacing=0 width=400 height=250>
-        <tr>
-            <td background="L2UI_CH3.refinewnd_back_Pattern">
-                <table border=0 cellpadding=15 cellspacing=0 width=250>
-                    <tr>
-                        <td>
-                            <!-- Titre -->
-                            <center>
-                                <font name="hs12" color="LEVEL">Modifier ma description RP</font>
-                                <br>
-                                <img src="L2UI.SquareWhite" width=250 height=1>
-                            </center>
-                            <br>
+<!-- Fenêtre d'édition -->
+<table border=0 cellpadding=0 cellspacing=0 width=250 height=300>
+<tr>
+<td background="L2UI_CH3.refinewnd_back_Pattern">
+<table border=0 cellpadding=15 cellspacing=0 width=250>
+<tr>
+<td>
+<!-- Titre -->
+<center>
+Modifier ma description RP
+<br>
+<img src="L2UI.SquareWhite" width=200 height=1>
+</center>
+<br>
 
-                            <!-- Instructions -->
-                            <font color="B09878">
-                                <center>Décrivez votre personnage (max 500 caractères)<br>
-                                Balises autorisées: [b][/b] [i][/i] [center][/center] [br]</center>
-                            </font>
-                            <br>
+<!-- Instructions améliorées -->
+<font color="B09878">
+<center>Decrivez votre personnage (max 500 caractères)<br>
+<font color="LEVEL">Balises autorisees:</font><br>
+[b]gras[/b] - [i]italique[/i] - [center]centre[/center] - [br] (saut de ligne)
+</center>
+</font>
+<br>
 
-                            <!-- Zone de texte -->
-                            <multiedit width=250 height=120 var="newDescription">%current_desc%</multiedit>
-                            <br>
 
-                            <!-- Boutons -->
-                            <center>
-                                <table>
-                                    <tr>
-                                        <td>
-                                            <button value="Sauvegarder" action="bypass -h voiced_desc_save $newDescription"
-                                                   width=90 height=21 back="L2UI_ch3.Btn1_normalOn" fore="L2UI_ch3.Btn1_normal">
-                                        </td>
-                                        <td width=10></td>
-                                        <td>
-                                            <button value="Annuler" action="bypass -h voiced_desc %pc_name%"
-                                                   width=75 height=21 back="L2UI_ch3.Btn1_normalOn" fore="L2UI_ch3.Btn1_normal">
-                                        </td>
-                                        <td width=10></td>
-                                        <td>
-                                            <button value="Effacer" action="bypass -h voiced_desc_clear"
-                                                   width=75 height=21 back="L2UI_ch3.Btn1_normalOn" fore="L2UI_ch3.Btn1_normal">
-                                        </td>
-                                    </tr>
-                                </table>
-                            </center>
+<MultiEdit width=250 height=140 var="newDescription">%current_desc%
+<br>
 
-                        </td>
-                    </tr>
-                </table>
-            </td>
-        </tr>
-    </table>
+<!-- Compteur de caractères (statique) -->
+<center>
+<font color="B09878">Pensez a verifier la longueur de votre texte !</font>
+</center>
+<br>
+
+<!-- Boutons réorganisés -->
+<center>
+<table>
+<tr>
+<td>
+<button value="Sauvegarder" action="bypass -h voiced_desc_save $newDescription"
+width=100 height=21 back="L2UI_ch3.Btn1_normalOn" fore="L2UI_ch3.Btn1_normal">
+</td>
+<td width=20></td>
+<td>
+<button value="Annuler" action="bypass -h voiced_desc"
+width=75 height=21 back="L2UI_ch3.Btn1_normalOn" fore="L2UI_ch3.Btn1_normal">
+</td>
+</tr>
+</table>
+</center>
+
+<!-- Aide rapide -->
+<br>
+<center>
+<font color="B09878" size="1">
+Exemple: [center][b]Nom du personnage[/b][/center][br]Une description...
+</font>
+</center>
+
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
 </body>
 </html>

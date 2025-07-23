@@ -9,7 +9,8 @@ import org.l2jmobius.gameserver.model.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
 
 /**
- * Voiced command handler pour gérer les descriptions RP des personnages Commandes disponibles: - .desc : Affiche votre propre description - .desc [nom] : Affiche la description d'un autre joueur - .setdesc [texte] : Définit votre description
+ * Voiced command handler pour gerer les descriptions RP des personnages Commandes disponibles: - .desc : Affiche votre propre description - .desc [nom] : Affiche la description d'un autre joueur - .setdesc [texte] : Definit votre description
+ * @author Harda
  */
 public class Description implements IVoicedCommandHandler, IBypassHandler
 {
@@ -22,12 +23,14 @@ public class Description implements IVoicedCommandHandler, IBypassHandler
 	private static final String[] BYPASS_COMMANDS =
 	{
 		"voiced_desc_edit",
+		"voiced_desc_new",
 		"voiced_desc_save",
 		"voiced_desc_clear",
+		"voiced_desc_clear_confirm",
 		"voiced_desc"
 	};
 	
-	// Limite de caractères pour éviter les abus
+	// Limite de caracteres pour eviter les abus
 	private static final int MAX_DESCRIPTION_LENGTH = 500;
 	
 	@Override
@@ -46,14 +49,14 @@ public class Description implements IVoicedCommandHandler, IBypassHandler
 	}
 	
 	/**
-	 * Gère la commande .desc [nom_joueur]
+	 * Gere la commande .desc [nom_joueur]
 	 */
 	private void handleDescCommand(Player activeChar, String params)
 	{
 		Player target = activeChar;
 		String targetName = activeChar.getName();
 		
-		// Si un nom est spécifié, chercher ce joueur
+		// Si un nom est specifie, chercher ce joueur
 		if ((params != null) && !params.isEmpty())
 		{
 			target = World.getInstance().getPlayer(params.trim());
@@ -61,14 +64,14 @@ public class Description implements IVoicedCommandHandler, IBypassHandler
 			
 			if (target == null)
 			{
-				// Vérifier si le joueur existe en base (hors ligne)
+				// Verifier si le joueur existe en base (hors ligne)
 				if (!CharInfoTable.getInstance().doesCharNameExist(targetName))
 				{
 					activeChar.sendMessage("Le joueur '" + targetName + "' n'existe pas.");
 					return;
 				}
 				
-				activeChar.sendMessage("Le joueur '" + targetName + "' n'est pas connecté.");
+				activeChar.sendMessage("Le joueur '" + targetName + "' n'est pas connecte.");
 				return;
 			}
 			
@@ -82,21 +85,24 @@ public class Description implements IVoicedCommandHandler, IBypassHandler
 		{
 			if (target == activeChar)
 			{
-				activeChar.sendMessage("Vous n'avez pas encore défini de description. Utilisez .setdesc [votre description]");
+				// AMeLIORATION : Au lieu d'un simple message, ouvrir directement la fenêtre d'edition
+				activeChar.sendMessage("Vous n'avez pas encore de description. Creons-en une !");
+				showEditWindowEmpty(activeChar);
+				return;
 			}
 			else
 			{
 				activeChar.sendMessage(targetName + " n'a pas encore de description.");
+				return;
 			}
-			return;
 		}
 		
-		// Affichage de la description dans une fenêtre HTML stylée
+		// Affichage de la description dans une fenêtre HTML stylee
 		showDescriptionWindow(activeChar, targetName, description);
 	}
 	
 	/**
-	 * Gère la commande .setdesc [description]
+	 * Gere la commande .setdesc [description]
 	 */
 	private void handleSetDescCommand(Player activeChar, String params)
 	{
@@ -110,13 +116,13 @@ public class Description implements IVoicedCommandHandler, IBypassHandler
 		if (params.trim().equalsIgnoreCase("clear"))
 		{
 			activeChar.getVariables().remove("player_description");
-			activeChar.sendMessage("Votre description a été supprimée.");
+			activeChar.sendMessage("Votre description a ete supprimee.");
 			return;
 		}
 		
 		if (params.length() > MAX_DESCRIPTION_LENGTH)
 		{
-			activeChar.sendMessage("Votre description est trop longue. Maximum " + MAX_DESCRIPTION_LENGTH + " caractères.");
+			activeChar.sendMessage("Votre description est trop longue. Maximum " + MAX_DESCRIPTION_LENGTH + " caracteres.");
 			return;
 		}
 		
@@ -124,12 +130,12 @@ public class Description implements IVoicedCommandHandler, IBypassHandler
 		String cleanDescription = sanitizeDescription(params.trim());
 		
 		activeChar.getVariables().set("player_description", cleanDescription);
-		activeChar.sendMessage("Votre description a été mise à jour !");
+		activeChar.sendMessage("Votre description a ete mise a jour !");
 		activeChar.sendMessage("Aperçu: " + cleanDescription.substring(0, Math.min(50, cleanDescription.length())) + (cleanDescription.length() > 50 ? "..." : ""));
 	}
 	
 	/**
-	 * Affiche la description dans une fenêtre HTML stylée
+	 * Affiche la description dans une fenêtre HTML stylee
 	 */
 	private void showDescriptionWindow(Player player, String targetName, String description)
 	{
@@ -146,12 +152,12 @@ public class Description implements IVoicedCommandHandler, IBypassHandler
 		String buttons = "";
 		if (targetName.equals(player.getName()))
 		{
-			// Si c'est sa propre description, proposer de la modifier
-			buttons = "<button value=\"Modifier\" action=\"bypass -h voiced_desc_edit\" " + "width=75 height=21 back=\"L2UI_ch3.Btn1_normalOn\" fore=\"L2UI_ch3.Btn1_normal\"><br>" + "<button value=\"Fermer\" action=\"bypass -h npc_0_Close\" " + "width=75 height=21 back=\"L2UI_ch3.Btn1_normalOn\" fore=\"L2UI_ch3.Btn1_normal\">";
+			// AMeLIORATION : Ajout d'un bouton "Nouvelle description" pour creer une description vide
+			buttons = "<table><tr>" + "<td><button value=\"Modifier\" action=\"bypass -h voiced_desc_edit\" " + "width=75 height=21 back=\"L2UI_ch3.Btn1_normalOn\" fore=\"L2UI_ch3.Btn1_normal\"></td>" + "<td width=10></td>" + "<td><button value=\"Nouvelle\" action=\"bypass -h voiced_desc_new\" " + "width=75 height=21 back=\"L2UI_ch3.Btn1_normalOn\" fore=\"L2UI_ch3.Btn1_normal\"></td>" + "<td width=10></td>" + "<td><button value=\"Fermer\" action=\"bypass -h npc_0_Close\" " + "width=75 height=21 back=\"L2UI_ch3.Btn1_normalOn\" fore=\"L2UI_ch3.Btn1_normal\"></td>" + "</tr></table>";
 		}
 		else
 		{
-			// Sinon juste fermer
+			// Pour les autres joueurs, juste fermer
 			buttons = "<button value=\"Fermer\" action=\"bypass -h npc_0_Close\" " + "width=75 height=21 back=\"L2UI_ch3.Btn1_normalOn\" fore=\"L2UI_ch3.Btn1_normal\">";
 		}
 		
@@ -169,14 +175,14 @@ public class Description implements IVoicedCommandHandler, IBypassHandler
 	}
 	
 	/**
-	 * Nettoie et sécurise la description
+	 * Nettoie et securise la description
 	 */
 	private String sanitizeDescription(String description)
 	{
-		// Échappe les caractères XML dangereux mais conserve les balises autorisées
+		// echappe les caracteres XML dangereux mais conserve les balises autorisees
 		String clean = description.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;");
 		
-		// Restaure les balises autorisées et supprime les dangereuses
+		// Restaure les balises autorisees et supprime les dangereuses
 		clean = clean.replace("&lt;br&gt;", "<br>").replace("[script]", "").replace("[/script]", "").replace("javascript:", "");
 		
 		return clean;
@@ -197,6 +203,12 @@ public class Description implements IVoicedCommandHandler, IBypassHandler
 			showEditWindow(player);
 			return true;
 		}
+		else if (command.equals("voiced_desc_new"))
+		{
+			// NOUVEAU : Fenêtre d'edition avec description vide
+			showEditWindowEmpty(player);
+			return true;
+		}
 		else if (command.startsWith("voiced_desc_save "))
 		{
 			String params = command.substring("voiced_desc_save ".length());
@@ -205,9 +217,16 @@ public class Description implements IVoicedCommandHandler, IBypassHandler
 		}
 		else if (command.equals("voiced_desc_clear"))
 		{
+			// AMeLIORATION : Confirmation avant suppression
+			showConfirmClearWindow(player);
+			return true;
+		}
+		else if (command.equals("voiced_desc_clear_confirm"))
+		{
 			player.getVariables().remove("player_description");
-			player.sendMessage("Votre description a été supprimée.");
-			handleDescCommand(player, "");
+			player.sendMessage("Votre description a ete supprimee.");
+			// Ouvrir directement l'editeur pour en creer une nouvelle
+			showEditWindowEmpty(player);
 			return true;
 		}
 		else if (command.startsWith("voiced_desc "))
@@ -234,7 +253,7 @@ public class Description implements IVoicedCommandHandler, IBypassHandler
 	}
 	
 	/**
-	 * Affiche la fenêtre d'édition de description
+	 * Affiche la fenêtre d'edition de description
 	 */
 	private void showEditWindow(Player player)
 	{
@@ -250,29 +269,84 @@ public class Description implements IVoicedCommandHandler, IBypassHandler
 	}
 	
 	/**
+	 * Affiche la fenêtre d'edition avec description vide
+	 */
+	private void showEditWindowEmpty(Player player)
+	{
+		final NpcHtmlMessage html = new NpcHtmlMessage();
+		html.setFile(player, "data/html/common/description_edit.htm");
+		
+		html.replace("%current_desc%", ""); // Description vide
+		html.replace("%pc_name%", player.getName());
+		
+		player.sendPacket(html);
+	}
+	
+	/**
+	 * Affiche une fenêtre de confirmation pour la suppression
+	 */
+	private void showConfirmClearWindow(Player player)
+	{
+		final NpcHtmlMessage html = new NpcHtmlMessage();
+		
+		StringBuilder sb = new StringBuilder();
+		sb.append("<html><title>Confirmation</title><body>");
+		sb.append("<table border=0 cellpadding=0 cellspacing=0 width=292 height=200>");
+		sb.append("<tr><td background=\"L2UI_CH3.refinewnd_back_Pattern\">");
+		sb.append("<table border=0 cellpadding=15 cellspacing=0 width=262>");
+		sb.append("<tr><td>");
+		
+		sb.append("<center>");
+		sb.append("<font name=\"hs12\" color=\"LEVEL\">Confirmation</font><br>");
+		sb.append("<img src=\"L2UI.SquareWhite\" width=230 height=1>");
+		sb.append("</center><br>");
+		
+		sb.append("<center><font color=\"B09878\">");
+		sb.append("Êtes-vous sûr de vouloir supprimer<br>votre description RP ?");
+		sb.append("</font></center><br><br>");
+		
+		sb.append("<center>");
+		sb.append("<table><tr>");
+		sb.append("<td><button value=\"Oui\" action=\"bypass -h voiced_desc_clear_confirm\" ");
+		sb.append("width=75 height=21 back=\"L2UI_ch3.Btn1_normalOn\" fore=\"L2UI_ch3.Btn1_normal\"></td>");
+		sb.append("<td width=20></td>");
+		sb.append("<td><button value=\"Non\" action=\"bypass -h voiced_desc\" ");
+		sb.append("width=75 height=21 back=\"L2UI_ch3.Btn1_normalOn\" fore=\"L2UI_ch3.Btn1_normal\"></td>");
+		sb.append("</tr></table>");
+		sb.append("</center>");
+		
+		sb.append("</td></tr></table>");
+		sb.append("</td></tr></table>");
+		sb.append("</body></html>");
+		
+		html.setHtml(sb.toString());
+		player.sendPacket(html);
+	}
+	
+	/**
 	 * Sauvegarde la description depuis l'interface
 	 */
 	private void handleSaveDescription(Player player, String params)
 	{
 		if ((params == null) || params.trim().isEmpty())
 		{
-			player.sendMessage("Votre description ne peut pas être vide.");
+			player.sendMessage("Votre description ne peut pas etre vide.");
 			showEditWindow(player);
 			return;
 		}
 		
 		if (params.length() > MAX_DESCRIPTION_LENGTH)
 		{
-			player.sendMessage("Votre description est trop longue. Maximum " + MAX_DESCRIPTION_LENGTH + " caractères.");
+			player.sendMessage("Votre description est trop longue. Maximum " + MAX_DESCRIPTION_LENGTH + " caracteres.");
 			showEditWindow(player);
 			return;
 		}
 		
 		String cleanDescription = sanitizeDescription(params.trim());
 		player.getVariables().set("player_description", cleanDescription);
-		player.sendMessage("Votre description a été sauvegardée !");
+		player.sendMessage("Votre description a ete sauvegardee !");
 		
-		// Retour à l'affichage de la description
+		// Retour a l'affichage de la description
 		handleDescCommand(player, "");
 	}
 }
