@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd" applyTaxes="false">
+ <npcs>
+		<npc>90001</npc> <!-- Fergus -->
+			</npcs>
+   <item>
+        <!-- Ingrédients -->
+        <ingredient id="5548" count="5"/> <!-- Tallum blade edge -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="5470" count="1"/> <!-- Tallum Blade (60%) -->
+    </item>
+    <item>
+        <!-- Ingrédients -->
+        <ingredient id="5529" count="5"/> <!-- Dragon Slayer edge -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="5434" count="1"/> <!-- Dragon Slayer (60%) -->
+    </item>
+    <item>
+        <!-- Ingrédients -->
+        <ingredient id="5547" count="5"/> <!-- Elemental Sword edge -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="5468" count="1"/> <!-- Elemental Sword (60%) -->
+    </item>
+    <item>
+        <!-- Ingrédients -->
+        <ingredient id="5546" count="5"/> <!-- Sword of Miracles edge -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="5466" count="1"/> <!-- Sword of Miracles (60%) -->
+    </item>
+    <item>
+        <!-- Ingrédients -->
+        <ingredient id="5545" count="5"/> <!-- Dark Legion's Edge blade -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="5464" count="1"/> <!-- Dark Legion's Edge (60%) -->
+    </item>
+    <item>
+        <!-- Ingrédients -->
+        <ingredient id="8331" count="5"/> <!-- Infernal Master blade -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="8300" count="1"/> <!-- Infernal Master (60%) -->
+    </item>
+    <item>
+        <!-- Ingrédients -->
+        <ingredient id="5533" count="5"/> <!-- Elysian head -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="5440" count="1"/> <!-- Elysian (60%) -->
+    </item>
+    <item>
+        <!-- Ingrédients -->
+        <ingredient id="5543" count="5"/> <!-- Dasparion's staff edge -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="5460" count="1"/> <!-- Dasparion's staff (60%) -->
+    </item>
+    <item>
+        <!-- Ingrédients -->
+        <ingredient id="5544" count="5"/> <!-- Branch of the mother tree head -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="5462" count="1"/> <!-- Branch of the mother tree (60%) -->
+    </item>
+    <item>
+        <!-- Ingrédients -->
+        <ingredient id="5532" count="5"/> <!-- Meteor Shower head -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="5438" count="1"/> <!-- Meteor Shower (60%) -->
+    </item>
+     <item>
+        <!-- Ingrédients -->
+        <ingredient id="8341" count="5"/> <!-- Spiritual Eye piece -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="8314" count="1"/> <!-- Spiritual Eye (60%) -->
+    </item>
+    <item>
+        <!-- Ingrédients -->
+        <ingredient id="8342" count="5"/> <!-- Flaming Dragon Skull piece -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="8316" count="1"/> <!-- Flaming Dragon Skull (60%) -->
+    </item>
+     <item>
+        <!-- Ingrédients -->
+        <ingredient id="8346" count="5"/> <!-- Destroyer Hammer head-->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="8487" count="1"/> <!-- Destroyer Hammer (60%) -->
+    </item>
+    <item>
+        <!-- Ingrédients -->
+        <ingredient id="8349" count="5"/> <!-- Doom Crucher Head -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="8326" count="1"/> <!-- Doom Crucher (60%) -->
+    </item>
+    <item>
+        <!-- Ingrédients -->
+        <ingredient id="5536" count="5"/> <!-- Bloody Orchid Head -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="5446" count="1"/> <!-- Bloody Orchid (60%) -->
+    </item>
+    <item>
+        <!-- Ingrédients -->
+        <ingredient id="5537" count="5"/> <!-- Soul separator head -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="5448" count="1"/> <!-- Soul Separator (60%) -->
+    </item>
+     <item>
+        <!-- Ingrédients -->
+        <ingredient id="5535" count="5"/> <!-- Carnage Bow stave-->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="5444" count="1"/> <!-- Carnage bow (60%) -->
+    </item>
+    <item>
+        <!-- Ingrédients -->
+        <ingredient id="5534" count="5"/> <!-- Soul Bow stave -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="5442" count="1"/> <!-- Soul bow (60%) -->
+    </item>
+    <item>
+        <!-- Ingrédients -->
+        <ingredient id="5539" count="5"/> <!-- Blood tornado Edge -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="5452" count="1"/> <!-- Bloody tornado (60%) -->
+    </item>
+    <item>
+        <!-- Ingrédients -->
+        <ingredient id="5538" count="5"/> <!-- Dragon Grinder Edge -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="5450" count="1"/> <!-- Dragon Grinder (60%) -->
+    </item>
+     <item>
+        <!-- Ingrédients -->
+        <ingredient id="5542" count="5"/> <!-- Halberd edge-->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="5458" count="1"/> <!-- Halberd (60%) -->
+    </item>
+    <item>
+        <!-- Ingrédients -->
+        <ingredient id="5541" count="5"/> <!-- Tallum Glaive edge -->
+        <ingredient id="57" count="100000"/> <!-- Adena -->
+        <ingredient id="1461" count="100"/> <!-- Crystal A -->
+        <!-- Produit -->
+        <production id="5456" count="1"/> <!-- Tallum Glaive (60%) -->
+    </item>
+</list>

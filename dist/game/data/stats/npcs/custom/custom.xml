@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
+	<!-- NPC CUSTOM EVENT -->
 	<npc id="50007" displayId="31324" name="Andromeda" usingServerSideName="true" title="Wedding Manager" usingServerSideTitle="true" type="Folk">
 		<collision>
 			<radius normal="8" />
@@ -44,6 +45,13 @@
 		<collision>
 			<radius normal="5" />
 			<height normal="12.5" />
+		</collision>
+	</npc>
+	<!-- NPC CUSTOM MERCHANT -->
+	<npc id="90001" displayId="30516" level="80" name="Fergus" usingServerSideName="true" usingServerSideTitle="true" title="Le Bon Plan" type="Merchant">
+				<collision>
+			<radius normal="8.5" />
+			<height normal="17.5" />
 		</collision>
 	</npc>
 </list>

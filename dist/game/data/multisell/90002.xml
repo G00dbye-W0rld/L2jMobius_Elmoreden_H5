@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+ xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd" applyTaxes="false">
+<npcs>
+		<npc>90001</npc> <!-- Fergus -->
+			</npcs>
+    <!-- Multisell 1: Adamantite Necklace -->
+    <item>
+              <!-- Ingrédient: Adamantite Necklace Chain -->
+        <ingredient id="4051" count="5"/>
+        <!-- Ingrédient: Adena -->
+        <ingredient id="57" count="50000"/>
+        <!-- Ingrédient: Crystal B -->
+        <ingredient id="1460" count="50"/>
+          <!-- Produit: Adamantite Necklace -->
+        <production id="4128" count="1"/>
+    </item>
+
+    <!-- Multisell 2: Adamantite Earring -->
+    <item>
+              <!-- Ingrédient: Adamantite Earring Gemstone -->
+        <ingredient id="4049" count="5"/>
+        <!-- Ingrédient: Adena -->
+        <ingredient id="57" count="50000"/>
+        <!-- Ingrédient: Crystal B -->
+        <ingredient id="1460" count="50"/>
+          <!-- Produit: Adamantite Earring -->
+        <production id="4126" count="1"/>
+    </item>
+
+    <!-- Multisell 3: Adamantite Ring -->
+    <item>
+              <!-- Ingrédient: Adamantite Ring Wire -->
+        <ingredient id="4050" count="5"/>
+        <!-- Ingrédient: Adena -->
+        <ingredient id="57" count="50000"/>
+        <!-- Ingrédient: Crystal B -->
+        <ingredient id="1460" count="50"/>
+          <!-- Produit: Adamantite Ring -->
+        <production id="4127" count="1"/>
+    </item>
+
+    <!-- Multisell 4: Necklace of Black Ore -->
+    <item>
+               <!-- Ingrédient: Necklace of Black Ore Beads -->
+        <ingredient id="4054" count="5"/>
+        <!-- Ingrédient: Adena -->
+        <ingredient id="57" count="100000"/>
+        <!-- Ingrédient: Crystal B -->
+        <ingredient id="1460" count="100"/>
+         <!-- Produit: Necklace of Black Ore -->
+        <production id="4131" count="1"/>
+    </item>
+
+    <!-- Multisell 5: Earring of Black Ore -->
+    <item>
+                <!-- Ingrédient: Earring of Black Ore Pieces -->
+        <ingredient id="4052" count="5"/>
+        <!-- Ingrédient: Adena -->
+        <ingredient id="57" count="100000"/>
+        <!-- Ingrédient: Crystal B -->
+        <ingredient id="1460" count="100"/>
+        <!-- Produit: Earring of Black Ore -->
+        <production id="4129" count="1"/>
+    </item>
+
+    <!-- Multisell 6: Ring of Black Ore -->
+    <item>
+               <!-- Ingrédient: Ring of Black Ore Gemstone -->
+        <ingredient id="4053" count="5"/>
+        <!-- Ingrédient: Adena -->
+        <ingredient id="57" count="100000"/>
+        <!-- Ingrédient: Crystal B -->
+        <ingredient id="1460" count="100"/>
+         <!-- Produit: Ring of Black Ore -->
+        <production id="4130" count="1"/>
+    </item>
+
+    <!-- Multisell 7: Sealed Phoenix Necklace -->
+    <item>
+               <!-- Ingrédient: Sealed Phoenix Necklace Beads -->
+        <ingredient id="6343" count="5"/>
+        <!-- Ingrédient: Adena -->
+        <ingredient id="57" count="150000"/>
+        <!-- Ingrédient: Crystal A -->
+        <ingredient id="1461" count="50"/>
+         <!-- Produit: Sealed Phoenix Necklace (70%) -->
+        <production id="6329" count="1"/>
+    </item>
+
+    <!-- Multisell 8: Sealed Phoenix Earring -->
+    <item>
+                <!-- Ingrédient: Sealed Phoenix Earring Gemstone -->
+        <ingredient id="6341" count="5"/>
+        <!-- Ingrédient: Adena -->
+        <ingredient id="57" count="150000"/>
+        <!-- Ingrédient: Crystal A -->
+        <ingredient id="1461" count="50"/>
+        <!-- Produit: Sealed Phoenix Earring (70%) -->
+        <production id="6331" count="1"/>
+    </item>
+
+    <!-- Multisell 9: Sealed Phoenix Ring -->
+    <item>
+               <!-- Ingrédient: Sealed Phoenix Ring Gemstone -->
+        <ingredient id="6345" count="5"/>
+        <!-- Ingrédient: Adena -->
+        <ingredient id="57" count="150000"/>
+        <!-- Ingrédient: Crystal A -->
+        <ingredient id="1461" count="50"/> 
+        <!-- Produit: Sealed Phoenix Ring (70%) -->
+        <production id="6333" count="1"/>
+    </item>
+
+    <!-- Multisell 10: Sealed Majestic Necklace -->
+    <item>
+               <!-- Ingrédient: Sealed Majestic Necklace Beads -->
+        <ingredient id="6344" count="5"/>
+        <!-- Ingrédient: Adena -->
+        <ingredient id="57" count="200000"/>
+        <!-- Ingrédient: Crystal A -->
+        <ingredient id="1461" count="100"/>
+         <!-- Produit: Sealed Majestic Necklace (70%) -->
+        <production id="6335" count="1"/>
+    </item>
+
+    <!-- Multisell 11: Sealed Majestic Earring -->
+    <item>
+                <!-- Ingrédient: Sealed Majestic Earring Gemstone -->
+        <ingredient id="6342" count="5"/>
+        <!-- Ingrédient: Adena -->
+        <ingredient id="57" count="200000"/>
+        <!-- Ingrédient: Crystal A -->
+        <ingredient id="1461" count="100"/>
+        <!-- Produit: Sealed Majestic Earring (70%) -->
+        <production id="6337" count="1"/>
+    </item>
+
+    <!-- Multisell 12: Sealed Majestic Ring -->
+    <item>
+               <!-- Ingrédient: Sealed Majestic Ring Gemstone -->
+        <ingredient id="6346" count="5"/>
+        <!-- Ingrédient: Adena -->
+        <ingredient id="57" count="200000"/>
+        <!-- Ingrédient: Crystal A -->
+        <ingredient id="1461" count="100"/>
+         <!-- Produit: Sealed Majestic Ring (70%) -->
+        <production id="6339" count="1"/>
+    </item>
+
+</list>
+
+
