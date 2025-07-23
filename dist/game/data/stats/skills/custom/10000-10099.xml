@@ -37,4 +37,70 @@
 		<set name="isMagic" val="1" /> <!-- Magic Skill -->
 		<set name="operateType" val="P" />
 	</skill>
+	<skill id="10003" levels="1" name="Summon Mercenary">
+	    <set name="displayId" val="1013" />
+		<set name="hitTime" val="5000" />
+		<set name="itemConsumeCount" val="1" />
+		<set name="itemConsumeId" val="9301" />
+		<set name="isMagic" val="2" /> <!-- Static Skill -->
+		<set name="magicLevel" val="1" />
+		<set name="operateType" val="A1" />
+		<set name="targetType" val="SELF" />
+		<for>
+			<effect name="SummonPet" />
+		</for>
+	</skill>
+		<skill id="10004" levels="12" name="Mercenaire Soin">
+		<!-- Level 1: A recovery magic used by a pet. Regenerates master's HP just a little bit. Power 9. -->
+		<!-- Level 2: Recovery magic used by a pet. Regenerates its master's HP a little bit. Power 16. -->
+		<!-- Level 3: Recovery magic used by a pet. Regenerates its master's HP a little bit. Power 25. -->
+		<!-- Level 4: Recovery magic used by a pet. Regenerates its master's HP a little bit. Power 37. -->
+		<!-- Level 5: Recovery magic used by a pet. Regenerates its master's HP a little bit. Power 50. -->
+		<!-- Level 6: Recovery magic used by a pet. Regenerates its master's HP a little bit. Power 63. -->
+		<!-- Level 7: Recovery magic used by a pet. Regenerates its master's HP a little bit. Power 75. -->
+		<!-- Level 8: Recovery magic used by a pet. Regenerates its master's HP a little bit. Power 79. -->
+		<!-- Level 9: Recovery magic used by a pet. Regenerates its master's HP a little bit. Power 83. -->
+		<!-- Level 10: Recovery magic used by a pet. Regenerates its master's HP a little bit. Power 85. -->
+		<!-- Level 11: Recovery magic used by a pet. Regenerates its master's HP a little bit. Power 86. -->
+		<!-- Level 12: Recovery magic used by a pet. Regenerates its master's HP a little bit. Power 86. -->
+		<table name="#amount">83 95 107 121 135 151 176 185 195 224 234 245 278 289 301</table>
+		<table name="#effectPoints">66 76 86 97 108 121 141 148 156 179 188 196 222 231 241</table>
+		<table name="#magicLevel">10 12 14 16 18 20 23 24 25 28 29 30 33 34 35</table>
+		<table name="#mpConsume">20 20 20 20 20 20 20 20 20 20 20 20 20 20 20</table>
+		<table name="#mpInitialConsume">5 6 7 7 8 9 10 11 11 13 13 14 15 15 16</table>
+		<set name="displayId" val="1015" />
+		<set name="castRange" val="600" />
+		<set name="effectPoint" val="#effectPoints" />
+		<set name="effectRange" val="1100" />
+		<set name="hitTime" val="2000" />
+		<set name="icon" val="icon.skill1015" />
+		<set name="isMagic" val="1" /> <!-- Magic Skill -->
+		<set name="magicLevel" val="#magicLevel" />
+		<set name="mpConsume" val="#mpConsume" />
+		<set name="mpInitialConsume" val="#mpInitialConsume" />
+		<set name="operateType" val="A1" />
+		<set name="reuseDelay" val="3000" />
+		<set name="targetType" val="OWNER_PET" />
+		<for>
+			<effect name="Heal">
+				<param power="#amount" />
+			</effect>
+		</for>
+	</skill>
+	<skill id="10005" levels="15" name="Mercenaire Recharge">
+		<set name="displayId" val="1013" />
+		<set name="castRange" val="400" />
+		<set name="effectRange" val="900" />
+		<set name="hitTime" val="6000" />
+		<set name="icon" val="icon.skill1013" />
+		<set name="isMagic" val="1" /> <!-- Magic Skill -->
+		<set name="operateType" val="A1" />
+		<set name="reuseDelay" val="12000" />
+		<set name="targetType" val="OWNER_PET" />
+		<for>
+			<effect name="ManaHeal">
+				<param power="100" />
+			</effect>
+		</for>
+	</skill>
 </list>
