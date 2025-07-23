@@ -153,7 +153,7 @@ public class Description implements IVoicedCommandHandler, IBypassHandler
 		if (targetName.equals(player.getName()))
 		{
 			// AMeLIORATION : Ajout d'un bouton "Nouvelle description" pour creer une description vide
-			buttons = "<table><tr>" + "<td><button value=\"Modifier\" action=\"bypass -h voiced_desc_edit\" " + "width=75 height=21 back=\"L2UI_ch3.Btn1_normalOn\" fore=\"L2UI_ch3.Btn1_normal\"></td>" + "<td width=10></td>" + "<td><button value=\"Nouvelle\" action=\"bypass -h voiced_desc_new\" " + "width=75 height=21 back=\"L2UI_ch3.Btn1_normalOn\" fore=\"L2UI_ch3.Btn1_normal\"></td>" + "<td width=10></td>" + "<td><button value=\"Fermer\" action=\"bypass -h npc_0_Close\" " + "width=75 height=21 back=\"L2UI_ch3.Btn1_normalOn\" fore=\"L2UI_ch3.Btn1_normal\"></td>" + "</tr></table>";
+			buttons = "<table><tr>" + "<td><button value=\"Modifier\" action=\"bypass -h voiced_desc_edit\" " + "width=75 height=21 back=\"L2UI_ch3.Btn1_normalOn\" fore=\"L2UI_ch3.Btn1_normal\"></td>" + "<td width=10></td>" + "<td><button value=\"Fermer\" action=\"bypass -h npc_0_Close\" " + "width=75 height=21 back=\"L2UI_ch3.Btn1_normalOn\" fore=\"L2UI_ch3.Btn1_normal\"></td>" + "</tr></table>";
 		}
 		else
 		{
