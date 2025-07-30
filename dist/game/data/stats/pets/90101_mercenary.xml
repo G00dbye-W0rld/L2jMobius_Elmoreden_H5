@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <pets xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/PetData.xsd">
-    <pet id="90101" itemId="9300" index="14">
+    <pet id="90101" itemId="30100" index="36">
         <set name="food" val="2515" />
 		<set name="hungry_limit" val="55" />
 		<set name="load" val="54510" />

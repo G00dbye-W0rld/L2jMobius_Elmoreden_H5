@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/items.xsd">
-	<item id="9300" type="EtcItem" name="Insigne de Mercenaire">
+	<item id="30100" type="EtcItem" name="Insigne de Mercenaire">
 		<set name="icon" val="icon.etc_ketra_badge_captn_i01" />
 		<set name="default_action" val="SKILL_MAINTAIN" />
 		<set name="etcitem_type" val="PET_COLLAR" />
@@ -11,7 +11,7 @@
 		<set name="item_skill" val="10003-1" /> <!-- Wolves' Necklace -->
 		<set name="use_condition" val="{{uc_transmode_exclude;{tt_pure_stat}}}" />
 	</item>
-		<item id="9301" type="EtcItem" name="Solde de Mercenaire">
+		<item id="30101" type="EtcItem" name="Solde de Mercenaire">
 		<set name="icon" val="icon.etc_coins_silver_i00" />
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />

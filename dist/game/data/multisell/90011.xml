@@ -9,13 +9,13 @@
     <item>
        
                 <ingredient id="57" count="1000000"/>
-         <production id="9300" count="1"/>
+         <production id="30100" count="1"/>
          
     </item>
      <item>
        
                 <ingredient id="57" count="500000"/>
-         <production id="9301" count="1"/>
+         <production id="30101" count="1"/>
          
     </item>
           

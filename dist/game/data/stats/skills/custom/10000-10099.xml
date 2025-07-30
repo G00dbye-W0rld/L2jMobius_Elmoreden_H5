@@ -41,7 +41,7 @@
 	    <set name="displayId" val="1013" />
 		<set name="hitTime" val="5000" />
 		<set name="itemConsumeCount" val="1" />
-		<set name="itemConsumeId" val="9301" />
+		<set name="itemConsumeId" val="30101" />
 		<set name="isMagic" val="2" /> <!-- Static Skill -->
 		<set name="magicLevel" val="1" />
 		<set name="operateType" val="A1" />
