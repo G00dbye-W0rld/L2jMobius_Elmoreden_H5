@@ -26,6 +26,7 @@ import java.sql.ResultSet;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.TimeUnit;
@@ -45,6 +46,7 @@ import org.l2jmobius.gameserver.handler.CommunityBoardHandler;
 import org.l2jmobius.gameserver.handler.IParseBoardHandler;
 import org.l2jmobius.gameserver.managers.PcCafePointsManager;
 import org.l2jmobius.gameserver.managers.PremiumManager;
+import org.l2jmobius.gameserver.model.World;
 import org.l2jmobius.gameserver.model.actor.Creature;
 import org.l2jmobius.gameserver.model.actor.Player;
 import org.l2jmobius.gameserver.model.actor.Summon;
@@ -70,6 +72,7 @@ public class HomeBoard implements IParseBoardHandler
 	{
 		"_bbshome",
 		"_bbstop",
+		"_bbsonline"
 	};
 	
 	private static final String[] CUSTOM_COMMANDS =
@@ -153,6 +156,126 @@ public class HomeBoard implements IParseBoardHandler
 			{
 				returnHtml = HtmCache.getInstance().getHtm(player, "data/html/CommunityBoard/" + customPath + path);
 			}
+		}
+		
+		else if (command.startsWith("_bbsonline"))
+		{
+			returnHtml = HtmCache.getInstance().getHtm(player, "data/html/CommunityBoard/Custom/online/main.html");
+			
+			Collection<Player> players = World.getInstance().getPlayers();
+			int playerCount = players.size();
+			
+			ArrayList<String> playerList = new ArrayList<>();
+			ArrayList<String> playerListOffline = new ArrayList<>();
+			ArrayList<String> playerListGM = new ArrayList<>();
+			
+			int NAMEBYLIGNE = 3;
+			
+			for (Player onlinePlayer : players)
+			{
+				if (onlinePlayer.isGM() && onlinePlayer.isInvisible())
+				{
+					continue;
+				}
+				
+				if (onlinePlayer.isGM())
+				{
+					playerListGM.add(onlinePlayer.getName());
+					// playerListGM += "<td>"+onlinePlayer.getName()+"(GM)\"</td>";
+				}
+				else if (onlinePlayer.isInOfflineMode())
+				{
+					playerListOffline.add(onlinePlayer.getName());
+					// playerListOffline += "<td>"+onlinePlayer.getName()+"(offline)\"</td>";
+				}
+				else
+				{
+					playerList.add(onlinePlayer.getName());
+					// playerList += "<td>"+onlinePlayer.getName()+"</td>";
+				}
+			}
+			
+			String playerHtml = "";
+			String playerHtmlOffline = "";
+			String playerHtmlGM = "";
+			
+			int currPlayerNameIndex = 0;
+			while (playerList.size() > currPlayerNameIndex)
+			{
+				// ouvre la ligne
+				playerHtml += "<tr>";
+				for (int currentNameOnLine = 0; currentNameOnLine < NAMEBYLIGNE; currentNameOnLine++)
+				{
+					if (playerList.size() > currPlayerNameIndex)
+					{
+						playerHtml += "<td>" + playerList.get(currPlayerNameIndex++) + "</td>";
+					}
+					else
+					{
+						playerHtml += "<td></td>";
+						currPlayerNameIndex++;
+					}
+				}
+				playerHtml += "</tr>";// ferme la ligne
+			}
+			if (playerList.size() == 0)
+			{
+				playerHtml += "<tr><td></td></tr>";
+			}
+			
+			currPlayerNameIndex = 0;
+			while (playerListOffline.size() > currPlayerNameIndex)
+			{
+				// ouvre la ligne
+				playerHtmlOffline += "<tr>";
+				for (int currentNameOnLine = 0; currentNameOnLine < NAMEBYLIGNE; currentNameOnLine++)
+				{
+					if (playerListOffline.size() > currPlayerNameIndex)
+					{
+						playerHtmlOffline += "<td>" + playerListOffline.get(currPlayerNameIndex++) + "</td>";
+					}
+					else
+					{
+						playerHtmlOffline += "<td></td>";
+						currPlayerNameIndex++;
+					}
+				}
+				playerHtmlOffline += "</tr>";// ferme la ligne
+			}
+			if (playerListOffline.size() == 0)
+			{
+				playerHtmlOffline += "<tr><td></td></tr>";
+			}
+			
+			currPlayerNameIndex = 0;
+			while (playerListGM.size() > currPlayerNameIndex)
+			{
+				// ouvre la ligne
+				playerHtmlGM += "<tr>";
+				for (int currentNameOnLine = 0; currentNameOnLine < NAMEBYLIGNE; currentNameOnLine++)
+				{
+					if (playerListGM.size() > currPlayerNameIndex)
+					{
+						playerHtmlGM += "<td>" + playerListGM.get(currPlayerNameIndex++) + "</td>";
+					}
+					else
+					{
+						playerHtmlGM += "<td></td>";
+						currPlayerNameIndex++;
+					}
+				}
+				playerHtmlGM += "</tr>";// ferme la ligne
+			}
+			if (playerListGM.size() == 0)
+			{
+				playerHtmlGM += "<tr><td></td></tr>";
+			}
+			
+			returnHtml = returnHtml.replace("%online_count%", Integer.toString(playerCount));
+			returnHtml = returnHtml.replace("%online%", playerHtml);
+			returnHtml = returnHtml.replace("%onlineOffline%", playerHtmlOffline);
+			returnHtml = returnHtml.replace("%onlineGM%", playerHtmlGM);
+			
 		}
 		else if (command.startsWith("_bbsmultisell"))
 		{
