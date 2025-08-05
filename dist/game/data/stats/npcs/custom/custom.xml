@@ -7,18 +7,6 @@
 			<height normal="23" />
 		</collision>
 	</npc>
-	<npc id="900100" displayId="20432" level="1" name="Elpy" type="EventMonster">
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
-			<vitals hp="40" hpRegen="3" mp="36" mpRegen="1" />
-			<attack physical="8" magical="7" />
-			<defence physical="25" magical="40" />
-		</stats>
-		<status undying="false" />
-		<collision>
-			<radius normal="5" />
-			<height normal="4.5" />
-		</collision>
-	</npc>
 	<npc id="900101" displayId="32365" name="Snowden" usingServerSideName="true" title="Event Manager">
 		<collision>
 			<radius normal="5" />

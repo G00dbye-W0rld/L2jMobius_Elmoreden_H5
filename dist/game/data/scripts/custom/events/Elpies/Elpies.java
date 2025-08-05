@@ -52,7 +52,7 @@ public class Elpies extends Event
 {
 	// NPC IDs
 	private static final int ELPY = 900100;
-	private static final int BOSS = 900101;
+	private static final int BOSS = 900099;
 	
 	// Event configuration
 	private static final int REINFORCEMENT_INTERVAL = 120000; // 2 minutes

@@ -134,7 +134,7 @@
 		</collision>
 	</npc>
 		
-	<npc id="900101" displayId="25079" level="62" name="Chef Pillard" usingServerSideName="true" usingServerSideTitle="true" title="Event" type="EventMonster">
+	<npc id="900099" displayId="25079" level="62" name="Chef Pillard" usingServerSideName="true" usingServerSideTitle="true" title="Event" type="EventMonster">
 		<parameters>
 			<param name="RaidSpawnMusic" value="Rm03_A" />
 			<skill name="RangeDDMagic_a" id="4178" level="5" /> <!-- BOSS Flamestrike -->
