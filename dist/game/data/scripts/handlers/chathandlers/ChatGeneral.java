@@ -19,6 +19,7 @@ package handlers.chathandlers;
 import java.util.StringTokenizer;
 
 import org.l2jmobius.Config;
+import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.handler.IChatHandler;
 import org.l2jmobius.gameserver.handler.IVoicedCommandHandler;
 import org.l2jmobius.gameserver.handler.VoicedCommandHandler;
@@ -88,6 +89,7 @@ public class ChatGeneral implements IChatHandler
 			
 			final CreatureSay cs = new CreatureSay(activeChar, type, activeChar.getAppearance().getVisibleName(), text);
 			final CreatureSay csRandom = new CreatureSay(activeChar, type, activeChar.getAppearance().getVisibleName(), ChatRandomizer.randomize(text));
+			ThreadPool.execute(() -> EnhancedRPHandler.process(activeChar, text, type));
 			World.getInstance().forEachVisibleObjectInRange(activeChar, Player.class, 1250, player ->
 			{
 				if ((player != null) && !BlockList.isBlocked(player, activeChar))
@@ -103,21 +105,25 @@ public class ChatGeneral implements IChatHandler
 							else
 							{
 								player.sendPacket(cs);
+								
 							}
 						}
 						else
 						{
 							player.sendPacket(cs);
+							
 						}
 					}
 					else
 					{
 						player.sendPacket(cs);
+						
 					}
 				}
 			});
 			
 			activeChar.sendPacket(cs);
+			
 		}
 	}
 	

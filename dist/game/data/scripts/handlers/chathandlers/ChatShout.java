@@ -17,6 +17,7 @@
 package handlers.chathandlers;
 
 import org.l2jmobius.Config;
+import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.handler.IChatHandler;
 import org.l2jmobius.gameserver.managers.MapRegionManager;
 import org.l2jmobius.gameserver.model.BlockList;
@@ -61,6 +62,7 @@ public class ChatShout implements IChatHandler
 		if (Config.DEFAULT_GLOBAL_CHAT.equalsIgnoreCase("on") || (Config.DEFAULT_GLOBAL_CHAT.equalsIgnoreCase("gm") && activeChar.canOverrideCond(PlayerCondOverride.CHAT_CONDITIONS)))
 		{
 			final int region = MapRegionManager.getInstance().getMapRegionLocId(activeChar);
+			ThreadPool.execute(() -> EnhancedRPHandler.process(activeChar, text, type));
 			for (Player player : World.getInstance().getPlayers())
 			{
 				if ((region == MapRegionManager.getInstance().getMapRegionLocId(player)) && !BlockList.isBlocked(player, activeChar) && (player.getInstanceId() == activeChar.getInstanceId()) && !BlockList.isBlocked(activeChar, player))
@@ -72,11 +74,13 @@ public class ChatShout implements IChatHandler
 							if ((activeChar.isGood() && player.isGood()) || (activeChar.isEvil() && player.isEvil()))
 							{
 								player.sendPacket(cs);
+								
 							}
 						}
 						else
 						{
 							player.sendPacket(cs);
+							
 						}
 					}
 					else
@@ -105,16 +109,19 @@ public class ChatShout implements IChatHandler
 							if ((activeChar.isGood() && player.isGood()) || (activeChar.isEvil() && player.isEvil()))
 							{
 								player.sendPacket(cs);
+								
 							}
 						}
 						else
 						{
 							player.sendPacket(cs);
+							
 						}
 					}
 					else
 					{
 						player.sendPacket(cs);
+						
 					}
 				}
 			}
