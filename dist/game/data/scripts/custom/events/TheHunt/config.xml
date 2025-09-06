@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<event name="TheHunt" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../xsd/event.xsd">
+    <!--
+    Chasse à la Prime - Version "Loup-Garou Light"
+    Event discret où cible et chasseur(s) sont choisis secrètement
+    Les autres joueurs ne savent pas qui participe
+    -->
+    
+    <!-- Tous les soirs à 18h et 20h -->
+    <schedule pattern="0 18 * * *" />
+    <schedule pattern="0 20 * * *" />
+    
+    <!-- Optionnel: Weekend intensif -->
+    <!-- <schedule pattern="0 16 * * 6" /> Samedi 16h -->
+    <!-- <schedule pattern="0 21 * * 0" /> Dimanche 21h -->
+</event>
