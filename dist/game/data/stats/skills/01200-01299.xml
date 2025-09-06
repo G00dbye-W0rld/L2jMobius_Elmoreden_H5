@@ -1619,7 +1619,7 @@
 		<!-- Level 128 (+28 Power): Summons Boxer the Unicorn. Requires 10 Spirit Ore and additionally consumes 2 Spirit Ore up to 14 times. Enchant Power: Increases the servitor's Power. -->
 		<!-- Level 129 (+29 Power): Summons Boxer the Unicorn. Requires 10 Spirit Ore and additionally consumes 2 Spirit Ore up to 14 times. Enchant Power: Increases the servitor's Power. -->
 		<!-- Level 130 (+30 Power): Summons Boxer the Unicorn. Requires 10 Spirit Ore and additionally consumes 2 Spirit Ore up to 14 times. Enchant Power: Increases the servitor's Power. -->
-		<table name="#hitTime">15000 15000 15000 15000 6000 6000 6000 6000 6000 6000 6000 6000 6000 6000 6000 6000 6000 6000</table> <!-- H5 hitTime -->
+		<table name="#hitTime">6000 6000 6000 6000 6000 6000 6000 6000 6000 6000 6000 6000 6000 6000 6000 6000 6000 6000</table> <!-- H5 hitTime -->
 		<table name="#itemConsumeCount">1 1 2 2 7 1 1 4 5 6 11 12 2 3 4 4 9 10</table>
 		<table name="#itemConsumeCountOT">0 0 0 0 0 1 1 1 1 1 1 1 2 2 2 2 2 2</table>
 		<table name="#itemConsumeSteps">0 0 0 0 0 14 14 14 14 14 14 14 14 14 14 14 14 14</table>
@@ -1627,7 +1627,7 @@
 		<table name="#mpConsume">31 35 42 48 56 62 69 75 82 85 88 92 95 98 101 104 106 109</table>
 		<table name="#mpInitialConsume">8 9 11 12 14 16 18 19 21 22 22 23 24 25 26 26 27 28</table>
 		<table name="#npcIds">14295 14296 14297 14298 14299 14300 14301 14302 14303 14304 14305 14306 14307 14308 14309 14310 14311 14312</table>
-		<table name="#reuseDelay">5400000 5400000 5400000 5400000 5000 5000 5000 5000 5000 5000 5000 5000 5000 5000 5000 5000 5000 5000</table>
+		<table name="#reuseDelay">5000 5000 5000 5000 5000 5000 5000 5000 5000 5000 5000 5000 5000 5000 5000 5000 5000 5000</table>
 		<table name="#summonLifeTime">1200 1200 1200 1200 3600 3600 3600 3600 3600 3600 3600 3600 3600 3600 3600 3600 3600 3600</table>
 		<table name="#enchNpcId">14313 14314 14315 14316 14317 14318 14319 14320 14321 14322 14323 14324 14325 14326 14327 14328 14329 14330 14331 14332 14333 14334 14335 14336 14337 14338 14339 14340 14341 14342</table>
 		<set name="hitTime" val="#hitTime" />
