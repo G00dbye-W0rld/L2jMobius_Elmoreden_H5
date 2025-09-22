@@ -139,7 +139,7 @@ public class Teleporter extends Npc
 			{
 			}
 			
-			if ((val == 1) && (player.getLevel() < 41))
+			if ((val == 1) && (player.getLevel() < 2))
 			{
 				showNewbieHtml(player);
 				return;
