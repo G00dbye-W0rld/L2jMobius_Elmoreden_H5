@@ -16,7 +16,7 @@
  * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
  * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
  * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
- * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+ * IN CONNECTION WITH THE SOFTWARE OR USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 package handlers.bypasshandlers;
 
@@ -64,7 +64,7 @@ public class RentPet implements IBypassHandler
 			if (st.countTokens() < 1)
 			{
 				final NpcHtmlMessage msg = new NpcHtmlMessage(target.asNpc().getObjectId());
-				msg.setHtml("<html><body>Pet Manager:<br>You can rent a wyvern or strider for adena.<br>My prices:<br1><table border=0><tr><td>Ride</td></tr><tr><td>Wyvern</td><td>Strider</td></tr><tr><td><a action=\"bypass -h npc_%objectId%_RentPet 1\">30 sec/1800 adena</a></td><td><a action=\"bypass -h npc_%objectId%_RentPet 11\">30 sec/900 adena</a></td></tr><tr><td><a action=\"bypass -h npc_%objectId%_RentPet 2\">1 min/7200 adena</a></td><td><a action=\"bypass -h npc_%objectId%_RentPet 12\">1 min/3600 adena</a></td></tr><tr><td><a action=\"bypass -h npc_%objectId%_RentPet 3\">10 min/720000 adena</a></td><td><a action=\"bypass -h npc_%objectId%_RentPet 13\">10 min/360000 adena</a></td></tr><tr><td><a action=\"bypass -h npc_%objectId%_RentPet 4\">30 min/6480000 adena</a></td><td><a action=\"bypass -h npc_%objectId%_RentPet 14\">30 min/3240000 adena</a></td></tr></table></body></html>");
+				msg.setHtml("<html><body>" + "<title>Gestionnaire de Montures</title>" + "<center>Gestionnaire de Montures</center><br>" + "Bonjour ! Je peux vous louer un Strider pour vos déplacements.<br>" + "Voici mes tarifs :<br><br>" + "<table border=0 width=280>" + "<tr><td width=140>Durée</td><td width=140>Prix</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 1\">30 secondes</a></td><td>900 adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 2\">1 minute</a></td><td>3600 adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 3\">10 minutes</a></td><td>360000 adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 4\">30 minutes</a></td><td>1080000 adena</td></tr>" + "</table><br>" + "<font color=\"LEVEL\">Attention :</font> Vous devez désarmer vos armes avant de monter !<br>" + "</body></html>");
 				msg.replace("%objectId%", String.valueOf(target.asNpc().getObjectId()));
 				player.sendPacket(msg);
 			}
@@ -93,43 +93,35 @@ public class RentPet implements IBypassHandler
 			return;
 		}
 		
-		int petId;
-		double price = 1;
+		// Uniquement le Strider maintenant (ID 12526)
+		final int petId = 12526;
+		
+		// Prix pour Strider (anciens prix Wyvern divisés par 2)
 		final int[] cost =
 		{
-			1800,
-			7200,
-			720000,
-			6480000
+			900, // 30 sec
+			3600, // 1 min
+			360000, // 10 min
+			1080000 // 30 min
 		};
 		final int[] ridetime =
 		{
-			30,
-			60,
-			600,
-			1800
+			30, // 30 sec
+			60, // 1 min
+			600, // 10 min
+			1800 // 30 min
 		};
 		
-		int value = petValue;
-		if (value > 10)
-		{
-			petId = 12526;
-			value -= 10;
-			price /= 2;
-		}
-		else
-		{
-			petId = 12621;
-		}
-		
-		if ((value < 1) || (value > 4))
+		// Vérification de la valeur
+		if ((petValue < 1) || (petValue > 4))
 		{
 			return;
 		}
 		
-		price *= cost[value - 1];
-		final int time = ridetime[value - 1];
-		if (!player.reduceAdena(ItemProcessType.FEE, (long) price, player.getLastFolkNPC(), true))
+		final int price = cost[petValue - 1];
+		final int time = ridetime[petValue - 1];
+		
+		if (!player.reduceAdena(ItemProcessType.FEE, price, player.getLastFolkNPC(), true))
 		{
 			return;
 		}

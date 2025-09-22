@@ -112,14 +112,14 @@ public class Transmog extends AbstractNpcAI
 						}
 						
 						item.removeTransmog();
-						player.sendMessage("You have removed your " + ItemData.getInstance().getTemplate(transmogId).getName() + " transmog.");
+						player.sendMessage("L’enchantement d’illusion de " + ItemData.getInstance().getTemplate(transmogId).getName() + " a été levé.");
 					}
 					player.getInventory().equipItem(item);
 					player.broadcastInfo();
 				}
 				else
 				{
-					player.sendMessage("No item equipped in this slot.");
+					player.sendMessage("Tu ne portes rien en cet endroit…");
 				}
 			}
 			onEvent(slot + "!" + page, npc, player);
@@ -157,7 +157,7 @@ public class Transmog extends AbstractNpcAI
 							}
 							
 							item.setTransmogId(transmogId);
-							player.sendMessage("You have set your item transmog to " + itemTemplate.getName() + ".");
+							player.sendMessage("L’illusion se tisse, ton équipement ressemble à présent à " + itemTemplate.getName() + ".");
 						}
 					}
 					player.getInventory().equipItem(item);
@@ -165,7 +165,7 @@ public class Transmog extends AbstractNpcAI
 				}
 				else
 				{
-					player.sendMessage("No item equipped in this slot.");
+					player.sendMessage("Tu ne portes rien en cet endroit…");
 				}
 			}
 			onEvent(slot + "!" + page, npc, player);
@@ -247,7 +247,7 @@ public class Transmog extends AbstractNpcAI
 		{
 			playerTransmogs.putIfAbsent(bodypart, itemIds);
 			PLAYER_TRANSMOGS.putIfAbsent(playerObjectId, playerTransmogs);
-			player.sendPacket(new CreatureSay(null, ChatType.WHISPER, "[Transmog]", itemTemplate.getName() + " has been added to your appearance collection."));
+			player.sendPacket(new CreatureSay(null, ChatType.WHISPER, "[Grimoire d'illusions]", "Une nouvelle apparence vient d’être scellée." + itemTemplate.getName() + " a été ajouté dans ton grimoire d’illusions."));
 		}
 	}
 	

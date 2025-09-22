@@ -42,7 +42,7 @@ import org.l2jmobius.Config;
  */
 public class frmAbout
 {
-	private static final String URL = "www.l2jmobius.org";
+	private static final String URL = "www.elmoreden.fr";
 	
 	private final URI _uri;
 	private JFrame _frmAbout;

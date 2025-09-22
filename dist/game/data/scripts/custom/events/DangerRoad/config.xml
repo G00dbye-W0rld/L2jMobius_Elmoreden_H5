@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<event name="DangerRoad" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../xsd/event.xsd">
+	<!-- 
+		The pattern attribute specifies the schedule time of the event.
+		- Minutes (0-59)
+		- Hours (0-23)
+		- Day of the month (1-31)
+		- Month (1-12)
+		- Day of the week (0-7)
+		You can use * as a wildcard value.
+		You can use multiple schedule elements.
+	-->
+	<!-- Run at 20:00 (8:00 PM) every day. -->
+	<!-- <schedule pattern="0 20 * * *" /> 
+		<schedule pattern="13 20 * * *" />
+	<schedule pattern="27 21 * * *" />
+	<schedule pattern="41 22 * * *" />
+	<schedule pattern="3 23 * * *" />
+	<schedule pattern="17 19 * * *" />
+	<schedule pattern="31 20 * * *" />
+	<schedule pattern="45 21 * * *" />
+	<schedule pattern="59 22 * * *" />
+	<schedule pattern="20 13 * * *" />
+	<schedule pattern="45 13 * * *" />
+	<schedule pattern="35 13 * * *" />
+	<schedule pattern="55 13 * * *" />-->
+	   <!-- Déclenchement toutes les 20 minutes -->
+    <schedule pattern="*/20 * * * *" />
+</event>

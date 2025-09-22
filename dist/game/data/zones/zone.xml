@@ -159,4 +159,80 @@
 		<node X="-250599" Y="211571" />
 		<node X="-251280" Y="211571" />
 	</zone>
+<zone name="giran_town_peace1" id="40000" type="ScriptZone" shape="NPoly" minZ="-3654" maxZ="-2654">
+	<node X="77164" Y="147420" />
+	<node X="79291" Y="147417" />
+	<node X="79278" Y="149808" />
+	<node X="77155" Y="149824" />
+</zone>
+
+<zone name="giran_town_peace2" id="40009" type="ScriptZone" shape="NPoly" minZ="-3598" maxZ="-1598">
+	<node X="79193" Y="144776" />
+	<node X="85019" Y="144748" />
+	<node X="85148" Y="149864" />
+	<node X="79198" Y="149858" />
+</zone>
+
+<zone name="giran_town_peace3" id="40008" type="ScriptZone" shape="NPoly" minZ="-3602" maxZ="-2402">
+	<node X="79180" Y="149311" />
+	<node X="83508" Y="149374" />
+	<node X="83510" Y="151272" />
+	<node X="79197" Y="151297" />
+</zone>
+
+<zone name="giran_town_peace4" id="40007" type="ScriptZone" shape="NPoly" minZ="-3636" maxZ="-3036">
+	<node X="85619" Y="150120" />
+	<node X="86004" Y="150125" />
+	<node X="86005" Y="152300" />
+	<node X="85617" Y="152305" />
+</zone>
+
+<zone name="giran_town_peace5" id="40006" type="ScriptZone" shape="NPoly" minZ="-3799" maxZ="-2399">
+	<node X="84848" Y="152234" />
+	<node X="86779" Y="152240" />
+	<node X="86781" Y="153610" />
+	<node X="84844" Y="153610" />
+</zone>
+
+<zone name="giran_town_peace6" id="40005" type="ScriptZone" shape="NPoly" minZ="-3872" maxZ="-1872">
+	<node X="84922" Y="146919" />
+	<node X="88437" Y="146909" />
+	<node X="88445" Y="150047" />
+	<node X="85090" Y="150032" />
+</zone>
+
+<zone name="giran_town_peace7" id="40004" type="ScriptZone" shape="NPoly" minZ="-3810" maxZ="-2110">
+	<node X="80304" Y="143626" />
+	<node X="85033" Y="143631" />
+	<node X="85029" Y="144930" />
+	<node X="80298" Y="144914" />
+</zone>
+
+<zone name="giran_town_peace8" id="40003" type="ScriptZone" shape="NPoly" minZ="-3538" maxZ="-3338">
+	<node X="79190" Y="150958" />
+	<node X="82705" Y="150962" />
+	<node X="82717" Y="152824" />
+	<node X="79202" Y="152821" />
+</zone>
+
+<zone name="giran_town_peace9" id="40002" type="ScriptZone" shape="NPoly" minZ="-3496" maxZ="-2996">
+	<node X="84838" Y="145789" />
+	<node X="86101" Y="145774" />
+	<node X="86105" Y="146911" />
+	<node X="84842" Y="146925" />
+</zone>
+
+<zone name="giran_town_peace10" id="40010" type="ScriptZone" shape="NPoly" minZ="-3599" maxZ="-2999">
+	<node X="85088" Y="149126" />
+	<node X="86468" Y="149142" />
+	<node X="86488" Y="150240" />
+	<node X="85089" Y="150240" />
+</zone>
+
+<zone name="giran_town_peace11" id="40001" type="ScriptZone" shape="NPoly" minZ="-3410" maxZ="-3210">
+	<node X="83111" Y="143502" />
+	<node X="85038" Y="143499" />
+	<node X="85038" Y="143856" />
+	<node X="83111" Y="143859" />
+</zone>
 </list>

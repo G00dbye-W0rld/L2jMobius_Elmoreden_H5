@@ -6,10 +6,11 @@
     Les autres joueurs ne savent pas qui participe
     -->
     
-    <!-- Tous les soirs à 18h et 20h -->
+    <!-- Tous les soirs à 18h et 20h 
     <schedule pattern="0 18 * * *" />
-    <schedule pattern="0 20 * * *" />
-    
+    <schedule pattern="0 20 * * *" />-->
+     <!-- Déclenchement toutes les 20 minutes -->
+    <schedule pattern="*/20 * * * *" />
     <!-- Optionnel: Weekend intensif -->
     <!-- <schedule pattern="0 16 * * 6" /> Samedi 16h -->
     <!-- <schedule pattern="0 21 * * 0" /> Dimanche 21h -->

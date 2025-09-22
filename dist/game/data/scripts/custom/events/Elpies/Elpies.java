@@ -56,16 +56,16 @@ public class Elpies extends Event
 	
 	// Event configuration
 	private static final int REINFORCEMENT_INTERVAL = 120000; // 2 minutes
-	private static final int REINFORCEMENT_AMOUNT = 15;
-	private static final int BOSS_SPAWN_THRESHOLD = 25;
-	private static final int MAX_REINFORCEMENTS = 3;
+	private static final int REINFORCEMENT_AMOUNT = 5;
+	private static final int BOSS_SPAWN_THRESHOLD = 15;
+	private static final int MAX_REINFORCEMENTS = 2;
 	private static final int SCATTER_RADIUS_SQUARED = 100000000; // 10000^2 pour éviter sqrt()
 	private static final int MIN_SCATTER_ATTEMPTS = 5;
 	private static final int MAX_SCATTER_ATTEMPTS = 20;
 	
 	// Boss regeneration
 	private static final int BOSS_REGEN_DELAY = 8000;
-	private static final int BOSS_REGEN_PERCENT = 25;
+	private static final int BOSS_REGEN_PERCENT = 30;
 	private volatile ScheduledFuture<?> _bossRegenTask = null;
 	
 	// Anti-AOE system
@@ -73,8 +73,8 @@ public class Elpies extends Event
 	private static final int KILL_RESET_TIME = 10000;
 	
 	// Event settings
-	private static final int ELPY_AMOUNT = 25;
-	private static final int EVENT_DURATION_MINUTES = 10;
+	private static final int ELPY_AMOUNT = 15;
+	private static final int EVENT_DURATION_MINUTES = 12;
 	
 	// Drop tables
 	private static final int[][] DROPLIST_CONSUMABLES =
@@ -481,7 +481,7 @@ public class Elpies extends Event
 			// Schedule event end
 			_eventTask = ThreadPool.schedule(() ->
 			{
-				Broadcast.toAllOnlinePlayers("Fin de l'attaque - Les pillards s'enfuient !");
+				Broadcast.toAllOnlinePlayers("Les pillards s'enfuient !");
 				eventStop();
 			}, despawnDelay);
 			
@@ -517,11 +517,10 @@ public class Elpies extends Event
 	
 	private void broadcastEventStart()
 	{
-		Broadcast.toAllOnlinePlayers("Les pillards attaquent !");
+		Broadcast.toAllOnlinePlayers("Des pillards attaquent !");
 		Broadcast.toAllOnlinePlayers("*Les villageois cedent a la panique et fuient !");
 		Broadcast.toAllOnlinePlayers("Les pillards ont passes les portes de " + _spawnLocation.getName());
-		Broadcast.toAllOnlinePlayers("L'empire appel toutes les ames fortes et braves a se rendre a " + _spawnLocation.getName());
-		Broadcast.toAllOnlinePlayers("Vous avez " + EVENT_DURATION_MINUTES + " minutes pour vaincre !");
+		Broadcast.toAllOnlinePlayers("Vous avez " + EVENT_DURATION_MINUTES + " minutes pour aider les habitants !");
 	}
 	
 	private boolean spawnScatteredElpies(int amount, long despawnDelay)
@@ -599,7 +598,6 @@ public class Elpies extends Event
 		{
 			_reinforcementCount++;
 			Broadcast.toAllOnlinePlayers("Les pillards ont des renforts !!!");
-			Broadcast.toAllOnlinePlayers("Attention, ils arrivent disperses !");
 		}
 	}
 	
@@ -977,7 +975,6 @@ public class Elpies extends Event
 		
 		Broadcast.toAllOnlinePlayers("Les brigands appellent leur chef a la rescousse !");
 		Broadcast.toAllOnlinePlayers("Le chef des pillards va vous massacrer !");
-		Broadcast.toAllOnlinePlayers("Attention ! Il est beaucoup plus puissant !");
 		
 		Npc boss = addSpawn(BOSS, _spawnLocation.getRandomX(), _spawnLocation.getRandomY(), _spawnLocation.getZ(), getRandom(360), true, EVENT_DURATION_MINUTES * 60000L);
 		
@@ -1039,8 +1036,9 @@ public class Elpies extends Event
 	private enum EventLocation
 	{
 		
-		GLUDIN("Gludin", -84040, -81420, 150257, 151175, -3125),
-		HV("Hunters Village", 116094, 117141, 75776, 77072, -2700);
+		// GLUDIN("Gludin", -84040, -81420, 150257, 151175, -3125),
+		// HV("Hunters Village", 116094, 117141, 75776, 77072, -2700);
+		FLORAN("Floran", 18376, 16715, 169443, 170896, -3488);
 		
 		private final String _name;
 		private final int _minX;

@@ -167,4 +167,893 @@
 			<height normal="25" />
 		</collision>
 	</npc>
-</list>
+	<!-- DangerRoad Event NPCs -->
+
+<!-- ========== ZONE 15-25: BANDITS  ========== -->
+<npc id="900011" displayId="20324" level="20" type="Monster" name="Bandit Gobelin" usingServerSideName="true" usingServerSideTitle="true" title="Event">
+	<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="42" />
+			<param name="MoveAroundSocial1" value="42" />
+			<param name="MoveAroundSocial2" value="42" />
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="10" /> <!-- rhand: Dagger -->
+		<acquire exp="363" sp="12" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="463.28607" hpRegen="3.5" mp="205.2" mpRegen="1.5" />
+			<attack physical="47.91924" magical="32.72263" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="89.73059" magical="59.7436374813816" />
+			<attribute>
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+			</attribute>
+			<speed>
+				<walk ground="40" />
+				<run ground="110" />
+			</speed>
+			<hitTime>320</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="7" /> <!-- Daggers -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="1000" clanHelpRange="300">
+			<clanList>
+				<clan>GOBLIN</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="98" max="132" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="16.913000106811523">
+					<item id="1869" min="1" max="1" chance="10.5929" /> <!-- Iron Ore -->
+					<item id="1870" min="1" max="1" chance="10.5929" /> <!-- Coal -->
+					<item id="1871" min="1" max="1" chance="10.5929" /> <!-- Charcoal -->
+					<item id="1872" min="1" max="1" chance="14.1239" /> <!-- Animal Bone -->
+					<item id="1867" min="1" max="1" chance="14.1239" /> <!-- Animal Skin -->
+				</group>
+				<group chance="42.0">
+					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="38" /> <!-- Greater Herb of Life -->
+					<item id="8602" min="1" max="1" chance="7" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="11.0">
+					<item id="8603" min="1" max="1" chance="50" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="43" /> <!-- Greater Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="7" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="25.0">
+					<item id="8606" min="1" max="1" chance="20" /> <!-- Herb of Power -->
+					<item id="8608" min="1" max="1" chance="20" /> <!-- Herb of Alacrity -->
+					<item id="8610" min="1" max="1" chance="20" /> <!-- Herb of Critical Attack - Probability -->
+					<item id="10655" min="1" max="1" chance="20" /> <!-- Herb of Vampiric Rage -->
+					<item id="10656" min="1" max="1" chance="20" /> <!-- Herb of Critical Attack - Power -->
+				</group>
+				<group chance="10.0">
+					<item id="8607" min="1" max="1" chance="50" /> <!-- Herb of Magic -->
+					<item id="8609" min="1" max="1" chance="50" /> <!-- Herb of Casting Spd. -->
+				</group>
+				<group chance="1.0">
+					<item id="8612" min="1" max="1" chance="33" /> <!-- Herb of the Warrior -->
+					<item id="8613" min="1" max="1" chance="33" /> <!-- Herb of the Mystic -->
+					<item id="8614" min="1" max="1" chance="34" /> <!-- Herb of Recovery -->
+				</group>
+				<group chance="11.0">
+					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
+					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
+					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1871" min="2" max="5" chance="18.1957" /> <!-- Charcoal -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="10" />
+			<height normal="16.5" />
+		</collision>
+	</npc>
+
+<npc id="900021" displayId="20147" level="25" type="Monster" name="Bandit Hobgobelin" usingServerSideName="true" usingServerSideTitle="true" title="Event">
+	<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+			<param name="MoveAroundSocial2" value="0" />
+			<param name="SoulShot" value="200" />
+			<param name="SoulShotRate" value="5" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpiritShotRate" value="10" />
+			<param name="LongRangeGuardRate" value="10" />
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="4" /> <!-- rhand: Club -->
+		<acquire exp="917" sp="42" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="664.30351" hpRegen="3.5" mp="205.2" mpRegen="1.5" />
+			<attack physical="77.91924" magical="42.72263" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="140.73059" magical="59.7436374813816" />
+			<attribute>
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+			</attribute>
+			<speed>
+				<walk ground="45" />
+				<run ground="110" />
+			</speed>
+			<hitTime>410</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="5" /> <!-- Blunt Weapons -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="1000" clanHelpRange="300" isAggressive="true">
+			<clanList>
+				<clan>GOBLIN</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="156" max="278" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="17.283100128173828">
+					<item id="1873" min="1" max="1" chance="11.6807" /> <!-- Silver Nugget -->
+					<item id="1868" min="1" max="1" chance="58.4035" /> <!-- Thread -->
+				</group>
+				<group chance="42.0">
+					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="38" /> <!-- Greater Herb of Life -->
+					<item id="8602" min="1" max="1" chance="7" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="11.0">
+					<item id="8603" min="1" max="1" chance="26" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="65" /> <!-- Greater Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="9" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="25.0">
+					<item id="8606" min="1" max="1" chance="20" /> <!-- Herb of Power -->
+					<item id="8608" min="1" max="1" chance="20" /> <!-- Herb of Alacrity -->
+					<item id="8610" min="1" max="1" chance="20" /> <!-- Herb of Critical Attack - Probability -->
+					<item id="10655" min="1" max="1" chance="20" /> <!-- Herb of Vampiric Rage -->
+					<item id="10656" min="1" max="1" chance="20" /> <!-- Herb of Critical Attack - Power -->
+				</group>
+				<group chance="10.0">
+					<item id="8607" min="1" max="1" chance="50" /> <!-- Herb of Magic -->
+					<item id="8609" min="1" max="1" chance="50" /> <!-- Herb of Casting Spd. -->
+				</group>
+				<group chance="1.0">
+					<item id="8612" min="1" max="1" chance="33" /> <!-- Herb of the Warrior -->
+					<item id="8613" min="1" max="1" chance="33" /> <!-- Herb of the Mystic -->
+					<item id="8614" min="1" max="1" chance="34" /> <!-- Herb of Recovery -->
+				</group>
+				<group chance="11.0">
+					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
+					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
+					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1870" min="1" max="6" chance="34.1721" /> <!-- Coal -->
+				<item id="1870" min="1" max="5" chance="34.1721" /> <!-- Coal -->
+				<item id="1876" min="1" max="4" chance="6.8344" /> <!-- Mithril Ore -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="12" />
+			<height normal="24" />
+		</collision>
+	</npc>
+
+<!-- ========== ZONE 25-42: BRIGANDS ORGANISES ========== -->
+<npc id="900012" displayId="22451" level="30" type="Monster" name="Brigand" usingServerSideName="true" usingServerSideTitle="true" title="Event">
+	<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="110" />
+			<param name="MoveAroundSocial2" value="110" />
+		</parameters>
+		<race>HUMAN</race>
+		<sex>MALE</sex>
+		<equipment rhand="7885" />
+		<acquire exp="4123" sp="1680" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="668.47132" hpRegen="4.5" mp="358.32" mpRegen="1.8" />
+			<attack physical="106.16525" magical="72.49711" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="125.57727" magical="83.6107570481808" />
+			<attribute>
+				<attack type="HOLY" value="60" />
+				<defence fire="100" water="100" wind="100" earth="100" holy="180" dark="60" default="100" />
+			</attribute>
+			<speed>
+				<walk ground="50" />
+				<run ground="100" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4379" level="1" /> <!-- Resist Spear Weapons -->
+			<skill id="4408" level="6" /> <!-- HP Very High -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="14" /> <!-- Strong P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="14" /> <!-- Humans -->
+			<skill id="4435" level="1" /> <!-- Greater Resist Stun -->
+			<skill id="4441" level="1" /> <!-- Greater Resist Mental Derangement -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>1.61051</sNpcPropHpRate>
+		<ai aggroRange="1000" clanHelpRange="300" isAggressive="false">
+			<clanList>
+				<clan>GOBLIN</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="328" max="760" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="30.48330020904541">
+					<item id="1879" min="1" max="2" chance="62.2229" /> <!-- Cokes -->
+					<item id="1885" min="1" max="1" chance="31.1115" /> <!-- High-Grade Suede -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="4040" min="1" max="1" chance="5.8962" /> <!-- Mold Lubricant -->
+				<item id="1895" min="1" max="3" chance="84.232" /> <!-- Metallic Fiber -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="10" />
+			<height normal="24" />
+		</collision>
+	</npc>
+
+<npc id="900022" displayId="22448" level="35" type="Monster" name="Brigand Capitaine" usingServerSideName="true" usingServerSideTitle="true" title="Event">
+	<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="140" />
+			<param name="MoveAroundSocial2" value="140" />
+			<param name="MovingAttack" value="1" />
+		</parameters>
+		<race>HUMAN</race>
+		<sex>MALE</sex>
+		<equipment rhand="6611" /> <!-- rhand: Infinity Blade -->
+		<acquire exp="4308" sp="3684" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1168.47132" hpRegen="4.5" mp="358.32" mpRegen="1.8" />
+			<attack physical="156.16525" magical="72.49711" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="185.57727" magical="183.6107570481808" />
+			<attribute>
+				<attack type="HOLY" value="60" />
+				<defence fire="100" water="100" wind="100" earth="100" holy="180" dark="60" default="100" />
+			</attribute>
+			<speed>
+				<walk ground="50" />
+				<run ground="100" />
+			</speed>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4379" level="1" /> <!-- Resist Spear Weapons -->
+			<skill id="4408" level="11" /> <!-- HP Increase (3x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="9" /> <!-- Slightly Weak P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="15" /> <!-- Strong P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="14" /> <!-- Humans -->
+			<skill id="4435" level="1" /> <!-- Greater Resist Stun -->
+			<skill id="4441" level="1" /> <!-- Greater Resist Mental Derangement -->
+			<skill id="5203" level="10" /> <!-- Fear -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>3</sNpcPropHpRate>
+		<ai aggroRange="1000" clanHelpRange="300" isAggressive="true">
+			<clanList>
+				<clan>GOBLIN</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="223" max="1799" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="40.15530014038086">
+					<item id="1868" min="1" max="3" chance="37.5719" /> <!-- Thread -->
+					<item id="1873" min="1" max="6" chance="6.8313" /> <!-- Silver Nugget -->
+					<item id="5549" min="4" max="6" chance="5.3674" /> <!-- Metallic Thread -->
+					<item id="1889" min="1" max="2" chance="33.3972" /> <!-- Compound Braid -->
+					<item id="4044" min="1" max="5" chance="15.0288" /> <!-- Thons -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="1889" min="1" max="7" chance="91.8806" /> <!-- Compound Braid -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="8" />
+			<height normal="23.5" />
+		</collision>
+	</npc>
+
+
+<!-- ========== ZONE 40-60: HORDES D'ORCS ========== -->
+<npc id="900013" displayId="20588" level="45" type="Monster" name="Guerrier Orc" usingServerSideName="true" usingServerSideTitle="true" title="Event">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="60" />
+			<param name="MoveAroundSocial1" value="60" />
+			<param name="MoveAroundSocial2" value="60" />
+			<param name="SoulShot" value="200" />
+			<param name="SoulShotRate" value="5" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpiritShotRate" value="10" />
+			<param name="LongRangeGuardRate" value="10" />
+			<skill name="SelfBuff1" id="4089" level="1" /> <!-- NPC Bear Spirit Totem -->
+			<skill name="SelfBuff2" id="4090" level="1" /> <!-- NPC Wolf Spirit Totem -->
+			<skill name="SelfBuff3" id="4091" level="1" /> <!-- NPC Ogre Spirit Totem -->
+			<skill name="SelfBuff4" id="4092" level="1" /> <!-- NPC Puma Spirit Totem -->
+			<skill name="SpecialSkill" id="4318" level="1" /> <!-- Ultimate Buff -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="127" /> <!-- rhand: Crimson Sword -->
+		<acquire exp="4441" sp="308" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1183.80594" hpRegen="5.5" mp="610.8" mpRegen="2.1" />
+			<attack physical="234.89829" magical="160.40508" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="177.78746" magical="118.372898457316" />
+			<attribute>
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+			</attribute>
+			<speed>
+				<walk ground="80" />
+				<run ground="174" />
+			</speed>
+			<hitTime>280</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4089" level="1" /> <!-- NPC Bear Spirit Totem -->
+			<skill id="4090" level="1" /> <!-- NPC Wolf Spirit Totem -->
+			<skill id="4091" level="1" /> <!-- NPC Ogre Spirit Totem -->
+			<skill id="4092" level="1" /> <!-- NPC Puma Spirit Totem -->
+			<skill id="4318" level="1" /> <!-- Ultimate Buff -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="10" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="1000" clanHelpRange="300">
+			<clanList>
+				<clan>ORC</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="585" max="1188" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="17.39579963684082">
+					<item id="1868" min="1" max="1" chance="73.0427" /> <!-- Thread -->
+					<item id="1873" min="1" max="1" chance="14.6085" /> <!-- Silver Nugget -->
+					<item id="5549" min="1" max="1" chance="3.6521" /> <!-- Metallic Thread -->
+					<item id="1889" min="1" max="1" chance="2.4348" /> <!-- Compound Braid -->
+					<item id="4044" min="1" max="1" chance="1.2174" /> <!-- Thons -->
+					</group>
+				<group chance="42.0">
+					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="38" /> <!-- Greater Herb of Life -->
+					<item id="8602" min="1" max="1" chance="7" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="11.0">
+					<item id="8603" min="1" max="1" chance="19" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="69" /> <!-- Greater Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="12" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="25.0">
+					<item id="8606" min="1" max="1" chance="20" /> <!-- Herb of Power -->
+					<item id="8608" min="1" max="1" chance="20" /> <!-- Herb of Alacrity -->
+					<item id="8610" min="1" max="1" chance="20" /> <!-- Herb of Critical Attack - Probability -->
+					<item id="10655" min="1" max="1" chance="20" /> <!-- Herb of Vampiric Rage -->
+					<item id="10656" min="1" max="1" chance="20" /> <!-- Herb of Critical Attack - Power -->
+				</group>
+				<group chance="10.0">
+					<item id="8607" min="1" max="1" chance="50" /> <!-- Herb of Magic -->
+					<item id="8609" min="1" max="1" chance="50" /> <!-- Herb of Casting Spd. -->
+				</group>
+				<group chance="1.0">
+					<item id="8612" min="1" max="1" chance="33" /> <!-- Herb of the Warrior -->
+					<item id="8613" min="1" max="1" chance="33" /> <!-- Herb of the Mystic -->
+					<item id="8614" min="1" max="1" chance="34" /> <!-- Herb of Recovery -->
+				</group>
+				<group chance="11.0">
+					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
+					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
+					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="12" grown="14.5" />
+			<height normal="24" grown="28.8" />
+		</collision>
+	</npc>
+<npc id="900023" displayId="21336" level="45" type="Monster" name="Chef de Horde Orc" usingServerSideName="true" usingServerSideTitle="true" title="Event">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="60" />
+			<param name="MoveAroundSocial1" value="60" />
+			<param name="MoveAroundSocial2" value="60" />
+			<param name="SoulShot" value="200" />
+			<param name="SoulShotRate" value="5" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpiritShotRate" value="10" />
+			<param name="LongRangeGuardRate" value="10" />
+			<skill name="SelfBuff1" id="4089" level="1" /> <!-- NPC Bear Spirit Totem -->
+			<skill name="SelfBuff2" id="4090" level="1" /> <!-- NPC Wolf Spirit Totem -->
+			<skill name="SelfBuff3" id="4091" level="1" /> <!-- NPC Ogre Spirit Totem -->
+			<skill name="SelfBuff4" id="4092" level="1" /> <!-- NPC Puma Spirit Totem -->
+			<skill name="SpecialSkill" id="4318" level="1" /> <!-- Ultimate Buff -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="127" /> <!-- rhand: Crimson Sword -->
+		<acquire exp="4441" sp="308" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1883.80594" hpRegen="5.5" mp="610.8" mpRegen="2.1" />
+			<attack physical="334.89829" magical="160.40508" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="177.78746" magical="118.372898457316" />
+			<attribute>
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+			</attribute>
+			<speed>
+				<walk ground="80" />
+				<run ground="174" />
+			</speed>
+			<hitTime>280</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4089" level="1" /> <!-- NPC Bear Spirit Totem -->
+			<skill id="4090" level="1" /> <!-- NPC Wolf Spirit Totem -->
+			<skill id="4091" level="1" /> <!-- NPC Ogre Spirit Totem -->
+			<skill id="4092" level="1" /> <!-- NPC Puma Spirit Totem -->
+			<skill id="4318" level="1" /> <!-- Ultimate Buff -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="10" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="1000" clanHelpRange="300" isAggressive="true">
+			<clanList>
+				<clan>ORC</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1585" max="2188" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="17.39579963684082">
+					<item id="1868" min="1" max="8" chance="73.0427" /> <!-- Thread -->
+					<item id="1873" min="1" max="10" chance="14.6085" /> <!-- Silver Nugget -->
+					<item id="5549" min="1" max="1" chance="3.6521" /> <!-- Metallic Thread -->
+					<item id="1889" min="1" max="1" chance="2.4348" /> <!-- Compound Braid -->
+					<item id="4044" min="1" max="1" chance="1.2174" /> <!-- Thons -->
+					</group>
+				<group chance="42.0">
+					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="38" /> <!-- Greater Herb of Life -->
+					<item id="8602" min="1" max="1" chance="7" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="11.0">
+					<item id="8603" min="1" max="1" chance="19" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="69" /> <!-- Greater Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="12" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="25.0">
+					<item id="8606" min="1" max="1" chance="20" /> <!-- Herb of Power -->
+					<item id="8608" min="1" max="1" chance="20" /> <!-- Herb of Alacrity -->
+					<item id="8610" min="1" max="1" chance="20" /> <!-- Herb of Critical Attack - Probability -->
+					<item id="10655" min="1" max="1" chance="20" /> <!-- Herb of Vampiric Rage -->
+					<item id="10656" min="1" max="1" chance="20" /> <!-- Herb of Critical Attack - Power -->
+				</group>
+				<group chance="10.0">
+					<item id="8607" min="1" max="1" chance="50" /> <!-- Herb of Magic -->
+					<item id="8609" min="1" max="1" chance="50" /> <!-- Herb of Casting Spd. -->
+				</group>
+				<group chance="1.0">
+					<item id="8612" min="1" max="1" chance="33" /> <!-- Herb of the Warrior -->
+					<item id="8613" min="1" max="1" chance="33" /> <!-- Herb of the Mystic -->
+					<item id="8614" min="1" max="1" chance="34" /> <!-- Herb of Recovery -->
+				</group>
+				<group chance="11.0">
+					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
+					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
+					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="12" grown="14" />
+			<height normal="24" grown="28.8" />
+		</collision>
+	</npc>
+
+<!-- ========== ZONE 50-70: MAHUM GUERRIERS ========== -->
+<npc id="900014" displayId="18906" level="60" type="Monster" name="Mahum" usingServerSideName="true" usingServerSideTitle="true" title="Event">
+	<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="IsAggressive" value="1" />
+			<skill name="Skill01_ID" id="6559" level="16" /> <!-- NPC water attack -->
+			<!-- <skill name="SelfBuff" id="4028" level="3" /> --> <!-- NPC Might -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="9779" sp="970" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
+			<attack physical="488.86373" magical="470.40463" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="195.91597" magical="197.024195544734" />
+			<attribute>
+				<defence fire="20" water="20" wind="20" earth="20" holy="53" dark="-13" />
+			</attribute>
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4028" level="3" /> <!-- NPC Might -->
+			<skill id="4071" level="3" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4116" level="5" /> <!-- Resist M. Atk. -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="13" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5463" level="1" /> <!-- Water Attacks -->
+			<skill id="5620" level="2" /> <!-- Short-Range Physical Attack Weakness -->
+			<skill id="6559" level="16" /> <!-- NPC water attack -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="686" max="1402" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="4.810500144958496">
+					<item id="1879" min="1" max="1" chance="60.3191" /> <!-- Cokes -->
+					<item id="1885" min="1" max="1" chance="30.1595" /> <!-- High-Grade Suede -->
+					<item id="9628" min="1" max="1" chance="2.8385" /> <!-- Leonard -->
+					<item id="9630" min="1" max="1" chance="1.9048" /> <!-- Orichalcum -->
+					<item id="9629" min="1" max="1" chance="1.5735" /> <!-- Adamantine -->
+				</group>
+				<group chance="42.0">
+					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="38" /> <!-- Greater Herb of Life -->
+					<item id="8602" min="1" max="1" chance="7" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="11.0">
+					<item id="8603" min="1" max="1" chance="40" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="52" /> <!-- Greater Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="8" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="25.0">
+					<item id="8606" min="1" max="1" chance="20" /> <!-- Herb of Power -->
+					<item id="8608" min="1" max="1" chance="20" /> <!-- Herb of Alacrity -->
+					<item id="8610" min="1" max="1" chance="20" /> <!-- Herb of Critical Attack - Probability -->
+					<item id="10655" min="1" max="1" chance="20" /> <!-- Herb of Vampiric Rage -->
+					<item id="10656" min="1" max="1" chance="20" /> <!-- Herb of Critical Attack - Power -->
+				</group>
+				<group chance="10.0">
+					<item id="8607" min="1" max="1" chance="50" /> <!-- Herb of Magic -->
+					<item id="8609" min="1" max="1" chance="50" /> <!-- Herb of Casting Spd. -->
+				</group>
+				<group chance="1.0">
+					<item id="8612" min="1" max="1" chance="33" /> <!-- Herb of the Warrior -->
+					<item id="8613" min="1" max="1" chance="33" /> <!-- Herb of the Mystic -->
+					<item id="8614" min="1" max="1" chance="34" /> <!-- Herb of Recovery -->
+				</group>
+				<group chance="11.0">
+					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
+					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
+					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="9630" min="1" max="1" chance="0.3434" /> <!-- Orichalcum -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="29" />
+			<height normal="37" />
+		</collision>
+	</npc>
+	<npc id="900024" displayId="18907" level="84" type="Monster" name="Berserker Mahum" usingServerSideName="true" usingServerSideTitle="true" title="Event">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="IsAggressive" value="1" />
+			<skill name="Skill01_ID" id="6566" level="17" /> <!-- NPC water shot -->
+			<!-- <skill name="SelfBuff" id="4074" level="2" /> --> <!-- NPC Haste -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="9779" sp="970" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3444.46819" hpRegen="7.5" mp="1345.8" mpRegen="2.7" />
+			<attack physical="488.86373" magical="470.40463" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="195.91597" magical="197.024195544734" />
+			<attribute>
+				<defence fire="20" water="20" wind="20" earth="20" holy="53" dark="-13" />
+			</attribute>
+			<speed>
+				<walk ground="60" />
+				<run ground="150" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4071" level="3" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4074" level="2" /> <!-- NPC Haste -->
+			<skill id="4116" level="5" /> <!-- Resist M. Atk. -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="13" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="1" /> <!-- Bare Hands -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5463" level="1" /> <!-- Water Attacks -->
+			<skill id="5620" level="2" /> <!-- Short-Range Physical Attack Weakness -->
+			<skill id="6566" level="17" /> <!-- NPC water shot -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="300" />
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="725" max="1481" chance="100" /> <!-- Adena -->
+				</group>
+
+				<group chance="55.081299781799316">
+					<item id="1879" min="1" max="1" chance="60.3191" /> <!-- Cokes -->
+					<item id="1885" min="1" max="1" chance="30.1595" /> <!-- High-Grade Suede -->
+					<item id="9630" min="1" max="1" chance="1.9048" /> <!-- Orichalcum -->
+					<item id="9629" min="1" max="1" chance="1.5735" /> <!-- Adamantine -->
+				</group>
+				<group chance="42.0">
+					<item id="8600" min="1" max="1" chance="55" /> <!-- Herb of Life -->
+					<item id="8601" min="1" max="1" chance="38" /> <!-- Greater Herb of Life -->
+					<item id="8602" min="1" max="1" chance="7" /> <!-- Superior Herb of Life -->
+				</group>
+				<group chance="11.0">
+					<item id="8603" min="1" max="1" chance="40" /> <!-- Herb of Mana -->
+					<item id="8604" min="1" max="1" chance="52" /> <!-- Greater Herb of Mana -->
+					<item id="8605" min="1" max="1" chance="8" /> <!-- Superior Herb of Mana -->
+				</group>
+				<group chance="25.0">
+					<item id="8606" min="1" max="1" chance="20" /> <!-- Herb of Power -->
+					<item id="8608" min="1" max="1" chance="20" /> <!-- Herb of Alacrity -->
+					<item id="8610" min="1" max="1" chance="20" /> <!-- Herb of Critical Attack - Probability -->
+					<item id="10655" min="1" max="1" chance="20" /> <!-- Herb of Vampiric Rage -->
+					<item id="10656" min="1" max="1" chance="20" /> <!-- Herb of Critical Attack - Power -->
+				</group>
+				<group chance="10.0">
+					<item id="8607" min="1" max="1" chance="50" /> <!-- Herb of Magic -->
+					<item id="8609" min="1" max="1" chance="50" /> <!-- Herb of Casting Spd. -->
+				</group>
+				<group chance="1.0">
+					<item id="8612" min="1" max="1" chance="33" /> <!-- Herb of the Warrior -->
+					<item id="8613" min="1" max="1" chance="33" /> <!-- Herb of the Mystic -->
+					<item id="8614" min="1" max="1" chance="34" /> <!-- Herb of Recovery -->
+				</group>
+				<group chance="11.0">
+					<item id="8611" min="1" max="1" chance="94" /> <!-- Herb of Speed -->
+					<item id="10657" min="1" max="1" chance="3" /> <!-- Herb of Doubt -->
+					<item id="13028" min="1" max="1" chance="3" /> <!-- Vitality Replenishing Herb -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="27" />
+			<height normal="31" />
+		</collision>
+	</npc>
+<!-- ========== ZONE 60-80: Cultiste ========== -->
+<npc id="900015" displayId="22511" level="70" type="Monster" name="Invocateur Cultiste" usingServerSideName="true" usingServerSideTitle="true" title="Event">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="Skill01_Probability" value="20" />
+			<param name="Skill02_Probability" value="20" />
+			<skill name="Skill01_ID" id="5897" level="1" /> <!-- Spike of Anchor -->
+			<skill name="Skill02_ID" id="5904" level="1" /> <!-- Mist of Souleater -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="69383" sp="7150" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2556.7687256316" hpRegen="8.5" mp="1574.0" mpRegen="3" />
+			<attack physical="756.44055895414" magical="484.837886935576" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="228.27073" magical="240.21427" />
+			<attribute>
+				<attack type="DARK" value="130" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="120" dark="180" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="73" />
+				<run ground="170" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="16" /> <!-- HP Increase (8x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="7" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="8" /> <!-- Weak M. Atk. -->
+			<skill id="4412" level="17" /> <!-- Very Strong P. Def. -->
+			<skill id="4413" level="16" /> <!-- Very Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5467" level="1" /> <!-- Dark Attacks -->
+			<skill id="5897" level="1" /> <!-- Spike of Anchor -->
+			<skill id="5904" level="1" /> <!-- Mist of Souleater -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>8</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="1500">
+			<skill maxChance="40" />
+			<clanList>
+				<clan>ACEED</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="9237" max="18873" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="48.32440185546875">
+					<item id="1895" min="1" max="1" chance="80.2211" /> <!-- Metallic Fiber -->
+					<item id="4040" min="1" max="1" chance="5.6155" /> <!-- Mold Lubricant -->
+					<item id="4042" min="1" max="1" chance="4.6796" /> <!-- Enria -->
+					<item id="4043" min="1" max="1" chance="9.3591" /> <!-- Asofe -->
+					<item id="3957" min="1" max="1" chance="0.1247" /> <!-- Recipe: Blessed Spiritshot S -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5503" min="1" max="1" chance="31.0313" /> <!-- Sealed Majestic Boots Lining -->
+				<item id="5514" min="1" max="1" chance="31.0313" /> <!-- Sealed Gauntlets of Nightmare Design -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="19" />
+			<height normal="44" />
+		</collision>
+	</npc>
+<npc id="900025" displayId="22509" level="75" type="Monster" name="Sacrificateur" usingServerSideName="true" usingServerSideTitle="true" title="Event">
+	<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="Skill01_Probability" value="10" />
+			<param name="Skill02_Probability" value="20" />
+			<param name="Skill03_Probability" value="10" />
+			<skill name="Skill01_ID" id="5884" level="1" /> <!-- Weakened Sweep -->
+			<skill name="Skill02_ID" id="5886" level="1" /> <!-- Ground Shaker -->
+			<skill name="Skill03_ID" id="5889" level="1" /> <!-- Tainted Shackle -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="75563" sp="7698" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2758.05923328" hpRegen="8.5" mp="1540.8" mpRegen="3" />
+			<attack physical="824.422073095" magical="562.9734023" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="323.78455" magical="236.93149" />
+			<attribute>
+				<attack type="DARK" value="130" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="120" dark="180" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="92" />
+				<run ground="200" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="16" /> <!-- HP Increase (8x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="7" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="8" /> <!-- Weak M. Atk. -->
+			<skill id="4412" level="17" /> <!-- Very Strong P. Def. -->
+			<skill id="4413" level="14" /> <!-- Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="5467" level="1" /> <!-- Dark Attacks -->
+			<skill id="5884" level="1" /> <!-- Weakened Sweep -->
+			<skill id="5886" level="1" /> <!-- Ground Shaker -->
+			<skill id="5889" level="1" /> <!-- Tainted Shackle -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>8</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="1500">
+			<skill maxChance="40" />
+			<clanList>
+				<clan>ACEED</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="10024" max="20526" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="16.3572998046875">
+					<item id="1894" min="1" max="1" chance="31.6406" /> <!-- Crafted Leather -->
+					<item id="4039" min="1" max="1" chance="30.0586" /> <!-- Mold Glue -->
+					<item id="4041" min="1" max="1" chance="7.8414" /> <!-- Mold Hardener -->
+					<item id="4044" min="1" max="1" chance="30.0586" /> <!-- Thons -->
+					<item id="1808" min="1" max="1" chance="0.4008" /> <!-- Recipe: Soulshot (S-Grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5495" min="1" max="1" chance="30.3308" /> <!-- Sealed Shield of Nightmare Fragment -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="27" />
+			<height normal="48.5" />
+		</collision>
+	</npc>
+	</list>
