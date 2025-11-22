@@ -235,4 +235,28 @@
 	<node X="85038" Y="143856" />
 	<node X="83111" Y="143859" />
 </zone>
+<zone name="schuttgart_peace1" id="50001" type="ScriptZone" shape="NPoly" minZ="-2444" maxZ="3556"> <!-- [22_23] -->
+		<node X="91064" Y="-143193" />
+		<node X="90200" Y="-146685" />
+		<node X="84580" Y="-146745" />
+		<node X="83600" Y="-143273" />
+		<node X="84048" Y="-141429" />
+		<node X="84922" Y="-140225" />
+		<node X="86528" Y="-139365" />
+		<node X="88292" Y="-139397" />
+		<node X="89712" Y="-140205" />
+		<node X="90660" Y="-141409" />
+</zone>
+<zone name="forge_shakes_goddard" type="ScriptZone" shape="NPoly" minZ="-3000" maxZ="-771">
+		<node X="146517" Y="-59854" />
+		<node X="148916" Y="-59847" />
+		<node X="151301" Y="-58338" />
+		<node X="152005" Y="-56872" />
+		<node X="152043" Y="-55010" />
+		<node X="150847" Y="-51615" />
+		<node X="145228" Y="-51601" />
+		<node X="143824" Y="-54220" />
+		<node X="143444" Y="-56732" />
+		<node X="144680" Y="-58725" />
+</zone>
 </list>

@@ -4,83 +4,92 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 
-import org.l2jmobius.commons.database.DatabaseFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class RumorStorage {
-	private static final Logger _log = LoggerFactory.getLogger(RumorStorage.class);
+import org.l2jmobius.commons.database.DatabaseFactory;
+
+public class RumorStorage
+{
+	private static final Logger LOGGER = LoggerFactory.getLogger(RumorStorage.class);
 	public final RumorHolder _rumorHolder;
 	
-	public static final String SELECT = "SELECT text, tag, importance, player_name,timestamp FROM rumors ORDER BY timestamp";
-	public static final String INSERT = "INSERT INTO rumors (player_name, text, tag, importance, timestamp) VALUES (?, ?, ?, ?, ?)";
-	
+	private static final String SELECT = "SELECT text, tag, importance, player_name, timestamp FROM rumors ORDER BY timestamp DESC";
+	private static final String INSERT = "INSERT INTO rumors (player_name, text, tag, importance, timestamp) VALUES (?, ?, ?, ?, ?)";
 	
 	public RumorStorage(RumorHolder rumorHolder)
 	{
 		_rumorHolder = rumorHolder;
 	}
 	
-	
 	public void restore()
 	{
-		if(_rumorHolder == null)
+		if (_rumorHolder == null)
 		{
-			_log.info("Could not restore display data _dressme.getCharDisplay() == null");
+			LOGGER.error("Could not restore Rumor data: RumorHolder is null");
 			return;
 		}
 		
-		
-		try (Connection con = DatabaseFactory.getConnection())
+		int count = 0;
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement statement = con.prepareStatement(SELECT);
+			ResultSet rset = statement.executeQuery())
 		{
-			try (PreparedStatement statement = con.prepareStatement(SELECT))
+			while (rset.next())
 			{
-				ResultSet rset = statement.executeQuery();
-				while (rset.next())
-				{
-					RumorHolder.getInstance().addRumor(
-							new RumorEntry(
-									rset.getString("player_name"),
-									rset.getString("text"),
-									rset.getString("tag"),
-									rset.getString("importance"),
-									rset.getLong("timestamp")),false);
-
-				}
+				RumorEntry entry = new RumorEntry(rset.getString("player_name"), rset.getString("text"), rset.getString("tag"), rset.getString("importance"), rset.getLong("timestamp"));
 				
-				statement.close();
+				RumorHolder.getInstance().addRumor(entry, false);
+				count++;
 			}
+			
+			LOGGER.info("Loaded {} rumors from database", count);
 		}
 		catch (Exception e)
 		{
-			_log.info("Could not restore Rumor Data " + e.getMessage(), e);
+			LOGGER.error("Error while restoring Rumor data: {}", e.getMessage(), e);
 		}
 	}
 	
 	public void store(RumorEntry rumorEntry)
 	{
-		if(_rumorHolder == null)
+		if (_rumorHolder == null)
 		{
-			_log.info("Could not restore display data _dressme.getCharDisplay() == null");
+			LOGGER.error("Could not store Rumor data: RumorHolder is null");
 			return;
 		}
 		
-		try (Connection con = DatabaseFactory.getConnection())
+		if (rumorEntry == null)
 		{
-			try (PreparedStatement statement = con.prepareStatement(INSERT))
+			LOGGER.error("Could not store Rumor data: RumorEntry is null");
+			return;
+		}
+		
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement statement = con.prepareStatement(INSERT))
+		{
+			statement.setString(1, rumorEntry._playerName);
+			statement.setString(2, rumorEntry._text);
+			statement.setString(3, rumorEntry._tag);
+			statement.setString(4, rumorEntry._importance);
+			statement.setLong(5, rumorEntry._timestamp);
+			
+			int result = statement.executeUpdate();
+			
+			if (result > 0)
 			{
-				statement.setString(1, rumorEntry._playerName);
-				statement.setString(2, rumorEntry._text);
-				statement.setString(3, rumorEntry._tag);
-				statement.setString(4, rumorEntry._importance);
-				statement.setLong(5, rumorEntry._timestamp);
-				statement.executeUpdate();
-				statement.close();
+				String textPreview = rumorEntry._text.length() > 50 ? rumorEntry._text.substring(0, 50) + "..." : rumorEntry._text;
+				LOGGER.info("Rumor saved to database: {} - {}", rumorEntry._playerName, textPreview);
+			}
+			else
+			{
+				LOGGER.warn("Failed to save rumor to database for player: {}", rumorEntry._playerName);
 			}
 		}
 		catch (Exception e)
 		{
-			_log.info("Could not store Rumor Data " + e.getMessage(), e);
+			LOGGER.error("Error while storing Rumor data: {}", e.getMessage(), e);
+			LOGGER.error("Rumor details - Player: {}, Text: {}, Tag: {}", rumorEntry._playerName, rumorEntry._text, rumorEntry._tag);
 		}
 	}
 }

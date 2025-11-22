@@ -110,5 +110,7 @@
 		<npc id="35458" x="81264" y="151728" z="-3536" heading="0" respawnDelay="60" /> <!-- Theron -->
 		<npc id="35459" x="81920" y="151968" z="-3520" heading="0" respawnDelay="60" /> <!-- Regina -->
 		<npc id="35460" x="81808" y="151776" z="-3536" heading="32000" respawnDelay="60" /> <!-- Trey -->
+		<npc id="85206" x="83255" y="148357" z="-3431" heading="49995" respawnDelay="60" /> <!-- Milo Pesti -->
+		<npc id="85205" x="82220" y="148608" z="-3464" heading="0" respawnDelay="60" /> <!-- Marchand -->
 	</spawn>
 </list>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd"
+      applyTaxes="false">
+
+  <npcs>
+    <npc>85113</npc> <!-- Receleur -->
+  </npcs>
+
+ <item><ingredient id="57" count="1000000"/><production id="32032" count="1"/></item> <!-- Anakim Suit -->
+<item><ingredient id="57" count="1000000"/><production id="32033" count="1"/></item> <!-- Samurai Suit -->
+<item><ingredient id="57" count="1000000"/><production id="32034" count="1"/></item> <!-- Beleth Suit -->
+
+<!-- Sports & Casual -->
+<item><ingredient id="57" count="500000"/><production id="32035" count="1"/></item> <!-- TrackSuits Suit -->
+<item><ingredient id="57" count="500000"/><production id="32036" count="1"/></item> <!-- TrackSuits Suit -->
+<item><ingredient id="57" count="500000"/><production id="32037" count="1"/></item> <!-- TrackSuits Suit -->
+<item><ingredient id="57" count="500000"/><production id="32038" count="1"/></item> <!-- Fancy Suit -->
+<item><ingredient id="57" count="500000"/><production id="32039" count="1"/></item> <!-- Navy Suit -->
+
+<!-- Archer & Wizard -->
+<item><ingredient id="57" count="750000"/><production id="32040" count="1"/></item> <!-- Archer Green Suit -->
+<item><ingredient id="57" count="750000"/><production id="32041" count="1"/></item> <!-- Wizard Red Suit -->
+<item><ingredient id="57" count="500000"/><production id="32042" count="1"/></item> <!-- Cat Suit -->
+<item><ingredient id="57" count="750000"/><production id="32043" count="1"/></item> <!-- Archer Red Suit -->
+
+<!-- Premium Suits -->
+<item><ingredient id="57" count="1000000"/><production id="32044" count="1"/></item> <!-- Lord White Suit -->
+<item><ingredient id="57" count="750000"/><production id="32045" count="1"/></item> <!-- Halloween Suit -->
+<item><ingredient id="57" count="1000000"/><production id="32046" count="1"/></item> <!-- Ice Queen Suit -->
+<item><ingredient id="57" count="1000000"/><production id="32047" count="1"/></item> <!-- Dark Lord Suit -->
+<item><ingredient id="57" count="750000"/><production id="32048" count="1"/></item> <!-- Taiwan Suit -->
+<item><ingredient id="57" count="750000"/><production id="32049" count="1"/></item> <!-- Blue Zaken Suit -->
+
+<!-- Hats -->
+
+<!-- Basic Hats -->
+<item><ingredient id="57" count="300000"/><production id="32801" count="1"/></item> <!-- Vampire Hunter Halo -->
+<item><ingredient id="57" count="300000"/><production id="32802" count="1"/></item> <!-- Black Beret -->
+<item><ingredient id="57" count="300000"/><production id="32803" count="1"/></item> <!-- Forage Cap -->
+<item><ingredient id="57" count="300000"/><production id="32804" count="1"/></item> <!-- Iron Helmet -->
+<item><ingredient id="57" count="300000"/><production id="32805" count="1"/></item> <!-- Mask of Shadows -->
+
+<!-- Themed Caps -->
+<item><ingredient id="57" count="400000"/><production id="32806" count="1"/></item> <!-- King Cap -->
+<item><ingredient id="57" count="300000"/><production id="32807" count="1"/></item> <!-- Kowboi Cap -->
+<item><ingredient id="57" count="400000"/><production id="32808" count="1"/></item> <!-- Wizard Cap B -->
+
+<item><ingredient id="57" count="350000"/><production id="32820" count="1"/></item> <!-- Healer Hat -->
+<item><ingredient id="57" count="350000"/><production id="32821" count="1"/></item> <!-- White Knight Hat -->
+<item><ingredient id="57" count="350000"/><production id="32822" count="1"/></item> <!-- Barbarian Hat -->
+<item><ingredient id="57" count="350000"/><production id="32823" count="1"/></item> <!-- Chevalier Hat -->
+<item><ingredient id="57" count="350000"/><production id="32824" count="1"/></item> <!-- Grand Chevalier Hat -->
+<item><ingredient id="57" count="350000"/><production id="32825" count="1"/></item> <!-- Valkirye Hat -->
+<item><ingredient id="57" count="350000"/><production id="32826" count="1"/></item> <!-- Bear's Hat -->
+<item><ingredient id="57" count="350000"/><production id="32827" count="1"/></item> <!-- Catlike Hat -->
+<item><ingredient id="57" count="350000"/><production id="32843" count="1"/></item> <!-- Joker Hat -->
+<item><ingredient id="57" count="350000"/><production id="32847" count="1"/></item> <!-- Mariachi Hat -->
+<item><ingredient id="57" count="350000"/><production id="32848" count="1"/></item> <!-- Bandanna Hat -->
+
+
+</list>

@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/items.xsd">
+<!-- Shields S84 -->
+	<item id="45401" type="Armor" name="Eye Shield">
+		<set name="icon" val="icon.heavengate_shield_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lhand" />
+		<set name="immediate_effect" val="1" />
+		<set name="crystal_count" val="844" />
+		<set name="crystal_type" val="S84" />
+		<set name="material" val="CRYSTAL" />
+		<set name="weight" val="1190" />
+		<set name="price" val="17575000" />
+		<set name="element_enabled" val="true" />
+		<set name="enchant_enabled" val="1" />
+		<cond msgId="1518">
+			<not>
+				<player races="KAMAEL" />
+			</not>
+		</cond>
+		<for>
+			<sub order="0" stat="rEvas" val="8" />
+			<set order="0" stat="rShld" val="20" />
+			<set order="0" stat="sDef" val="413" />
+			<enchant order="0" stat="sDef" val="0" />
+		</for>
+	</item>
+	<item id="45402" type="Armor" name="Kratere Shield">
+		<set name="icon" val="icon.heavengate_shield_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lhand" />
+		<set name="immediate_effect" val="1" />
+		<set name="crystal_count" val="844" />
+		<set name="crystal_type" val="S84" />
+		<set name="material" val="CRYSTAL" />
+		<set name="weight" val="1190" />
+		<set name="price" val="17575000" />
+		<set name="element_enabled" val="true" />
+		<set name="enchant_enabled" val="1" />
+		<cond msgId="1518">
+			<not>
+				<player races="KAMAEL" />
+			</not>
+		</cond>
+		<for>
+			<sub order="0" stat="rEvas" val="8" />
+			<set order="0" stat="rShld" val="20" />
+			<set order="0" stat="sDef" val="413" />
+			<enchant order="0" stat="sDef" val="0" />
+		</for>
+	</item>
+	<item id="45403" type="Armor" name="Beranka Shield">
+		<set name="icon" val="icon.heavengate_shield_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lhand" />
+		<set name="immediate_effect" val="1" />
+		<set name="crystal_count" val="844" />
+		<set name="crystal_type" val="S84" />
+		<set name="material" val="CRYSTAL" />
+		<set name="weight" val="1190" />
+		<set name="price" val="17575000" />
+		<set name="element_enabled" val="true" />
+		<set name="enchant_enabled" val="1" />
+		<cond msgId="1518">
+			<not>
+				<player races="KAMAEL" />
+			</not>
+		</cond>
+		<for>
+			<sub order="0" stat="rEvas" val="8" />
+			<set order="0" stat="rShld" val="20" />
+			<set order="0" stat="sDef" val="413" />
+			<enchant order="0" stat="sDef" val="0" />
+		</for>
+	</item>
+	<item id="45404" type="Armor" name="Phoenixwing Shield">
+		<set name="icon" val="icon.heavengate_shield_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lhand" />
+		<set name="immediate_effect" val="1" />
+		<set name="crystal_count" val="844" />
+		<set name="crystal_type" val="S84" />
+		<set name="material" val="CRYSTAL" />
+		<set name="weight" val="1190" />
+		<set name="price" val="17575000" />
+		<set name="element_enabled" val="true" />
+		<set name="enchant_enabled" val="1" />
+		<cond msgId="1518">
+			<not>
+				<player races="KAMAEL" />
+			</not>
+		</cond>
+		<for>
+			<sub order="0" stat="rEvas" val="8" />
+			<set order="0" stat="rShld" val="20" />
+			<set order="0" stat="sDef" val="413" />
+			<enchant order="0" stat="sDef" val="0" />
+		</for>
+	</item>
+	<item id="45405" type="Armor" name="Anasbell Shield">
+		<set name="icon" val="icon.heavengate_shield_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lhand" />
+		<set name="immediate_effect" val="1" />
+		<set name="crystal_count" val="844" />
+		<set name="crystal_type" val="S84" />
+		<set name="material" val="CRYSTAL" />
+		<set name="weight" val="1190" />
+		<set name="price" val="17575000" />
+		<set name="element_enabled" val="true" />
+		<set name="enchant_enabled" val="1" />
+		<cond msgId="1518">
+			<not>
+				<player races="KAMAEL" />
+			</not>
+		</cond>
+		<for>
+			<sub order="0" stat="rEvas" val="8" />
+			<set order="0" stat="rShld" val="20" />
+			<set order="0" stat="sDef" val="413" />
+			<enchant order="0" stat="sDef" val="0" />
+		</for>
+	</item>
+	<item id="45406" type="Armor" name="Shield Socon">
+		<set name="icon" val="icon.heavengate_shield_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lhand" />
+		<set name="immediate_effect" val="1" />
+		<set name="crystal_count" val="844" />
+		<set name="crystal_type" val="S84" />
+		<set name="material" val="CRYSTAL" />
+		<set name="weight" val="1190" />
+		<set name="price" val="17575000" />
+		<set name="element_enabled" val="true" />
+		<set name="enchant_enabled" val="1" />
+		<cond msgId="1518">
+			<not>
+				<player races="KAMAEL" />
+			</not>
+		</cond>
+		<for>
+			<sub order="0" stat="rEvas" val="8" />
+			<set order="0" stat="rShld" val="20" />
+			<set order="0" stat="sDef" val="413" />
+			<enchant order="0" stat="sDef" val="0" />
+		</for>
+	</item>
+	<item id="45407" type="Armor" name="Shield Sumontes">
+		<set name="icon" val="icon.heavengate_shield_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lhand" />
+		<set name="immediate_effect" val="1" />
+		<set name="crystal_count" val="844" />
+		<set name="crystal_type" val="S84" />
+		<set name="material" val="CRYSTAL" />
+		<set name="weight" val="1190" />
+		<set name="price" val="17575000" />
+		<set name="element_enabled" val="true" />
+		<set name="enchant_enabled" val="1" />
+		<cond msgId="1518">
+			<not>
+				<player races="KAMAEL" />
+			</not>
+		</cond>
+		<for>
+			<sub order="0" stat="rEvas" val="8" />
+			<set order="0" stat="rShld" val="20" />
+			<set order="0" stat="sDef" val="413" />
+			<enchant order="0" stat="sDef" val="0" />
+		</for>
+	</item>
+	<item id="45408" type="Armor" name="Venustum Shield">
+		<set name="icon" val="icon.heavengate_shield_i01" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="lhand" />
+		<set name="immediate_effect" val="1" />
+		<set name="crystal_count" val="844" />
+		<set name="crystal_type" val="S84" />
+		<set name="material" val="CRYSTAL" />
+		<set name="weight" val="1190" />
+		<set name="price" val="17575000" />
+		<set name="element_enabled" val="true" />
+		<set name="enchant_enabled" val="1" />
+		<cond msgId="1518">
+			<not>
+				<player races="KAMAEL" />
+			</not>
+		</cond>
+		<for>
+			<sub order="0" stat="rEvas" val="8" />
+			<set order="0" stat="rShld" val="20" />
+			<set order="0" stat="sDef" val="413" />
+			<enchant order="0" stat="sDef" val="0" />
+		</for>
+	</item>
+</list>

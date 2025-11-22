@@ -51,7 +51,7 @@ public class ChatTrade implements IChatHandler
 			activeChar.sendPacket(SystemMessageId.CHATTING_IS_CURRENTLY_PROHIBITED);
 			return;
 		}
-		if (activeChar.getLevel() < 20)
+		if (activeChar.getLevel() < 0)
 		{
 			activeChar.sendMessage("Players can use Trade chat after Lv. 20.");
 			return;

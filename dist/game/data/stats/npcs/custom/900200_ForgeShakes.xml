@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
+<!-- ================================================================
+	     LAVA HOUND - Créature de base (Mêlée agressive)
+	     ================================================================ -->
+	<npc id="900200" displayId="18800" level="60" type="Monster" name="Elementaire" usingServerSideName="true" usingServerSideTitle="true" title="Créature de Feu">
+		<parameters>
+			<param name="IsAggressive" value="1" />
+			<param name="Aggressive_Time" value="5" />
+			<skill name="Skill01_ID" id="4607" level="1" /> <!-- Magma Attack -->
+		</parameters>
+		<race>CONSTRUCT</race>
+		<sex>MALE</sex>
+		<acquire exp="60000" sp="600" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+			<vitals hp="3500" hpRegen="12" mp="1200" mpRegen="6" />
+			<attack physical="250" magical="200" random="30" critical="4" accuracy="4.5" attackSpeed="278" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="120" magical="50" />
+			<attribute>
+				<attack type="FIRE" value="100" />
+				<defence fire="200" water="100" wind="150" earth="150" holy="120" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="1" />
+				<run ground="1" />
+			</speed>
+			<hitTime>500</hitTime>
+		</stats>
+		<status undying="false" canMove="false" canBeSown="true" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="8" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="10" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="2" /> <!-- Magic Creatures -->
+			<skill id="4607" level="1" /> <!-- Magma Attack -->
+			<skill id="5462" level="1" /> <!-- Fire Attacks -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<sNpcPropHpRate>6</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>FIRE</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="5000" max="15000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="30">
+					<item id="1458" min="20" max="50" chance="100" /> <!-- Crystal D -->
+				</group>
+				<group chance="20">
+					<item id="1459" min="15" max="30" chance="100" /> <!-- Crystal C -->
+				</group>
+				<group chance="5">
+					<item id="1865" min="2" max="7" chance="100" /> <!-- Varnish -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="15" />
+			<height normal="75" />
+		</collision>
+	</npc>
+
+	<!-- ================================================================
+	     MAGMA ELEMENTAL - Créature magique
+	     ================================================================ -->
+	<npc id="900201" displayId="22649" level="63" type="Monster" name="Gardien de feu" usingServerSideName="true" usingServerSideTitle="true" title="Dragon de Magma">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="IsAggressive" value="1" />
+			<skill name="Skill01_ID" id="4560" level="9" /> <!-- NPC Fire Burn -->
+		</parameters>
+		<race>DRAGON</race>
+		<sex>MALE</sex>
+		<acquire exp="53711" sp="5596" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
+			<attack physical="390.50085998804" magical="208.096657928153" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="132.70061" magical="143.45587" />
+			<attribute>
+				<defence fire="80" water="-5" wind="20" earth="20" holy="20" dark="20" />
+			</attribute>
+			<speed>
+				<walk ground="57" />
+				<run ground="170" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="14" /> <!-- Strong P. Def. -->
+			<skill id="4413" level="10" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="10" /> <!-- Dragons -->
+			<skill id="4560" level="9" /> <!-- NPC Fire Burn -->
+			<skill id="4789" level="9" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>6</sNpcPropHpRate>
+		<ai aggroRange="450" clanHelpRange="1000">
+			<clanList>
+				<clan>FIRE</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="7000" max="18000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="20">
+					<item id="1459" min="15" max="30" chance="100" /> <!-- Crystal C -->
+				</group>
+				<group chance="10">
+					<item id="1460" min="10" max="20" chance="100" /> <!-- Crystal B -->
+				</group>
+				<group chance="5">
+					<item id="1866" min="1" max="3" chance="100" /> <!-- Coal -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="29" />
+			<height normal="42" />
+		</collision>
+	</npc>
+
+	<!-- ================================================================
+	     FLAME GOLEM - Tank résistant
+	     ================================================================ -->
+	<npc id="900202" displayId="22643" level="60" type="Monster" name="Flame Golem" usingServerSideName="true" usingServerSideTitle="true" title="Golem de Flammes">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="IsAggressive" value="1" />
+			<skill name="Skill01_ID" id="4157" level="9" /> <!-- NPC Blaze - Magic -->
+			<skill name="Skill02_ID" id="4047" level="9" /> <!-- Hold -->
+		</parameters>
+		<race>CONSTRUCT</race>
+		<sex>MALE</sex>
+		<acquire exp="51017" sp="5313" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
+			<attack physical="490.50085998804" magical="308.096657928153" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="232.70061" magical="143.45587" />
+			<attribute>
+				<defence fire="80" water="-5" wind="20" earth="20" holy="20" dark="20" />
+			</attribute>
+			<speed>
+				<walk ground="13" />
+				<run ground="60" />
+			</speed>
+			<hitTime>470</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4047" level="9" /> <!-- Hold -->
+			<skill id="4157" level="9" /> <!-- NPC Blaze - Magic -->
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="15" /> <!-- Strong M. Def. -->
+			<skill id="4414" level="1" /> <!-- Heavy Armor Type -->
+			<skill id="4415" level="5" /> <!-- Blunt Weapons -->
+			<skill id="4416" level="2" /> <!-- Magic Creatures -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>5</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="500">
+			<clanList>
+				<clan>FIRE</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="10000" max="25000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="10">
+					<item id="1460" min="10" max="20" chance="100" /> <!-- Crystal B -->
+				</group>
+				<group chance="3">
+					<item id="1867" min="1" max="2" chance="100" /> <!-- Charcoal -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="38" />
+			<height normal="45" />
+		</collision>
+	</npc>
+
+	<!-- ================================================================
+	     AVATAR DE LA FOURNAISE - BOSS FINAL
+	     ================================================================ -->
+	<npc id="900203" displayId="21392" level="65" type="RaidBoss" name="Avatar de la Fournaise" usingServerSideName="true" usingServerSideTitle="true" title="Incarnation du Feu">
+<!-- Confirmed CT2.5 -->
+		<parameters>
+			<minions name="Privates">
+				<npc id="900204" count="2" respawnTime="360" weightPoint="1" /> 
+				<npc id="900205" count="2" respawnTime="360" weightPoint="1" /> 
+			</minions>
+			<param name="MoveAroundSocial" value="124" />
+			<param name="MoveAroundSocial1" value="124" />
+			<param name="MoveAroundSocial2" value="124" />
+			<param name="ShoutTarget" value="1" />
+			<param name="AcceptShoutTarget" value="1" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpeedBonus" value="80" />
+			<param name="HealBonus" value="1" />
+			<param name="SpiritShotRate" value="30" />
+			<skill name="W_LongRangeDDMagic" id="4229" level="9" /> <!-- NPC Double Wind Fist -->
+			<skill name="PhysicalSpecialRange" id="4605" level="9" /> <!-- Surrender To Fire -->
+			<skill name="SelfExplosion" id="4614" level="9" /> <!-- NPC Death Bomb -->
+		</parameters>
+		<race>ELEMENTAL</race>
+		<sex>MALE</sex>
+		<acquire exp="67508" sp="7941" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="12077.1572058" hpRegen="8.874" mp="1848.24" mpRegen="3.1314" />
+			<attack physical="1009.3950039" magical="719.599557852" random="30" critical="4" accuracy="10.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="373.969485" magical="261.022284" evasion="2" />
+			<attribute>
+				<defence fire="80" water="-5" wind="20" earth="20" holy="20" dark="20" />
+			</attribute>
+			<speed>
+				<walk ground="38" />
+				<run ground="150" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4229" level="9" /> <!-- NPC Double Wind Fist -->
+			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="17" /> <!-- Very Strong P. Def. -->
+			<skill id="4413" level="10" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="7" /> <!-- Spirits -->
+			<skill id="4605" level="9" /> <!-- Surrender To Fire -->
+			<skill id="4614" level="9" /> <!-- NPC Death Bomb -->
+			<skill id="4789" level="8" /> <!-- NPC High Level -->
+		</skillList>
+		<shots shotChance="30" spiritChance="30" />
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>6</sNpcPropHpRate>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>FIRE</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="100">
+					<item id="57" min="50000" max="150000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="9546" min="5" max="10" chance="100" /> <!-- Fire Stone -->
+				</group>
+				<group chance="30">
+					<item id="729" min="1" max="2" chance="50" /> <!-- EWA -->
+					<item id="730" min="1" max="2" chance="50" /> <!-- EAA -->
+				</group>
+				<group chance="50">
+					<item id="1462" min="10" max="25" chance="100" /> <!-- Crystal S -->
+				</group>
+				<group chance="40">
+					<item id="2133" min="2" max="5" chance="60" /> <!-- Gemstone A -->
+					<item id="2134" min="1" max="3" chance="40" /> <!-- Gemstone S -->
+				</group>
+				<group chance="15">
+					<item id="6622" min="1" max="1" chance="100" /> <!-- Giant's Codex -->
+				</group>
+			</drop>
+		</dropLists>
+<collision>
+			<radius normal="13" />
+			<height normal="55" />
+		</collision>
+	</npc>
+	<npc id="900204" displayId="22637" level="78" type="Monster" name="Tepra Scorpion">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="IsAggressive" value="1" />
+			<skill name="Skill01_ID" id="4560" level="9" /> <!-- NPC Fire Burn -->
+		</parameters>
+		<race>BUG</race>
+		<sex>MALE</sex>
+		<acquire exp="37569" sp="3918" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="10" critical="8" accuracy="0" attackSpeed="253" type="DAGGER" range="40" distance="80" width="120" />
+			<defence physical="332.70061" magical="243.45587" />
+			<attribute>
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+			</attribute>
+			<speed>
+				<walk ground="37" />
+				<run ground="150" />
+			</speed>
+			<hitTime>540</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
+			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="10" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="7" /> <!-- Daggers -->
+			<skill id="4416" level="12" /> <!-- Bugs -->
+			<skill id="4437" level="4" /> <!-- Greater Resist Bleeding -->
+			<skill id="4560" level="9" /> <!-- NPC Fire Burn -->
+			<skill id="4789" level="6" /> <!-- NPC High Level -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>5</sNpcPropHpRate>
+		<ai aggroRange="450" clanHelpRange="1000">
+			<clanList>
+				<clan>FIRE</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="1883" max="3706" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.4083000123500824">
+					<item id="7575" min="1" max="1" chance="0.2135" /> <!-- Draconic Bow -->
+					<item id="7579" min="1" max="1" chance="99.7865" /> <!-- Draconic Bow Shaft -->
+				</group>
+				<group chance="24.366100311279297">
+					<item id="1895" min="1" max="1" chance="87.4224" /> <!-- Metallic Fiber -->
+					<item id="4040" min="1" max="1" chance="6.1196" /> <!-- Mold Lubricant -->
+					<item id="9628" min="1" max="1" chance="2.3998" /> <!-- Leonard -->
+					<item id="9630" min="1" max="1" chance="1.6104" /> <!-- Orichalcum -->
+					<item id="9546" min="1" max="1" chance="2.4478" /> <!-- Fire Stone -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6694" min="1" max="1" chance="2.2218" /> <!-- Saint Spear Blade -->
+				<item id="5272" min="1" max="1" chance="0.4487" /> <!-- Recipe: Greater Soulshot (S) Compressed Package(100%) -->
+				<item id="6691" min="1" max="1" chance="2.1822" /> <!-- Angel Slayer Blade -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="24" />
+			<height normal="52.8" />
+		</collision>
+	</npc>
+	<npc id="900205" displayId="22644" level="78" type="Monster" name="Arimanes of Destruction">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="IsAggressive" value="1" />
+			<skill name="Skill01_ID" id="4589" level="9" /> <!-- Decrease Speed -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<equipment rhand="6722" /> <!-- rhand: Monster Only(Ahrimanes) -->
+		<acquire exp="51456" sp="5361" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
+			<attack physical="890.50085998804" magical="608.096657928153" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="332.70061" magical="243.45587" />
+			<attribute>
+				<attack type="DARK" value="20" />
+				<defence fire="20" water="20" wind="20" earth="20" holy="-13" dark="184" />
+			</attribute>
+			<speed>
+				<walk ground="35" />
+				<run ground="170" />
+			</speed>
+			<hitTime>480</hitTime>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
+			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
+			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
+			<skill id="4413" level="10" /> <!-- Slightly Weak M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="11" /> <!-- Spears -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4589" level="9" /> <!-- Decrease Speed -->
+			<skill id="4789" level="7" /> <!-- NPC High Level -->
+			<skill id="5467" level="1" /> <!-- Dark Attacks -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>5</sNpcPropHpRate>
+		<ai aggroRange="450" clanHelpRange="1000">
+			<clanList>
+				<clan>FIRE</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2576" max="5071" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="0.5529999732971191">
+					<item id="6365" min="1" max="1" chance="0.0719" /> <!-- Basalt Battlehammer -->
+					<item id="6366" min="1" max="1" chance="0.0719" /> <!-- Imperial Staff -->
+					<item id="6369" min="1" max="1" chance="0.0719" /> <!-- Dragon Hunter Axe -->
+					<item id="6689" min="1" max="1" chance="32.6218" /> <!-- Basalt Battlehammer Head -->
+					<item id="6690" min="1" max="1" chance="33.3116" /> <!-- Imperial Staff Head -->
+					<item id="6693" min="1" max="1" chance="33.8509" /> <!-- Dragon Hunter Axe Blade -->
+				</group>
+				<group chance="32.56520080566406">
+					<item id="1895" min="1" max="1" chance="89.5037" /> <!-- Metallic Fiber -->
+					<item id="4040" min="1" max="1" chance="6.2653" /> <!-- Mold Lubricant -->
+					<item id="9628" min="1" max="1" chance="2.457" /> <!-- Leonard -->
+					<item id="9630" min="1" max="1" chance="1.6488" /> <!-- Orichalcum -->
+					<item id="960" min="1" max="1" chance="0.1252" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="6708" min="1" max="1" chance="19.6689" /> <!-- Sealed Draconic Leather Gloves Fabric -->
+				<item id="6709" min="1" max="1" chance="19.6689" /> <!-- Sealed Draconic Leather Boots Design -->
+				<item id="5157" min="1" max="1" chance="0.614" /> <!-- Recipe: Soulshot (S) Compressed Package (100%) -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="14" grown="17" />
+			<height normal="57.75" grown="69" />
+		</collision>
+	</npc>
+	</list>

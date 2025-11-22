@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd"
+      applyTaxes="false">
+
+  <npcs>
+    <npc>85116</npc> <!-- Receleur -->
+  </npcs>
+
+  <!-- Multisell : Potions de beauté -->
+  <item><ingredient id="57" count="20000"/><production id="5235" count="1"/></item> <!-- Facelifting Potion - A -->
+  <item><ingredient id="57" count="20000"/><production id="5236" count="1"/></item> <!-- Facelifting Potion - B -->
+  <item><ingredient id="57" count="20000"/><production id="5237" count="1"/></item> <!-- Facelifting Potion - C -->
+
+  <item><ingredient id="57" count="20000"/><production id="5238" count="1"/></item> <!-- Dye Potion - A -->
+  <item><ingredient id="57" count="20000"/><production id="5239" count="1"/></item> <!-- Dye Potion - B -->
+  <item><ingredient id="57" count="20000"/><production id="5240" count="1"/></item> <!-- Dye Potion - C -->
+  <item><ingredient id="57" count="20000"/><production id="5241" count="1"/></item> <!-- Dye Potion - D -->
+
+  <item><ingredient id="57" count="20000"/><production id="5242" count="1"/></item> <!-- Hair Style Change Potion - A -->
+  <item><ingredient id="57" count="20000"/><production id="5243" count="1"/></item> <!-- Hair Style Change Potion - B -->
+  <item><ingredient id="57" count="20000"/><production id="5244" count="1"/></item> <!-- Hair Style Change Potion - C -->
+  <item><ingredient id="57" count="20000"/><production id="5245" count="1"/></item> <!-- Hair Style Change Potion - D -->
+  <item><ingredient id="57" count="20000"/><production id="5246" count="1"/></item> <!-- Hair Style Change Potion - E -->
+  <item><ingredient id="57" count="20000"/><production id="5247" count="1"/></item> <!-- Hair Style Change Potion - F -->
+  <item><ingredient id="57" count="20000"/><production id="5248" count="1"/></item> <!-- Hair Style Change Potion - G -->
+
+</list>

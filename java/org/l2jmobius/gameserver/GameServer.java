@@ -167,6 +167,8 @@ import org.l2jmobius.gameserver.taskmanagers.PersistentTaskManager;
 import org.l2jmobius.gameserver.ui.Gui;
 import org.l2jmobius.gameserver.util.Broadcast;
 
+import fr.l2cqfd.CustomLoader;
+
 public class GameServer
 {
 	private static final Logger LOGGER = Logger.getLogger(GameServer.class.getName());
@@ -440,7 +442,8 @@ public class GameServer
 			deadlockWatcher.setDaemon(true);
 			deadlockWatcher.start();
 		}
-		
+		LOGGER.info("==== Run CQFD Custom ====");
+		CustomLoader.initCustom();
 		System.gc();
 		final long totalMem = Runtime.getRuntime().maxMemory() / 1048576;
 		LOGGER.info(getClass().getSimpleName() + ": Started, using " + getUsedMemoryMB() + " of " + totalMem + " MB total memory.");

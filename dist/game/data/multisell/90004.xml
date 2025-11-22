@@ -3,7 +3,7 @@
  xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd" applyTaxes="false">
  
 <npcs>
-		<npc>90001</npc> <!-- Fergus -->
+		<npc>85101</npc> <!-- Fergus -->
 			</npcs>
   <!-- Soulshot A -->
     <item>

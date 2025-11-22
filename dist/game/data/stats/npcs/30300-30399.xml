@@ -2636,7 +2636,7 @@
 			<height normal="24" />
 		</collision>
 	</npc>
-	<npc id="30385" level="80" type="Guard" name="Weisz" title="Guard">
+	<npc id="30385" level="80" type="Guard" name="Weisz" title="Capitaine">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />

@@ -628,5 +628,8 @@
 		<npc id="35389" x="-14145" y="125551" z="-3140" heading="32768" respawnDelay="60" /> <!-- Loring -->
 		<npc id="35390" x="-12866" y="124166" z="-3096" heading="57344" respawnDelay="60" /> <!-- Dillon -->
 		<npc id="35391" x="-12693" y="123815" z="-3115" heading="49152" respawnDelay="60" /> <!-- Latif -->
+		<npc id="901010" x="-13434" y="122779" z="-3104" heading="32767" respawnDelay="60" /> <!-- Neros -->
+		<npc id="900009" x="-15383" y="123546" z="-3104" heading="49895" respawnDelay="60" /> <!-- Elandra -->
+		<npc id="85207" x="-16529" y="124161" z="-3112" heading="31650" respawnDelay="60" /> <!-- Aric -->
 	</spawn>
 </list>

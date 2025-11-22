@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
+	
+	<!--====== RB CUSTOM =======-->
+	<npc id="85001" displayId="14741" level="72" type="RaidBoss" name="Golem de Siege" title="RaidBoss" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="SelfRangeCancel_a" id="4177" level="7" /> <!-- BOSS Cancel Magic -->
+			<skill name="SelfBuff_a" id="4173" level="7" /> <!-- BOSS Might -->
+			<skill name="PhysicalSpecial_a" id="4730" level="7" /> <!-- BOSS Mortal Blow -->
+			<skill name="SelfRangePhysicalSpecial_a" id="4172" level="7" /> <!-- Stun -->
+		</parameters>
+		<race>CONSTRUCT</race>
+		<sex>MALE</sex>
+		<acquire exp="440000" sp="40000" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="446489.863367776" hpRegen="302.659981219819" mp="1442.4" mpRegen="3" />
+			<attack physical="46800.09940116917" magical="3338.16498534774" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="930.08877" magical="453.74" evasion="-18" />
+			<speed>
+				<walk ground="60" />
+				<run ground="160" />
+			</speed>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4079" level="1" /> <!-- Siege Hammer -->
+			<skill id="4332" level="1" /> <!-- Mental Aegis -->
+			<skill id="4416" level="21" /> <!-- Siege Weapons -->
+			<skill id="4173" level="1" /> <!-- BOSS Might -->
+			<skill id="4177" level="1" /> <!-- BOSS Cancel Magic -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="5034" level="1" /> <!-- Raid Boss - Level 73 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" aggroRange="1000" clanHelpRange="1200" isAggressive="true">
+			<clanList>
+				<clan>DOOR</clan>
+				<clan>MERCENARY_SIEGE</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="7629" min="1" max="1" chance="30" /> <!-- Enria -->
+					<item id="7630" min="1" max="1" chance="30" /> <!-- cokes -->
+					<item id="7631" min="1" max="1" chance="30" /> <!-- DMP -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="60" />
+			<height normal="140" />
+		</collision>
+	</npc>
+		<npc id="85002" displayId="14741" level="72" type="RaidBoss" name="Golem de Siege" title="RaidBoss" usingServerSideName="true" usingServerSideTitle="true">
+		<parameters>
+			<param name="RaidSpawnMusic" value="Rm01_A" />
+			<skill name="SelfRangeCancel_a" id="4177" level="7" /> <!-- BOSS Cancel Magic -->
+			<skill name="SelfBuff_a" id="4173" level="7" /> <!-- BOSS Might -->
+			<skill name="PhysicalSpecial_a" id="4730" level="7" /> <!-- BOSS Mortal Blow -->
+			<skill name="SelfRangePhysicalSpecial_a" id="4172" level="7" /> <!-- Stun -->
+		</parameters>
+		<race>CONSTRUCT</race>
+		<sex>MALE</sex>
+		<acquire exp="440000" sp="40000" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="446489.863367776" hpRegen="302.659981219819" mp="1442.4" mpRegen="3" />
+			<attack physical="46800.09940116917" magical="3338.16498534774" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="930.08877" magical="453.74" evasion="-18" />
+			<speed>
+				<walk ground="60" />
+				<run ground="160" />
+			</speed>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4079" level="1" /> <!-- Siege Hammer -->
+			<skill id="4332" level="1" /> <!-- Mental Aegis -->
+			<skill id="4416" level="21" /> <!-- Siege Weapons -->
+			<skill id="4173" level="1" /> <!-- BOSS Might -->
+			<skill id="4177" level="1" /> <!-- BOSS Cancel Magic -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="5034" level="1" /> <!-- Raid Boss - Level 73 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" aggroRange="1000" clanHelpRange="1200" isAggressive="true">
+			<clanList>
+				<clan>DOOR</clan>
+				<clan>MERCENARY_SIEGE</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="7629" min="1" max="1" chance="30" /> <!-- Enria -->
+					<item id="7630" min="1" max="1" chance="30" /> <!-- cokes -->
+					<item id="7631" min="1" max="1" chance="30" /> <!-- DMP -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="60" />
+			<height normal="140" />
+		</collision>
+	</npc>
+</list>

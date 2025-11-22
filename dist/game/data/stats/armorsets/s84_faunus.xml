@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/armorSets.xsd">
+	
+	<!-- =============================================== -->
+	<!--               FAUNUS HEAVY SET                 -->
+	<!-- =============================================== -->
+	<set id="250">
+		<chest id="51003" /> <!-- Faunus Breastplate -->
+		<legs id="51006" />  <!-- Faunus Gaiter -->
+		<head id="51000" />  <!-- Faunus Helmet -->
+		<gloves id="51009" /> <!-- Faunus Gauntlet -->
+		<feet id="51012" />   <!-- Faunus Boots -->
+		<skill id="3006" level="1" /> <!-- Equip Set Items (visual effect) -->
+		<skill id="99923" level="1" /> <!-- Faunus Heavy Armor Set -->
+		<enchant6skill id="8461" level="1" /> <!-- Enchant Heavy Armor (S Grade) -->
+		<str val="-2" />
+		<con val="2" />
+	</set>
+
+	<!-- =============================================== -->
+	<!--               FAUNUS LIGHT SET                 -->
+	<!-- =============================================== -->
+	<set id="251">
+		<chest id="51004" /> <!-- Faunus Leather Breastplate -->
+		<legs id="51007" />  <!-- Faunus Leather Legging -->
+		<head id="51001" />  <!-- Faunus Leather Helmet -->
+		<gloves id="51010" /> <!-- Faunus Leather Gloves -->
+		<feet id="51013" />   <!-- Faunus Leather Boots -->
+		<skill id="3006" level="1" /> <!-- Equip Set Items (visual effect) -->
+		<skill id="99924" level="1" /> <!-- Faunus Leather Armor Set -->
+		<enchant6skill id="8462" level="1" /> <!-- Enchant Light Armor (S Grade) -->
+		<str val="1" />
+		<con val="-3" />
+		<dex val="2" />
+	</set>
+
+	<!-- =============================================== -->
+	<!--               FAUNUS ROBE SET                  -->
+	<!-- =============================================== -->
+	<set id="252">
+		<chest id="51005" /> <!-- Faunus Tunic -->
+		<legs id="51008" />  <!-- Faunus Stockings -->
+		<head id="51002" />  <!-- Faunus Circlet -->
+		<gloves id="51011" /> <!-- Faunus Gloves -->
+		<feet id="51014" />   <!-- Faunus Shoes -->
+		<skill id="3006" level="1" /> <!-- Equip Set Items (visual effect) -->
+		<skill id="99925" level="1" /> <!-- Faunus Robe Set -->
+		<enchant6skill id="8463" level="1" /> <!-- Enchant Robe (S Grade) -->
+		<int val="-1" />
+		<men val="-1" />
+		<wit val="2" />
+	</set>
+
+</list>

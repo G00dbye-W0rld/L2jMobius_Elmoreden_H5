@@ -35,11 +35,4 @@
 			<height normal="12.5" />
 		</collision>
 	</npc>
-	<!-- NPC CUSTOM MERCHANT -->
-	<npc id="90001" displayId="30516" level="80" name="Fergus" usingServerSideName="true" usingServerSideTitle="true" title="Le Bon Plan" type="Merchant">
-				<collision>
-			<radius normal="8.5" />
-			<height normal="17.5" />
-		</collision>
-	</npc>
 </list>

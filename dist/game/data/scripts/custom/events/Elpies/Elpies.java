@@ -382,9 +382,14 @@ public class Elpies extends Event
 										final StatSet params = new StatSet();
 										params.set("Name", name);
 										params.set("SchedulingPattern", pattern);
-										final long delay = schedulingPattern.getDelayToNextFromNow();
+										// Ajoute un délai aléatoire entre 0 et 120 minutes
+										int randomDelayMinutes = getRandom(0, 120);
+										long randomDelayMillis = randomDelayMinutes * 60000L;
+										
+										final long delay = schedulingPattern.getDelayToNextFromNow() + randomDelayMillis;
 										getTimers().addTimer("Schedule" + count.incrementAndGet(), params, delay + 5000, null, null);
-										LOGGER.info("Event " + name + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay));
+										
+										LOGGER.info("Event " + name + " scheduled at " + TimeUtil.getDateTimeString(System.currentTimeMillis() + delay) + " (+" + randomDelayMinutes + " min aléatoires)");
 									}
 									catch (Exception e)
 									{
@@ -1038,7 +1043,7 @@ public class Elpies extends Event
 		
 		// GLUDIN("Gludin", -84040, -81420, 150257, 151175, -3125),
 		// HV("Hunters Village", 116094, 117141, 75776, 77072, -2700);
-		FLORAN("Floran", 18376, 16715, 169443, 170896, -3488);
+		FLORAN("Floran", 16530, 18641, 169394, 170965, -3488);
 		
 		private final String _name;
 		private final int _minX;

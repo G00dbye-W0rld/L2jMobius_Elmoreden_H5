@@ -73,5 +73,30 @@
 		<npc id="32878" x="107832" y="218971" z="-3656" heading="48457" respawnDelay="60" /> <!-- Sparky -->
 		<npc id="35319" x="107372" y="217848" z="-3675" heading="13120" respawnDelay="60" /> <!-- Manor Manager -->
 		<npc id="35319" x="115527" y="218850" z="-3664" heading="16256" respawnDelay="60" /> <!-- Manor Manager -->
+		<npc id="85104" x="111034" y="218922" z="-3536" heading="15958" respawnDelay="60" /> <!-- Deserteur -->
+		<npc id="32076" x="110998" y="218921" z="-3536" heading="15958" respawnDelay="60" /> <!-- Box -->
+		<npc id="32076" x="110292" y="219281" z="-3472" heading="15958" respawnDelay="60" /> <!-- Box -->
+		<npc id="85106" x="110284" y="219245" z="-3472" heading="43131" respawnDelay="60" /> <!-- Pirate -->
+		<npc id="85105" x="110245" y="219268" z="-3472" heading="33399" respawnDelay="60" /> <!-- Pirate -->
+		<npc id="85107" x="111461" y="218498" z="-3456" heading="19424" respawnDelay="60" /> <!-- Pirate -->
+		<npc id="85105" x="111249" y="219259" z="-3544" heading="41394" respawnDelay="60" /> <!-- Pirate -->
+		<npc id="32076" x="111935" y="221881" z="-3672" heading="15958" respawnDelay="60" /> <!-- Box -->
+		<npc id="85107" x="111921" y="221835" z="-3672" heading="19424" respawnDelay="60" /> <!-- Pirate -->
+		<npc id="85106" x="111268" y="223438" z="-3560" heading="44484" respawnDelay="60" /> <!-- Pirate -->
+		<npc id="85106" x="111476" y="223422" z="-3560" heading="49151" respawnDelay="60" /> <!-- Pirate -->
+		<npc id="85105" x="111461" y="224558" z="-3544" heading="60699" respawnDelay="60" /> <!-- Pirate -->
+		<npc id="35657" x="111872" y="225811" z="-3624" heading="60699" respawnDelay="60" /> <!-- Statue -->
+		<npc id="32076" x="111854" y="225760" z="-3624" heading="15958" respawnDelay="60" /> <!-- Box -->
+		<npc id="32076" x="111903" y="225774" z="-3624" heading="15958" respawnDelay="60" /> <!-- Box -->
+		<npc id="85106" x="111864" y="225701" z="-3624" heading="64469" respawnDelay="60" /> <!-- Pirate -->
+		<npc id="85107" x="111902" y="225741" z="-3624" heading="41748" respawnDelay="60" /> <!-- Pirate -->
+		<npc id="35426" x="111688" y="225820" z="-3624" heading="48112" respawnDelay="60" /> <!-- tente -->
+		<npc id="35426" x="110874" y="225721" z="-3624" heading="60374" respawnDelay="60" /> <!-- tente -->
+		<npc id="18933" x="110882" y="220600" z="-3664" heading="29748" respawnDelay="60" /> <!-- Fire -->
+		<npc id="18927" x="110882" y="220600" z="-3664" heading="29748" respawnDelay="60" /> <!-- Camp -->
+		<npc id="35422" x="110681" y="220727" z="-3664" heading="56543" respawnDelay="60" /> <!-- tente -->
+		<npc id="35606" x="110996" y="220157" z="-3672" heading="29748" respawnDelay="60" /> <!-- Flag -->
+		<npc id="35606" x="111783" y="220155" z="-3672" heading="56543" respawnDelay="60" /> <!-- Flag -->
+		
 	</spawn>
 </list>

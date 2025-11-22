@@ -1,17 +1,116 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <event name="Elpies" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../xsd/event.xsd">
 	<!-- 
-		The pattern attribute specifies the schedule time of the event.
-		- Minutes (0-59)
-		- Hours (0-23)
-		- Day of the month (1-31)
-		- Month (1-12)
-		- Day of the week (0-7)
-		You can use * as a wildcard value.
-		You can use multiple schedule elements.
+		═══════════════════════════════════════════════════════════
+		  🏴‍☠️ ATTAQUE DE PILLARDS SUR FLORAN 🏴‍☠️
+		═══════════════════════════════════════════════════════════
+		Événement : Raid de bandits sur le village de Floran
+		Thématique : Défense du village, combat PvE immersif
+		
+		MODE DEBUG : Lancement toutes les 10 minutes
+		═══════════════════════════════════════════════════════════
+		Utiliser cette configuration pour tester le script.
+		L'événement se lancera toutes les 10 minutes.
+	
+	<schedule pattern="*/10 * * * *" />
 	-->
-	<!-- Run at 20:00 (8:00 PM) every day.
-<schedule pattern="0 20 * * 7" />
-<schedule pattern="25 13 * * *" /> -->
-    <schedule pattern="*/20 * * * *" />
+	
+	<!-- 
+		═══════════════════════════════════════════════════════════
+		  MODE PRODUCTION : Horaires FR et QC
+		═══════════════════════════════════════════════════════════
+		
+		🇫🇷 HORAIRE FRANCE (Europe) : 20h00 (prime time soirée)
+		   - Pattern : "0 20 * * *"
+		   - Début : 20h00 (Paris)
+		   - Idéal pour les joueurs français en soirée
+		
+		🇫🇷 HORAIRE FRANCE (Europe) : 23h00 (session tardive)
+		   - Pattern : "0 23 * * *"
+		   - Début : 23h00 (Paris)
+		   - Pour les joueurs noctambules / fin de soirée
+		
+		🇨🇦 HORAIRE QUÉBEC (Amérique) : 02h00 (heure française)
+		   - Pattern : "0 2 * * *"
+		   - Début : 02h00 (Paris) = 20h00 (Montréal, GMT-6 hiver)
+		   - Idéal pour les joueurs québécois en soirée
+		
+		🇨🇦 HORAIRE QUÉBEC (Amérique) : 05h00 (heure française)
+		   - Pattern : "0 5 * * *"
+		   - Début : 05h00 (Paris) = 23h00 (Montréal)
+		   - Pour les joueurs québécois en fin de soirée
+		
+		📌 CONFIGURATION ACTUELLE (décommentée) :
+		   - 20h00 France (prime time EU)
+		   - 23h00 France (session tardive EU)
+		
+		📌 POUR AJOUTER LES HORAIRES QC :
+		   Décommenter les deux lignes Québec ci-dessous
+		   → Cela donnera 4 raids par jour (2 EU + 2 QC)
+		
+		Pour activer, décommenter les lignes souhaitées et commenter
+		la ligne de debug (*/10 * * * *)
+	-->
+	
+	<!-- 🇫🇷 SESSIONS FRANCE -->
+	<!-- <schedule pattern="0 20 * * *" /> --> <!-- 20h France (prime time) -->
+	<!-- <schedule pattern="0 23 * * *" /> --> <!-- 23h France (tardif) -->
+	
+	<!-- 🇨🇦 SESSIONS QUÉBEC -->
+	<!-- <schedule pattern="0 2 * * *" />  --> <!-- 20h Québec (02h France) -->
+	<!-- <schedule pattern="0 5 * * *" />  --> <!-- 23h Québec (05h France) -->
+	
+	
+	<!-- 
+		═══════════════════════════════════════════════════════════
+		  VARIANTES THÉMATIQUES POUR L'ATTAQUE
+		═══════════════════════════════════════════════════════════
+		
+		🌙 RAIDS NOCTURNES (immersion RP - attaque de nuit) : 
+		-->
+		  <!-- <schedule pattern="0 22 * * *" />  (22h France)-->
+		  <!-- <schedule pattern="0 3 * * *" /> (22h Québec)-->
+		<!--
+		📅 RAIDS DE WEEK-END (vendredi, samedi, dimanche uniquement) :
+		   <schedule pattern="0 20 * * 5,6,0" /> (20h ven/sam/dim)
+		   <schedule pattern="0 23 * * 5,6,0" /> (23h ven/sam/dim)
+		   <schedule pattern="0 2 * * 5,6,0" />  (20h QC ven/sam/dim)
+		   <schedule pattern="0 5 * * 5,6,0" />  (23h QC ven/sam/dim)
+		
+		⚔️ RAIDS INTENSIFS (3 par jour - matin/midi/soir FR) :
+		   <schedule pattern="0 12 * * *" /> (midi)
+		   <schedule pattern="0 18 * * *" /> (début soirée)
+		   <schedule pattern="0 22 * * *" /> (fin soirée)
+		
+		🗓️ RAIDS HEBDOMADAIRES (mardi, jeudi, samedi seulement) : -->
+		   <schedule pattern="0 20 * * 2,4,6" /> <!--(20h mar/jeu/sam)-->
+		   <schedule pattern="0 2 * * 2,4,6" />  <!--(20h QC mar/jeu/sam)-->
+		<!--
+		🎲 RAIDS ALÉATOIRES (toutes les 3-4 heures) :
+		   <schedule pattern="0 */4 * * *" /> (toutes les 4h)
+		   <schedule pattern="0 8,12,16,20 * * *" /> (4 raids fixes/jour)
+		
+		🔥 RAIDS D'URGENCE (test rapide - toutes les 20 minutes) :
+		   <schedule pattern="*/20 * * * *" />
+		
+		═══════════════════════════════════════════════════════════
+		  FORMAT DU PATTERN (Cron syntax)
+		═══════════════════════════════════════════════════════════
+		  Pattern : "minute heure jour mois jour_semaine"
+		  
+		  Minute (0-59)       : 0 = pile, */10 = toutes les 10 min
+		  Heure (0-23)        : 20 = 20h00, 23 = 23h00
+		  Jour du mois (1-31) : * = tous les jours
+		  Mois (1-12)         : * = tous les mois
+		  Jour semaine (0-7)  : 0=dim, 1=lun, 2=mar, 3=mer, 4=jeu, 5=ven, 6=sam, 7=dim
+		  
+		  Exemples spécifiques pour des raids :
+		  - "0 22 * * *"     → Raid nocturne tous les jours à 22h
+		  - "0 20 * * 6"     → Raid le samedi soir à 20h
+		  - "0 */6 * * *"    → Raid toutes les 6 heures
+		  - "0 18,22 * * *"  → Raids à 18h et 22h
+		  - "0 20 * * 5,6,0" → Raids le week-end à 20h
+		═══════════════════════════════════════════════════════════
+	-->
+	
 </event>

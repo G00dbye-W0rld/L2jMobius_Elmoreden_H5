@@ -11,12 +11,17 @@ import fr.l2cqfd.ICustomModule;
 
 public class RumorHolder implements ICustomModule
 {
+	private RumorHolder()
+	{
+		_rumorStorage = new RumorStorage(this);
+	}
+	
 	private static RumorHolder INSTANCE;
-	private RumorStorage _rumorStorage;
+	private final RumorStorage _rumorStorage;
 	
 	private HashMap<Long, RumorEntry> _rumors = new HashMap<Long, RumorEntry>();
 	
-	private HashMap<String, Long> _rumorPlayerSpam = new HashMap<String, Long>();
+	private final HashMap<String, Long> _rumorPlayerSpam = new HashMap<String, Long>();
 	
 	public static RumorHolder getInstance()
 	{
@@ -99,7 +104,6 @@ public class RumorHolder implements ICustomModule
 	@Override
 	public void restore()
 	{
-		_rumorStorage = new RumorStorage(this);
 		_rumorStorage.restore();
 	}
 	
@@ -112,9 +116,8 @@ public class RumorHolder implements ICustomModule
 	@Override
 	public void reload()
 	{
-		_rumors = null;
-		_rumorStorage = null;
-		_rumorPlayerSpam = null;
+		_rumors.clear();
+		_rumorPlayerSpam.clear();
 		restore();
 	}
 	

@@ -3,7 +3,7 @@
  xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd" applyTaxes="false">
  
 <npcs>
-		<npc>90013</npc> <!-- FROST -->
+		<npc>85102</npc> <!-- FROST -->
 			</npcs>
   <!-- Mercenaire No Grade -->
     <item>

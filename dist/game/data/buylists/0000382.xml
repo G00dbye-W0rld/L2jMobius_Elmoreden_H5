@@ -29,7 +29,7 @@
 	<item id="735" price="2880" /> <!-- Alacrity Potion -->
 	<item id="6035" price="2880" /> <!-- Magic Haste Potion -->
 	<item id="6037" price="120" /> <!-- Waking Scroll -->
-	<item id="736" price="480" /> <!-- Scroll of Escape -->
+	<!-- <item id="736" price="480" /> Scroll of Escape -->
 	<item id="737" price="2400" /> <!-- Scroll of Resurrection -->
 	<item id="1829" price="600" /> <!-- Scroll of Escape: Clan Hall -->
 	<item id="1830" price="600" /> <!-- Scroll of Escape: Castle -->

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd"
+      applyTaxes="false">
+
+  <npcs>
+    <npc>85118</npc> <!-- Receleur -->
+  </npcs>
+
+  <!-- Multisell : Potions de beauté -->
+  <item><ingredient id="30103" count="2000"/><production id="45401" count="1"/></item> 
+  <item><ingredient id="30103" count="2000"/><production id="45402" count="1"/></item> 
+  <item><ingredient id="30103" count="2000"/><production id="45403" count="1"/></item>
+  <item><ingredient id="30103" count="2000"/><production id="45404" count="1"/></item> 
+    <item><ingredient id="30103" count="100"/><production id="616" count="1"/></item>
+  <item><ingredient id="30103" count="100"/><production id="617" count="1"/></item> 
+  <item><ingredient id="30103" count="50"/><production id="2490" count="1"/></item> 
+    <item><ingredient id="30103" count="500"/><production id="21588" count="1"/></item> 
+</list>

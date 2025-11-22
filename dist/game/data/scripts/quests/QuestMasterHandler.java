@@ -541,6 +541,7 @@ import quests.Q10502_FreyaEmbroideredSoulCloak.Q10502_FreyaEmbroideredSoulCloak;
 import quests.Q10503_FrintezzaEmbroideredSoulCloak.Q10503_FrintezzaEmbroideredSoulCloak;
 import quests.Q10504_JewelOfAntharas.Q10504_JewelOfAntharas;
 import quests.Q10505_JewelOfValakas.Q10505_JewelOfValakas;
+import quests.Q10506_Herborist.Q10506_Herborist;
 
 /**
  * @author NosBit, Mobius
@@ -1068,7 +1069,8 @@ public class QuestMasterHandler
 		Q10502_FreyaEmbroideredSoulCloak.class,
 		Q10503_FrintezzaEmbroideredSoulCloak.class,
 		Q10504_JewelOfAntharas.class,
-		Q10505_JewelOfValakas.class
+		Q10505_JewelOfValakas.class,
+		Q10506_Herborist.class,
 	};
 	
 	public static void main(String[] args)

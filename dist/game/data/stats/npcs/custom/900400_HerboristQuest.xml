@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
+<!-- ================================================================
+	     Herborist - NPC début quête
+	 ================================================================ -->
+<npc id="900400" displayId="31092" name="De Larivière" usingServerSideName="true" title="Medecin de Peste" usingServerSideTitle="true" type="Folk">
+		<collision>
+			<radius normal="8" />
+			<height normal="18" />
+		</collision>
+	</npc>
+</list>
+	

@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd"
+      applyTaxes="false">
+
+  <npcs>
+    <npc>85115</npc> <!-- Marlay l'Apothicaire-->
+  </npcs>
+
+
+  <!-- Apothicaire -->
+  <item>
+  <ingredient id="57" count="100000"/>
+  <production id="4680" count="1"/>
+  </item>
+  
+  <item>
+  <ingredient id="57" count="100000"/>
+  <production id="20391" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="100000"/>
+  <production id="20392" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="250000"/>
+  <production id="21038" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="75000"/>
+  <production id="1375" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="75000"/>
+  <production id="1374" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="75000"/>
+  <production id="6036" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="100000"/>
+  <production id="9997" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="100000"/>
+  <production id="9998" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="100000"/>
+  <production id="9999" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="100000"/>
+  <production id="10000" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="100000"/>
+  <production id="10001" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="100000"/>
+  <production id="10002" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="500000"/>
+  <production id="10178" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="500000"/>
+  <production id="10179" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="100000"/>
+  <production id="5234" count="1"/>
+  </item>
+</list>

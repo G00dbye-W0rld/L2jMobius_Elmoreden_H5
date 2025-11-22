@@ -144,11 +144,9 @@ public class Teleporter extends Npc
 				showNewbieHtml(player);
 				return;
 			}
-			else if ((val == 1) && (cal.get(Calendar.HOUR_OF_DAY) >= 20) && (cal.get(Calendar.HOUR_OF_DAY) <= 23) && ((cal.get(Calendar.DAY_OF_WEEK) == 1) || (cal.get(Calendar.DAY_OF_WEEK) == 7)))
-			{
-				showHalfPriceHtml(player);
-				return;
-			}
+			/*
+			 * else if ((val == 1) && (cal.get(Calendar.HOUR_OF_DAY) >= 20) && (cal.get(Calendar.HOUR_OF_DAY) <= 23) && ((cal.get(Calendar.DAY_OF_WEEK) == 1) || (cal.get(Calendar.DAY_OF_WEEK) == 7))) { showHalfPriceHtml(player); return; }
+			 */
 			showChatWindow(player, val);
 		}
 		
@@ -284,18 +282,18 @@ public class Teleporter extends Npc
 			}
 			
 			int price = list.getPrice();
-			if (player.getLevel() < 41)
-			{
-				price = 0;
-			}
-			else if (!list.isForNoble())
-			{
-				final Calendar cal = Calendar.getInstance();
-				if ((cal.get(Calendar.HOUR_OF_DAY) >= 20) && (cal.get(Calendar.HOUR_OF_DAY) <= 23) && ((cal.get(Calendar.DAY_OF_WEEK) == 1) || (cal.get(Calendar.DAY_OF_WEEK) == 7)))
-				{
-					price /= 2;
-				}
-			}
+			// if (player.getLevel() < 41)
+			// {
+			// price = 0;
+			// }
+			// else if (!list.isForNoble())
+			// {
+			// final Calendar cal = Calendar.getInstance();
+			// if ((cal.get(Calendar.HOUR_OF_DAY) >= 20) && (cal.get(Calendar.HOUR_OF_DAY) <= 23) && ((cal.get(Calendar.DAY_OF_WEEK) == 1) || (cal.get(Calendar.DAY_OF_WEEK) == 7)))
+			// {
+			// price /= 2;
+			// }
+			// }
 			
 			if (Config.FREE_TELEPORTING || player.destroyItemByItemId(ItemProcessType.FEE, list.getItemId(), price, this, true))
 			{

@@ -1,0 +1,697 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
+<!-- ================================================================
+	     SelMahum SCOUT - Première Vague
+	     ================================================================ -->
+	<npc id="900451" displayId="22783" level="83" type="Monster" name="Sel Mahum Eclaireur" usingServerSideName="true" usingServerSideTitle="true" title="Première Vague">
+		<parameters>
+			<param name="Skill01_Probablity" value="100" />
+			<param name="Skill02_Probablity" value="100" />
+			<skill name="Skill01_ID" id="6339" level="1" /> <!-- Sacred Hammer Attack -->
+			<skill name="Skill02_ID" id="6340" level="1" /> <!-- Shock -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="8453" sp="912" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3835.59060587002" hpRegen="8.5" mp="1777.4" mpRegen="3" />
+			<attack physical="1099.42361669366" magical="750.763809564873" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="353.86144" magical="258.94045" />
+			<attribute>
+				<attack type="FIRE" value="150" />
+				<defence fire="170" water="90" wind="140" earth="140" holy="140" dark="140" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4116" level="9" /> <!-- Resist M. Atk. -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="7" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="6" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="17" /> <!-- Very Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4458" level="1" /> <!-- Spear Weapon Weak Point -->
+			<skill id="5462" level="1" /> <!-- Fire Attacks -->
+			<skill id="5620" level="9" /> <!-- Short-Range Physical Attack Weakness -->
+			<skill id="5663" level="5" /> <!-- Resistance to Ancient Sword -->
+			<skill id="6339" level="1" /> <!-- Sacred Hammer Attack -->
+			<skill id="6340" level="1" /> <!-- Shock -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="false">
+			<clanList>
+				<clan>XEL_PRIVATE</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3195" max="6545" chance="100" /> <!-- Adena -->
+					<item id="30102" min="1" max="1" chance="50" />
+				</group>
+				<group chance="0.6050000190734863">
+					<item id="12265" min="1" max="1" chance="5.5358" /> <!-- Common Item - Sealed Leather Armor of Nightmare -->
+					<item id="5480" min="1" max="1" chance="44.4642" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+					<item id="12258" min="1" max="1" chance="5.5358" /> <!-- Common Item - Sealed Majestic Leather Armor -->
+					<item id="5481" min="1" max="1" chance="44.4642" /> <!-- Sealed Majestic Leather Armor Fabric -->
+				</group>
+				<group chance="44.41360092163086">
+					<item id="1864" min="5" max="15" chance="10.7986" /> <!-- Stem -->
+					<item id="1865" min="3" max="9" chance="8.9988" /> <!-- Varnish -->
+					<item id="1866" min="3" max="9" chance="5.1422" /> <!-- Suede -->
+					<item id="1873" min="1" max="1" chance="21.5971" /> <!-- Silver Nugget -->
+					<item id="1868" min="1" max="3" chance="35.9952" /> <!-- Thread -->
+					<item id="960" min="1" max="1" chance="0.0216" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="0.4499" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.1125" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0112" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="40" max="120" chance="16.8729" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5502" min="1" max="1" chance="10.9688" /> <!-- Sealed Boots of Nightmare Lining -->
+				<item id="5277" min="1" max="1" chance="0.2887" /> <!-- Recipe: Greater Spiritshot (S) Compressed Package(100%) -->
+				<item id="5503" min="1" max="1" chance="10.9688" /> <!-- Sealed Majestic Boots Lining -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="29" />
+			<height normal="37" />
+		</collision>
+	</npc>
+	<npc id="900452" displayId="22776" level="78" type="Monster" name="Sel Mahum Soigneur" usingServerSideName="true" usingServerSideTitle="true" title="Première Vague">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<skill name="Skill01_ID" id="6338" level="1" /> <!-- Red Slash 2 -->
+			<skill name="Skill02_ID" id="6336" level="1" /> <!-- Electric Rain 2 -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="37863" sp="3820" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="4039.04270539801" hpRegen="8.5" mp="1812.0" mpRegen="3" />
+			<attack physical="1144.73130112535" magical="781.703083407155" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="357.86723" magical="261.87171" />
+			<attribute>
+				<attack type="FIRE" value="170" />
+				<defence fire="180" water="100" wind="140" earth="140" holy="140" dark="140" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="49" />
+				<run ground="150" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4116" level="9" /> <!-- Resist M. Atk. -->
+			<skill id="4408" level="11" /> <!-- HP Increase (3x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="8" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="7" /> <!-- Weak P. Def. -->
+			<skill id="4413" level="17" /> <!-- Very Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4458" level="1" /> <!-- Spear Weapon Weak Point -->
+			<skill id="5462" level="1" /> <!-- Fire Attacks -->
+			<skill id="5620" level="9" /> <!-- Short-Range Physical Attack Weakness -->
+			<skill id="5663" level="5" /> <!-- Resistance to Ancient Sword -->
+			<skill id="6336" level="1" /> <!-- Electric Rain 2 -->
+			<skill id="6338" level="1" /> <!-- Red Slash 2 -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>3</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="false">
+			<clanList>
+				<clan>XEL_PRIVATE</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3806" max="7794" chance="100" /> <!-- Adena -->
+					<item id="30102" min="1" max="1" chance="50" />
+				</group>
+				<group chance="0.4171000123023987">
+					<item id="11967" min="1" max="1" chance="6.0867" /> <!-- Common Item - Dragon Grinder -->
+					<item id="5538" min="1" max="1" chance="93.9133" /> <!-- Dragon Grinder Edge -->
+				</group>
+				<group chance="37.501399993896484">
+					<item id="1869" min="2" max="6" chance="13.8489" /> <!-- Iron Ore -->
+					<item id="1870" min="3" max="9" chance="11.5407" /> <!-- Coal -->
+					<item id="1871" min="3" max="9" chance="9.8921" /> <!-- Charcoal -->
+					<item id="1872" min="8" max="24" chance="5.7704" /> <!-- Animal Bone -->
+					<item id="1867" min="1" max="3" chance="30.7753" /> <!-- Animal Skin -->
+					<item id="960" min="1" max="1" chance="0.0277" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="0.577" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.1443" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0144" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="40" max="120" chance="21.6388" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5514" min="1" max="1" chance="13.0657" /> <!-- Sealed Gauntlets of Nightmare Design -->
+				<item id="5480" min="1" max="1" chance="3.4714" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+				<item id="5480" min="1" max="1" chance="3.4714" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="29" />
+			<height normal="33.5" />
+		</collision>
+	</npc>
+	<npc id="900453" displayId="22787" level="78" type="Monster" name="Sel Mahum Commandant" usingServerSideName="true" usingServerSideTitle="true" title="Première Vague">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<skill name="Skill01_ID" id="6339" level="1" /> <!-- Sacred Hammer Attack -->
+			<skill name="Skill02_ID" id="6340" level="1" /> <!-- Shock -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="20751" sp="2063" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="4039.04270539801" hpRegen="8.5" mp="1812.0" mpRegen="3" />
+			<attack physical="1144.73130112535" magical="781.703083407155" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="357.86723" magical="261.87171" />
+			<attribute>
+				<attack type="FIRE" value="170" />
+				<defence fire="180" water="100" wind="140" earth="140" holy="140" dark="140" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4116" level="9" /> <!-- Resist M. Atk. -->
+			<skill id="4408" level="10" /> <!-- HP Increase (2x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="7" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="5" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="15" /> <!-- Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4458" level="1" /> <!-- Spear Weapon Weak Point -->
+			<skill id="5462" level="1" /> <!-- Fire Attacks -->
+			<skill id="5620" level="9" /> <!-- Short-Range Physical Attack Weakness -->
+			<skill id="5663" level="5" /> <!-- Resistance to Ancient Sword -->
+			<skill id="6339" level="1" /> <!-- Sacred Hammer Attack -->
+			<skill id="6340" level="1" /> <!-- Shock -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>2</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="400" isAggressive="false">
+			<clanList>
+				<clan>XEL_PRIVATE</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4624" max="9470" chance="100" /> <!-- Adena -->
+					<item id="30102" min="1" max="1" chance="50" />
+					<item id="1894" min="1" max="3" chance="28.9706" /> <!-- Crafted Leather -->
+					<item id="4039" min="1" max="3" chance="27.522" /> <!-- Mold Glue -->
+					<item id="4041" min="1" max="3" chance="29.1797" /> <!-- Mold Hardener -->
+					<item id="4044" min="1" max="3" chance="27.522" /> <!-- Thons -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5515" min="1" max="1" chance="15.874" /> <!-- Sealed Majestic Gauntlets Design -->
+				<item id="3957" min="1" max="1" chance="0.4177" /> <!-- Recipe: Blessed Spiritshot S -->
+				<item id="5522" min="1" max="1" chance="3.2009" /> <!-- Sealed Armor of Nightmare Pattern -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="29" />
+			<height normal="37" />
+		</collision>
+	</npc>
+	<!-- ================================================================
+	     Sel Mahum Warrior - Deuxième Vague
+	     ================================================================ -->
+	<npc id="900454" displayId="22781" level="78" type="Monster" name="Sel Mahum Soldat" usingServerSideName="true" usingServerSideTitle="true" title="Seconde Vague">
+		<parameters>
+			<param name="Skill01_Probablity" value="500" />
+			<param name="Skill02_Probablity" value="500" />
+			<skill name="Skill01_ID" id="6338" level="1" /> <!-- Red Slash 2 -->
+			<skill name="Skill02_ID" id="6336" level="1" /> <!-- Electric Rain 2 -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="11192" sp="1194" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="4039.04270539801" hpRegen="8.5" mp="1812.0" mpRegen="3" />
+			<attack physical="1144.73130112535" magical="781.703083407155" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="357.86723" magical="261.87171" />
+			<attribute>
+				<attack type="FIRE" value="170" />
+				<defence fire="180" water="100" wind="140" earth="140" holy="140" dark="140" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="49" />
+				<run ground="150" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4116" level="9" /> <!-- Resist M. Atk. -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="8" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="7" /> <!-- Weak P. Def. -->
+			<skill id="4413" level="16" /> <!-- Very Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4458" level="1" /> <!-- Spear Weapon Weak Point -->
+			<skill id="5462" level="1" /> <!-- Fire Attacks -->
+			<skill id="5620" level="9" /> <!-- Short-Range Physical Attack Weakness -->
+			<skill id="5663" level="5" /> <!-- Resistance to Ancient Sword -->
+			<skill id="6336" level="1" /> <!-- Electric Rain 2 -->
+			<skill id="6338" level="1" /> <!-- Red Slash 2 -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="false">
+			<clanList>
+				<clan>XEL_PRIVATE</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="2624" max="5357" chance="100" /> <!-- Adena -->
+					<item id="30102" min="1" max="1" chance="50" />
+				</group>
+				<group chance="0.29589998722076416">
+					<item id="11968" min="1" max="1" chance="1.9679" /> <!-- Common Item - Dragon Slayer -->
+					<item id="5529" min="1" max="1" chance="30.3693" /> <!-- Dragon Slayer Edge -->
+					<item id="11971" min="1" max="1" chance="1.9679" /> <!-- Common Item - Sword of Miracles -->
+					<item id="5546" min="1" max="1" chance="33.3577" /> <!-- Sword of Miracles Edge -->
+					<item id="11964" min="1" max="1" chance="1.9679" /> <!-- Common Item - Dark Legion's Edge -->
+					<item id="5545" min="1" max="1" chance="30.3693" /> <!-- Dark Legion's Edge Blade -->
+				</group>
+				<group chance="45.79690170288086">
+					<item id="1873" min="1" max="1" chance="17.1668" /> <!-- Silver Nugget -->
+					<item id="1868" min="1" max="3" chance="42.9171" /> <!-- Thread -->
+					<item id="1876" min="1" max="1" chance="8.5834" /> <!-- Mithril Ore -->
+					<item id="1895" min="1" max="1" chance="12.262" /> <!-- Metallic Fiber -->
+					<item id="4042" min="1" max="1" chance="0.7153" /> <!-- Enria -->
+					<item id="960" min="1" max="1" chance="0.0172" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="0.3576" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.0894" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0089" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="30" max="90" chance="17.8823" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5546" min="1" max="1" chance="1.6041" /> <!-- Sword of Miracles Edge -->
+				<item id="1895" min="1" max="3" chance="76.0448" /> <!-- Metallic Fiber -->
+				<item id="4042" min="1" max="1" chance="8.8719" /> <!-- Enria -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="12" grown="14" />
+			<height normal="24" grown="28.8" />
+		</collision>
+	</npc>
+	<npc id="900455" displayId="22776" level="78" type="Monster" name="Sel Mahum Shaman" usingServerSideName="true" usingServerSideTitle="true" title="Seconde Vague">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<skill name="Skill01_ID" id="6338" level="1" /> <!-- Red Slash 2 -->
+			<skill name="Skill02_ID" id="6336" level="1" /> <!-- Electric Rain 2 -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="37863" sp="3820" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="4039.04270539801" hpRegen="8.5" mp="1812.0" mpRegen="3" />
+			<attack physical="1144.73130112535" magical="781.703083407155" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="357.86723" magical="261.87171" />
+			<attribute>
+				<attack type="FIRE" value="170" />
+				<defence fire="180" water="100" wind="140" earth="140" holy="140" dark="140" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="49" />
+				<run ground="150" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4116" level="9" /> <!-- Resist M. Atk. -->
+			<skill id="4408" level="11" /> <!-- HP Increase (3x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="8" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="7" /> <!-- Weak P. Def. -->
+			<skill id="4413" level="17" /> <!-- Very Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4458" level="1" /> <!-- Spear Weapon Weak Point -->
+			<skill id="5462" level="1" /> <!-- Fire Attacks -->
+			<skill id="5620" level="9" /> <!-- Short-Range Physical Attack Weakness -->
+			<skill id="5663" level="5" /> <!-- Resistance to Ancient Sword -->
+			<skill id="6336" level="1" /> <!-- Electric Rain 2 -->
+			<skill id="6338" level="1" /> <!-- Red Slash 2 -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>3</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="false">
+			<clanList>
+				<clan>XEL_PRIVATE</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4098" max="8367" chance="100" /> <!-- Adena -->
+					<item id="30102" min="1" max="1" chance="50" />
+				</group>
+				<group chance="0.448199987411499">
+					<item id="11974" min="1" max="1" chance="1.5221" /> <!-- Common Item - Elysian -->
+					<item id="5533" min="1" max="1" chance="23.4849" /> <!-- Elysian Head -->
+					<item id="11970" min="1" max="1" chance="1.5221" /> <!-- Common Item - Branch of the Mother Tree -->
+					<item id="5544" min="1" max="1" chance="23.4617" /> <!-- Branch of the Mother Tree Head -->
+					<item id="11969" min="1" max="1" chance="1.5221" /> <!-- Common Item - Flaming Dragon Skull -->
+					<item id="8342" min="1" max="1" chance="23.4849" /> <!-- Flaming Dragon Skull Piece -->
+					<item id="11966" min="1" max="1" chance="1.5221" /> <!-- Common Item - Doom Crusher -->
+					<item id="8349" min="1" max="1" chance="23.4801" /> <!-- Doom Crusher Head -->
+				</group>
+				<group chance="36.981300354003906">
+					<item id="1871" min="1" max="3" chance="27.6689" /> <!-- Charcoal -->
+					<item id="1866" min="2" max="6" chance="13.8345" /> <!-- Suede -->
+					<item id="1877" min="1" max="1" chance="3.3203" /> <!-- Adamantite Nugget -->
+					<item id="4041" min="1" max="1" chance="0.7218" /> <!-- Mold Hardener -->
+					<item id="4040" min="1" max="1" chance="1.6601" /> <!-- Mold Lubricant -->
+					<item id="960" min="1" max="1" chance="0.0332" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="0.6917" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.1729" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0173" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="20" max="60" chance="51.8793" /> <!-- Mithril Arrow -->
+				</group>
+
+			</drop>
+			<spoil>
+				<item id="6707" min="1" max="1" chance="4.1193" /> <!-- Sealed Draconic Leather Armor Part -->
+				<item id="6708" min="1" max="1" chance="11.8371" /> <!-- Sealed Draconic Leather Gloves Fabric -->
+				<item id="6709" min="1" max="1" chance="11.8371" /> <!-- Sealed Draconic Leather Boots Design -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="29" />
+			<height normal="33.5" />
+		</collision>
+	</npc>
+	<npc id="900456" displayId="22788" level="78" type="Monster" name="Sel Mahum Commandant" usingServerSideName="true" usingServerSideTitle="true" title="Seconde Vague">
+		<parameters>
+			<skill name="Skill01_ID" id="6333" level="1" /> <!-- Electric Bolt 1 -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="20751" sp="2063" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="4039.04270539801" hpRegen="8.5" mp="1812.0" mpRegen="3" />
+			<attack physical="1144.73130112535" magical="781.703083407155" random="10" critical="4" accuracy="5" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="357.86723" magical="261.87171" />
+			<attribute>
+				<attack type="FIRE" value="170" />
+				<defence fire="180" water="100" wind="140" earth="140" holy="140" dark="140" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="60" />
+				<run ground="150" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4116" level="9" /> <!-- Resist M. Atk. -->
+			<skill id="4408" level="10" /> <!-- HP Increase (2x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="7" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="5" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="15" /> <!-- Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="1" /> <!-- Bare Hands -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4458" level="1" /> <!-- Spear Weapon Weak Point -->
+			<skill id="5462" level="1" /> <!-- Fire Attacks -->
+			<skill id="5620" level="9" /> <!-- Short-Range Physical Attack Weakness -->
+			<skill id="5663" level="5" /> <!-- Resistance to Ancient Sword -->
+			<skill id="6333" level="1" /> <!-- Electric Bolt 1 -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<sNpcPropHpRate>2</sNpcPropHpRate>
+		<ai aggroRange="300" clanHelpRange="400" isAggressive="false">
+			<clanList>
+				<clan>XEL_PRIVATE</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="4624" max="9470" chance="100" /> <!-- Adena -->
+					<item id="30102" min="1" max="1" chance="50" /> <!-- Adena -->
+				</group>
+				<group chance="0.5072000026702881">
+					<item id="11975" min="1" max="1" chance="6.0817" /> <!-- Common Item - Soul Bow -->
+					<item id="5534" min="1" max="1" chance="93.9183" /> <!-- Soul Bow Stave -->
+				</group>
+				<group chance="5.254000186920166">
+					<item id="1894" min="1" max="1" chance="28.9706" /> <!-- Crafted Leather -->
+					<item id="4039" min="1" max="1" chance="27.522" /> <!-- Mold Glue -->
+					<item id="4041" min="1" max="1" chance="7.1797" /> <!-- Mold Hardener -->
+					<item id="4044" min="1" max="1" chance="27.522" /> <!-- Thons -->
+					<item id="959" min="1" max="1" chance="0.033" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="6.8805" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="1.7201" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.1721" /> <!-- High-Grade Life Stone - Level 76 -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5515" min="1" max="1" chance="15.874" /> <!-- Sealed Majestic Gauntlets Design -->
+				<item id="3957" min="1" max="1" chance="0.4177" /> <!-- Recipe: Blessed Spiritshot S -->
+				<item id="5522" min="1" max="1" chance="3.2009" /> <!-- Sealed Armor of Nightmare Pattern -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="27" />
+			<height normal="31" />
+		</collision>
+	</npc>
+		<!-- ================================================================
+	     Sel Mahum BOSS - ASSAUT FINAL
+	     ================================================================ -->
+	<npc id="900457" displayId="25388" level="76" type="RaidBoss" name="Général Mahum" usingServerSideName="true" usingServerSideTitle="true" title="Assaut Final">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<minions name="Privates">
+				<npc id="900454" count="3" respawnTime="360" weightPoint="1" /> <!-- Scout of Hekaton -->
+				<npc id="900451" count="2" respawnTime="360" weightPoint="1" /> <!-- Servant of Hekaton -->
+			</minions>
+			<param name="RaidSpawnMusic" value="Rm02_A" />
+			<skill name="PhysicalSpecial_b" id="4746" level="9" /> <!-- Stun -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<equipment rhand="6719" /> <!-- rhand: Monster Only(Ketra Orc Chieftain) -->
+		<acquire exp="3775960" sp="557272" raidPoints="1896" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="120327.053710865" hpRegen="92.3387631310317" mp="1674.8" mpRegen="3" />
+			<attack physical="1445.33274686674" magical="280.52213944732" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="1024.125" magical="499.6" evasion="-18" />
+			<attribute>
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+			</attribute>
+			<speed>
+				<walk ground="24" />
+				<run ground="190" />
+			</speed>
+			<hitTime>510</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="6" /> <!-- Blunt Weapons -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="4746" level="9" /> <!-- Stun -->
+			<skill id="4903" level="1" /> <!-- Raid Boss - Level 80 -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<item id="6707" min="3" max="8" chance="21.621151780796" /> <!-- Sealed Draconic Leather Armor Part -->
+				<item id="6367" min="1" max="1" chance="0.734770422222138" /> <!-- Angel Slayer -->
+				<item id="6691" min="1" max="2" chance="56.5930303285103" /> <!-- Angel Slayer Blade -->
+				<item id="2133" min="1" max="15" chance="96.5930303285103" /> <!-- Gemstone A -->
+				<item id="5575" min="8500" max="16000" chance="100" /> <!-- AA -->
+				<item id="57" min="8500" max="16000" chance="100" /> <!-- Adena -->
+				<item id="30102" min="2" max="10" chance="100" /> <!-- Adena -->
+				<item id="6578" min="1" max="1" chance="9" /> <!-- Blessed Scroll: Enchant Armor (S-Grade) -->
+				<item id="3936" min="1" max="1" chance="50.9091223860359" /> <!-- Blessed Scroll of Resurrection -->
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="17" />
+			<height normal="46.2" />
+		</collision>
+	</npc>
+			<!-- ================================================================
+	     GODDARD - Soldats
+	     ================================================================ -->
+	     <npc id="900458" displayId="30877" level="80" type="Guard" name="Grayson" usingServerSideTitle="true" title="Oren">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="92" />
+		</parameters>
+		<race>HUMAN</race>
+		<sex>MALE</sex>
+		<equipment rhand="275" /> <!-- rhand: Long Bow -->
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3290.11306877694" hpRegen="8.5" mp="1674.8" mpRegen="3" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="10" critical="8" accuracy="0" attackSpeed="253" reuseDelay="1500" type="BOW" range="1100" distance="10" width="0" />
+			<defence physical="341.375" magical="249.80341" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="50" />
+				<run ground="160" />
+			</speed>
+		</stats>
+		<status attackable="false" undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="16" /> <!-- Very Strong P. Atk. -->
+			<skill id="4411" level="16" /> <!-- Very Strong M. Atk. -->
+			<skill id="4412" level="16" /> <!-- Very Strong P. Def. -->
+			<skill id="4413" level="16" /> <!-- Very Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="9" /> <!-- Bows -->
+			<skill id="4416" level="14" /> <!-- Humans -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai aggroRange="1000" clanHelpRange="300" />
+		<collision>
+			<radius normal="8" />
+			<height normal="24" />
+		</collision>
+	</npc>
+	<npc id="900459" displayId="30870" level="80" type="Guard" name="Kurtiz" usingServerSideTitle="true" title="Oren">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="92" />
+		</parameters>
+		<race>HUMAN</race>
+		<sex>MALE</sex>
+		<equipment rhand="21732" lhand="102" /> <!-- rhand: Sword of Revolution - Event lhand: Round Shield -->
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3290.11306877694" hpRegen="8.5" mp="1674.8" mpRegen="3" />
+			<attack physical="970.537548504614" magical="662.751329129412" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="341.375" magical="249.80341" shield="148" shieldRate="20" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="50" />
+				<run ground="160" />
+			</speed>
+		</stats>
+		<status attackable="false" undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="16" /> <!-- Very Strong P. Atk. -->
+			<skill id="4411" level="16" /> <!-- Very Strong M. Atk. -->
+			<skill id="4412" level="16" /> <!-- Very Strong P. Def. -->
+			<skill id="4413" level="16" /> <!-- Very Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="14" /> <!-- Humans -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai aggroRange="1000" clanHelpRange="300" />
+		<collision>
+			<radius normal="8" />
+			<height normal="24" />
+		</collision>
+	</npc>
+	<npc id="900460" displayId="27410" level="80" type="Guard" name="Chevalier" usingServerSideName="true" usingServerSideTitle="true" title="Oren">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="92" />
+		</parameters>
+		<race>HUMAN</race>
+		<sex>MALE</sex>
+		<equipment rhand="8211" lhand="8210" /> <!-- Monster Only (Monk Warrior Shield) -->
+		<stats str="10" int="10" dex="10" wit="10" con="10" men="10">
+			<vitals hp="2444" mp="2444.0" />
+			<attack physical="500" magical="500" attackSpeed="278" range="40" />
+			<defence physical="500" magical="500" />
+			<attribute>
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
+			</attribute>
+			<speed>
+				<walk ground="60" />
+				<run ground="160" />
+			</speed>
+		</stats>
+		<status attackable="false" undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="16" /> <!-- Very Strong P. Atk. -->
+			<skill id="4411" level="16" /> <!-- Very Strong M. Atk. -->
+			<skill id="4412" level="16" /> <!-- Very Strong P. Def. -->
+			<skill id="4413" level="16" /> <!-- Very Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="14" /> <!-- Humans -->
+		</skillList>
+		<ai aggroRange="300" clanHelpRange="300">
+			<clanList>
+				<clan>SSQ</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="25" />
+			<height normal="28" />
+		</collision>
+	</npc>
+	</list>

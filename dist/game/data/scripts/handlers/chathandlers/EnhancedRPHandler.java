@@ -16,21 +16,22 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.model.World;
 import org.l2jmobius.gameserver.model.actor.Player;
+import org.l2jmobius.gameserver.model.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
- * Système RP Optimisé - Focus sur l'encouragement du roleplay pour les bas niveaux
+ * Système RP Optimisé - Focus sur l'encouragement du roleplay pour les bas niveaux Version avec récompense item pour sessions RP de qualité avec audience
  */
 public class EnhancedRPHandler
 {
-	// Création de la table simplifiée
+	// Création de la table avec nouveaux champs pour tracking item rewards
 	static
 	{
 		try (Connection con = DatabaseFactory.getConnection();
 			Statement stmt = con.createStatement())
 		{
-			stmt.executeUpdate("CREATE TABLE IF NOT EXISTS `character_rp_stats` (" + "`char_id` INT UNSIGNED NOT NULL, " + "`total_rp_messages` INT UNSIGNED NOT NULL DEFAULT 0, " + "`daily_count` INT UNSIGNED NOT NULL DEFAULT 0, " + "`weekly_bonus_used` TINYINT NOT NULL DEFAULT 0, " + "`last_reward` BIGINT UNSIGNED NOT NULL DEFAULT 0, " + "`last_weekly_reset` BIGINT UNSIGNED NOT NULL DEFAULT 0, " + "`quality_streak` INT NOT NULL DEFAULT 0, " + "PRIMARY KEY (`char_id`)" + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;");
+			stmt.executeUpdate("CREATE TABLE IF NOT EXISTS `character_rp_stats` (" + "`char_id` INT UNSIGNED NOT NULL, " + "`total_rp_messages` INT UNSIGNED NOT NULL DEFAULT 0, " + "`daily_count` INT UNSIGNED NOT NULL DEFAULT 0, " + "`weekly_bonus_used` TINYINT NOT NULL DEFAULT 0, " + "`last_reward` BIGINT UNSIGNED NOT NULL DEFAULT 0, " + "`last_weekly_reset` BIGINT UNSIGNED NOT NULL DEFAULT 0, " + "`quality_streak` INT NOT NULL DEFAULT 0, " + "`consecutive_with_audience` INT NOT NULL DEFAULT 0, " + "`last_message_with_audience` BIGINT UNSIGNED NOT NULL DEFAULT 0, " + "`item_rewards_today` INT NOT NULL DEFAULT 0, " + "`last_item_reward` BIGINT UNSIGNED NOT NULL DEFAULT 0, " + "`high_quality_count` INT NOT NULL DEFAULT 0, " + "PRIMARY KEY (`char_id`)" + ") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;");
 		}
 		catch (Exception e)
 		{
@@ -52,7 +53,7 @@ public class EnhancedRPHandler
 	{
 		// Configuration générale
 		public static boolean ENABLED = true;
-		public static long COOLDOWN_MS = 5_000; // 8 secondes entre récompenses
+		public static long COOLDOWN_MS = 5_000; // 5 secondes entre récompenses
 		public static int MAX_DAILY = 80; // Limite quotidienne
 		public static int MIN_WORDS = 3; // Minimum de mots requis
 		public static int MAX_AUDIENCE = 12; // Audience maximale comptée
@@ -70,6 +71,15 @@ public class EnhancedRPHandler
 		public static double WEEKEND_MULTIPLIER = 1.5; // Bonus weekend
 		public static double QUALITY_STREAK_BONUS = 0.1; // +10% par message de qualité consécutif
 		public static int MAX_STREAK_BONUS = 5; // Maximum 50% de bonus
+		
+		// Configuration récompense item (NOUVEAU)
+		public static int ITEM_REWARD_ID = 46666; // ID de l'item à donner
+		public static int REQUIRED_RP_WITH_AUDIENCE = 10; // Nombre de messages RP requis
+		public static int MIN_AUDIENCE_FOR_ITEM = 2; // Audience minimale requise
+		public static int MAX_DAILY_ITEM_REWARDS = 2; // Maximum d'items par jour
+		public static long ITEM_REWARD_COOLDOWN = 7_200_000L; // 2 heures entre items (en ms)
+		public static long SESSION_TIMEOUT = 600_000L; // 10 minutes max entre messages (en ms)
+		public static int MIN_HIGH_QUALITY_FOR_ITEM = 6; // 6/10 messages doivent être de haute qualité
 		
 		// Mots/phrases interdits
 		public static String[] FORBIDDEN =
@@ -104,6 +114,13 @@ public class EnhancedRPHandler
 		long lastReward = 0;
 		long lastWeeklyReset = 0;
 		int qualityStreak = 0;
+		
+		// Nouveaux champs pour tracking item rewards
+		int consecutiveWithAudience = 0;
+		long lastMessageWithAudience = 0;
+		int itemRewardsToday = 0;
+		long lastItemReward = 0;
+		int highQualityCount = 0; // Compteur pour qualité dans session
 	}
 	
 	public static void process(Player player, String msg, ChatType chatType)
@@ -181,6 +198,9 @@ public class EnhancedRPHandler
 		
 		// Mise à jour des statistiques
 		updateStats(player, stats, quality.isHighQuality, now);
+		
+		// NOUVEAU : Tracking pour récompense item
+		trackItemRewardProgress(player, stats, quality, audience.size(), now);
 		
 		// Vérification bonus hebdomadaire
 		checkWeeklyBonus(player, stats);
@@ -394,6 +414,130 @@ public class EnhancedRPHandler
 		}
 	}
 	
+	// NOUVELLE MÉTHODE : Tracking pour récompense item
+	private static void trackItemRewardProgress(Player player, RPStats stats, QualityAnalysis quality, int audienceSize, long now)
+	{
+		// Reset du compteur quotidien d'items
+		if ((now - stats.lastItemReward) > 86_400_000L)
+		{
+			stats.itemRewardsToday = 0;
+		}
+		
+		// Vérifier limite quotidienne d'items
+		if (stats.itemRewardsToday >= RPConfig.MAX_DAILY_ITEM_REWARDS)
+		{
+			return;
+		}
+		
+		// Vérifier cooldown entre items
+		if ((now - stats.lastItemReward) < RPConfig.ITEM_REWARD_COOLDOWN)
+		{
+			return;
+		}
+		
+		// Vérifier audience minimale
+		if (audienceSize >= RPConfig.MIN_AUDIENCE_FOR_ITEM)
+		{
+			// Reset si timeout de session dépassé (plus de 10 min depuis dernier message)
+			if ((now - stats.lastMessageWithAudience) > RPConfig.SESSION_TIMEOUT)
+			{
+				// Informer le joueur si une session était en cours
+				if (stats.consecutiveWithAudience > 0)
+				{
+					player.sendMessage("§c[RP] Session expirée ! Reprenez le RP pour une nouvelle tentative.");
+				}
+				stats.consecutiveWithAudience = 0;
+				stats.highQualityCount = 0;
+			}
+			
+			stats.lastMessageWithAudience = now;
+			stats.consecutiveWithAudience++;
+			
+			// Compter les messages de haute qualité
+			if (quality.isHighQuality)
+			{
+				stats.highQualityCount++;
+			}
+			
+			// Feedback de progression (jalons)
+			if (stats.consecutiveWithAudience == 1)
+			{
+				player.sendMessage("§a[RP] Session RP avec audience démarrée ! (1/" + RPConfig.REQUIRED_RP_WITH_AUDIENCE + ")");
+			}
+			else if (stats.consecutiveWithAudience == 5)
+			{
+				player.sendMessage("§e[RP] À mi-chemin ! Continuez ce RP de qualité (" + stats.consecutiveWithAudience + "/" + RPConfig.REQUIRED_RP_WITH_AUDIENCE + ") - Qualité: " + stats.highQualityCount + "/" + stats.consecutiveWithAudience);
+			}
+			else if (stats.consecutiveWithAudience == 8)
+			{
+				player.sendMessage("§6[RP] Presque terminé ! (" + stats.consecutiveWithAudience + "/" + RPConfig.REQUIRED_RP_WITH_AUDIENCE + ") - Qualité: " + stats.highQualityCount + "/" + stats.consecutiveWithAudience);
+			}
+			else if ((stats.consecutiveWithAudience > 1) && (stats.consecutiveWithAudience < RPConfig.REQUIRED_RP_WITH_AUDIENCE))
+			{
+				// Feedback discret pour les autres messages
+				player.sendMessage("§7[RP] Progression: " + stats.consecutiveWithAudience + "/" + RPConfig.REQUIRED_RP_WITH_AUDIENCE + " (Qualité: " + stats.highQualityCount + ")");
+			}
+			
+			// Vérifier si objectif atteint
+			if (stats.consecutiveWithAudience >= RPConfig.REQUIRED_RP_WITH_AUDIENCE)
+			{
+				// Vérifier ratio de qualité (6/10 minimum)
+				if (stats.highQualityCount >= RPConfig.MIN_HIGH_QUALITY_FOR_ITEM)
+				{
+					grantItemReward(player, stats, now);
+				}
+				else
+				{
+					player.sendMessage("§c[RP] Objectif de 10 messages atteint, mais seulement " + stats.highQualityCount + "/" + RPConfig.REQUIRED_RP_WITH_AUDIENCE + " messages de haute qualité !");
+					player.sendMessage("§c[RP] Minimum requis: " + RPConfig.MIN_HIGH_QUALITY_FOR_ITEM + "/" + RPConfig.REQUIRED_RP_WITH_AUDIENCE + ". Continuez vos efforts !");
+				}
+				
+				// Reset du compteur pour une nouvelle session
+				stats.consecutiveWithAudience = 0;
+				stats.highQualityCount = 0;
+			}
+		}
+		else
+		{
+			// Si pas assez d'audience et qu'une session était en cours
+			if (stats.consecutiveWithAudience > 0)
+			{
+				// Ne pas reset immédiatement, laisser le timeout faire son travail
+				// Cela évite de perdre la progression si l'audience diminue temporairement
+			}
+		}
+	}
+	
+	// NOUVELLE MÉTHODE : Attribution de l'item
+	private static void grantItemReward(Player player, RPStats stats, long now)
+	{
+		// Donner l'item au joueur
+		// Utilisation correcte de addItem avec les bons paramètres
+		player.addItem(ItemProcessType.REWARD, RPConfig.ITEM_REWARD_ID, 1, player, true);
+		
+		// Message de succès immersif avec effet visuel
+		player.sendPacket(new CreatureSay(player, ChatType.WHISPER, "[RP System]", "§6✦✦✦ RÉCOMPENSE RP EXCEPTIONNELLE ✦✦✦"));
+		player.sendPacket(new CreatureSay(player, ChatType.WHISPER, "[RP System]", "§eVotre performance roleplay a été remarquée !"));
+		player.sendPacket(new CreatureSay(player, ChatType.WHISPER, "[RP System]", "§aVous avez reçu un item spécial pour " + stats.consecutiveWithAudience + " messages RP de qualité !"));
+		
+		// Mettre à jour les stats
+		stats.itemRewardsToday++;
+		stats.lastItemReward = now;
+		
+		// Message d'encouragement selon les récompenses restantes
+		if (stats.itemRewardsToday < RPConfig.MAX_DAILY_ITEM_REWARDS)
+		{
+			int remaining = RPConfig.MAX_DAILY_ITEM_REWARDS - stats.itemRewardsToday;
+			long cooldownMinutes = RPConfig.ITEM_REWARD_COOLDOWN / 60_000;
+			player.sendMessage("§a[RP] Encore " + remaining + " récompense(s) possible(s) aujourd'hui !");
+			player.sendMessage("§7[RP] Prochaine disponible dans " + cooldownMinutes + " minutes.");
+		}
+		else
+		{
+			player.sendMessage("§e[RP] Limite quotidienne d'items atteinte. Revenez demain pour plus de récompenses !");
+		}
+	}
+	
 	private static void checkWeeklyBonus(Player player, RPStats stats)
 	{
 		if (!stats.weeklyBonusUsed && (stats.totalMessages >= RPConfig.MIN_WEEKLY_MESSAGES))
@@ -446,12 +590,12 @@ public class EnhancedRPHandler
 		return (dayOfWeek == java.util.Calendar.SATURDAY) || (dayOfWeek == java.util.Calendar.SUNDAY);
 	}
 	
-	// Méthodes de base de données
+	// Méthodes de base de données - MISE À JOUR avec nouveaux champs
 	private static RPStats load(Player p)
 	{
 		RPStats stats = new RPStats();
 		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement ps = con.prepareStatement("SELECT total_rp_messages, daily_count, weekly_bonus_used, last_reward, " + "last_weekly_reset, quality_streak FROM character_rp_stats WHERE char_id=?"))
+			PreparedStatement ps = con.prepareStatement("SELECT total_rp_messages, daily_count, weekly_bonus_used, last_reward, " + "last_weekly_reset, quality_streak, consecutive_with_audience, " + "last_message_with_audience, item_rewards_today, last_item_reward, high_quality_count " + "FROM character_rp_stats WHERE char_id=?"))
 		{
 			ps.setInt(1, p.getObjectId());
 			try (ResultSet rs = ps.executeQuery())
@@ -464,6 +608,11 @@ public class EnhancedRPHandler
 					stats.lastReward = rs.getLong("last_reward");
 					stats.lastWeeklyReset = rs.getLong("last_weekly_reset");
 					stats.qualityStreak = rs.getInt("quality_streak");
+					stats.consecutiveWithAudience = rs.getInt("consecutive_with_audience");
+					stats.lastMessageWithAudience = rs.getLong("last_message_with_audience");
+					stats.itemRewardsToday = rs.getInt("item_rewards_today");
+					stats.lastItemReward = rs.getLong("last_item_reward");
+					stats.highQualityCount = rs.getInt("high_quality_count");
 				}
 			}
 		}
@@ -477,7 +626,7 @@ public class EnhancedRPHandler
 	private static void save(Player p, RPStats stats)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement ps = con.prepareStatement("INSERT INTO character_rp_stats (char_id, total_rp_messages, daily_count, " + "weekly_bonus_used, last_reward, last_weekly_reset, quality_streak) " + "VALUES(?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE " + "total_rp_messages=VALUES(total_rp_messages), daily_count=VALUES(daily_count), " + "weekly_bonus_used=VALUES(weekly_bonus_used), last_reward=VALUES(last_reward), " + "last_weekly_reset=VALUES(last_weekly_reset), quality_streak=VALUES(quality_streak)"))
+			PreparedStatement ps = con.prepareStatement("INSERT INTO character_rp_stats (char_id, total_rp_messages, daily_count, " + "weekly_bonus_used, last_reward, last_weekly_reset, quality_streak, " + "consecutive_with_audience, last_message_with_audience, item_rewards_today, " + "last_item_reward, high_quality_count) " + "VALUES(?,?,?,?,?,?,?,?,?,?,?,?) ON DUPLICATE KEY UPDATE " + "total_rp_messages=VALUES(total_rp_messages), daily_count=VALUES(daily_count), " + "weekly_bonus_used=VALUES(weekly_bonus_used), last_reward=VALUES(last_reward), " + "last_weekly_reset=VALUES(last_weekly_reset), quality_streak=VALUES(quality_streak), " + "consecutive_with_audience=VALUES(consecutive_with_audience), " + "last_message_with_audience=VALUES(last_message_with_audience), " + "item_rewards_today=VALUES(item_rewards_today), last_item_reward=VALUES(last_item_reward), " + "high_quality_count=VALUES(high_quality_count)"))
 		{
 			ps.setInt(1, p.getObjectId());
 			ps.setInt(2, stats.totalMessages);
@@ -486,6 +635,11 @@ public class EnhancedRPHandler
 			ps.setLong(5, stats.lastReward);
 			ps.setLong(6, stats.lastWeeklyReset);
 			ps.setInt(7, stats.qualityStreak);
+			ps.setInt(8, stats.consecutiveWithAudience);
+			ps.setLong(9, stats.lastMessageWithAudience);
+			ps.setInt(10, stats.itemRewardsToday);
+			ps.setLong(11, stats.lastItemReward);
+			ps.setInt(12, stats.highQualityCount);
 			ps.executeUpdate();
 		}
 		catch (Exception e)
@@ -494,36 +648,135 @@ public class EnhancedRPHandler
 		}
 	}
 	
-	// Méthode pour consulter les statistiques
+	// Méthode pour consulter les statistiques - MISE À JOUR avec infos item
 	public static void showRPStats(Player player)
 	{
 		RPStats stats = _cache.computeIfAbsent(player.getObjectId(), id -> load(player));
 		
-		player.sendMessage("=== Statistiques RP ===");
+		player.sendMessage("§6=== Statistiques RP ===");
 		player.sendMessage("Messages RP total: §a" + stats.totalMessages);
 		player.sendMessage("Messages aujourd'hui: §a" + stats.dailyCount + "§f/§e" + RPConfig.MAX_DAILY);
 		player.sendMessage("Streak qualité: §b" + stats.qualityStreak);
 		
+		// Informations sur la session item en cours
+		player.sendMessage("");
+		player.sendMessage("§6=== Session RP avec Audience ===");
+		if (stats.consecutiveWithAudience > 0)
+		{
+			long timeSinceLastMsg = System.currentTimeMillis() - stats.lastMessageWithAudience;
+			long minutesRemaining = (RPConfig.SESSION_TIMEOUT - timeSinceLastMsg) / 60_000;
+			
+			player.sendMessage("§aSession en cours: §e" + stats.consecutiveWithAudience + "§f/§e" + RPConfig.REQUIRED_RP_WITH_AUDIENCE);
+			player.sendMessage("Messages haute qualité: §b" + stats.highQualityCount + "§f/§a" + RPConfig.MIN_HIGH_QUALITY_FOR_ITEM + " requis");
+			player.sendMessage("Temps restant: §e" + Math.max(0, minutesRemaining) + " minutes");
+		}
+		else
+		{
+			player.sendMessage("§7Aucune session en cours");
+			player.sendMessage("§7Faites du RP devant au moins " + RPConfig.MIN_AUDIENCE_FOR_ITEM + " personnes pour commencer !");
+		}
+		
+		// Informations sur les items reçus
+		player.sendMessage("");
+		player.sendMessage("§6=== Récompenses Item ===");
+		player.sendMessage("Items reçus aujourd'hui: §a" + stats.itemRewardsToday + "§f/§e" + RPConfig.MAX_DAILY_ITEM_REWARDS);
+		
+		if (stats.itemRewardsToday < RPConfig.MAX_DAILY_ITEM_REWARDS)
+		{
+			long timeSinceLastItem = System.currentTimeMillis() - stats.lastItemReward;
+			if (timeSinceLastItem < RPConfig.ITEM_REWARD_COOLDOWN)
+			{
+				long minutesRemaining = (RPConfig.ITEM_REWARD_COOLDOWN - timeSinceLastItem) / 60_000;
+				player.sendMessage("§eProchain item disponible dans: §a" + minutesRemaining + " minutes");
+			}
+			else
+			{
+				player.sendMessage("§aProchain item disponible maintenant !");
+			}
+		}
+		else
+		{
+			player.sendMessage("§cLimite quotidienne atteinte");
+		}
+		
+		// Bonus hebdomadaire
+		player.sendMessage("");
+		player.sendMessage("§6=== Bonus Hebdomadaire ===");
 		if (!stats.weeklyBonusUsed)
 		{
 			int needed = Math.max(0, RPConfig.MIN_WEEKLY_MESSAGES - stats.totalMessages);
 			if (needed == 0)
 			{
-				player.sendMessage("Bonus hebdomadaire disponible !");
+				player.sendMessage("§a✦ Bonus hebdomadaire disponible !");
 			}
 			else
 			{
-				player.sendMessage("Bonus hebdo dans: " + needed + " messages RP");
+				player.sendMessage("Bonus hebdo dans: §e" + needed + " messages RP");
 			}
 		}
 		else
 		{
-			player.sendMessage("Bonus hebdomadaire déjà récupéré cette semaine");
+			player.sendMessage("§7Bonus hebdomadaire déjà récupéré cette semaine");
 		}
 		
+		// Avertissement niveau
 		if (player.getLevel() > RPConfig.MAX_PLAYER_LEVEL)
 		{
-			player.sendMessage("Votre niveau dépasse la limite du système RP (niveau " + RPConfig.MAX_PLAYER_LEVEL + ")");
+			player.sendMessage("");
+			player.sendMessage("§c⚠ Votre niveau dépasse la limite du système RP (niveau " + RPConfig.MAX_PLAYER_LEVEL + ")");
 		}
+		
+		player.sendMessage("§6=====================");
+	}
+	
+	// NOUVELLE MÉTHODE : Reset manuel de la session (utile pour les GMs)
+	public static void resetSession(Player player)
+	{
+		RPStats stats = _cache.get(player.getObjectId());
+		if (stats != null)
+		{
+			stats.consecutiveWithAudience = 0;
+			stats.highQualityCount = 0;
+			stats.lastMessageWithAudience = 0;
+			player.sendMessage("§a[RP] Session réinitialisée avec succès.");
+			save(player, stats);
+		}
+		else
+		{
+			player.sendMessage("§c[RP] Aucune session à réinitialiser.");
+		}
+	}
+	
+	// NOUVELLE MÉTHODE : Reset des récompenses quotidiennes (pour les GMs)
+	public static void resetDailyRewards(Player player)
+	{
+		RPStats stats = _cache.get(player.getObjectId());
+		if (stats != null)
+		{
+			stats.dailyCount = 0;
+			stats.itemRewardsToday = 0;
+			player.sendMessage("§a[RP] Récompenses quotidiennes réinitialisées.");
+			save(player, stats);
+		}
+	}
+	
+	// NOUVELLE MÉTHODE : Afficher la configuration actuelle (pour les admins)
+	public static void showConfig(Player player)
+	{
+		player.sendMessage("§6=== Configuration Système RP ===");
+		player.sendMessage("Système activé: " + (RPConfig.ENABLED ? "§aOUI" : "§cNON"));
+		player.sendMessage("Niveau max: §e" + RPConfig.MAX_PLAYER_LEVEL);
+		player.sendMessage("Cooldown: §e" + (RPConfig.COOLDOWN_MS / 1000) + "s");
+		player.sendMessage("Max quotidien: §e" + RPConfig.MAX_DAILY);
+		player.sendMessage("");
+		player.sendMessage("§6=== Config Item Reward ===");
+		player.sendMessage("Item ID: §e" + RPConfig.ITEM_REWARD_ID);
+		player.sendMessage("Messages requis: §e" + RPConfig.REQUIRED_RP_WITH_AUDIENCE);
+		player.sendMessage("Audience min: §e" + RPConfig.MIN_AUDIENCE_FOR_ITEM + " joueurs");
+		player.sendMessage("Qualité requise: §e" + RPConfig.MIN_HIGH_QUALITY_FOR_ITEM + "/" + RPConfig.REQUIRED_RP_WITH_AUDIENCE);
+		player.sendMessage("Max items/jour: §e" + RPConfig.MAX_DAILY_ITEM_REWARDS);
+		player.sendMessage("Cooldown entre items: §e" + (RPConfig.ITEM_REWARD_COOLDOWN / 60_000) + " minutes");
+		player.sendMessage("Timeout session: §e" + (RPConfig.SESSION_TIMEOUT / 60_000) + " minutes");
+		player.sendMessage("§6===========================");
 	}
 }

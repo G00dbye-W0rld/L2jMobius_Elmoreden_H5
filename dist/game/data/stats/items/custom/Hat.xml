@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/items.xsd">
+		<item id="32820" type="Armor" name="Cats Hat">
+		<set name="icon" val="CatArmorTex.CatHat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>	
+		<item id="32821" type="Armor" name="Cats Hat">
+		<set name="icon" val="CatArmorTex.CatHat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>	
+		<item id="32822" type="Armor" name="Cats Hat">
+		<set name="icon" val="CatArmorTex.CatHat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>	
+		<item id="32823" type="Armor" name="Cats Hat">
+		<set name="icon" val="CatArmorTex.CatHat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>	
+		<item id="32824" type="Armor" name="Cats Hat">
+		<set name="icon" val="CatArmorTex.CatHat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>	
+		<item id="32825" type="Armor" name="Cats Hat">
+		<set name="icon" val="CatArmorTex.CatHat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>	
+		<item id="32826" type="Armor" name="Cats Hat">
+		<set name="icon" val="CatArmorTex.CatHat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>	
+		<item id="32827" type="Armor" name="Cats Hat">
+		<set name="icon" val="CatArmorTex.CatHat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>	
+	<item id="32843" type="Armor" name="Joker Hat">
+		<set name="icon" val="CatArmorTex.CatHat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>	
+	<item id="32847" type="Armor" name="Marioachi">
+		<set name="icon" val="CatArmorTex.CatHat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>	
+		<item id="32848" type="Armor" name="Bandanna">
+		<set name="icon" val="CatArmorTex.CatHat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>	
+
+</list>

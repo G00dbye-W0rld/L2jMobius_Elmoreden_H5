@@ -287,6 +287,7 @@ public class RequestRestartPoint extends ClientPacket
 			{
 				loc = MapRegionManager.getInstance().getTeleToLocation(player, TeleportWhereType.TOWN);
 				break;
+				
 			}
 		}
 		

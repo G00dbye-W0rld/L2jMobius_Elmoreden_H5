@@ -210,9 +210,9 @@ public class Transmog extends AbstractNpcAI
 				content = content.replace("%" + i + "%", "");
 			}
 			content = content.replace("%title%", "Transmog (" + page + " of " + pages + ")");
-			content = content.replace("%previous%", "<a action=\"bypass Quest Transmog " + slot + "!" + Math.max(1, (page - 1)) + "\">Previous</a>");
-			content = content.replace("%next%", "<a action=\"bypass Quest Transmog " + slot + "!" + Math.min(pages, (page + 1)) + "\">Next</a>");
-			content = content.replace("%remove%", "<a action=\"bypass Quest Transmog rem!" + slot + "!" + page + "\">Remove Transmog</a>");
+			content = content.replace("%previous%", "<a action=\"bypass Quest Transmog " + slot + "!" + Math.max(1, (page - 1)) + "\">Précédent</a>");
+			content = content.replace("%next%", "<a action=\"bypass Quest Transmog " + slot + "!" + Math.min(pages, (page + 1)) + "\">Suivant</a>");
+			content = content.replace("%remove%", "<a action=\"bypass Quest Transmog rem!" + slot + "!" + page + "\">Enlever Transmog</a>");
 			
 			HtmlUtil.sendCBHtml(player, content);
 		}

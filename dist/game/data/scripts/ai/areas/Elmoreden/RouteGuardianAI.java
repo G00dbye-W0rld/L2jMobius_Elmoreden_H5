@@ -1,0 +1,351 @@
+/*
+ * This file is part of the L2J Mobius project.
+ * 
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ * 
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * General Public License for more details.
+ * 
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <http://www.gnu.org/licenses/>.
+ */
+package ai.areas.Elmoreden;
+
+import java.util.HashMap;
+import java.util.Map;
+
+import org.l2jmobius.gameserver.ai.Intention;
+import org.l2jmobius.gameserver.model.actor.Attackable;
+import org.l2jmobius.gameserver.model.actor.Npc;
+import org.l2jmobius.gameserver.model.actor.Player;
+import org.l2jmobius.gameserver.model.skill.Skill;
+import org.l2jmobius.gameserver.network.enums.ChatType;
+
+import ai.AbstractNpcAI;
+
+/**
+ * Route Guardian AI - Système d'IA réutilisable pour les boss des routes d'Elmoreden II Gère l'aggro automatique et les dialogues immersifs RP pour donner vie aux boss. Les déplacements sont gérés via routes.xml. NPCs gérés: - Imperial Déserteur (Lvl 20): Ancien soldat déchu de l'Empire - Cultiste
+ * Kainiste (Lvl 40): Adorateur de Kain en quête de sacrifices - Berserkr Orc (Lvl 60): Guerrier orc sombré dans la folie du combat - Esclavagiste (Lvl 80): Chasseur d'esclaves pour le Marché des Lanternes Rouges
+ * @author Harda
+ */
+public class RouteGuardianAI extends AbstractNpcAI
+{
+	// Configuration des NPC et leurs phrases
+	private static final Map<Integer, BossConfig> BOSS_CONFIGS = new HashMap<>();
+	
+	// Configuration des timers par défaut
+	private static final int DEFAULT_IDLE_MIN_DELAY = 60000; // 60 secondes
+	private static final int DEFAULT_IDLE_MAX_DELAY = 120000; // 360 secondes
+	private static final int HIT_SPEECH_CHANCE = 40; // 40% de chance de parler quand frappé
+	private static final int LOW_HP_THRESHOLD = 40; // Seuil HP pour phrases de désespoir
+	
+	// IDs des boss des routes
+	private static final int IMPERIAL_DESERTEUR = 900031;
+	private static final int CULTISTE_KAINISTE = 900032;
+	private static final int BERSERKR_ORC = 900033;
+	private static final int ESCLAVAGISTE = 900034;
+	
+	static
+	{
+		// Configuration de l'Imperial Déserteur (Lvl 20)
+		// Ancien soldat tombé en disgrâce, hanté par son passé
+		BOSS_CONFIGS.put(IMPERIAL_DESERTEUR, new BossConfig("Imperial Déserteur", new String[]
+		{
+			"Ils m'ont abandonné... tous...",
+			"L'honneur... quelle illusion...",
+			"Je n'ai plus rien à perdre.",
+			"Ces routes... mon seul royaume désormais.",
+			"Ma lame se souvient encore des batailles..."
+		}, new String[]
+		{
+			"Un voyageur ! Parfait pour défouler ma rage !",
+			"Ton équipement sera le mien !",
+			"L'Empire m'a abandonné, mais je n'ai rien perdu de ma force !",
+			"Tes possessions seront ma rédemption !",
+			"Je suis peut-être déchu, mais toujours dangereux !"
+		}, new String[]
+		{
+			"Argh ! Tu te bats bien pour un voyageur...",
+			"Cette douleur... elle me rappelle les champs de bataille !",
+			"Je ne céderai pas si facilement !",
+			"Mes années de service valent plus que ça !",
+			"Tu vas regretter de m'avoir défié !"
+		}, new String[]
+		{
+			"Non... pas comme ça... pas ici...",
+			"L'Empire... m'avait pourtant promis...",
+			"Je meurs... comme un chien des routes..."
+		}, DEFAULT_IDLE_MIN_DELAY, DEFAULT_IDLE_MAX_DELAY));
+		
+		// Configuration du Cultiste Kainiste (Lvl 40)
+		// Fanatique sombre cherchant des sacrifices pour Kain
+		BOSS_CONFIGS.put(CULTISTE_KAINISTE, new BossConfig("Cultiste Kainiste", new String[]
+		{
+			"Kain... guide mes pas dans les ténèbres...",
+			"Le sang doit couler pour notre seigneur...",
+			"Les sacrifices ne sont jamais assez nombreux...",
+			"Les ombres murmurent... elles appellent des âmes...",
+			"Bientôt, très bientôt, un nouveau rituel..."
+		}, new String[]
+		{
+			"Une offrande s'avance vers moi ! Gloire à Kain !",
+			"Ton sang ornera l'autel de notre Seigneur !",
+			"Kain réclame ton âme, mortel !",
+			"Tu seras le prochain sacrifice ! Prépare-toi !",
+			"Les ténèbres t'accueillent, ignorant !"
+		}, new String[]
+		{
+			"Kain me protège ! Ta résistance est vaine !",
+			"Le pouvoir des ténèbres coule dans mes veines !",
+			"Tu oses frapper un serviteur de Kain ?!",
+			"Cette douleur ne fait que renforcer ma foi !",
+			"Les ombres me guériront !"
+		}, new String[]
+		{
+			"Kain... pourquoi m'abandonnes-tu...",
+			"Les ténèbres... m'engloutissent...",
+			"Mon sacrifice... sera le dernier..."
+		}, 30000, 60000));
+		
+		// Configuration du Berserkr Orc (Lvl 60)
+		// Guerrier orc ayant sombré dans la folie du combat, mais gardant sa fierté tribale
+		BOSS_CONFIGS.put(BERSERKR_ORC, new BossConfig("Berserkr Orc", new String[]
+		{
+			"La rage coule dans mes veines... brûlante...",
+			"Mes ancêtres... j'entends leurs cris de guerre...",
+			"Le sang de mes ennemis... mon seul apaisement...",
+			"Ma tribu m'a banni... mais je reste un guerrier !",
+			"La folie est ma force... le combat ma raison d'être...",
+			"Chaque bataille... me rapproche de mes ancêtres..."
+		}, new String[]
+		{
+			"Enfin ! Un adversaire digne de mon attention !",
+			"Tu vas regretter d'avoir croisé ma route !",
+			"Mon clan m'a rejeté, mais ma hache reste affamée !",
+			"Viens ! Prouve ta valeur face à un vrai guerrier !",
+			"Ton sang honorera mes lames !",
+			"La mort au combat est la seule gloire !"
+		}, new String[]
+		{
+			"Bien ! Tu es plus fort que les autres lâches !",
+			"Cette douleur... elle attise ma rage !",
+			"Tu te bats avec honneur... mais tu tomberas !",
+			"Ma fureur ne fait que commencer !",
+			"Les esprits de mes ancêtres me protègent !",
+			"Tu n'as pas encore vu ma vraie puissance !"
+		}, new String[]
+		{
+			"Mes ancêtres... je viens vous rejoindre...",
+			"Enfin... la paix du guerrier...",
+			"Mon dernier combat... avec honneur..."
+		}, 20000, 35000));
+		
+		// Configuration de l'Esclavagiste (Lvl 80)
+		// Chasseur d'esclaves cruel qui parcourt le continent pour alimenter le Marché des Lanternes Rouges
+		BOSS_CONFIGS.put(ESCLAVAGISTE, new BossConfig("Esclavagiste", new String[]
+		{
+			"Le marché est toujours avide de nouvelles marchandises...",
+			"Les chaînes n'attendent que leurs prochaines victimes...",
+			"Tant de voyageurs imprudents sur ces routes...",
+			"Les Lanternes Rouges brilleront ce soir...",
+			"La chair se vend cher en ces temps troubles...",
+			"Ma cage est vide... pour l'instant..."
+		}, new String[]
+		{
+			"Parfait ! Une nouvelle acquisition pour ma collection !",
+			"Tu feras un excellent esclave ! Ne résiste pas !",
+			"Le marché paiera cher pour toi !",
+			"Tes compétences seront mises à profit aux Lanternes Rouges !",
+			"Tu viens de croiser le mauvais chasseur, voyageur !",
+			"Ta liberté vient de prendre fin !"
+		}, new String[]
+		{
+			"Les esclaves rebelles se vendent moins cher !",
+			"Cette résistance ne fait qu'augmenter ton prix !",
+			"Tu paies cher ton insolence !",
+			"Les chaînes te briseront bientôt !",
+			"Je t'apprendrai l'obéissance !"
+		}, new String[]
+		{
+			"Non... mes chaînes... se brisent...",
+			"Le marché... attendait ma livraison...",
+			"Je ne verrai pas... les Lanternes Rouges...",
+			"Ma dernière chasse... fut un échec..."
+		}, 40000, 90000));
+	}
+	
+	public RouteGuardianAI()
+	{
+		// Enregistrer tous les événements pour les boss configurés
+		addAttackId(BOSS_CONFIGS.keySet().stream().mapToInt(Integer::intValue).toArray());
+		addAggroRangeEnterId(BOSS_CONFIGS.keySet().stream().mapToInt(Integer::intValue).toArray());
+		addSpawnId(BOSS_CONFIGS.keySet().stream().mapToInt(Integer::intValue).toArray());
+		addKillId(BOSS_CONFIGS.keySet().stream().mapToInt(Integer::intValue).toArray());
+	}
+	
+	@Override
+	public String onEvent(String event, Npc npc, Player player)
+	{
+		if ((npc == null) || npc.isDead())
+		{
+			return null;
+		}
+		
+		if (event.startsWith("IDLE_SPEECH_"))
+		{
+			final int npcId = Integer.parseInt(event.replace("IDLE_SPEECH_", ""));
+			handleIdleSpeech(npc, npcId);
+		}
+		
+		return super.onEvent(event, npc, player);
+	}
+	
+	@Override
+	public void onSpawn(Npc npc)
+	{
+		final BossConfig config = BOSS_CONFIGS.get(npc.getId());
+		if (config != null)
+		{
+			// Forcer le nom personnalisé du NPC
+			npc.setName(config.name);
+			npc.setTitle(npc.getTemplate().getTitle());
+			
+			// Démarrer le timer pour les phrases idle avec un délai aléatoire
+			final int initialDelay = getRandom(config.idleMinDelay, config.idleMaxDelay);
+			startQuestTimer("IDLE_SPEECH_" + npc.getId(), initialDelay, npc, null);
+		}
+	}
+	
+	@Override
+	public void onAggroRangeEnter(Npc npc, Player player, boolean isSummon)
+	{
+		if ((npc != null) && !npc.isDead() && !npc.isInCombat() && (player != null))
+		{
+			final BossConfig config = BOSS_CONFIGS.get(npc.getId());
+			if (config != null)
+			{
+				// Diffuser la phrase d'aggro
+				npc.broadcastSay(ChatType.NPC_SHOUT, getRandomPhrase(config.aggroSpeech));
+				
+				// Attaquer le joueur
+				final Attackable mob = (Attackable) npc;
+				mob.addDamageHate(player, 0, 999);
+				mob.getAI().setIntention(Intention.ATTACK, player);
+			}
+		}
+	}
+	
+	@Override
+	public void onAttack(Npc npc, Player attacker, int damage, boolean isSummon, Skill skill)
+	{
+		if ((npc != null) && !npc.isDead())
+		{
+			final BossConfig config = BOSS_CONFIGS.get(npc.getId());
+			if (config != null)
+			{
+				// Vérifier si le NPC est en HP bas pour une phrase de désespoir
+				final double hpPercentage = (npc.getCurrentHp() / npc.getMaxHp()) * 100;
+				
+				if ((hpPercentage < LOW_HP_THRESHOLD) && (getRandom(100) < 25))
+				{
+					// 25% de chance de dire une phrase de mort imminente
+					npc.broadcastSay(ChatType.NPC_GENERAL, getRandomPhrase(config.deathSpeech));
+				}
+				else if (getRandom(100) < HIT_SPEECH_CHANCE)
+				{
+					// Chance normale de parler quand frappé
+					npc.broadcastSay(ChatType.NPC_GENERAL, getRandomPhrase(config.hitSpeech));
+				}
+			}
+		}
+	}
+	
+	@Override
+	public void onKill(Npc npc, Player killer, boolean isSummon)
+	{
+		// Phrase finale de mort
+		final BossConfig config = BOSS_CONFIGS.get(npc.getId());
+		if (config != null)
+		{
+			npc.broadcastSay(ChatType.NPC_GENERAL, getRandomPhrase(config.deathSpeech));
+		}
+		
+		// Annuler les timers idle quand le boss meurt
+		cancelQuestTimer("IDLE_SPEECH_" + npc.getId(), npc, null);
+	}
+	
+	/**
+	 * Gère les phrases idle du boss
+	 * @param npc Le NPC concerné
+	 * @param npcId L'ID du NPC
+	 */
+	private void handleIdleSpeech(Npc npc, int npcId)
+	{
+		if ((npc == null) || npc.isDead() || npc.isInCombat())
+		{
+			return;
+		}
+		
+		final BossConfig config = BOSS_CONFIGS.get(npcId);
+		if (config == null)
+		{
+			return;
+		}
+		
+		// Diffuser une phrase idle aléatoire (murmure pour plus d'immersion)
+		npc.broadcastSay(ChatType.NPC_GENERAL, getRandomPhrase(config.idleSpeech));
+		
+		// Relancer le timer avec un nouveau délai aléatoire
+		final int nextDelay = getRandom(config.idleMinDelay, config.idleMaxDelay);
+		startQuestTimer("IDLE_SPEECH_" + npcId, nextDelay, npc, null);
+	}
+	
+	/**
+	 * Retourne une phrase aléatoire parmi un tableau
+	 * @param phrases Le tableau de phrases
+	 * @return Une phrase aléatoire
+	 */
+	private String getRandomPhrase(String[] phrases)
+	{
+		if ((phrases == null) || (phrases.length == 0))
+		{
+			return "";
+		}
+		return phrases[getRandom(phrases.length)];
+	}
+	
+	/**
+	 * Classe de configuration pour chaque boss
+	 */
+	private static class BossConfig
+	{
+		public final String name;
+		public final String[] idleSpeech;
+		public final String[] aggroSpeech;
+		public final String[] hitSpeech;
+		public final String[] deathSpeech;
+		public final int idleMinDelay;
+		public final int idleMaxDelay;
+		
+		public BossConfig(String name, String[] idleSpeech, String[] aggroSpeech, String[] hitSpeech, String[] deathSpeech, int idleMinDelay, int idleMaxDelay)
+		{
+			this.name = name;
+			this.idleSpeech = idleSpeech;
+			this.aggroSpeech = aggroSpeech;
+			this.hitSpeech = hitSpeech;
+			this.deathSpeech = deathSpeech;
+			this.idleMinDelay = idleMinDelay;
+			this.idleMaxDelay = idleMaxDelay;
+		}
+	}
+	
+	public static void main(String[] args)
+	{
+		new RouteGuardianAI();
+	}
+}

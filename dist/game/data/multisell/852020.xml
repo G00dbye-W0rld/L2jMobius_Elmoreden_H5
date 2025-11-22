@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd">
+
+  <npcs>
+    <npc>85220</npc> <!-- Forge -->
+  </npcs>
+
+<!-- Multisell : Custom -->
+
+<!-- CRONOS ARMOR Heavy -->
+<item><ingredient id="46666" count="50"/><production id="51100" count="1"/></item> <!-- Head -->
+<item><ingredient id="46666" count="150"/><production id="51103" count="1"/></item> <!-- Breastplate -->
+<item><ingredient id="46666" count="150"/><production id="51106" count="1"/></item> <!-- Gaiters -->
+<item><ingredient id="46666" count="50"/><production id="51109" count="1"/></item> <!-- Gloves -->
+<item><ingredient id="46666" count="50"/><production id="51112" count="1"/></item> <!-- Boots -->
+
+<!-- CRONOS ARMOR Light -->
+<item><ingredient id="46666" count="50"/><production id="51101" count="1"/></item> <!-- Head -->
+<item><ingredient id="46666" count="150"/><production id="51104" count="1"/></item> <!-- Breastplate -->
+<item><ingredient id="46666" count="150"/><production id="51107" count="1"/></item> <!-- Gaiters -->
+<item><ingredient id="46666" count="50"/><production id="51110" count="1"/></item> <!-- Gloves -->
+<item><ingredient id="46666" count="50"/><production id="51113" count="1"/></item> <!-- Boots -->
+
+<!-- CRONOS ARMOR Robe -->
+<item><ingredient id="46666" count="50"/><production id="51102" count="1"/></item> <!-- Head -->
+<item><ingredient id="46666" count="150"/><production id="51105" count="1"/></item> <!-- Breastplate -->
+<item><ingredient id="46666" count="150"/><production id="51108" count="1"/></item> <!-- Gaiters -->
+<item><ingredient id="46666" count="50"/><production id="51111" count="1"/></item> <!-- Gloves -->
+<item><ingredient id="46666" count="50"/><production id="51114" count="1"/></item> <!-- Boots -->
+
+<!-- Weapons -->
+<item><ingredient id="46666" count="1000"/><production id="45504" count="1"/></item> <!-- Krishna Weapon -->
+<item><ingredient id="46666" count="1000"/><production id="45505" count="1"/></item>  <!-- Krishna Weapon -->
+<item><ingredient id="46666" count="1000"/><production id="45506" count="1"/></item>  <!-- Krishna Weapon -->
+<item><ingredient id="46666" count="1000"/><production id="45507" count="1"/></item>  <!-- Krishna Weapon -->
+<item><ingredient id="46666" count="1000"/><production id="45508" count="1"/></item> <!-- Krishna Weapon -->
+<item><ingredient id="46666" count="1000"/><production id="45510" count="1"/></item>  <!-- Krishna Weapon -->
+<item><ingredient id="46666" count="1000"/><production id="45511" count="1"/></item>  <!-- Krishna Weapon -->
+<item><ingredient id="46666" count="1000"/><production id="45512" count="1"/></item>  <!-- Krishna Weapon -->
+<item><ingredient id="46666" count="1000"/><production id="45513" count="1"/></item> <!-- Krishna Weapon -->
+<item><ingredient id="46666" count="1000"/><production id="45514" count="1"/></item>  <!-- Krishna Weapon -->
+<item><ingredient id="46666" count="1000"/><production id="45515" count="1"/></item>  <!-- Krishna Weapon -->
+
+
+</list>

@@ -44,6 +44,7 @@ import handlers.actionhandlers.ItemAction;
 import handlers.actionhandlers.NpcAction;
 import handlers.actionhandlers.PetAction;
 import handlers.actionhandlers.PlayerAction;
+import handlers.actionhandlers.ProfileChecker;
 import handlers.actionhandlers.StaticObjectAction;
 import handlers.actionhandlers.SummonAction;
 import handlers.actionhandlers.TrapAction;
@@ -135,6 +136,7 @@ import handlers.admincommandhandlers.AdminTransform;
 import handlers.admincommandhandlers.AdminVitality;
 import handlers.admincommandhandlers.AdminZone;
 import handlers.admincommandhandlers.AdminZones;
+import handlers.bypasshandlers.AssassinGuildBypassHandler;
 import handlers.bypasshandlers.Augment;
 import handlers.bypasshandlers.Buy;
 import handlers.bypasshandlers.BuyShadowItem;
@@ -324,6 +326,7 @@ public class MasterHandler
 			StaticObjectAction.class,
 			SummonAction.class,
 			TrapAction.class,
+			ProfileChecker.class,
 		},
 		{
 			// Action Shift Handlers
@@ -453,6 +456,7 @@ public class MasterHandler
 			VoiceCommand.class,
 			Wear.class,
 			ElectionBypassHandler.class,
+			AssassinGuildBypassHandler.class,
 		},
 		{
 			// Chat Handlers

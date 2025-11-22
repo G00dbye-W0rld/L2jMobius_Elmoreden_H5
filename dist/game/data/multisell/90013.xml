@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd"
+      applyTaxes="false">
+
+  <npcs>
+    <npc>85114</npc> <!-- Hephe -->
+  </npcs>
+
+
+  <!-- Ventes à 500 000 adena -->
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="13983" count="1"/>
+  </item>
+  
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="8206" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="13978" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="8214" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="8212" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="8213" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="8208" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="8207" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="8209" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="5801" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="5802" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="13843" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="4202" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="5133" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="5817" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="7058" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="8350" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="13979" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="13980" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="13525" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="5000000"/>
+  <production id="13524" count="1"/>
+  </item>
+  <item>
+  <ingredient id="57" count="1000000"/>
+  <production id="2493" count="1"/>
+  </item>
+
+  <!-- Ventes à 100 000 adena -->
+  <item>
+  <ingredient id="57" count="1000000"/>
+  <production id="2411" count="1"/>
+  </item>
+
+</list>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+	<event name="ForgeShakes" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../xsd/event.xsd">
+	<!-- 
+		═══════════════════════════════════════════════════════════
+		  VARIANTES THÉMATIQUES POUR L'ATTAQUE
+		═══════════════════════════════════════════════════════════
+		
+		🌙 RAIDS NOCTURNES (immersion RP - attaque de nuit) : 
+		-->
+		  <!-- <schedule pattern="0 22 * * *" />  (22h France)-->
+		  <!-- <schedule pattern="0 3 * * *" /> (22h Québec)-->
+		<!--
+		📅 RAIDS DE WEEK-END (vendredi, samedi, dimanche uniquement) :
+		   <schedule pattern="0 20 * * 5,6,0" /> (20h ven/sam/dim)
+		   <schedule pattern="0 23 * * 5,6,0" /> (23h ven/sam/dim)
+		   <schedule pattern="0 2 * * 5,6,0" />  (20h QC ven/sam/dim)
+		   <schedule pattern="0 5 * * 5,6,0" />  (23h QC ven/sam/dim)
+		
+		⚔️ RAIDS INTENSIFS (3 par jour - matin/midi/soir FR) :
+		   <schedule pattern="0 12 * * *" /> (midi)
+		   <schedule pattern="0 18 * * *" /> (début soirée)
+		   <schedule pattern="0 22 * * *" /> (fin soirée)
+		
+		🗓️ RAIDS HEBDOMADAIRES (mardi, jeudi, samedi seulement) : -->
+		   <schedule pattern="0 20 * * 1,3,5" /> <!--(20h lun/mer/ven)-->
+		   <schedule pattern="0 2 * * 1,3,5" />  <!--(20h lun/mer/ven)-->
+		<!--
+		🎲 RAIDS ALÉATOIRES (toutes les 3-4 heures) :
+		   <schedule pattern="0 */4 * * *" /> (toutes les 4h)
+		   <schedule pattern="0 8,12,16,20 * * *" /> (4 raids fixes/jour)
+		
+		🔥 RAIDS D'URGENCE (test rapide - toutes les 20 minutes) :
+		   <schedule pattern="*/20 * * * *" />
+		
+		═══════════════════════════════════════════════════════════
+		  FORMAT DU PATTERN (Cron syntax)
+		═══════════════════════════════════════════════════════════
+		  Pattern : "minute heure jour mois jour_semaine"
+		  
+		  Minute (0-59)       : 0 = pile, */10 = toutes les 10 min
+		  Heure (0-23)        : 20 = 20h00, 23 = 23h00
+		  Jour du mois (1-31) : * = tous les jours
+		  Mois (1-12)         : * = tous les mois
+		  Jour semaine (0-7)  : 0=dim, 1=lun, 2=mar, 3=mer, 4=jeu, 5=ven, 6=sam, 7=dim
+		  
+		  Exemples spécifiques pour des raids :
+		  - "0 22 * * *"     → Raid nocturne tous les jours à 22h
+		  - "0 20 * * 6"     → Raid le samedi soir à 20h
+		  - "0 */6 * * *"    → Raid toutes les 6 heures
+		  - "0 18,22 * * *"  → Raids à 18h et 22h
+		  - "0 20 * * 5,6,0" → Raids le week-end à 20h
+		═══════════════════════════════════════════════════════════
+	-->
+	</event>

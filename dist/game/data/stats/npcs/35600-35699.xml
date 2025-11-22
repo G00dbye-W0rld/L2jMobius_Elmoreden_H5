@@ -36,7 +36,7 @@
 			<height normal="10.5" />
 		</collision>
 	</npc>
-	<npc id="35601" level="70" type="CastleDoorman" name="Doorman">
+	<npc id="35601" displayId="18826" level="70" usingServerSideName="true" type="CastleDoorman" name="Doorman">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -74,11 +74,11 @@
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="1000" clanHelpRange="600" />
 		<collision>
-			<radius normal="5" />
-			<height normal="10.5" />
+			<radius normal="14" />
+			<height normal="27.5" />
 		</collision>
 	</npc>
-	<npc id="35602" level="70" type="CastleDoorman" name="Doorman">
+	<npc id="35602" level="70" displayId="18826" usingServerSideName="true" type="CastleDoorman" name="Doorman">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="0" />
@@ -116,8 +116,8 @@
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" aggroRange="1000" clanHelpRange="600" />
 		<collision>
-			<radius normal="5" />
-			<height normal="10.5" />
+			<radius normal="14" />
+			<height normal="27.5" />
 		</collision>
 	</npc>
 	<npc id="35603" level="70" type="Folk" name="Coordinator">
@@ -202,7 +202,7 @@
 			<height normal="10.5" />
 		</collision>
 	</npc>
-	<npc id="35605" level="56" type="ClanHallManager" name="Angout" title="Steward">
+	<npc id="35605" level="56" displayId="18826" usingServerSideName="true" usingServerSideTitle="true" type="ClanHallManager" name="Angout" title="Steward">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="80" />
@@ -244,7 +244,7 @@
 			</clanList>
 		</ai>
 		<collision>
-			<radius normal="15" />
+			<radius normal="14" />
 			<height normal="27.5" />
 		</collision>
 	</npc>

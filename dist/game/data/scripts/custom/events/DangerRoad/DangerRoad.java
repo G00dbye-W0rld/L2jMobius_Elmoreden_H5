@@ -17,6 +17,7 @@ import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.time.SchedulingPattern;
 import org.l2jmobius.commons.time.TimeUtil;
 import org.l2jmobius.commons.util.IXmlReader;
+import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.model.StatSet;
 import org.l2jmobius.gameserver.model.actor.Npc;
 import org.l2jmobius.gameserver.model.actor.Player;
@@ -75,9 +76,9 @@ public class DangerRoad extends Event
 	};
 	
 	// Event configuration
-	private static final int REINFORCEMENT_DELAY = 300000; // 10 minutes après le spawn initial
-	private static final int INITIAL_SPAWN_AMOUNT = 8; // Monstres initiaux par zone
-	private static final int REINFORCEMENT_AMOUNT = 4; // Renforts par zone
+	private static final int REINFORCEMENT_DELAY = 200000; // 10 minutes après le spawn initial
+	private static final int INITIAL_SPAWN_AMOUNT = 10; // Monstres initiaux par zone
+	private static final int REINFORCEMENT_AMOUNT = 6; // Renforts par zone
 	private static final int EVENT_DURATION_MINUTES = 10;
 	private static final int SCATTER_RADIUS_SQUARED = 40000000; // 6300^2 pour éviter sqrt()
 	private static final int MIN_SCATTER_ATTEMPTS = 3;
@@ -654,7 +655,7 @@ public class DangerRoad extends Event
 	{
 		if (event.startsWith("Schedule"))
 		{
-			eventStart(null);
+			onEventStart();
 			final String pattern = params.getString("SchedulingPattern");
 			if (pattern != null)
 			{
@@ -865,8 +866,7 @@ public class DangerRoad extends Event
 			cleanupNpcs();
 			
 			// Broadcast end message
-			Broadcast.toAllOnlinePlayers("Grace a votre vaillance, la paix regne de nouveau sur les chemins d'Elmoreden.");
-			Broadcast.toAllOnlinePlayers("Les marchands peuvent reprendre leurs voyages en toute serenite !");
+			Broadcast.toAllOnlinePlayers("Les marchands peuvent reprendre les routes d'Elmoreden en toute serenite !");
 			
 			// Reset state
 			resetEventState();
@@ -1038,5 +1038,32 @@ public class DangerRoad extends Event
 	public static void main(String[] args)
 	{
 		new DangerRoad();
+	}
+	
+	private void startDangerRoad()
+	{
+		try
+		{
+			eventStart(null);
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning(getName() + ": Failed to start DangerRoad event -> " + e.getMessage());
+			e.printStackTrace();
+		}
+	}
+	
+	public void onEventStart()
+	{
+		// 25 % de chances de démarrer l’événement
+		if (Rnd.get(100) < 25)
+		{
+			LOGGER.info(getName() + ": Random chance succeeded (starting event).");
+			startDangerRoad();
+		}
+		else
+		{
+			LOGGER.info(getName() + ": Random chance failed (event will not start this time).");
+		}
 	}
 }

@@ -54,7 +54,7 @@
 		<npc id="30865" x="144512" y="25696" z="-2125" heading="32768" respawnDelay="60" /> <!-- Ladanza -->
 		<npc id="30866" x="144496" y="25360" z="-2124" heading="16384" respawnDelay="60" /> <!-- Marestella -->
 		<npc id="30867" x="143856" y="25696" z="-2125" heading="0" respawnDelay="60" /> <!-- Reva -->
-		<npc id="30868" x="147456" y="27488" z="-2204" heading="16384" respawnDelay="60" /> <!-- Sir Eric Rodemai -->
+		<npc id="30868" x="147284" y="27387" z="-2200" heading="53244" respawnDelay="60" /> <!-- Sir Eric Rodemai -->
 		<npc id="30869" x="145168" y="30432" z="-2461" heading="57344" respawnDelay="60" /> <!-- Lemper -->
 		<npc id="30870" x="147274" y="19838" z="-2009" heading="49152" respawnDelay="60" /> <!-- Kurtiz -->
 		<npc id="30871" x="147648" y="19840" z="-2009" heading="49152" respawnDelay="60" /> <!-- Bret -->
@@ -79,8 +79,8 @@
 		<npc id="31613" x="144172" y="23664" z="-2118" heading="33000" respawnDelay="60" /> <!-- Noctisse -->
 		<npc id="31614" x="145928" y="22768" z="-2116" heading="25000" respawnDelay="60" /> <!-- Radyss -->
 		<npc id="31666" x="145332" y="23112" z="-2116" heading="0" respawnDelay="60" /> <!-- Lumen -->
-		<npc id="31688" x="147392" y="27408" z="-2203" heading="16500" respawnDelay="60" /> <!-- Grand Olympiad Manager -->
-		<npc id="31690" x="147504" y="27408" z="-2203" heading="16500" respawnDelay="60" /> <!-- Monument of Heroes -->
+		<npc id="31688" x="147295" y="27548" z="-2203" heading="58404" respawnDelay="60" /> <!-- Grand Olympiad Manager -->
+		<npc id="31690" x="147456" y="27491" z="-2203" heading="16500" respawnDelay="60" /> <!-- Monument of Heroes -->
 		<npc id="31739" x="147792" y="26368" z="-2107" heading="33000" respawnDelay="60" /> <!-- Talien -->
 		<npc id="31827" x="150856" y="24864" z="-2144" heading="26000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31828" x="148496" y="26544" z="-2208" heading="16500" respawnDelay="60" /> <!-- Adventure Guildsman -->
@@ -112,5 +112,9 @@
 		<npc id="35569" x="149494" y="23219" z="-2136" heading="0" respawnDelay="60" /> <!-- Daniel -->
 		<npc id="36478" x="145180" y="30482" z="-2460" heading="55063" respawnDelay="60" /> <!-- Mickey -->
 		<npc id="36479" x="147617" y="27410" z="-2200" heading="57344" respawnDelay="60" /> <!-- Rapidus -->
+		<npc id="85201" x="147460" y="27391" z="-2200" heading="45796" respawnDelay="60" /> <!-- Inquisiteur -->
+		<npc id="85203" x="147749" y="26550" z="-2200" heading="22625" respawnDelay="60" /> <!-- Capitaine -->
+		<npc id="85204" x="147820" y="25609" z="-2008" heading="17766" respawnDelay="60" /> <!-- Sergent -->
+		<npc id="85202" x="146555" y="25550" z="-2008" heading="28257" respawnDelay="60" /> <!-- Erudit -->
 	</spawn>
 </list>

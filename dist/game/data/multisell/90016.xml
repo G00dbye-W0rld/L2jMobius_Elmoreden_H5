@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd"
+      applyTaxes="false">
+
+  <npcs>
+    <npc>85117</npc> <!-- Zara le Cosméticien -->
+  </npcs>
+
+  <item><ingredient id="30102" count="2000"/><production id="45405" count="1"/></item> 
+  <item><ingredient id="30102" count="2000"/><production id="45406" count="1"/></item> 
+  <item><ingredient id="30102" count="2000"/><production id="45407" count="1"/></item>
+  <item><ingredient id="30102" count="2000"/><production id="45408" count="1"/></item> 
+    <item><ingredient id="30102" count="200"/><production id="621" count="1"/></item>
+  <item><ingredient id="30102" count="100"/><production id="615" count="1"/></item> 
+  <item><ingredient id="30102" count="125"/><production id="2492" count="1"/></item> 
+  <item><ingredient id="30102" count="500"/><production id="21583" count="1"/></item> 
+
+</list>
