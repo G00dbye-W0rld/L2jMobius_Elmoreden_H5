@@ -564,11 +564,9 @@ public class KetraAssault extends Event
 			((EventMonster) npc).eventSetBlockOffensiveSkills(false);
 		}
 		
-		// S'assurer que les soldats Aden sont configurés comme "friendly" envers les joueurs
 		if (isAdenSoldier(npc.getId()) && (npc instanceof Attackable))
 		{
-			// Les soldats Aden ne doivent pas auto-agro les joueurs
-			// Cela dépend de votre config NPC XML (clan/faction)
+			
 		}
 	}
 	

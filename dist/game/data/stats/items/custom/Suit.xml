@@ -184,14 +184,14 @@
 		<set name="icon" val="SuitIcon.Br_schoollook" />
 		<set name="default_action" val="EQUIP" />
 		<set name="armor_type" val="HEAVY" />
-		<set name="bodypart" val="hair" />
+		<set name="bodypart" val="alldress" />
 		<set name="immediate_effect" val="true" />
 	</item>	
 	<item id="32027" type="Armor" name="School Uniform B">
 		<set name="icon" val="LineageCustom4.Br_schoollook_b" />
 		<set name="default_action" val="EQUIP" />
 		<set name="armor_type" val="HEAVY" />
-		<set name="bodypart" val="hair" />
+		<set name="bodypart" val="alldress" />
 		<set name="immediate_effect" val="true" />
 	</item>	
 	<item id="32028" type="Armor" name="Cowboy Suit">

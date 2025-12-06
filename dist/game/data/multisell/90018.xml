@@ -12,11 +12,9 @@
 <item><ingredient id="57" count="1000000"/><production id="32034" count="1"/></item> <!-- Beleth Suit -->
 
 <!-- Sports & Casual -->
-<item><ingredient id="57" count="500000"/><production id="32035" count="1"/></item> <!-- TrackSuits Suit -->
-<item><ingredient id="57" count="500000"/><production id="32036" count="1"/></item> <!-- TrackSuits Suit -->
-<item><ingredient id="57" count="500000"/><production id="32037" count="1"/></item> <!-- TrackSuits Suit -->
+
 <item><ingredient id="57" count="500000"/><production id="32038" count="1"/></item> <!-- Fancy Suit -->
-<item><ingredient id="57" count="500000"/><production id="32039" count="1"/></item> <!-- Navy Suit -->
+
 
 <!-- Archer & Wizard -->
 <item><ingredient id="57" count="750000"/><production id="32040" count="1"/></item> <!-- Archer Green Suit -->
@@ -30,7 +28,7 @@
 <item><ingredient id="57" count="1000000"/><production id="32046" count="1"/></item> <!-- Ice Queen Suit -->
 <item><ingredient id="57" count="1000000"/><production id="32047" count="1"/></item> <!-- Dark Lord Suit -->
 <item><ingredient id="57" count="750000"/><production id="32048" count="1"/></item> <!-- Taiwan Suit -->
-<item><ingredient id="57" count="750000"/><production id="32049" count="1"/></item> <!-- Blue Zaken Suit -->
+
 
 <!-- Hats -->
 
@@ -52,7 +50,6 @@
 <item><ingredient id="57" count="350000"/><production id="32823" count="1"/></item> <!-- Chevalier Hat -->
 <item><ingredient id="57" count="350000"/><production id="32824" count="1"/></item> <!-- Grand Chevalier Hat -->
 <item><ingredient id="57" count="350000"/><production id="32825" count="1"/></item> <!-- Valkirye Hat -->
-<item><ingredient id="57" count="350000"/><production id="32826" count="1"/></item> <!-- Bear's Hat -->
 <item><ingredient id="57" count="350000"/><production id="32827" count="1"/></item> <!-- Catlike Hat -->
 <item><ingredient id="57" count="350000"/><production id="32843" count="1"/></item> <!-- Joker Hat -->
 <item><ingredient id="57" count="350000"/><production id="32847" count="1"/></item> <!-- Mariachi Hat -->

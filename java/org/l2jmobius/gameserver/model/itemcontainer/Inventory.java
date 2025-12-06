@@ -1552,9 +1552,9 @@ public abstract class Inventory extends ItemContainer
 			// only chest target can pass this
 			switch (targetSlot)
 			{
-				case ItemTemplate.SLOT_LR_HAND:
-				case ItemTemplate.SLOT_L_HAND:
-				case ItemTemplate.SLOT_R_HAND:
+				// case ItemTemplate.SLOT_LR_HAND:
+				// case ItemTemplate.SLOT_L_HAND:
+				// case ItemTemplate.SLOT_R_HAND:
 				case ItemTemplate.SLOT_LEGS:
 				case ItemTemplate.SLOT_FEET:
 				case ItemTemplate.SLOT_GLOVES:

@@ -29,12 +29,6 @@
 	</item>
 	<item>
 		<!-- Event - Medal -->
-		<ingredient count="250" id="6392" />
-		<!-- Blessed Scroll of Escape -->
-		<production count="1" id="1538" />
-	</item>
-	<item>
-		<!-- Event - Medal -->
 		<ingredient count="667" id="6392" />
 		<!-- Blessed Scroll of Resurrection for Pets -->
 		<production count="1" id="6387" />

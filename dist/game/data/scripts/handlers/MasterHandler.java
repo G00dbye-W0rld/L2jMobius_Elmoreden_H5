@@ -278,6 +278,7 @@ import handlers.usercommandhandlers.Unstuck;
 import handlers.voicedcommandhandlers.AutoPlay;
 import handlers.voicedcommandhandlers.AutoPotion;
 import handlers.voicedcommandhandlers.Banking;
+import handlers.voicedcommandhandlers.CampVoicedCommand;
 import handlers.voicedcommandhandlers.ChangePassword;
 import handlers.voicedcommandhandlers.ChatAdmin;
 import handlers.voicedcommandhandlers.Description;
@@ -286,6 +287,7 @@ import handlers.voicedcommandhandlers.Offline;
 import handlers.voicedcommandhandlers.OfflinePlay;
 import handlers.voicedcommandhandlers.Online;
 import handlers.voicedcommandhandlers.Premium;
+import handlers.voicedcommandhandlers.RPDice;
 import handlers.voicedcommandhandlers.Title;
 import handlers.voicedcommandhandlers.Wedding;
 
@@ -562,6 +564,8 @@ public class MasterHandler
 			Config.AUTO_POTIONS_ENABLED ? AutoPotion.class : null,
 			Title.class,
 			Description.class,
+			RPDice.class,
+			CampVoicedCommand.class
 		},
 		{
 			// Target Handlers

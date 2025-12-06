@@ -64,7 +64,7 @@ public class RentPet implements IBypassHandler
 			if (st.countTokens() < 1)
 			{
 				final NpcHtmlMessage msg = new NpcHtmlMessage(target.asNpc().getObjectId());
-				msg.setHtml("<html><body>" + "<title>Gestionnaire de Montures</title>" + "<center>Gestionnaire de Montures</center><br>" + "Bonjour ! Je peux vous louer un Strider pour vos déplacements.<br>" + "Voici mes tarifs :<br><br>" + "<table border=0 width=280>" + "<tr><td width=140>Durée</td><td width=140>Prix</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 1\">30 secondes</a></td><td>900 adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 2\">1 minute</a></td><td>3600 adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 3\">10 minutes</a></td><td>360000 adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 4\">30 minutes</a></td><td>1080000 adena</td></tr>" + "</table><br>" + "<font color=\"LEVEL\">Attention :</font> Vous devez désarmer vos armes avant de monter !<br>" + "</body></html>");
+				msg.setHtml("<html><body>" + "<title>Gestionnaire de Montures</title>" + "<center>Gestionnaire de Montures</center><br>" + "Bonjour ! Je peux vous louer un Strider pour vos déplacements.<br>" + "Voici mes tarifs :<br><br>" + "<table border=0 width=280>" + "<tr><td width=140>Durée</td><td width=140>Prix</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 1\">30 secondes</a></td><td>900 adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 2\">1 minute</a></td><td>3600 adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 3\">10 minutes</a></td><td>36000 adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 4\">30 minutes</a></td><td>1080000 adena</td></tr>" + "</table><br>" + "<font color=\"LEVEL\">Attention :</font> Vous devez désarmer vos armes avant de monter !<br>" + "</body></html>");
 				msg.replace("%objectId%", String.valueOf(target.asNpc().getObjectId()));
 				player.sendPacket(msg);
 			}
@@ -101,8 +101,8 @@ public class RentPet implements IBypassHandler
 		{
 			900, // 30 sec
 			3600, // 1 min
-			360000, // 10 min
-			1080000 // 30 min
+			36000, // 10 min
+			108000 // 30 min
 		};
 		final int[] ridetime =
 		{

@@ -8,5 +8,16 @@
 		<set name="is_sellable" val="false" />
 		<set name="is_stackable" val="true" />
 	</item>
+		<item id="46667" type="Armor" name="Masque de Giran">
+		<!-- Mask worn by a savage tribe. -->
+		<set name="icon" val="BranchSys.icon.br_mask_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="WOOD" />
+		<set name="weight" val="10" />
+		<set name="is_premium" val="true" />
+		<set name="is_oly_restricted" val="true" />
+	</item>
 
 </list>

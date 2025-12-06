@@ -7,12 +7,12 @@
   <!-- Gold Bar -->
   <item >
     <ingredient id="3470" count="1"/>
-    <production id="57" count="500000000"/>
+    <production id="57" count="50000000"/>
   </item>
 
   <!-- Adena -->
   <item >
-    <ingredient id="57" count="500000000"/>
+    <ingredient id="57" count="50000000"/>
     <production id="3470" count="1"/>
   </item>
 
@@ -29,22 +29,6 @@
   </item>
 
 
-  <!-- Festival Adena 1 -->
-  <item >
-    <ingredient id="6673" count="1000"/>
-    <production id="6392" count="1"/>
-  </item>
 
-  <!-- Festival Adena 2 -->
-  <item >
-    <ingredient id="6673" count="1000"/>
-    <production id="6393" count="1"/>
-  </item>
-
-  <!-- Mouse Coin MC -->
-  <item >
-    <ingredient id="10639" count="1"/>
-    <production id="3470" count="1"/>
-  </item>
 
 </list>

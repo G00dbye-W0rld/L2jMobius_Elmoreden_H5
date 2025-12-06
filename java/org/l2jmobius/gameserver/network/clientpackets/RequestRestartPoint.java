@@ -1,4 +1,4 @@
-/*
+/**
  * Copyright (c) 2013 L2jMobius
  * 
  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -31,6 +31,7 @@ import org.l2jmobius.gameserver.model.Location;
 import org.l2jmobius.gameserver.model.actor.Player;
 import org.l2jmobius.gameserver.model.actor.enums.player.TeleportWhereType;
 import org.l2jmobius.gameserver.model.actor.instance.SiegeFlag;
+import org.l2jmobius.gameserver.model.camp.Camp;
 import org.l2jmobius.gameserver.model.clan.Clan;
 import org.l2jmobius.gameserver.model.events.EventType;
 import org.l2jmobius.gameserver.model.events.listeners.AbstractEventListener;
@@ -274,6 +275,27 @@ public class RequestRestartPoint extends ClientPacket
 			{
 				break;
 			}
+			case 7: // Respawn au camp (explicite)
+			{
+				final Camp camp = Camp.getPlayerCamp(player);
+				if ((camp == null) || !camp.isActive() || !camp.canRespawnAt())
+				{
+					player.sendMessage("Vous n'avez pas de campement actif avec une tente montée.");
+					return;
+				}
+				
+				loc = camp.getRespawnLocation();
+				if (loc == null)
+				{
+					player.sendMessage("Impossible de localiser votre campement.");
+					return;
+				}
+				
+				// Pénalité d'expérience réduite (50% au lieu de 100%)
+				player.restoreExp(50.0);
+				player.sendMessage("Vous vous réveillez dans votre campement...");
+				break;
+			}
 			case 27: // to jail
 			{
 				if (!player.isJailed())
@@ -283,11 +305,25 @@ public class RequestRestartPoint extends ClientPacket
 				loc = new Location(-114356, -249645, -2984);
 				break;
 			}
-			default:
+			default: // To village (ou autre)
 			{
+				// NOUVEAU: Vérifier d'abord si le joueur a un camp actif avec tente
+				final Camp camp = Camp.getPlayerCamp(player);
+				if ((camp != null) && camp.isActive() && camp.canRespawnAt())
+				{
+					loc = camp.getRespawnLocation();
+					if (loc != null)
+					{
+						// Pénalité d'expérience réduite (50% au lieu de 100%)
+						player.restoreExp(50.0);
+						player.sendMessage("Vous vous réveillez dans votre campement...");
+						break;
+					}
+				}
+				
+				// Sinon respawn au village normalement
 				loc = MapRegionManager.getInstance().getTeleToLocation(player, TeleportWhereType.TOWN);
 				break;
-				
 			}
 		}
 		

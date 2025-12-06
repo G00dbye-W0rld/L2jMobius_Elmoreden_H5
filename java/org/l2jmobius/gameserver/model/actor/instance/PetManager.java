@@ -86,7 +86,7 @@ public class PetManager extends Merchant
 		html.setFile(player, filename);
 		if (Config.ALLOW_RENTPET && Config.LIST_PET_RENT_NPC.contains(getId()))
 		{
-			html.replace("_Quest", "_RentPet\">Rent Pet</a><br><a action=\"bypass -h npc_%objectId%_Quest");
+			html.replace("_Quest", "_RentPet\">Louer une monture</a><br><a action=\"bypass -h npc_%objectId%_Quest");
 		}
 		html.replace("%objectId%", String.valueOf(getObjectId()));
 		html.replace("%npcname%", getName());

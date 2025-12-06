@@ -47,7 +47,7 @@ public class GiranPlague extends AbstractNpcAI
 	};
 	
 	// ID du masque de protection
-	private static final int RUTHLESS_TRIBE_MASK = 20022;
+	private static final int RUTHLESS_TRIBE_MASK = 46667;
 	
 	// Skills de la peste
 	private static final int PLAGUE_POISON_SKILL = 4036;

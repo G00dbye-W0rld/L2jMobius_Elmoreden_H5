@@ -91,7 +91,7 @@
 		<!-- It can bestow one of the following functions: Haste, Focus, or Health. -->
 		<set name="icon" val="icon.weapon_vesper_cutter_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="weapon_type" val="DUAL" />
+		<set name="weapon_type" val="SWORD" />
 		<set name="bodypart" val="rhand" />
 		<set name="random_damage" val="10" />
 		<set name="attack_range" val="40" />
@@ -177,7 +177,7 @@
 		<!-- It can bestow one of the following functions: Critical Damage, HP Drain, or Haste. -->
 		<set name="icon" val="icon.weapon_vesper_shaper_i00" />
 		<set name="default_action" val="EQUIP" />
-		<set name="weapon_type" val="DUAL" />
+		<set name="weapon_type" val="DAGGER" />
 		<set name="bodypart" val="rhand" />
 		<set name="random_damage" val="5" />
 		<set name="attack_range" val="40" />
@@ -373,7 +373,7 @@
 		<set name="icon" val="icon.weapon_vesper_shaper_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="DAGGER" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lrhand" />
 		<set name="random_damage" val="5" />
 		<set name="attack_range" val="40" />
 		<set name="damage_range" val="0;0;40;120" />
@@ -388,7 +388,7 @@
 		<set name="element_enabled" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<for>
-			<set stat="pAtk" val="708" />
+			<set stat="pAtk" val="948" />
 			<set stat="mAtk" val="352" />
 			<set stat="critRate" val="12" />
 			<add stat="accCombat" val="-3.75" />
@@ -402,7 +402,7 @@
 		<set name="icon" val="icon.weapon_vesper_cutter_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="SWORD" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lrhand" />
 		<set name="random_damage" val="10" />
 		<set name="attack_range" val="40" />
 		<set name="damage_range" val="0;0;40;120" />
@@ -418,7 +418,7 @@
 		<set name="element_enabled" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<for>
-			<set stat="pAtk" val="809" />
+			<set stat="pAtk" val="1049" />
 			<set stat="mAtk" val="352" />
 			<set stat="critRate" val="8" />
 			<set stat="pAtkSpd" val="379" />
@@ -431,7 +431,7 @@
 		<set name="icon" val="icon.weapon_vesper_avenger_i00" />
 		<set name="default_action" val="EQUIP" />
 		<set name="weapon_type" val="BLUNT" />
-		<set name="bodypart" val="rhand" />
+		<set name="bodypart" val="lrhand" />
 		<set name="random_damage" val="20" />
 		<set name="attack_range" val="40" />
 		<set name="damage_range" val="0;0;40;120" />
@@ -446,7 +446,7 @@
 		<set name="element_enabled" val="true" />
 		<set name="enchant_enabled" val="true" />
 		<for>
-			<set stat="pAtk" val="809" />
+			<set stat="pAtk" val="1059" />
 			<set stat="mAtk" val="352" />
 			<set stat="critRate" val="4" />
 			<add stat="accCombat" val="4.75" />

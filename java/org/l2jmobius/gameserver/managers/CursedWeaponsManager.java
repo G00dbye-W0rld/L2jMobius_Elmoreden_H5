@@ -294,6 +294,44 @@ public class CursedWeaponsManager
 		else
 		{
 			cw.activate(player, item);
+			
+			// === MODIFICATION: Appliquer la couleur permanente au titre ===
+			applyCursedTitleColor(player);
+			// === FIN MODIFICATION ===
+		}
+	}
+	
+	/**
+	 * NOUVELLE MÉTHODE: Applique la couleur spéciale au titre du joueur de façon permanente
+	 */
+	private void applyCursedTitleColor(Player player)
+	{
+		// Couleurs disponibles (format décimal pour L2J):
+		// Rouge sang: 16711680
+		// Rouge sombre: 9109504
+		// Noir: 0
+		// Violet foncé: 9109643
+		// Orange feu: 16729344
+		// Vert poison: 65280
+		
+		final int cursedTitleColor = 9109504; // Rouge sang par défaut
+		
+		player.getAppearance().setTitleColor(cursedTitleColor);
+		player.broadcastUserInfo();
+		
+		// Sauvegarder dans la base de données
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement("UPDATE characters SET title_color=? WHERE charId=?"))
+		{
+			ps.setInt(1, cursedTitleColor);
+			ps.setInt(2, player.getObjectId());
+			ps.executeUpdate();
+			
+			LOGGER.info("Player " + player.getName() + " title color permanently changed to cursed weapon color");
+		}
+		catch (SQLException e)
+		{
+			LOGGER.log(Level.SEVERE, "Failed to save cursed title color: " + e.getMessage(), e);
 		}
 	}
 	
