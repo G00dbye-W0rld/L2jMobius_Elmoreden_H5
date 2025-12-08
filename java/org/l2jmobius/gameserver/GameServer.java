@@ -166,6 +166,7 @@ import org.l2jmobius.gameserver.taskmanagers.ItemsAutoDestroyTaskManager;
 import org.l2jmobius.gameserver.taskmanagers.PersistentTaskManager;
 import org.l2jmobius.gameserver.ui.Gui;
 import org.l2jmobius.gameserver.util.Broadcast;
+import org.l2jmobius.gameserver.util.ImagesManager;
 
 import fr.l2cqfd.CustomLoader;
 
@@ -322,6 +323,11 @@ public class GameServer
 		CursedWeaponsManager.getInstance();
 		TransformData.getInstance();
 		BotReportTable.getInstance();
+		// ===== Images Manager =====
+		printSection("Custom Images");
+		ImagesManager.load();
+		// ====================================
+		
 		if (Config.SELLBUFF_ENABLED)
 		{
 			SellBuffsManager.getInstance();
