@@ -65,20 +65,20 @@ import org.l2jmobius.gameserver.util.Broadcast;
 public class ForgeShakes extends Event
 {
 	// NPC IDs - À ADAPTER
-	private static final int FIRE_CREATURE_1 = 900200; // Lava Hound
-	private static final int FIRE_CREATURE_2 = 900201; // Magma Elemental
-	private static final int FIRE_CREATURE_3 = 900202; // Flame Golem
-	private static final int AVATAR_FURNACE = 900203; // Avatar Boss
+	private static final int FIRE_CREATURE_1 = 900500; // Lava Hound
+	private static final int FIRE_CREATURE_2 = 900501; // Magma Elemental
+	private static final int FIRE_CREATURE_3 = 900502; // Flame Golem
+	private static final int AVATAR_FURNACE = 900503; // Avatar Boss
 	
 	// Zone configuration
 	private static final String GODDARD_ZONE_NAME = "forge_shakes_goddard";
 	private ScriptZone _goddardZone = null;
 	
 	// Event configuration
-	private static final int WAVE_1_AMOUNT = 20;
-	private static final int WAVE_2_AMOUNT = 30;
-	private static final int WAVE_INTERVAL_MINUTES = 5;
-	private static final int EVENT_DURATION_MINUTES = 25;
+	private static final int WAVE_1_AMOUNT = 15;
+	private static final int WAVE_2_AMOUNT = 25;
+	private static final int WAVE_INTERVAL_MINUTES = 4;
+	private static final int EVENT_DURATION_MINUTES = 30;
 	private static final int MIN_PLAYER_LEVEL = 40;
 	
 	// Boss mechanics
@@ -88,11 +88,11 @@ public class ForgeShakes extends Event
 	
 	// Debuff system (en cas d'échec)
 	private static final int HEAT_DEBUFF_SKILL_ID = 1083; // Surrender To Fire
-	private static final int HEAT_DEBUFF_LEVEL = 10;
+	private static final int HEAT_DEBUFF_LEVEL = 6;
 	private static final int HEAT_DOT_SKILL_ID = 4104; // Flame
-	private static final int HEAT_DOT_LEVEL = 10;
+	private static final int HEAT_DOT_LEVEL = 3;
 	private static final int DEBUFF_DURATION_MS = 15 * 60000; // 15 minutes
-	private static final int DEBUFF_TICK_INTERVAL = 10000; // 5 secondes
+	private static final int DEBUFF_TICK_INTERVAL = 15000; // 5 secondes
 	private volatile boolean _debuffActive = false;
 	private volatile ScheduledFuture<?> _debuffTask = null;
 	

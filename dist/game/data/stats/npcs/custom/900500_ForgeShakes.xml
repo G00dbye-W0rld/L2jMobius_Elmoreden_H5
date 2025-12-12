@@ -3,7 +3,7 @@
 <!-- ================================================================
 	     LAVA HOUND - Créature de base (Mêlée agressive)
 	     ================================================================ -->
-	<npc id="900200" displayId="18800" level="60" type="Monster" name="Elementaire" usingServerSideName="true" usingServerSideTitle="true" title="Créature de Feu">
+	<npc id="900500" displayId="18800" level="60" type="Monster" name="Elementaire" usingServerSideName="true" usingServerSideTitle="true" title="Créature de Feu">
 		<parameters>
 			<param name="IsAggressive" value="1" />
 			<param name="Aggressive_Time" value="5" />
@@ -12,7 +12,7 @@
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<acquire exp="60000" sp="600" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="10">
+		<stats str="35" int="21" dex="30" wit="20" con="39" men="10">
 			<vitals hp="3500" hpRegen="12" mp="1200" mpRegen="6" />
 			<attack physical="250" magical="200" random="30" critical="4" accuracy="4.5" attackSpeed="278" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="120" magical="50" />
@@ -28,11 +28,8 @@
 		</stats>
 		<status undying="false" canMove="false" canBeSown="true" />
 		<skillList>
-			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
-			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
 			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
 			<skill id="4410" level="8" /> <!-- Weak P. Atk. -->
-			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
 			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
 			<skill id="4413" level="10" /> <!-- Slightly Weak M. Def. -->
 			<skill id="4414" level="2" /> <!-- Standard Type -->
@@ -73,16 +70,16 @@
 	<!-- ================================================================
 	     MAGMA ELEMENTAL - Créature magique
 	     ================================================================ -->
-	<npc id="900201" displayId="22649" level="63" type="Monster" name="Gardien de feu" usingServerSideName="true" usingServerSideTitle="true" title="Dragon de Magma">
+	<npc id="900501" displayId="22649" level="63" type="Monster" name="Gardien de feu" usingServerSideName="true" usingServerSideTitle="true" title="Dragon de Magma">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="IsAggressive" value="1" />
-			<skill name="Skill01_ID" id="4560" level="9" /> <!-- NPC Fire Burn -->
+			<skill name="Skill01_ID" id="4560" level="2" /> <!-- NPC Fire Burn -->
 		</parameters>
 		<race>DRAGON</race>
 		<sex>MALE</sex>
 		<acquire exp="53711" sp="5596" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+		<stats str="35" int="21" dex="30" wit="20" con="39" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="390.50085998804" magical="208.096657928153" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="132.70061" magical="143.45587" />
@@ -97,16 +94,12 @@
 		</stats>
 		<status undying="false" canBeSown="true" />
 		<skillList>
-			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
 			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
-			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
-			<skill id="4412" level="14" /> <!-- Strong P. Def. -->
 			<skill id="4413" level="10" /> <!-- Slightly Weak M. Def. -->
 			<skill id="4414" level="2" /> <!-- Standard Type -->
 			<skill id="4415" level="3" /> <!-- One-handed Sword -->
 			<skill id="4416" level="10" /> <!-- Dragons -->
-			<skill id="4560" level="9" /> <!-- NPC Fire Burn -->
+			<skill id="4560" level="2" /> <!-- NPC Fire Burn -->
 			<skill id="4789" level="9" /> <!-- NPC High Level -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
@@ -141,17 +134,17 @@
 	<!-- ================================================================
 	     FLAME GOLEM - Tank résistant
 	     ================================================================ -->
-	<npc id="900202" displayId="22643" level="60" type="Monster" name="Flame Golem" usingServerSideName="true" usingServerSideTitle="true" title="Golem de Flammes">
+	<npc id="900502" displayId="22643" level="60" type="Monster" name="Flame Golem" usingServerSideName="true" usingServerSideTitle="true" title="Golem de Flammes">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="IsAggressive" value="1" />
-			<skill name="Skill01_ID" id="4157" level="9" /> <!-- NPC Blaze - Magic -->
-			<skill name="Skill02_ID" id="4047" level="9" /> <!-- Hold -->
+			<skill name="Skill01_ID" id="4157" level="3" /> <!-- NPC Blaze - Magic -->
+			<skill name="Skill02_ID" id="4047" level="4" /> <!-- Hold -->
 		</parameters>
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
 		<acquire exp="51017" sp="5313" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+		<stats str="35" int="21" dex="30" wit="20" con="39" men="20">
 			<vitals hp="2974.35686398316" hpRegen="8.5" mp="1607.4" mpRegen="3" />
 			<attack physical="490.50085998804" magical="308.096657928153" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="232.70061" magical="143.45587" />
@@ -166,15 +159,9 @@
 		</stats>
 		<status undying="false" canBeSown="true" />
 		<skillList>
-			<skill id="4047" level="9" /> <!-- Hold -->
-			<skill id="4157" level="9" /> <!-- NPC Blaze - Magic -->
+			<skill id="4047" level="4" /> <!-- Hold -->
+			<skill id="4157" level="3" /> <!-- NPC Blaze - Magic -->
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
-			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
-			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
-			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
-			<skill id="4412" level="11" /> <!-- Average P. Def. -->
-			<skill id="4413" level="15" /> <!-- Strong M. Def. -->
 			<skill id="4414" level="1" /> <!-- Heavy Armor Type -->
 			<skill id="4415" level="5" /> <!-- Blunt Weapons -->
 			<skill id="4416" level="2" /> <!-- Magic Creatures -->
@@ -209,12 +196,12 @@
 	<!-- ================================================================
 	     AVATAR DE LA FOURNAISE - BOSS FINAL
 	     ================================================================ -->
-	<npc id="900203" displayId="21392" level="65" type="RaidBoss" name="Avatar de la Fournaise" usingServerSideName="true" usingServerSideTitle="true" title="Incarnation du Feu">
+	<npc id="900503" displayId="21392" level="65" type="RaidBoss" name="Avatar de la Fournaise" usingServerSideName="true" usingServerSideTitle="true" title="Incarnation du Feu">
 <!-- Confirmed CT2.5 -->
 		<parameters>
 			<minions name="Privates">
-				<npc id="900204" count="2" respawnTime="360" weightPoint="1" /> 
-				<npc id="900205" count="2" respawnTime="360" weightPoint="1" /> 
+				<npc id="900504" count="2" respawnTime="360" weightPoint="1" /> 
+				<npc id="900505" count="2" respawnTime="360" weightPoint="1" /> 
 			</minions>
 			<param name="MoveAroundSocial" value="124" />
 			<param name="MoveAroundSocial1" value="124" />
@@ -250,8 +237,6 @@
 			<skill id="4229" level="9" /> <!-- NPC Double Wind Fist -->
 			<skill id="4408" level="14" /> <!-- HP Increase (6x) -->
 			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
-			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
 			<skill id="4412" level="17" /> <!-- Very Strong P. Def. -->
 			<skill id="4413" level="10" /> <!-- Slightly Weak M. Def. -->
 			<skill id="4414" level="2" /> <!-- Standard Type -->
@@ -298,7 +283,7 @@
 			<height normal="55" />
 		</collision>
 	</npc>
-	<npc id="900204" displayId="22637" level="78" type="Monster" name="Tepra Scorpion">
+	<npc id="900504" displayId="22637" level="78" type="Monster" name="Tepra Scorpion">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="IsAggressive" value="1" />
@@ -325,15 +310,13 @@
 			<skill id="4274" level="1" /> <!-- Blunt Weapon Weak Point -->
 			<skill id="4408" level="13" /> <!-- HP Increase (5x) -->
 			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
-			<skill id="4410" level="12" /> <!-- Slightly Strong P. Atk. -->
-			<skill id="4411" level="12" /> <!-- Slightly Strong M. Atk. -->
 			<skill id="4412" level="10" /> <!-- Slightly Weak P. Def. -->
 			<skill id="4413" level="10" /> <!-- Slightly Weak M. Def. -->
 			<skill id="4414" level="2" /> <!-- Standard Type -->
 			<skill id="4415" level="7" /> <!-- Daggers -->
 			<skill id="4416" level="12" /> <!-- Bugs -->
 			<skill id="4437" level="4" /> <!-- Greater Resist Bleeding -->
-			<skill id="4560" level="9" /> <!-- NPC Fire Burn -->
+			<skill id="4560" level="5" /> <!-- NPC Fire Burn -->
 			<skill id="4789" level="6" /> <!-- NPC High Level -->
 		</skillList>
 		<exCrtEffect>false</exCrtEffect>
@@ -350,10 +333,10 @@
 				</group>
 				<group chance="0.4083000123500824">
 					<item id="7575" min="1" max="1" chance="0.2135" /> <!-- Draconic Bow -->
-					<item id="7579" min="1" max="1" chance="99.7865" /> <!-- Draconic Bow Shaft -->
+					<item id="7579" min="1" max="2" chance="99.7865" /> <!-- Draconic Bow Shaft -->
 				</group>
 				<group chance="24.366100311279297">
-					<item id="1895" min="1" max="1" chance="87.4224" /> <!-- Metallic Fiber -->
+					<item id="1895" min="1" max="4" chance="87.4224" /> <!-- Metallic Fiber -->
 					<item id="4040" min="1" max="1" chance="6.1196" /> <!-- Mold Lubricant -->
 					<item id="9628" min="1" max="1" chance="2.3998" /> <!-- Leonard -->
 					<item id="9630" min="1" max="1" chance="1.6104" /> <!-- Orichalcum -->
@@ -371,11 +354,11 @@
 			<height normal="52.8" />
 		</collision>
 	</npc>
-	<npc id="900205" displayId="22644" level="78" type="Monster" name="Arimanes of Destruction">
+	<npc id="900505" displayId="22644" level="78" type="Monster" name="Arimanes of Destruction">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="IsAggressive" value="1" />
-			<skill name="Skill01_ID" id="4589" level="9" /> <!-- Decrease Speed -->
+			<skill name="Skill01_ID" id="4589" level="3" /> <!-- Decrease Speed -->
 		</parameters>
 		<race>DEMONIC</race>
 		<sex>MALE</sex>
