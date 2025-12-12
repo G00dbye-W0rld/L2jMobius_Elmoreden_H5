@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
-	<npc id="77001" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°1" usingServerSideTitle="true">
+	<npc id="77001" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°1" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -26,7 +26,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77002" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°2" usingServerSideTitle="true">
+	<npc id="77002" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°2" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -78,7 +78,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77004" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°4" usingServerSideTitle="true">
+	<npc id="77004" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°4" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -130,7 +130,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77006" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°6" usingServerSideTitle="true">
+	<npc id="77006" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°6" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -182,7 +182,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77008" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°8" usingServerSideTitle="true">
+	<npc id="77008" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°8" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -208,7 +208,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77009" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°9" usingServerSideTitle="true">
+	<npc id="77009" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°9" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -234,7 +234,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77010" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°10" usingServerSideTitle="true">
+	<npc id="77010" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°10" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -260,7 +260,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77011" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°11" usingServerSideTitle="true">
+	<npc id="77011" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°11" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -286,7 +286,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77012" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°12" usingServerSideTitle="true">
+	<npc id="77012" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°12" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -312,7 +312,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77013" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°13" usingServerSideTitle="true">
+	<npc id="77013" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°13" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -338,7 +338,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77014" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°14" usingServerSideTitle="true">
+	<npc id="77014" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°14" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -364,7 +364,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77015" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°15" usingServerSideTitle="true">
+	<npc id="77015" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°15" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -390,7 +390,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77016" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°16" usingServerSideTitle="true">
+	<npc id="77016" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°16" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -416,7 +416,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77017" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°17" usingServerSideTitle="true">
+	<npc id="77017" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°17" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -442,7 +442,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77018" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°18" usingServerSideTitle="true">
+	<npc id="77018" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°18" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -468,7 +468,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77019" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°19" usingServerSideTitle="true">
+	<npc id="77019" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°19" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -494,7 +494,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77020" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°20" usingServerSideTitle="true">
+	<npc id="77020" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°20" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
