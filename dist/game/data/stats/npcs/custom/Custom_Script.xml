@@ -267,6 +267,134 @@
 			<height normal="22" />
 		</collision>
 	</npc>
+	<!-- Tier 1: Niveau 15-20 -->
+<npc id="900213" displayId="20809" level="18" type="Monster" name="Spectre" usingServerSideName="true" title="Event Camp" usingServerSideTitle="true">
+			<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+			<param name="MoveAroundSocial2" value="0" />
+			<param name="SoulShot" value="100" />
+			<param name="SoulShotRate" value="10" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpiritShotRate" value="5" />
+			<skill name="W_LongRangeDDMagic" id="4158" level="6" /> <!-- NPC Prominence - Magic -->
+			<skill name="W_ShortRangeDDMagic" id="4160" level="6" /> <!-- NPC Aura Burn - Magic -->
+			<skill name="DeBuff" id="4098" level="6" /> <!-- Silence -->
+		</parameters>
+    <race>UNDEAD</race>
+    <sex>MALE</sex>
+    <acquire exp="180" sp="18" />
+    <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+        <vitals hp="900" hpRegen="2.5" mp="320" mpRegen="1.5" />
+        <attack physical="100" magical="115" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
+        <defence physical="85" magical="75" />
+        <speed>
+            <walk ground="80" />
+            <run ground="143" />
+        </speed>
+        <hitTime>390</hitTime>
+    </stats>
+    <skillList>
+        <skill id="4160" level="1" /> <!-- NPC Aura Burn faible -->
+        <skill id="4408" level="1" />
+        <skill id="4410" level="3" />
+        <skill id="4412" level="3" />
+        <skill id="4416" level="1" />
+    </skillList>
+    <ai aggroRange="500" clanHelpRange="300" />
+    <collision>
+        <radius normal="8" />
+        <height normal="22" />
+    </collision>
+</npc>
+
+<!-- Tier 2: Niveau 30-40 -->
+<npc id="900223" displayId="20809" level="35" type="Monster" name="Spectre" usingServerSideName="true" title="Event Camp" usingServerSideTitle="true">
+			<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+			<param name="MoveAroundSocial2" value="0" />
+			<param name="SoulShot" value="100" />
+			<param name="SoulShotRate" value="10" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpiritShotRate" value="5" />
+			<skill name="W_LongRangeDDMagic" id="4158" level="6" /> <!-- NPC Prominence - Magic -->
+			<skill name="W_ShortRangeDDMagic" id="4160" level="6" /> <!-- NPC Aura Burn - Magic -->
+			<skill name="DeBuff" id="4098" level="6" /> <!-- Silence -->
+		</parameters>
+    <race>UNDEAD</race>
+    <sex>MALE</sex>
+    <acquire exp="900" sp="85" />
+    <stats str="40" int="21" dex="30" wit="20" con="48" men="20">
+        <vitals hp="2800" hpRegen="3.5" mp="550" mpRegen="1.8" />
+        <attack physical="280" magical="310" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
+        <defence physical="165" magical="145" />
+        <speed>
+            <walk ground="80" />
+            <run ground="143" />
+        </speed>
+        <hitTime>390</hitTime>
+    </stats>
+    <skillList>
+        <skill id="4158" level="3" /> <!-- NPC Prominence -->
+        <skill id="4160" level="3" /> <!-- NPC Aura Burn -->
+        <skill id="4408" level="5" />
+        <skill id="4410" level="7" />
+        <skill id="4412" level="7" />
+        <skill id="4416" level="1" />
+    </skillList>
+    <ai aggroRange="700" clanHelpRange="350" />
+    <collision>
+        <radius normal="8" />
+        <height normal="22" />
+    </collision>
+</npc>
+
+<!-- Tier 3: Niveau 50-60 -->
+<npc id="900233" displayId="20809" level="58" type="Monster" name="Spectre" usingServerSideName="true" title="Event Camp" usingServerSideTitle="true">
+			<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+			<param name="MoveAroundSocial2" value="0" />
+			<param name="SoulShot" value="100" />
+			<param name="SoulShotRate" value="10" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpiritShotRate" value="5" />
+			<skill name="W_LongRangeDDMagic" id="4158" level="6" /> <!-- NPC Prominence - Magic -->
+			<skill name="W_ShortRangeDDMagic" id="4160" level="6" /> <!-- NPC Aura Burn - Magic -->
+			<skill name="DeBuff" id="4098" level="6" /> <!-- Silence -->
+		</parameters>
+    <race>UNDEAD</race>
+    <sex>MALE</sex>
+    <acquire exp="6000" sp="520" />
+    <stats str="40" int="21" dex="30" wit="20" con="51" men="20">
+        <vitals hp="6200" hpRegen="5.0" mp="820" mpRegen="2.2" />
+        <attack physical="600" magical="650" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
+        <defence physical="215" magical="195" />
+        <speed>
+            <walk ground="80" />
+            <run ground="143" />
+        </speed>
+        <hitTime>390</hitTime>
+    </stats>
+    <skillList>
+        <skill id="4098" level="4" /> <!-- Silence -->
+        <skill id="4158" level="5" /> <!-- NPC Prominence -->
+        <skill id="4160" level="5" /> <!-- NPC Aura Burn -->
+        <skill id="4408" level="9" />
+        <skill id="4410" level="10" />
+        <skill id="4412" level="10" />
+        <skill id="4416" level="1" />
+    </skillList>
+    <ai aggroRange="900" clanHelpRange="400" />
+    <collision>
+        <radius normal="8" />
+        <height normal="22" />
+    </collision>
+</npc>
 <npc id="900204" displayId="22026" level="80" type="Monster" name="Brigand" usingServerSideName="true" title="Event Camp" usingServerSideTitle="true">
 
 		<parameters>
@@ -377,6 +505,254 @@
 			<height normal="11" />
 		</collision>
 	</npc>
+	<!-- Tier 1: Niveau 15-20 -->
+<npc id="900215" displayId="20929" level="16" type="Monster" name="Louveteau Sauvage" usingServerSideName="true" title="Event Camp" usingServerSideTitle="true">
+<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="60" />
+			<param name="MoveAroundSocial1" value="60" />
+			<param name="MoveAroundSocial2" value="60" />
+			<param name="SoulShot" value="200" />
+			<param name="SoulShotRate" value="5" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpiritShotRate" value="10" />
+			<param name="LongRangeGuardRate" value="10" />
+			<skill name="Buff" id="4030" level="2" /> <!-- NPC Clan Might -->
+		</parameters>
+    <race>ANIMAL</race>
+    <sex>MALE</sex>
+    <acquire exp="110" sp="11" />
+    <stats str="40" int="21" dex="30" wit="20" con="45" men="20">
+        <vitals hp="720" hpRegen="2.5" mp="220" mpRegen="1.5" />
+        <attack physical="90" magical="55" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
+        <defence physical="75" magical="60" />
+        <speed>
+            <walk ground="24" />
+            <run ground="110" />
+        </speed>
+        <hitTime>390</hitTime>
+    </stats>
+    <skillList>
+        <skill id="4408" level="1" />
+        <skill id="4410" level="3" />
+        <skill id="4412" level="3" />
+        <skill id="4416" level="4" />
+    </skillList>
+    <ai aggroRange="500" clanHelpRange="250" />
+    <collision>
+        <radius normal="13" />
+        <height normal="11" />
+    </collision>
+</npc>
+
+<!-- Tier 2: Niveau 30-40 -->
+<npc id="900225" displayId="20929" level="34" type="Monster" name="Loup Féroce" usingServerSideName="true" title="Event Camp" usingServerSideTitle="true">
+<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="60" />
+			<param name="MoveAroundSocial1" value="60" />
+			<param name="MoveAroundSocial2" value="60" />
+			<param name="SoulShot" value="200" />
+			<param name="SoulShotRate" value="5" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpiritShotRate" value="10" />
+			<param name="LongRangeGuardRate" value="10" />
+			<skill name="Buff" id="4030" level="2" /> <!-- NPC Clan Might -->
+		</parameters>
+    <race>ANIMAL</race>
+    <sex>MALE</sex>
+    <acquire exp="800" sp="75" />
+    <stats str="40" int="21" dex="30" wit="20" con="48" men="20">
+        <vitals hp="2400" hpRegen="3.5" mp="310" mpRegen="1.8" />
+        <attack physical="280" magical="200" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
+        <defence physical="220" magical="180" />
+        <speed>
+            <walk ground="24" />
+            <run ground="110" />
+        </speed>
+        <hitTime>390</hitTime>
+    </stats>
+    <skillList>
+        <skill id="4030" level="1" /> <!-- NPC Clan Might -->
+        <skill id="4408" level="5" />
+        <skill id="4410" level="7" />
+        <skill id="4412" level="7" />
+        <skill id="4416" level="4" />
+    </skillList>
+    <ai aggroRange="700" clanHelpRange="300" />
+    <collision>
+        <radius normal="13" />
+        <height normal="11" />
+    </collision>
+</npc>
+
+<!-- Tier 3: Niveau 50-60 -->
+<npc id="900235" displayId="20929" level="56" type="Monster" name="Loup Alpha" usingServerSideName="true" title="Event Camp" usingServerSideTitle="true">
+<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="MoveAroundSocial" value="60" />
+			<param name="MoveAroundSocial1" value="60" />
+			<param name="MoveAroundSocial2" value="60" />
+			<param name="SoulShot" value="200" />
+			<param name="SoulShotRate" value="5" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpiritShotRate" value="10" />
+			<param name="LongRangeGuardRate" value="10" />
+			<skill name="Buff" id="4030" level="2" /> <!-- NPC Clan Might -->
+		</parameters>
+    <race>ANIMAL</race>
+    <sex>MALE</sex>
+    <acquire exp="4800" sp="420" />
+    <stats str="40" int="21" dex="30" wit="20" con="51" men="20">
+        <vitals hp="5400" hpRegen="4.5" mp="340" mpRegen="1.8" />
+        <attack physical="620" magical="480" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
+        <defence physical="540" magical="420" />
+        <speed>
+            <walk ground="24" />
+            <run ground="110" />
+        </speed>
+        <hitTime>390</hitTime>
+    </stats>
+    <skillList>
+        <skill id="4030" level="2" /> <!-- NPC Clan Might -->
+        <skill id="4408" level="9" />
+        <skill id="4410" level="11" />
+        <skill id="4412" level="11" />
+        <skill id="4416" level="4" />
+    </skillList>
+    <ai aggroRange="900" clanHelpRange="300" />
+    <collision>
+        <radius normal="13" />
+        <height normal="11" />
+    </collision>
+</npc>
+<!-- Tier 1: Niveau 15-20 -->
+<npc id="900214" displayId="22026" level="17" type="Monster" name="Brigand" usingServerSideName="true" title="Event Camp" usingServerSideTitle="true">
+		<parameters>
+			<param name="MoveAroundSocial" value="90" />
+			<param name="MoveAroundSocial1" value="90" />
+			<param name="MoveAroundSocial2" value="90" />
+			<param name="SoulShot" value="200" />
+			<param name="SoulShotRate" value="5" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpiritShotRate" value="10" />
+			<param name="LongRangeGuardRate" value="10" />
+			<skill name="PhysicalSpecial" id="4032" level="3" /> <!-- NPC Strike -->
+			<skill name="MagicHeal" id="5040" level="4" /> <!-- NPC - Healing Potion -->
+		</parameters>
+    <race>HUMANOID</race>
+    <sex>MALE</sex>
+    <equipment rhand="69" lhand="19" />
+    <acquire exp="140" sp="14" />
+    <stats str="40" int="21" dex="30" wit="20" con="40" men="20">
+        <vitals hp="800" hpRegen="2.5" mp="280" mpRegen="1.5" />
+        <attack physical="95" magical="65" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
+        <defence physical="80" magical="70" />
+        <speed>
+            <walk ground="50" />
+            <run ground="145" />
+        </speed>
+        <hitTime>630</hitTime>
+    </stats>
+    <skillList>
+        <skill id="4032" level="1" /> <!-- NPC Strike -->
+        <skill id="4408" level="1" />
+        <skill id="4410" level="3" />
+        <skill id="4412" level="3" />
+        <skill id="4416" level="6" />
+    </skillList>
+    <ai aggroRange="500" clanHelpRange="250" />
+    <collision>
+        <radius normal="14" />
+        <height normal="27" />
+    </collision>
+</npc>
+
+<!-- Tier 2: Niveau 30-40 -->
+<npc id="900224" displayId="22026" level="36" type="Monster" name="Brigand" usingServerSideName="true" title="Event Camp" usingServerSideTitle="true">
+		<parameters>
+			<param name="MoveAroundSocial" value="90" />
+			<param name="MoveAroundSocial1" value="90" />
+			<param name="MoveAroundSocial2" value="90" />
+			<param name="SoulShot" value="200" />
+			<param name="SoulShotRate" value="5" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpiritShotRate" value="10" />
+			<param name="LongRangeGuardRate" value="10" />
+			<skill name="PhysicalSpecial" id="4032" level="3" /> <!-- NPC Strike -->
+			<skill name="MagicHeal" id="5040" level="4" /> <!-- NPC - Healing Potion -->
+		</parameters>
+    <race>HUMANOID</race>
+    <sex>MALE</sex>
+    <equipment rhand="69" lhand="19" />
+    <acquire exp="950" sp="90" />
+    <stats str="40" int="21" dex="30" wit="20" con="45" men="20">
+        <vitals hp="3000" hpRegen="3.5" mp="410" mpRegen="1.8" />
+        <attack physical="320" magical="240" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
+        <defence physical="280" magical="260" />
+        <speed>
+            <walk ground="50" />
+            <run ground="145" />
+        </speed>
+        <hitTime>630</hitTime>
+    </stats>
+    <skillList>
+        <skill id="4032" level="2" /> <!-- NPC Strike -->
+        <skill id="5040" level="2" /> <!-- NPC Healing Potion -->
+        <skill id="4408" level="5" />
+        <skill id="4410" level="8" />
+        <skill id="4412" level="8" />
+        <skill id="4416" level="6" />
+    </skillList>
+    <ai aggroRange="700" clanHelpRange="300" />
+    <collision>
+        <radius normal="14" />
+        <height normal="27" />
+    </collision>
+</npc>
+
+<!-- Tier 3: Niveau 50-60 -->
+<npc id="900234" displayId="22026" type="Monster" name="Brigand" usingServerSideName="true" title="Event Camp" usingServerSideTitle="true">
+		<parameters>
+			<param name="MoveAroundSocial" value="90" />
+			<param name="MoveAroundSocial1" value="90" />
+			<param name="MoveAroundSocial2" value="90" />
+			<param name="SoulShot" value="200" />
+			<param name="SoulShotRate" value="5" />
+			<param name="SpiritShot" value="100" />
+			<param name="SpiritShotRate" value="10" />
+			<param name="LongRangeGuardRate" value="10" />
+			<skill name="PhysicalSpecial" id="4032" level="3" /> <!-- NPC Strike -->
+			<skill name="MagicHeal" id="5040" level="4" /> <!-- NPC - Healing Potion -->
+		</parameters>
+    <race>HUMANOID</race>
+    <sex>MALE</sex>
+    <equipment rhand="69" lhand="19" />
+    <acquire exp="5500" sp="480" />
+    <stats str="40" int="21" dex="30" wit="20" con="48" men="20">
+        <vitals hp="6500" hpRegen="4.5" mp="450" mpRegen="1.8" />
+        <attack physical="720" magical="580" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
+        <defence physical="690" magical="660" />
+        <speed>
+            <walk ground="50" />
+            <run ground="145" />
+        </speed>
+        <hitTime>630</hitTime>
+    </stats>
+    <skillList>
+        <skill id="4032" level="3" /> <!-- NPC Strike -->
+        <skill id="5040" level="3" /> <!-- NPC Healing Potion -->
+        <skill id="4408" level="9" />
+        <skill id="4410" level="11" />
+        <skill id="4412" level="11" />
+        <skill id="4416" level="6" />
+    </skillList>
+    <ai aggroRange="900" clanHelpRange="300" />
+    <collision>
+        <radius normal="14" />
+        <height normal="27" />
+    </collision>
+</npc>
 <!--====== DangerRoad Event NPCs =======-->
 
 <!-- ========== ZONE 15-25: BANDITS  ========== -->
@@ -1270,7 +1646,7 @@
 <!-- ========== RouteGuardian ========== -->
 	
 	<!-- ========== Lvl 20 ========== -->
-		<npc id="900031" displayId="32738" level="20" type="Monster" name="Imperial" usingServerSideName="true" usingServerSideTitle="true" title="Deserteur">
+		<npc id="900031" displayId="32738" level="20" type="Monster" name="Soldat" usingServerSideName="true" usingServerSideTitle="true" title="Deserteur">
 		<!-- Confirmed CT2.5 -->
 		<parameters>
 			<param name="MoveAroundSocial" value="100" />

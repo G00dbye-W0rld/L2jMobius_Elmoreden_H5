@@ -10,6 +10,7 @@ import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.data.xml.NpcData;
 import org.l2jmobius.gameserver.model.Location;
+import org.l2jmobius.gameserver.model.Spawn;
 import org.l2jmobius.gameserver.model.World;
 import org.l2jmobius.gameserver.model.actor.Attackable;
 import org.l2jmobius.gameserver.model.actor.Creature;
@@ -23,7 +24,7 @@ import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
  * Système de campement de survie pour Elmoreden
- * @author Harda (réécrit avec CreatureSay + système de respawn + gestion intelligente des mobs)
+ * @author Harda (réécrit avec CreatureSay + système de respawn + gestion intelligente des mobs + scaling niveau)
  */
 public class Camp
 {
@@ -49,36 +50,55 @@ public class Camp
 	private static final int FLINT_ITEM_ID = 1871;
 	private static final int CLOTH_ITEM_ID = 1867;
 	
-	// Configuration des mobs d'attaque
-	private static final int BRIGAND_ID = 900204;
-	private static final int WOLF_ID = 900205;
-	private static final int GHOST_ID = 900203;
+	// Configuration des mobs d'attaque (4 tiers par type)
+	private static final int[] BRIGAND_IDS =
+	{
+		900214,
+		900224,
+		900234,
+		900204
+	}; // Tier 1-4
+	private static final int[] WOLF_IDS =
+	{
+		900215,
+		900225,
+		900235,
+		900205
+	}; // Tier 1-4
+	private static final int[] GHOST_IDS =
+	{
+		900213,
+		900223,
+		900233,
+		900203
+	}; // Tier 1-4
 	
 	// Paramètres du camp
 	private static final int CAMP_EFFECT_RANGE = 250;
 	private static final int MAX_RANGE_FROM_CAMP = 300;
-	private static final double HP_REGEN_RATE = 1.10; // +10%
-	private static final double MP_REGEN_RATE = 1.10; // +10%
+	private static final double HP_REGEN_RATE = 1.15; // +15%
+	private static final double MP_REGEN_RATE = 1.15; // +15%
 	
 	// Durées (en millisecondes)
 	private static final long FIRE_DURATION = 45 * 60 * 1000; // 45 minutes
 	private static final long TENT_DURATION = 90 * 60 * 1000; // 90 minutes
-	private static final long ATTACK_CHECK_INTERVAL = 5 * 60 * 1000; // 5 minutes
-	private static final int ATTACK_CHANCE = 25; // 15%
+	private static final long ATTACK_CHECK_INTERVAL = 10 * 60 * 1000; // 5 minutes
+	private static final int ATTACK_CHANCE = 10; // 10%
 	
-	// Paramètres de gestion des mobs (Option 3)
-	private static final long MOB_IDLE_DESPAWN_TIME = 10 * 60 * 1000; // 10 minutes sans combat
+	// Paramètres de gestion des mobs
+	private static final long MOB_IDLE_DESPAWN_TIME = 5 * 60 * 1000; // 10 minutes sans combat
 	private static final int MOB_MAX_DISTANCE = 3000; // Distance max avant que le mob abandonne
 	private static final long MOB_CLEANUP_CHECK_INTERVAL = 60 * 1000; // Vérification toutes les minutes
+	private static final long MOB_DESPAWN_DELAY = 10 * 60 * 1000; // Despawn auto après 10 minutes
 	
 	// Paramètres de respawn
-	private static final int RESPAWN_OFFSET_RANGE = 100; // Distance aléatoire autour de la tente
+	private static final int RESPAWN_OFFSET_RANGE = 150; // Distance aléatoire autour de la tente
 	private static final long RESPAWN_COOLDOWN = 30 * 60 * 1000; // 30 minutes entre deux respawns
 	
 	// État du camp
 	private CampStatus _status = CampStatus.EMPTY;
 	private final List<Npc> _npcs = new ArrayList<>();
-	private final List<Attackable> _spawnedMobs = new ArrayList<>(); // Track des mobs pour nettoyage intelligent
+	private final List<Attackable> _spawnedMobs = new ArrayList<>();
 	private Player _owner;
 	private ScheduledFuture<?> _expirationTask;
 	private ScheduledFuture<?> _regenTask;
@@ -118,6 +138,7 @@ public class Camp
 	{
 		for (Camp camp : PLAYER_CAMPS.values())
 		{
+			camp.forceCleanupMobs();
 			camp.cleanup();
 		}
 		PLAYER_CAMPS.clear();
@@ -148,14 +169,12 @@ public class Camp
 			{
 				case EMPTY:
 				{
-					// Vérifier les ressources
 					if (!checkAndConsumeItem(player, WOOD_ITEM_ID, WOOD_AMOUNT))
 					{
 						sendPersonalMessage(player, "Vous avez besoin de " + WOOD_AMOUNT + " morceaux de bois (stem) pour établir un campement.");
 						return;
 					}
 					
-					// Messages RP
 					broadcastCampMessage(player.getName() + " ramasse du bois pour faire un feu.");
 					sendPersonalMessage(player, "Vous disposez le bois sec au sol. Utilisez à nouveau .camp pour allumer le feu.");
 					_status = CampStatus.WOOD_PLACED;
@@ -164,7 +183,6 @@ public class Camp
 				}
 				case WOOD_PLACED:
 				{
-					// Vérifier les ressources
 					if (!checkAndConsumeItem(player, FLINT_ITEM_ID, 1))
 					{
 						sendPersonalMessage(player, "Vous avez besoin de charbon (charcoal) pour allumer le feu.");
@@ -175,13 +193,11 @@ public class Camp
 					broadcastCampMessage("Un feu s'allume. Une douce chaleur se répand autour du camp.");
 					_status = CampStatus.FIRE_LIT;
 					
-					// Activation des mécaniques
 					startCampMechanics(FIRE_DURATION);
 					break;
 				}
 				case FIRE_LIT:
 				{
-					// Vérifier les ressources
 					if (!checkAndConsumeItem(player, CLOTH_ITEM_ID, 1))
 					{
 						sendPersonalMessage(player, "Vous avez besoin de toile ou de peau (animal skin) pour monter une tente.");
@@ -194,14 +210,12 @@ public class Camp
 					sendPersonalMessage(player, "Vous pouvez maintenant ressusciter à votre campement en cas de mort.");
 					_status = CampStatus.TENT_SETUP;
 					
-					// Extension de la durée
 					stopCampMechanics();
 					startCampMechanics(TENT_DURATION);
 					break;
 				}
 				case TENT_SETUP:
 				{
-					// Démontage complet
 					broadcastCampMessage(player.getName() + " démonte le campement.");
 					cleanup();
 					break;
@@ -223,19 +237,11 @@ public class Camp
 	{
 		_isActive = true;
 		
-		// Régénération toutes les 3 secondes
 		_regenTask = ThreadPool.scheduleAtFixedRate(this::applyCampRegen, 0, 3000);
-		
-		// Vérification d'attaque toutes les 5 minutes
 		_attackCheckTask = ThreadPool.scheduleAtFixedRate(this::checkForAttack, ATTACK_CHECK_INTERVAL, ATTACK_CHECK_INTERVAL);
-		
-		// Nettoyage intelligent des mobs toutes les minutes
 		_mobCleanupTask = ThreadPool.scheduleAtFixedRate(this::cleanupIdleMobs, MOB_CLEANUP_CHECK_INTERVAL, MOB_CLEANUP_CHECK_INTERVAL);
-		
-		// Expiration du camp
 		_expirationTask = ThreadPool.schedule(this::expireCamp, duration);
 		
-		// Message d'avertissement 5 minutes avant expiration
 		if (duration > (5 * 60 * 1000))
 		{
 			ThreadPool.schedule(() ->
@@ -290,7 +296,6 @@ public class Camp
 			return;
 		}
 		
-		// Trouver le feu (source de régénération)
 		Npc fireNpc = null;
 		for (Npc npc : _npcs)
 		{
@@ -306,15 +311,12 @@ public class Camp
 			return;
 		}
 		
-		// Appliquer la regen à tous les joueurs dans la zone
 		for (Player player : World.getInstance().getVisibleObjectsInRange(fireNpc, Player.class, CAMP_EFFECT_RANGE))
 		{
-			// Régénération HP
 			final double hpRegen = player.getMaxHp() * 0.01 * HP_REGEN_RATE;
 			final double newHp = Math.min(player.getMaxHp(), player.getCurrentHp() + hpRegen);
 			player.setCurrentHp(newHp);
 			
-			// Régénération MP
 			final double mpRegen = player.getMaxMp() * 0.01 * MP_REGEN_RATE;
 			final double newMp = Math.min(player.getMaxMp(), player.getCurrentMp() + mpRegen);
 			player.setCurrentMp(newMp);
@@ -331,7 +333,6 @@ public class Camp
 			return;
 		}
 		
-		// 15% de chance d'attaque
 		if (Rnd.get(100) < ATTACK_CHANCE)
 		{
 			spawnAttackingMobs();
@@ -339,16 +340,42 @@ public class Camp
 	}
 	
 	/**
-	 * Fait apparaître des mobs hostiles avec gestion intelligente
+	 * Détermine le niveau de difficulté des mobs en fonction du niveau du joueur
+	 * @param playerLevel
+	 * @return
+	 */
+	private int getMobTierForLevel(int playerLevel)
+	{
+		if (playerLevel <= 20)
+		{
+			return 0; // Tier 1: niveau 15-20
+		}
+		else if (playerLevel <= 40)
+		{
+			return 1; // Tier 2: niveau 30-40
+		}
+		else if (playerLevel <= 60)
+		{
+			return 2; // Tier 3: niveau 50-60
+		}
+		else
+		{
+			return 3; // Tier 4: niveau 70+
+		}
+	}
+	
+	/**
+	 * Fait apparaître des mobs hostiles adaptés au niveau du joueur UTILISE addSpawn() pour un spawn correct
 	 */
 	private void spawnAttackingMobs()
 	{
-		if (_npcs.isEmpty())
+		if (_npcs.isEmpty() || (_owner == null))
 		{
 			return;
 		}
 		
 		final Npc campCenter = _npcs.get(0);
+		final int mobTier = getMobTierForLevel(_owner.getLevel());
 		
 		// Choisir un type de mob aléatoire
 		final int mobId;
@@ -356,24 +383,25 @@ public class Camp
 		switch (Rnd.get(3))
 		{
 			case 0:
-				mobId = BRIGAND_ID;
+				mobId = BRIGAND_IDS[mobTier];
 				mobType = "Des brigands";
 				break;
 			case 1:
-				mobId = WOLF_ID;
+				mobId = WOLF_IDS[mobTier];
 				mobType = "Des loups affamés";
 				break;
 			default:
-				mobId = GHOST_ID;
+				mobId = GHOST_IDS[mobTier];
 				mobType = "Des créatures spectrales";
 				break;
 		}
 		
-		// Avertissement
 		broadcastCampMessage(mobType + " surgissent des ténèbres et attaquent le campement !");
 		
-		// Spawner 2-4 mobs autour du camp
-		final int mobCount = Rnd.get(3, 6);
+		// Nombre de mobs adapté au niveau (2-6 selon le tier)
+		final int baseMobCount = 2 + mobTier;
+		final int mobCount = Rnd.get(baseMobCount, baseMobCount + 2);
+		
 		for (int i = 0; i < mobCount; i++)
 		{
 			final int radius = Rnd.get(200, 400);
@@ -381,45 +409,129 @@ public class Camp
 			final int x = campCenter.getX() + (int) (radius * Math.cos(angle));
 			final int y = campCenter.getY() + (int) (radius * Math.sin(angle));
 			final int z = campCenter.getZ();
+			final int heading = Rnd.get(360);
 			
-			final NpcTemplate template = NpcData.getInstance().getTemplate(mobId);
-			if (template != null)
+			try
 			{
-				final Attackable mob = new Attackable(template);
-				mob.setSpawn(null);
-				mob.setHeading(mob.calculateHeadingTo(campCenter));
-				mob.spawnMe(x, y, z);
+				// UTILISER addSpawn() - méthode correcte de Mobius
+				final Npc spawnedNpc = addSpawn(mobId, x, y, z, heading, false, MOB_DESPAWN_DELAY);
 				
-				// IMPORTANT: Initialiser correctement le mob comme un monstre hostile
-				mob.setCurrentHp(mob.getMaxHp());
-				mob.setCurrentMp(mob.getMaxMp());
-				mob.setImmobilized(false);
-				mob.setRunning();
-				
-				// Ajouter à la liste de tracking
-				_spawnedMobs.add(mob);
-				
-				// Attaquer le propriétaire en priorité
-				if ((_owner != null) && _owner.isOnline() && (mob.calculateDistance2D(_owner) < 1000))
+				if ((spawnedNpc != null) && (spawnedNpc instanceof Attackable))
 				{
-					mob.addDamageHate(_owner, 0, 999);
-					mob.getAI().setIntention(org.l2jmobius.gameserver.ai.Intention.ATTACK, _owner);
-				}
-				else
-				{
-					// Si le propriétaire n'est pas là, chercher un autre joueur
-					for (Player nearbyPlayer : World.getInstance().getVisibleObjectsInRange(mob, Player.class, 800))
+					final Attackable mob = (Attackable) spawnedNpc;
+					
+					// Configurer le mob
+					mob.setCurrentHp(mob.getMaxHp());
+					mob.setCurrentMp(mob.getMaxMp());
+					mob.setRunning();
+					mob.setImmobilized(false);
+					
+					// Ajouter à la liste de tracking
+					_spawnedMobs.add(mob);
+					
+					// Forcer l'aggro sur le propriétaire du camp
+					if (_owner.isOnline())
 					{
-						mob.addDamageHate(nearbyPlayer, 0, 999);
-						mob.getAI().setIntention(org.l2jmobius.gameserver.ai.Intention.ATTACK, nearbyPlayer);
-						break;
+						final double distance = mob.calculateDistance2D(_owner);
+						if (distance < 1000)
+						{
+							mob.addDamageHate(_owner, 0, 999);
+							mob.getAI().setIntention(org.l2jmobius.gameserver.ai.Intention.ATTACK, _owner);
+						}
 					}
+					else
+					{
+						// Chercher un autre joueur proche
+						for (Player nearbyPlayer : World.getInstance().getVisibleObjectsInRange(mob, Player.class, 800))
+						{
+							mob.addDamageHate(nearbyPlayer, 0, 999);
+							mob.getAI().setIntention(org.l2jmobius.gameserver.ai.Intention.ATTACK, nearbyPlayer);
+							break;
+						}
+					}
+					
+					// Planifier le check d'inactivité
+					scheduleIdleMobCheck(mob);
 				}
-				
-				// Planifier un despawn automatique après un délai si le mob devient inactif
-				scheduleIdleMobCheck(mob);
+			}
+			catch (Exception e)
+			{
+				System.err.println("Camp: Erreur spawn mob - " + e.getMessage());
+				e.printStackTrace();
 			}
 		}
+	}
+	
+	/**
+	 * Spawn un NPC/monstre dans le monde Méthode utilisée par le système Event de Mobius
+	 * @param npcId
+	 * @param x
+	 * @param y
+	 * @param z
+	 * @param heading
+	 * @param randomOffset
+	 * @param despawnDelay
+	 * @return
+	 */
+	private Npc addSpawn(int npcId, int x, int y, int z, int heading, boolean randomOffset, long despawnDelay)
+	{
+		try
+		{
+			final NpcTemplate template = NpcData.getInstance().getTemplate(npcId);
+			
+			if (template == null)
+			{
+				System.err.println("Camp: Template null pour NPC ID " + npcId);
+				return null;
+			}
+			
+			// Créer le spawn
+			final Spawn spawn = new Spawn(template);
+			
+			if (randomOffset)
+			{
+				spawn.setXYZ(x + Rnd.get(-50, 50), y + Rnd.get(-50, 50), z);
+			}
+			else
+			{
+				spawn.setXYZ(x, y, z);
+			}
+			
+			spawn.setHeading(heading);
+			spawn.setAmount(1);
+			spawn.setRespawnDelay(0); // Pas de respawn automatique
+			
+			// Faire spawn le NPC
+			final Npc npc = spawn.doSpawn(false);
+			
+			if (npc != null)
+			{
+				// Programmer le despawn si nécessaire
+				if (despawnDelay > 0)
+				{
+					ThreadPool.schedule(() ->
+					{
+						if ((npc != null) && !npc.isDead())
+						{
+							npc.deleteMe();
+							if (npc instanceof Attackable)
+							{
+								_spawnedMobs.remove(npc);
+							}
+						}
+					}, despawnDelay);
+				}
+				
+				return npc;
+			}
+		}
+		catch (Exception e)
+		{
+			System.err.println("Camp: Erreur dans addSpawn() - " + e.getMessage());
+			e.printStackTrace();
+		}
+		
+		return null;
 	}
 	
 	/**
@@ -432,7 +544,6 @@ public class Camp
 		{
 			if ((mob != null) && !mob.isDead() && !mob.isInCombat())
 			{
-				// Le mob n'est plus en combat après 10 minutes, il abandonne
 				mob.deleteMe();
 				_spawnedMobs.remove(mob);
 			}
@@ -440,7 +551,7 @@ public class Camp
 	}
 	
 	/**
-	 * Nettoyage intelligent des mobs : retire ceux qui sont morts, trop loin, ou inactifs Cette méthode est appelée périodiquement et ne force PAS la suppression des mobs actifs
+	 * Nettoyage intelligent des mobs : retire ceux qui sont morts, trop loin, ou inactifs
 	 */
 	private void cleanupIdleMobs()
 	{
@@ -465,31 +576,25 @@ public class Camp
 				continue;
 			}
 			
-			// Retirer les mobs morts
 			if (mob.isDead())
 			{
 				mobsToRemove.add(mob);
 				continue;
 			}
 			
-			// Retirer les mobs trop éloignés (ils ont abandonné la poursuite)
 			if (mob.calculateDistance2D(campLocation.getX(), campLocation.getY(), campLocation.getZ()) > MOB_MAX_DISTANCE)
 			{
 				mob.deleteMe();
 				mobsToRemove.add(mob);
 				continue;
 			}
-			
-			// Les mobs en combat ou avec une cible restent actifs
-			// Ils ne sont pas supprimés automatiquement
 		}
 		
-		// Nettoyer la liste
 		_spawnedMobs.removeAll(mobsToRemove);
 	}
 	
 	/**
-	 * Récupère le centre du camp (premier NPC ou owner)
+	 * Récupère le centre du camp
 	 * @return
 	 */
 	private Location getCampCenter()
@@ -514,14 +619,13 @@ public class Camp
 		final String message = (_status == CampStatus.FIRE_LIT) ? "Le feu s'éteint lentement. Les braises rougeoient une dernière fois." : "Le soleil se lève. Le campement a rempli son office.";
 		
 		broadcastCampMessage(message);
-		
 		stopCampMechanics();
 		cleanup();
 	}
 	
 	/**
 	 * Vérifie si le joueur peut respawn au camp
-	 * @return true si la tente est montée
+	 * @return
 	 */
 	public boolean canRespawnAt()
 	{
@@ -530,7 +634,7 @@ public class Camp
 	
 	/**
 	 * Récupère la position de respawn au camp
-	 * @return Location pour le respawn, ou null si impossible
+	 * @return
 	 */
 	public Location getRespawnLocation()
 	{
@@ -539,7 +643,6 @@ public class Camp
 			return null;
 		}
 		
-		// Vérifier le cooldown
 		final long currentTime = System.currentTimeMillis();
 		if ((currentTime - _lastRespawnTime) < RESPAWN_COOLDOWN)
 		{
@@ -551,7 +654,6 @@ public class Camp
 			return null;
 		}
 		
-		// Trouver la tente
 		Npc tentNpc = null;
 		for (Npc npc : _npcs)
 		{
@@ -567,23 +669,19 @@ public class Camp
 			return null;
 		}
 		
-		// Générer une position aléatoire près de la tente
 		final int offsetX = Rnd.get(-RESPAWN_OFFSET_RANGE, RESPAWN_OFFSET_RANGE);
 		final int offsetY = Rnd.get(-RESPAWN_OFFSET_RANGE, RESPAWN_OFFSET_RANGE);
 		
 		final Location respawnLoc = new Location(tentNpc.getX() + offsetX, tentNpc.getY() + offsetY, tentNpc.getZ(), tentNpc.getHeading());
 		
-		// Enregistrer le temps de respawn
 		_lastRespawnTime = currentTime;
-		
-		// Message RP
 		broadcastCampMessage("Une âme réintègre le campement...");
 		
 		return respawnLoc;
 	}
 	
 	/**
-	 * Envoie un message à tous les joueurs proches du camp (utilise CreatureSay + ChatType.NPC_GENERAL)
+	 * Envoie un message à tous les joueurs proches du camp
 	 * @param message
 	 */
 	private void broadcastCampMessage(String message)
@@ -598,16 +696,15 @@ public class Camp
 		
 		if (!_npcs.isEmpty() && (_npcs.get(0) != null))
 		{
-			source = _npcs.get(0); // Un NPC est un Creature → OK
+			source = _npcs.get(0);
 			sourceName = source.getName();
 		}
 		else
 		{
-			source = _owner; // Player → OK aussi
+			source = _owner;
 			sourceName = _owner.getName();
 		}
 		
-		// CORRECT Constructor Mobius custom
 		final CreatureSay packet = new CreatureSay(source, ChatType.GENERAL, sourceName, message);
 		
 		final Creature campCenterForRange = !_npcs.isEmpty() ? _npcs.get(0) : _owner;
@@ -623,7 +720,9 @@ public class Camp
 	}
 	
 	/**
-	 * Envoie un message personnel (CreatureSay) au joueur
+	 * Envoie un message personnel au joueur
+	 * @param player
+	 * @param message
 	 */
 	private void sendPersonalMessage(Player player, String message)
 	{
@@ -632,8 +731,6 @@ public class Camp
 			return;
 		}
 		
-		// Ici aussi, signature correcte :
-		// (Creature activeChar, ChatType type, String senderName, String text)
 		final CreatureSay packet = new CreatureSay(player, ChatType.BATTLEFIELD, player.getName(), message);
 		player.sendPacket(packet);
 	}
@@ -657,7 +754,7 @@ public class Camp
 	}
 	
 	/**
-	 * Spawne un NPC
+	 * Spawne un NPC de décor (feu, tente)
 	 * @param npcId
 	 * @param location
 	 */
@@ -688,13 +785,12 @@ public class Camp
 	}
 	
 	/**
-	 * Nettoie complètement le camp NOTE: Les mobs d'attaque ne sont PAS forcément supprimés ici (Option 3) Ils continuent d'exister jusqu'à ce qu'ils soient tués, s'éloignent, ou deviennent inactifs
+	 * Nettoie complètement le camp
 	 */
 	public void cleanup()
 	{
 		stopCampMechanics();
 		
-		// Supprimer tous les NPCs du camp (feu, tente)
 		final List<Npc> npcsToRemove = new ArrayList<>(_npcs);
 		for (Npc npc : npcsToRemove)
 		{
@@ -705,18 +801,6 @@ public class Camp
 		}
 		_npcs.clear();
 		
-		// OPTION 3: Les mobs spawned restent actifs même après cleanup du camp
-		// Ils seront gérés par cleanupIdleMobs() s'ils deviennent inactifs ou s'éloignent
-		// OU ils mourront naturellement en combat
-		
-		// Pour le shutdown serveur, on force quand même le nettoyage
-		if (!_spawnedMobs.isEmpty())
-		{
-			// Note: cette partie sera appelée uniquement au shutdown via cleanupAllCamps()
-			// En gameplay normal, les mobs persistent après démontage
-		}
-		
-		// Reset
 		_status = CampStatus.EMPTY;
 		_owner = null;
 		_creationTime = 0;
@@ -740,21 +824,137 @@ public class Camp
 	}
 	
 	/**
-	 * Permet à un joueur de voler/détruire le camp
-	 * @param player
+	 * Permet à un joueur de détruire le camp Ajoute du karma si c'est un camp ennemi
+	 * @param attacker
 	 * @return
 	 */
-	public boolean destroy(Player player)
+	public boolean destroy(Player attacker)
 	{
 		if (_status == CampStatus.EMPTY)
 		{
-			sendPersonalMessage(player, "Il n'y a aucun campement ici.");
+			sendPersonalMessage(attacker, "Il n'y a aucun campement ici.");
 			return false;
 		}
 		
-		broadcastCampMessage(player.getName() + " détruit le campement !");
+		// Si c'est son propre camp, pas de karma
+		if ((_owner != null) && (_owner == attacker))
+		{
+			broadcastCampMessage(attacker.getName() + " démonte son campement.");
+			cleanup();
+			return true;
+		}
+		
+		// Si c'est le camp d'un autre joueur, ajouter du karma
+		if ((_owner != null) && (_owner != attacker))
+		{
+			// Ajouter du karma (action hostile)
+			final int karmaGain = 100; // Ajustable selon tes besoins
+			attacker.setKarma(attacker.getKarma() + karmaGain);
+			
+			// Notifier les deux joueurs
+			attacker.sendMessage("Vous avez gagné " + karmaGain + " points de karma pour avoir détruit un campement.");
+			
+			if (_owner.isOnline())
+			{
+				_owner.sendMessage(attacker.getName() + " a détruit votre campement !");
+			}
+		}
+		
+		broadcastCampMessage(attacker.getName() + " détruit le campement !");
 		cleanup();
 		return true;
+	}
+	
+	/**
+	 * Démarre la destruction progressive du camp par un attaquant
+	 * @param attacker Le joueur qui attaque le camp
+	 * @return true si la destruction a commencé
+	 */
+	public boolean startDestruction(Player attacker)
+	{
+		if (_status == CampStatus.EMPTY)
+		{
+			sendPersonalMessage(attacker, "Il n'y a aucun campement ici.");
+			return false;
+		}
+		
+		// Si c'est son propre camp, destruction immédiate
+		if ((_owner != null) && (_owner == attacker))
+		{
+			broadcastCampMessage(attacker.getName() + " démonte son campement.");
+			cleanup();
+			return true;
+		}
+		
+		// Si c'est le camp d'un autre joueur, destruction progressive
+		if ((_owner != null) && (_owner != attacker))
+		{
+			// Notifier les joueurs
+			attacker.sendMessage("Vous commencez à détruire le campement. Ne bougez pas pendant 10 secondes !");
+			
+			if (_owner.isOnline())
+			{
+				_owner.sendMessage("Attention" + attacker.getName() + " attaque votre campement !");
+			}
+			
+			broadcastCampMessage(attacker.getName() + " commence à saccager le campement !");
+			
+			// Sauvegarder la position initiale
+			final int startX = attacker.getX();
+			final int startY = attacker.getY();
+			final int startZ = attacker.getZ();
+			
+			// Planifier la destruction après 10 secondes
+			ThreadPool.schedule(() ->
+			{
+				// Vérifier que l'attaquant n'a pas bougé
+				if (attacker.calculateDistance3D(startX, startY, startZ) > 100)
+				{
+					attacker.sendMessage("Vous avez bougé ! La destruction du campement a été annulée.");
+					if ((_owner != null) && _owner.isOnline())
+					{
+						_owner.sendMessage("L'attaquant a abandonné !");
+					}
+					return;
+				}
+				
+				// Vérifier que l'attaquant n'est pas mort
+				if (attacker.isDead())
+				{
+					if ((_owner != null) && _owner.isOnline())
+					{
+						_owner.sendMessage("Vous avez repoussé l'attaquant !");
+					}
+					return;
+				}
+				
+				// Vérifier que l'attaquant n'est pas trop loin
+				if ((_npcs.isEmpty() || (attacker.calculateDistance2D(_npcs.get(0)) > 150)))
+				{
+					attacker.sendMessage("Vous êtes trop loin du campement !");
+					return;
+				}
+				
+				// Destruction réussie
+				final int karmaGain = 500;
+				attacker.setKarma(attacker.getKarma() + karmaGain);
+				
+				attacker.sendMessage("Vous avez détruit le campement ! +" + karmaGain + " karma.");
+				
+				if (_owner.isOnline())
+				{
+					_owner.sendMessage("Malheur" + attacker.getName() + " a détruit votre campement !");
+				}
+				
+				broadcastCampMessage(attacker.getName() + " a rasé le campement !");
+				cleanup();
+				
+			}, 10000); // 10 secondes
+			
+			return true;
+		}
+		
+		return false;
 	}
 	
 	// Getters
