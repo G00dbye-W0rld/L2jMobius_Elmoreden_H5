@@ -25,7 +25,6 @@ import org.l2jmobius.gameserver.model.sevensigns.SevenSigns;
 import org.l2jmobius.gameserver.model.skill.BuffInfo;
 import org.l2jmobius.gameserver.model.skill.Skill;
 import org.l2jmobius.gameserver.network.NpcStringId;
-import org.l2jmobius.gameserver.network.enums.ChatType;
 
 import ai.AbstractNpcAI;
 
@@ -271,14 +270,14 @@ public class CabaleBuffer extends AbstractNpcAI
 	
 	public void broadcastSay(Npc npc, NpcStringId message, String param, int chance)
 	{
-		if (chance == -1)
-		{
-			npc.broadcastSay(ChatType.NPC_GENERAL, message);
-		}
-		else if (getRandom(10000) < chance)
-		{
-			npc.broadcastSay(ChatType.NPC_GENERAL, message, param);
-		}
+		// if (chance == -1)
+		// {
+		// npc.broadcastSay(ChatType.NPC_GENERAL, message);
+		// }
+		// else if (getRandom(10000) < chance)
+		// {
+		// npc.broadcastSay(ChatType.NPC_GENERAL, message, param);
+		// }
 	}
 	
 	public int getAbnormalLevel(Player player, int skillId)
