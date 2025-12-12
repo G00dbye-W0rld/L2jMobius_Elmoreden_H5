@@ -5,6 +5,6 @@
 	</npcs>
 	<item id="6902" /> <!-- Pledge Shield -->
 	<item id="6643" /> <!-- Old Golden Spice -->
-	<item id="1829" count="5" restock_delay="60" /> <!-- Scroll of Escape: Clan Hall -->
+	<item id="1829" count="5" restock_delay="600" /> <!-- Scroll of Escape: Clan Hall -->
 	<item id="5169" count="5" restock_delay="60" /> <!-- Deluxe Food for Strider -->
 </list>

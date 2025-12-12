@@ -4,8 +4,8 @@
 		<npc>35403</npc> <!-- Ron -->
 	</npcs>
 	<item id="6902" /> <!-- Pledge Shield -->
-	<item id="1829" count="5" restock_delay="60" /> <!-- Scroll of Escape: Clan Hall -->
-	<item id="5858" count="1" restock_delay="120" /> <!-- Blessed Scroll of Escape: Clan Hall -->
+	<item id="1829" count="5" restock_delay="600" /> <!-- Scroll of Escape: Clan Hall -->
+	<item id="5858" count="1" restock_delay="1200" /> <!-- Blessed Scroll of Escape: Clan Hall -->
 	<item id="5169" count="10" restock_delay="60" /> <!-- Deluxe Food for Strider -->
 	<item id="7128" count="1" restock_delay="60" /> <!-- Scroll of Escape: Heine -->
 	<item id="7131" count="1" restock_delay="60" /> <!-- Scroll of Escape: Hunters Village -->
