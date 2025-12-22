@@ -928,7 +928,8 @@ public class NpcTemplate extends CreatureTemplate
 		final double levelGapChanceToDropAdena = MathUtil.scaleToRange(levelDifference, -Config.DROP_ADENA_MAX_LEVEL_DIFFERENCE, -Config.DROP_ADENA_MIN_LEVEL_DIFFERENCE, Config.DROP_ADENA_MIN_LEVEL_GAP_CHANCE, 100d);
 		final double levelGapChanceToDrop = MathUtil.scaleToRange(levelDifference, -Config.DROP_ITEM_MAX_LEVEL_DIFFERENCE, -Config.DROP_ITEM_MIN_LEVEL_DIFFERENCE, Config.DROP_ITEM_MIN_LEVEL_GAP_CHANCE, 100d);
 		
-		int dropOccurrenceCounter = victim.isRaid() ? Config.DROP_MAX_OCCURRENCES_RAIDBOSS : Config.DROP_MAX_OCCURRENCES_NORMAL;
+		// MODIFICATION ICI : Pour les spoils, on désactive la limitation d'occurrences
+		int dropOccurrenceCounter = (dropType == DropType.SPOIL) ? 999 : (victim.isRaid() ? Config.DROP_MAX_OCCURRENCES_RAIDBOSS : Config.DROP_MAX_OCCURRENCES_NORMAL);
 		List<ItemHolder> calculatedDrops = null;
 		List<ItemHolder> randomDrops = null;
 		ItemHolder cachedItem = null;
@@ -936,9 +937,8 @@ public class NpcTemplate extends CreatureTemplate
 		{
 			for (DropHolder dropItem : dropList)
 			{
-				// check if maximum drop occurrences have been reached
-				// items that have 100% drop chance without server rate multipliers drop normally
-				if ((dropOccurrenceCounter == 0) && (dropItem.getChance() < 100) && (randomDrops != null) && (calculatedDrops != null))
+				// MODIFICATION ICI : Ignorer cette logique pour les spoils
+				if ((dropType != DropType.SPOIL) && (dropOccurrenceCounter == 0) && (dropItem.getChance() < 100) && (randomDrops != null) && (calculatedDrops != null))
 				{
 					// remove highest chance item (temporarily if no other item replaces it)
 					cachedItem = randomDrops.remove(0);
@@ -970,28 +970,34 @@ public class NpcTemplate extends CreatureTemplate
 				}
 				
 				// finally
-				final Float itemChance = Config.RATE_DROP_CHANCE_BY_ID.get(dropItem.getItemId());
-				if (itemChance != null)
+				// MODIFICATION ICI : Pour les spoils, on ne décrémente pas le compteur
+				if (dropType != DropType.SPOIL)
 				{
-					if ((dropItem.getChance() * itemChance) < 100)
+					final Float itemChance = Config.RATE_DROP_CHANCE_BY_ID.get(dropItem.getItemId());
+					if (itemChance != null)
+					{
+						if ((dropItem.getChance() * itemChance) < 100)
+						{
+							dropOccurrenceCounter--;
+							randomDrops.add(drop);
+						}
+					}
+					else if (dropItem.getChance() < 100)
 					{
 						dropOccurrenceCounter--;
 						randomDrops.add(drop);
 					}
 				}
-				else if (dropItem.getChance() < 100)
-				{
-					dropOccurrenceCounter--;
-					randomDrops.add(drop);
-				}
 				calculatedDrops.add(drop);
 			}
 		}
-		// add temporarily removed item when not replaced
-		if ((dropOccurrenceCounter > 0) && (cachedItem != null) && (calculatedDrops != null))
+		
+		// MODIFICATION ICI : Ignorer cette logique pour les spoils
+		if ((dropType != DropType.SPOIL) && (dropOccurrenceCounter > 0) && (cachedItem != null) && (calculatedDrops != null))
 		{
 			calculatedDrops.add(cachedItem);
 		}
+		
 		// clear random drops
 		if (randomDrops != null)
 		{

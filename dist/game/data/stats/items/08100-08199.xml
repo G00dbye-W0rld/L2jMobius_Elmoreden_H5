@@ -1833,7 +1833,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="500000" />
 	</item>
 	<item id="8185" type="Armor" name="Feathered Hat">
 		<!-- A wide-brimmed hat with a feather. Uses 2 accessory slots. -->
@@ -1843,7 +1843,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="500000" />
 	</item>
 	<item id="8186" type="Armor" name="Artisan's Goggles">
 		<!-- Eye protection that uses 2 accessory slots. -->
@@ -1853,7 +1853,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="500000" />
 	</item>
 	<item id="8187" type="Armor" name="Demon Horns">
 		<!-- A hair accessory for the 2006 Halloween Event. -->

@@ -11,15 +11,7 @@
 		You can use multiple schedule elements.
 	-->
 	<!-- Run at 20:00 (8:00 PM) every day. -->
-	<schedule pattern="12 20 * * *" /> 
-	<schedule pattern="27 21 * * *" />
-	<schedule pattern="41 22 * * *" />
-	<schedule pattern="3 23 * * *" />
-	<schedule pattern="17 19 * * *" />
-	<schedule pattern="20 12 * * *" />
-	<schedule pattern="45 13 * * *" />
-	<schedule pattern="35 14 * * *" />
-	<schedule pattern="55 15 * * *" />
+	 <schedule pattern="0 */5 * * *" /> <!-- toutes les 5h -->
 	   <!-- Déclenchement toutes les 20 minutes 
     <schedule pattern="*/20 * * * *" />-->
 </event>

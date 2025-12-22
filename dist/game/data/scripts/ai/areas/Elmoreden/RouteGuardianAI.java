@@ -1,18 +1,5 @@
-/*
- * This file is part of the L2J Mobius project.
- * 
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- * 
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * General Public License for more details.
- * 
- * You should have received a copy of the GNU General Public License
- * along with this program. If not, see <http://www.gnu.org/licenses/>.
+/**
+ * Route Guardian AI avec portée configurable (méthode CreatureSay)
  */
 package ai.areas.Elmoreden;
 
@@ -20,11 +7,13 @@ import java.util.HashMap;
 import java.util.Map;
 
 import org.l2jmobius.gameserver.ai.Intention;
+import org.l2jmobius.gameserver.model.World;
 import org.l2jmobius.gameserver.model.actor.Attackable;
 import org.l2jmobius.gameserver.model.actor.Npc;
 import org.l2jmobius.gameserver.model.actor.Player;
 import org.l2jmobius.gameserver.model.skill.Skill;
 import org.l2jmobius.gameserver.network.enums.ChatType;
+import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 import ai.AbstractNpcAI;
 
@@ -38,11 +27,16 @@ public class RouteGuardianAI extends AbstractNpcAI
 	// Configuration des NPC et leurs phrases
 	private static final Map<Integer, BossConfig> BOSS_CONFIGS = new HashMap<>();
 	
-	// Configuration des timers par défaut
-	private static final int DEFAULT_IDLE_MIN_DELAY = 60000; // 60 secondes
-	private static final int DEFAULT_IDLE_MAX_DELAY = 120000; // 360 secondes
+	// Configuration des timers et portées
+	private static final int DEFAULT_IDLE_MIN_DELAY = 300000; // 300 secondes
+	private static final int DEFAULT_IDLE_MAX_DELAY = 600000; // 600 secondes
 	private static final int HIT_SPEECH_CHANCE = 40; // 40% de chance de parler quand frappé
 	private static final int LOW_HP_THRESHOLD = 40; // Seuil HP pour phrases de désespoir
+	
+	// Portées configurables pour les différents types de messages
+	private static final int IDLE_SPEECH_RANGE = 150; // Portée des phrases idle (murmures)
+	private static final int AGGRO_SPEECH_RANGE = 300; // Portée des phrases d'aggro
+	private static final int COMBAT_SPEECH_RANGE = 450; // Portée des phrases de combat
 	
 	// IDs des boss des routes
 	private static final int IMPERIAL_DESERTEUR = 900031;
@@ -65,7 +59,7 @@ public class RouteGuardianAI extends AbstractNpcAI
 		{
 			"Un voyageur ! Parfait pour défouler ma rage !",
 			"Ton équipement sera le mien !",
-			"L'Empire m'a abandonné, mais je n'ai rien perdu de ma force !",
+			"Je n'ai rien perdu de ma force !",
 			"Tes possessions seront ma rédemption !",
 			"Je suis peut-être déchu, mais toujours dangereux !"
 		}, new String[]
@@ -78,7 +72,7 @@ public class RouteGuardianAI extends AbstractNpcAI
 		}, new String[]
 		{
 			"Non... pas comme ça... pas ici...",
-			"L'Empire... m'avait pourtant promis...",
+			"On... m'avait pourtant promis...",
 			"Je meurs... comme un chien des routes..."
 		}, DEFAULT_IDLE_MIN_DELAY, DEFAULT_IDLE_MAX_DELAY));
 		
@@ -229,8 +223,8 @@ public class RouteGuardianAI extends AbstractNpcAI
 			final BossConfig config = BOSS_CONFIGS.get(npc.getId());
 			if (config != null)
 			{
-				// Diffuser la phrase d'aggro
-				npc.broadcastSay(ChatType.NPC_SHOUT, getRandomPhrase(config.aggroSpeech));
+				// Diffuser la phrase d'aggro avec portée personnalisée
+				broadcastNpcSayInRange(npc, ChatType.NPC_SHOUT, getRandomPhrase(config.aggroSpeech), AGGRO_SPEECH_RANGE);
 				
 				// Attaquer le joueur
 				final Attackable mob = (Attackable) npc;
@@ -254,12 +248,12 @@ public class RouteGuardianAI extends AbstractNpcAI
 				if ((hpPercentage < LOW_HP_THRESHOLD) && (getRandom(100) < 25))
 				{
 					// 25% de chance de dire une phrase de mort imminente
-					npc.broadcastSay(ChatType.NPC_GENERAL, getRandomPhrase(config.deathSpeech));
+					broadcastNpcSayInRange(npc, ChatType.NPC_GENERAL, getRandomPhrase(config.deathSpeech), COMBAT_SPEECH_RANGE);
 				}
 				else if (getRandom(100) < HIT_SPEECH_CHANCE)
 				{
 					// Chance normale de parler quand frappé
-					npc.broadcastSay(ChatType.NPC_GENERAL, getRandomPhrase(config.hitSpeech));
+					broadcastNpcSayInRange(npc, ChatType.NPC_GENERAL, getRandomPhrase(config.hitSpeech), COMBAT_SPEECH_RANGE);
 				}
 			}
 		}
@@ -272,7 +266,7 @@ public class RouteGuardianAI extends AbstractNpcAI
 		final BossConfig config = BOSS_CONFIGS.get(npc.getId());
 		if (config != null)
 		{
-			npc.broadcastSay(ChatType.NPC_GENERAL, getRandomPhrase(config.deathSpeech));
+			broadcastNpcSayInRange(npc, ChatType.NPC_GENERAL, getRandomPhrase(config.deathSpeech), COMBAT_SPEECH_RANGE);
 		}
 		
 		// Annuler les timers idle quand le boss meurt
@@ -297,12 +291,40 @@ public class RouteGuardianAI extends AbstractNpcAI
 			return;
 		}
 		
-		// Diffuser une phrase idle aléatoire (murmure pour plus d'immersion)
-		npc.broadcastSay(ChatType.NPC_GENERAL, getRandomPhrase(config.idleSpeech));
+		// Diffuser une phrase idle aléatoire avec portée limitée
+		broadcastNpcSayInRange(npc, ChatType.NPC_GENERAL, getRandomPhrase(config.idleSpeech), IDLE_SPEECH_RANGE);
 		
 		// Relancer le timer avec un nouveau délai aléatoire
 		final int nextDelay = getRandom(config.idleMinDelay, config.idleMaxDelay);
 		startQuestTimer("IDLE_SPEECH_" + npcId, nextDelay, npc, null);
+	}
+	
+	/**
+	 * Diffuse un message NPC dans un rayon limité (méthode identique au système Camp) Utilise CreatureSay avec World.getVisibleObjectsInRange pour contrôler la portée
+	 * @param npc Le NPC qui parle
+	 * @param chatType Le type de message (GENERAL, SHOUT, etc.)
+	 * @param message Le message à diffuser
+	 * @param range La portée en unités de jeu
+	 */
+	private void broadcastNpcSayInRange(Npc npc, ChatType chatType, String message, int range)
+	{
+		if ((npc == null) || (message == null) || message.isEmpty())
+		{
+			return;
+		}
+		
+		// Créer le packet CreatureSay avec la signature Mobius
+		// Constructor: CreatureSay(Creature activeChar, ChatType type, String senderName, String text)
+		final CreatureSay packet = new CreatureSay(npc, chatType, npc.getName(), message);
+		
+		// Diffuser aux joueurs dans le rayon spécifié (même approche que Camp.java)
+		for (Player player : World.getInstance().getVisibleObjectsInRange(npc, Player.class, range))
+		{
+			if ((player != null) && player.isOnline())
+			{
+				player.sendPacket(packet);
+			}
+		}
 	}
 	
 	/**

@@ -379,6 +379,8 @@ public final class Marche extends AbstractNpcAI
 	
 	/**
 	 * Génère le message d'ouverture selon la ville
+	 * @param city
+	 * @return
 	 */
 	private String getOpeningMessage(City city)
 	{
@@ -397,6 +399,8 @@ public final class Marche extends AbstractNpcAI
 	
 	/**
 	 * Génère le message de fermeture selon la ville
+	 * @param city
+	 * @return
 	 */
 	private String getClosingMessage(City city)
 	{
@@ -503,6 +507,7 @@ public final class Marche extends AbstractNpcAI
 	
 	/**
 	 * Récupère un marchand aléatoire parmi ceux autorisés à parler
+	 * @return
 	 */
 	private Npc getRandomSpeakingMerchant()
 	{
@@ -522,6 +527,8 @@ public final class Marche extends AbstractNpcAI
 	
 	/**
 	 * Récupère la config d'un marchand par son ID
+	 * @param npcId
+	 * @return
 	 */
 	private MerchantConfig getMerchantConfig(int npcId)
 	{
@@ -537,6 +544,8 @@ public final class Marche extends AbstractNpcAI
 	
 	/**
 	 * Fait parler un marchand avec un message approprié
+	 * @param merchant
+	 * @param config
 	 */
 	private void merchantSpeak(Npc merchant, MerchantConfig config)
 	{
@@ -631,6 +640,7 @@ public final class Marche extends AbstractNpcAI
 	
 	/**
 	 * Envoie un message local aux joueurs proches de la ville actuelle
+	 * @param message
 	 */
 	private void sendLocalMessage(String message)
 	{
@@ -676,12 +686,24 @@ public final class Marche extends AbstractNpcAI
 			}
 			_spawnedMerchants.clear();
 			
-			// Annonce globale de fermeture
-			String closingMessage = getClosingMessage(_currentCity);
-			Broadcast.toAllOnlinePlayers(closingMessage);
+			// Sauvegarder la ville actuelle AVANT de la réinitialiser
+			final City eventCity = _currentCity;
 			
-			// Annonce locale
-			ThreadPool.schedule(() -> sendLocalMessage("Le marché se referme. Les ombres reprennent leurs droits sur " + _currentCity.getName() + "."), 3000);
+			// Annonce globale de fermeture
+			if (eventCity != null)
+			{
+				String closingMessage = getClosingMessage(eventCity);
+				Broadcast.toAllOnlinePlayers(closingMessage);
+				
+				// Annonce locale avec la référence locale
+				ThreadPool.schedule(() ->
+				{
+					if (eventCity != null)
+					{
+						sendLocalMessageForCity(eventCity, "Le marché se referme. Les ombres reprennent leurs droits sur " + eventCity.getName() + ".");
+					}
+				}, 3000);
+			}
 			
 			// Réinitialiser
 			_announceCount = 0;
@@ -692,6 +714,27 @@ public final class Marche extends AbstractNpcAI
 		finally
 		{
 			_eventLock.writeLock().unlock();
+		}
+	}
+	
+	/**
+	 * Envoie un message local aux joueurs proches d'une ville spécifique
+	 * @param city
+	 * @param message
+	 */
+	private void sendLocalMessageForCity(City city, String message)
+	{
+		if (city == null)
+		{
+			return;
+		}
+		
+		for (Player player : World.getInstance().getPlayers())
+		{
+			if ((player != null) && player.isOnline() && (player.calculateDistance3D(city.getCenterX(), city.getCenterY(), city.getCenterZ()) <= city.getRadius()))
+			{
+				player.sendPacket(new CreatureSay(null, ChatType.BATTLEFIELD, "[Lanternes Rouges]", message));
+			}
 		}
 	}
 	

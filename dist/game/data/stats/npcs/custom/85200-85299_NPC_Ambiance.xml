@@ -461,4 +461,18 @@
 			<height normal="22.5" />
 		</collision>
 	</npc>
+	<npc id="85222" displayId="31031" level="83" name="Cristal" usingServerSideName="true" type="Folk">
+		<!-- Custom NEVES OMA -->
+		<collision>
+			<radius normal="7" />
+			<height normal="35" />
+		</collision>
+	</npc>
+	<npc id="85223" displayId="31512" level="83" name="Ancien Autel" usingServerSideName="true" type="Folk">
+		<!-- Custom NEVES OMA -->
+		<collision>
+			<radius normal="11" />
+			<height normal="45" />
+		</collision>
+	</npc>
 </list>

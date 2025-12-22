@@ -6744,7 +6744,6 @@
 					<item id="1877" min="1" max="1" chance="2.3248" /> <!-- Adamantite Nugget -->
 					<item id="1881" min="1" max="1" chance="7.7494" /> <!-- Coarse Bone Powder -->
 					<item id="1882" min="1" max="1" chance="12.9157" /> <!-- Leather -->
-					<item id="1830" min="1" max="1" chance="23.2483" /> <!-- Scroll of Escape: Castle -->
 				</group>
 			</drop>
 			<spoil>
@@ -8578,15 +8577,15 @@
 					<item id="57" min="319" max="636" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.20000000298023224">
-					<item id="88" min="1" max="1" chance="0.3676" /> <!-- Morning Star -->
+					<item id="88" min="1" max="1" chance="0.0676" /> <!-- Morning Star -->
 					<item id="2031" min="1" max="1" chance="19.9807" /> <!-- Morning Star Head -->
-					<item id="90" min="1" max="1" chance="0.3676" /> <!-- Goat Head Staff -->
+					<item id="90" min="1" max="1" chance="0.0676" /> <!-- Goat Head Staff -->
 					<item id="2032" min="1" max="1" chance="18.2395" /> <!-- Goat Head Staff Head -->
-					<item id="158" min="1" max="1" chance="0.3676" /> <!-- Tarbar -->
+					<item id="158" min="1" max="1" chance="0.0676" /> <!-- Tarbar -->
 					<item id="2035" min="1" max="1" chance="19.9807" /> <!-- Tarbar Head -->
-					<item id="169" min="1" max="1" chance="0.3676" /> <!-- Skull Breaker -->
+					<item id="169" min="1" max="1" chance="0.0676" /> <!-- Skull Breaker -->
 					<item id="2036" min="1" max="1" chance="19.9807" /> <!-- Skull Breaker Head -->
-					<item id="172" min="1" max="1" chance="0.3676" /> <!-- Heavy Bone Club -->
+					<item id="172" min="1" max="1" chance="0.0676" /> <!-- Heavy Bone Club -->
 					<item id="2037" min="1" max="1" chance="19.9804" /> <!-- Heavy Bone Club Head -->
 				</group>
 				<group chance="7.302000045776367">

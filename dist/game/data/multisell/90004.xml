@@ -5,6 +5,11 @@
 <npcs>
 		<npc>85101</npc> <!-- Fergus -->
 			</npcs>
+			    <item>
+
+        <ingredient id="57" count="50000"/>
+        <production id="5126" count="1"/>
+    </item>
   <!-- Soulshot A -->
     <item>
        

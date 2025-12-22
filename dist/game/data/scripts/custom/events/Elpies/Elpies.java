@@ -55,7 +55,7 @@ public class Elpies extends Event
 	private static final int BOSS = 900099;
 	
 	// Event configuration
-	private static final int REINFORCEMENT_INTERVAL = 120000; // 2 minutes
+	private static final int REINFORCEMENT_INTERVAL = 150000; // 2 minutes
 	private static final int REINFORCEMENT_AMOUNT = 5;
 	private static final int BOSS_SPAWN_THRESHOLD = 15;
 	private static final int MAX_REINFORCEMENTS = 2;
@@ -522,9 +522,7 @@ public class Elpies extends Event
 	
 	private void broadcastEventStart()
 	{
-		Broadcast.toAllOnlinePlayers("Des pillards attaquent !");
-		Broadcast.toAllOnlinePlayers("*Les villageois cedent a la panique et fuient !");
-		Broadcast.toAllOnlinePlayers("Les pillards ont passes les portes de " + _spawnLocation.getName());
+		Broadcast.toAllOnlinePlayers("Des pillards attaquent " + _spawnLocation.getName());
 		Broadcast.toAllOnlinePlayers("Vous avez " + EVENT_DURATION_MINUTES + " minutes pour aider les habitants !");
 	}
 	
@@ -719,13 +717,13 @@ public class Elpies extends Event
 		}
 		else if (_pillardsKilled >= BOSS_SPAWN_THRESHOLD)
 		{
-			Broadcast.toAllOnlinePlayers("Victoire partielle !");
-			Broadcast.toAllOnlinePlayers("Mais les villageois sont saufs grace a vous !");
+			
+			Broadcast.toAllOnlinePlayers("Les villageois sont saufs grace a vous !");
 		}
 		else
 		{
 			Broadcast.toAllOnlinePlayers("Les pillards ont reussi a fuir avec leur butin !");
-			Broadcast.toAllOnlinePlayers("Mais les villageois sont saufs grace a vous !");
+			
 		}
 	}
 	

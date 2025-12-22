@@ -354,6 +354,621 @@
 		<set name="bodypart" val="alldress" />
 		<set name="immediate_effect" val="true" />
 	</item>	
+		<!-- Dragon Warrior & Alaska Costumes -->
+	<item id="32050" type="Armor" name="Dragon Warrior Costume">
+		<set name="icon" val="SuitIcon.dragon_warrior_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="HEAVY" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32051" type="Armor" name="Alaska Costume">
+		<set name="icon" val="SuitIcon.alaska_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="HEAVY" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	
+	<!-- Lion Head Series -->
+	<item id="32052" type="Armor" name="Lion Head Robe">
+		<set name="icon" val="SuitIcon.lion_head_robe" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32053" type="Armor" name="Lion Head Light">
+		<set name="icon" val="SuitIcon.lion_head_light" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32054" type="Armor" name="Lion Head Heavy">
+		<set name="icon" val="SuitIcon.lion_head_heavy" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="HEAVY" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	
+	<!-- Elemental Costumes -->
+	<item id="32055" type="Armor" name="Costume Flame">
+		<set name="icon" val="SuitIcon.flame_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="HEAVY" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32056" type="Armor" name="Costume Eisen">
+		<set name="icon" val="SuitIcon.eisen_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="HEAVY" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32057" type="Armor" name="Helmet Eisen">
+		<set name="icon" val="CatArmorTex.eisen_helmet_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- Boss-themed Costumes -->
+	<item id="32058" type="Armor" name="Costume Aegis">
+		<set name="icon" val="SuitIcon.aegis_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="HEAVY" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32059" type="Armor" name="Costume Valakas">
+		<set name="icon" val="SuitIcon.valakas_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="HEAVY" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32060" type="Armor" name="Helmet Valakas">
+		<set name="icon" val="CatArmorTex.valakas_helmet_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- Tiger Series -->
+	<item id="32061" type="Armor" name="Blue Tiger Costume">
+		<set name="icon" val="SuitIcon.blue_tiger_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="HEAVY" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32062" type="Armor" name="Blue tiger Mask">
+		<set name="icon" val="CatArmorTex.blue_tiger_mask_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	<!-- Freya & Japanese Series -->
+	<item id="32063" type="Armor" name="The Freya Costume">
+		<set name="icon" val="SuitIcon.freya_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32064" type="Armor" name="Elegant Japanese Costume">
+		<set name="icon" val="SuitIcon.elegant_japanese_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32065" type="Armor" name="Elegant hairstyle with hair clips">
+		<set name="icon" val="CatArmorTex.elegant_hairstyle_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	<item id="32066" type="Armor" name="Japanese National Costume">
+		<set name="icon" val="SuitIcon.japanese_national_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32067" type="Armor" name="Japanese hairstyle with hair clips">
+		<set name="icon" val="CatArmorTex.japanese_hairstyle_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- Captain of the Guard -->
+	<item id="32068" type="Armor" name="Plate Costume Captain of the Guard">
+		<set name="icon" val="SuitIcon.captain_guard_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="HEAVY" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32069" type="Armor" name="Plate Helmet captain of the guard">
+		<set name="icon" val="CatArmorTex.captain_guard_helmet_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- Beastmaster -->
+	<item id="32070" type="Armor" name="Costume Beastmaster">
+		<set name="icon" val="SuitIcon.beastmaster_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32071" type="Armor" name="Helmet Beastmaster">
+		<set name="icon" val="CatArmorTex.beastmaster_helmet_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- Duke Series -->
+	<item id="32072" type="Armor" name="Crown Duke">
+		<set name="icon" val="CatArmorTex.duke_crown_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	<item id="32073" type="Armor" name="Costume Duke">
+		<set name="icon" val="SuitIcon.duke_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="HEAVY" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	
+	<!-- Cat Series -->
+	<item id="32074" type="Armor" name="Costume Lord Cats">
+		<set name="icon" val="SuitIcon.lord_cats_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32075" type="Armor" name="Kat the Cat Hat">
+		<set name="icon" val="CatArmorTex.kat_cat_hat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	<item id="32076" type="Armor" name="Costume King of Cats">
+		<set name="icon" val="SuitIcon.king_cats_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32077" type="Armor" name="Hat King of Cats">
+		<set name="icon" val="CatArmorTex.king_cats_hat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- Elven Knight -->
+	<item id="32078" type="Armor" name="Costume Elven Knight">
+		<set name="icon" val="SuitIcon.elven_knight_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32079" type="Armor" name="Helmet Elven Knight">
+		<set name="icon" val="CatArmorTex.elven_knight_helmet_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- Dark Knight -->
+	<item id="32080" type="Armor" name="Costume Dark Knight">
+		<set name="icon" val="SuitIcon.dark_knight_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="HEAVY" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32081" type="Armor" name="Helmet Of The Dark Knight">
+		<set name="icon" val="CatArmorTex.dark_knight_helmet_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- Akamanah -->
+	<item id="32082" type="Armor" name="Costume Akamanah">
+		<set name="icon" val="SuitIcon.akamanah_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="HEAVY" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32083" type="Armor" name="Helmet Akamanah">
+		<set name="icon" val="CatArmorTex.akamanah_helmet_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- Zariche -->
+	<item id="32084" type="Armor" name="Costume Zariche">
+		<set name="icon" val="SuitIcon.zariche_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="HEAVY" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32085" type="Armor" name="Helmet Zariche">
+		<set name="icon" val="CatArmorTex.zariche_helmet_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- Prince -->
+	<item id="32086" type="Armor" name="Prince costume">
+		<set name="icon" val="SuitIcon.prince_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32087" type="Armor" name="Prince cap">
+		<set name="icon" val="CatArmorTex.prince_cap_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- Knight -->
+	<item id="32088" type="Armor" name="Knight Costume">
+		<set name="icon" val="SuitIcon.knight_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="HEAVY" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32089" type="Armor" name="Helmet Knight">
+		<set name="icon" val="CatArmorTex.knight_helmet_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- TheBattle -->
+	<item id="32090" type="Armor" name="TheBattle Costume">
+		<set name="icon" val="SuitIcon.thebattle_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="HEAVY" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32091" type="Armor" name="TheBattle Cap">
+		<set name="icon" val="CatArmorTex.thebattle_cap_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- Vampire Hunter -->
+	<item id="32092" type="Armor" name="Vampire Hunter Costume">
+		<set name="icon" val="SuitIcon.vampire_hunter_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32093" type="Armor" name="Vampire Accessory">
+		<set name="icon" val="CatArmorTex.vampire_accessory_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- Captain Goldenberg -->
+	<item id="32094" type="Armor" name="Captain Goldenberg Dress">
+		<set name="icon" val="SuitIcon.captain_goldenberg_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="HEAVY" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32095" type="Armor" name="Accessory of the Captain Goldenberg">
+		<set name="icon" val="CatArmorTex.captain_goldenberg_accessory_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- Elemental Assassins -->
+	<item id="32096" type="Armor" name="Costume of the Flame Attacker">
+		<set name="icon" val="SuitIcon.flame_attacker_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32097" type="Armor" name="Cloak of the Flame Assassin">
+		<set name="icon" val="CatArmorTex.flame_assassin_cloak_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	<item id="32098" type="Armor" name="Costume of the Storm Assassin">
+		<set name="icon" val="SuitIcon.storm_assassin_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32099" type="Armor" name="Cloak of the Storm Assassin">
+		<set name="icon" val="CatArmorTex.storm_assassin_cloak_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- Blackbeard Pirate -->
+	<item id="32100" type="Armor" name="Blackbeard Costume">
+		<set name="icon" val="SuitIcon.blackbeard_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32101" type="Armor" name="Blackbeard's Hat">
+		<set name="icon" val="CatArmorTex.blackbeard_hat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- Pirate Series -->
+	<item id="32102" type="Armor" name="Captain's Costume">
+		<set name="icon" val="SuitIcon.captain_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32103" type="Armor" name="Pirate Costume">
+		<set name="icon" val="SuitIcon.pirate_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32104" type="Armor" name="Musketeer Costume">
+		<set name="icon" val="SuitIcon.musketeer_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32105" type="Armor" name="Wizard Costume">
+		<set name="icon" val="SuitIcon.wizard_suit_1" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="MAGIC" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32106" type="Armor" name="Captain's Hat">
+		<set name="icon" val="CatArmorTex.captain_hat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	<item id="32107" type="Armor" name="Bandana Pirata">
+		<set name="icon" val="CatArmorTex.bandana_pirata_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	<item id="32108" type="Armor" name="Musketeer's Hat">
+		<set name="icon" val="CatArmorTex.musketeer_hat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	<item id="32109" type="Armor" name="Wizard's Hat">
+		<set name="icon" val="CatArmorTex.wizard_hat_1_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+	
+	<!-- Cowboy -->
+	<item id="32110" type="Armor" name="Cowboy Costume">
+		<set name="icon" val="SuitIcon.cowboy_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+	<item id="32111" type="Armor" name="Cowboy Hat">
+		<set name="icon" val="CatArmorTex.cowboy_hat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+		<item id="32112" type="Armor" name="Archer's Costume">
+		<set name="icon" val="SuitIcon.archer_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+
+	<item id="32113" type="Armor" name="Bowman's Hat">
+		<set name="icon" val="CatArmorTex.bowman_hat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+
+	<item id="32114" type="Armor" name="The King's Costume">
+		<set name="icon" val="SuitIcon.king_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+
+	<item id="32115" type="Armor" name="Crown of the King">
+		<set name="icon" val="CatArmorTex.king_crown_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+
+	<item id="32116" type="Armor" name="Wizard Costume">
+		<set name="icon" val="SuitIcon.wizard_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+
+	<item id="32117" type="Armor" name="Wizard's Hat">
+		<set name="icon" val="CatArmorTex.wizard_hat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+
+	<item id="32118" type="Armor" name="Musketeer Costume">
+		<set name="icon" val="SuitIcon.musketeer_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+
+	<item id="32119" type="Armor" name="Musketeer's Hat">
+		<set name="icon" val="CatArmorTex.musketeer_hat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+
+	<item id="32120" type="Armor" name="Costume of the Assassin">
+		<set name="icon" val="SuitIcon.assassin_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+
+	<item id="32121" type="Armor" name="Hood of the Assassin">
+		<set name="icon" val="CatArmorTex.assassin_hood_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+
+	<item id="32122" type="Armor" name="Costume of the Light Assassin">
+		<set name="icon" val="SuitIcon.light_assassin_suit" />
+		<set name="default_action" val="EQUIP" />
+		<set name="armor_type" val="LIGHT" />
+		<set name="bodypart" val="alldress" />
+		<set name="immediate_effect" val="true" />
+	</item>
+
+	<item id="32123" type="Armor" name="Hood of the Light Assassin">
+		<set name="icon" val="CatArmorTex.light_assassin_hood_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>
+
+			<item id="32124" type="Armor" name="Samuraï">
+		<set name="icon" val="CatArmorTex.CatHat_i00" />
+		<set name="default_action" val="EQUIP" />
+		<set name="bodypart" val="hair" />
+		<set name="immediate_effect" val="true" />
+		<set name="material" val="MITHRIL" />
+		<set name="enchant_enabled" val="1" />
+	</item>	
 		<item id="32800" type="Armor" name="Healer Suit">
 		<set name="icon" val="SuitIcon.pirate_blue_change" />
 		<set name="default_action" val="EQUIP" />
@@ -417,4 +1032,5 @@
 		<set name="bodypart" val="alldress" />
 		<set name="immediate_effect" val="true" />
 	</item>	
+
 </list>

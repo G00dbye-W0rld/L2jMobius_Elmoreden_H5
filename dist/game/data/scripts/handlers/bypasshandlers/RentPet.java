@@ -64,13 +64,20 @@ public class RentPet implements IBypassHandler
 			if (st.countTokens() < 1)
 			{
 				final NpcHtmlMessage msg = new NpcHtmlMessage(target.asNpc().getObjectId());
-				msg.setHtml("<html><body>" + "<title>Gestionnaire de Montures</title>" + "<center>Gestionnaire de Montures</center><br>" + "Bonjour ! Je peux vous louer un Strider pour vos déplacements.<br>" + "Voici mes tarifs :<br><br>" + "<table border=0 width=280>" + "<tr><td width=140>Durée</td><td width=140>Prix</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 1\">30 secondes</a></td><td>900 adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 2\">1 minute</a></td><td>3600 adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 3\">10 minutes</a></td><td>36000 adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 4\">30 minutes</a></td><td>1080000 adena</td></tr>" + "</table><br>" + "<font color=\"LEVEL\">Attention :</font> Vous devez désarmer vos armes avant de monter !<br>" + "</body></html>");
+				msg.setHtml("<html><body>" + "<title>Gestionnaire de Montures</title>" + "<center>Gestionnaire de Montures</center><br>" + "Bonjour ! Je peux vous louer différentes montures pour vos déplacements.<br>" + "Choisissez votre monture :<br><br>" + "<table border=0 width=280>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 1\">Strider Rouge</a></td><td>dès 500 adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 2\">Fenrir</a></td><td>dès 1000 adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 3\">Strider Guardien</a></td><td>dès 300 adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet 4\">Fenrir Blanc</a></td><td>dès 700 adena</td></tr>" + "</table><br>" + "<font color=\"LEVEL\">Attention :</font> Vous devez désarmer vos armes avant de monter !<br>" + "</body></html>");
 				msg.replace("%objectId%", String.valueOf(target.asNpc().getObjectId()));
 				player.sendPacket(msg);
 			}
+			else if (st.countTokens() == 1)
+			{
+				final int mountChoice = Integer.parseInt(st.nextToken());
+				showMountDurations(player, target, mountChoice);
+			}
 			else
 			{
-				tryRentPet(player, Integer.parseInt(st.nextToken()));
+				final int mountChoice = Integer.parseInt(st.nextToken());
+				final int durationChoice = Integer.parseInt(st.nextToken());
+				tryRentPet(player, mountChoice, durationChoice);
 			}
 			
 			return true;
@@ -82,7 +89,56 @@ public class RentPet implements IBypassHandler
 		return false;
 	}
 	
-	public static void tryRentPet(Player player, int petValue)
+	private void showMountDurations(Player player, Creature target, int mountChoice)
+	{
+		final String[] mountNames =
+		{
+			"Strider rouge",
+			"Fenrir",
+			"Strider Gardien",
+			"Fenrir Blanc"
+		};
+		final int[][] mountCosts =
+		{
+			{
+				500,
+				1000,
+				2500,
+				5000
+			}, // Strider
+			{
+				1000,
+				2000,
+				5000,
+				10000
+			}, // Wyvern
+			{
+				300,
+				600,
+				1500,
+				3000
+			}, // Loup
+			{
+				700,
+				1400,
+				3500,
+				7000
+			} // Lion
+		};
+		
+		if ((mountChoice < 1) || (mountChoice > mountNames.length))
+		{
+			return;
+		}
+		
+		final int idx = mountChoice - 1;
+		final NpcHtmlMessage msg = new NpcHtmlMessage(target.asNpc().getObjectId());
+		msg.setHtml("<html><body>" + "<title>Gestionnaire de Montures</title>" + "<center>Gestionnaire de Montures - " + mountNames[idx] + "</center><br>" + "Voici mes tarifs :<br><br>" + "<table border=0 width=280>" + "<tr><td width=140>Durée</td><td width=140>Prix</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet " + mountChoice + " 1\">30 secondes</a></td><td>" + mountCosts[idx][0] + " adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet " + mountChoice + " 2\">1 minute</a></td><td>" + mountCosts[idx][1] + " adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet " + mountChoice + " 3\">10 minutes</a></td><td>" + mountCosts[idx][2] + " adena</td></tr>" + "<tr><td><a action=\"bypass -h npc_%objectId%_RentPet " + mountChoice + " 4\">30 minutes</a></td><td>" + mountCosts[idx][3] + " adena</td></tr>" + "</table><br>" + "<font color=\"LEVEL\">Attention :</font> Vous devez désarmer vos armes avant de monter !<br>" + "</body></html>");
+		msg.replace("%objectId%", String.valueOf(target.asNpc().getObjectId()));
+		player.sendPacket(msg);
+	}
+	
+	public static void tryRentPet(Player player, int mountChoice, int petValue)
 	{
 		if ((player == null) || player.hasSummon() || player.isMounted() || player.isRentedPet() || player.isTransformed() || player.isCursedWeaponEquipped())
 		{
@@ -93,17 +149,44 @@ public class RentPet implements IBypassHandler
 			return;
 		}
 		
-		// Uniquement le Strider maintenant (ID 12526)
-		final int petId = 12526;
-		
-		// Prix pour Strider (anciens prix Wyvern divisés par 2)
-		final int[] cost =
+		// IDs des montures
+		final int[] petIds =
 		{
-			900, // 30 sec
-			3600, // 1 min
-			36000, // 10 min
-			108000 // 30 min
+			16039,
+			16041,
+			16068,
+			16042
+		}; // Strider, Wyvern, Loup, Lion
+		
+		// Prix par monture
+		final int[][] costs =
+		{
+			{
+				500,
+				1000,
+				2500,
+				5000
+			}, // Strider
+			{
+				1000,
+				2000,
+				5000,
+				10000
+			}, // Fenrir
+			{
+				300,
+				600,
+				1500,
+				3000
+			}, // Loup
+			{
+				700,
+				1400,
+				3500,
+				7000
+			} // Lion
 		};
+		
 		final int[] ridetime =
 		{
 			30, // 30 sec
@@ -112,13 +195,14 @@ public class RentPet implements IBypassHandler
 			1800 // 30 min
 		};
 		
-		// Vérification de la valeur
-		if ((petValue < 1) || (petValue > 4))
+		// Vérification des valeurs
+		if ((mountChoice < 1) || (mountChoice > petIds.length) || (petValue < 1) || (petValue > 4))
 		{
 			return;
 		}
 		
-		final int price = cost[petValue - 1];
+		final int petId = petIds[mountChoice - 1];
+		final int price = costs[mountChoice - 1][petValue - 1];
 		final int time = ridetime[petValue - 1];
 		
 		if (!player.reduceAdena(ItemProcessType.FEE, price, player.getLastFolkNPC(), true))

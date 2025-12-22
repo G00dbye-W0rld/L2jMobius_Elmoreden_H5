@@ -53,11 +53,11 @@
 	-->
 	
 	<!-- 🇫🇷 SESSIONS FRANCE -->
-	<!-- <schedule pattern="0 20 * * *" /> --> <!-- 20h France (prime time) -->
+	 <schedule pattern="37 20 * * *" /> <!-- 20h France (prime time) -->
 	<!-- <schedule pattern="0 23 * * *" /> --> <!-- 23h France (tardif) -->
 	
 	<!-- 🇨🇦 SESSIONS QUÉBEC -->
-	<!-- <schedule pattern="0 2 * * *" />  --> <!-- 20h Québec (02h France) -->
+	 <schedule pattern="37 2 * * *" />  <!-- 20h Québec (02h France) -->
 	<!-- <schedule pattern="0 5 * * *" />  --> <!-- 23h Québec (05h France) -->
 	
 	
@@ -83,8 +83,8 @@
 		   <schedule pattern="0 22 * * *" /> (fin soirée)
 		
 		🗓️ RAIDS HEBDOMADAIRES (mardi, jeudi, samedi seulement) : -->
-		   <schedule pattern="0 20 * * 2,4,6" /> <!--(20h mar/jeu/sam)-->
-		   <schedule pattern="0 2 * * 2,4,6" />  <!--(20h QC mar/jeu/sam)-->
+		  <!-- <schedule pattern="0 20 * * 2,4,6" /> (20h mar/jeu/sam)-->
+		 <!--  <schedule pattern="0 2 * * 2,4,6" />  (20h QC mar/jeu/sam)-->
 		<!--
 		🎲 RAIDS ALÉATOIRES (toutes les 3-4 heures) :
 		   <schedule pattern="0 */4 * * *" /> (toutes les 4h)

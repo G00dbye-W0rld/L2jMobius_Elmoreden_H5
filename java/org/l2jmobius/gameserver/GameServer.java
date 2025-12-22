@@ -166,9 +166,9 @@ import org.l2jmobius.gameserver.taskmanagers.ItemsAutoDestroyTaskManager;
 import org.l2jmobius.gameserver.taskmanagers.PersistentTaskManager;
 import org.l2jmobius.gameserver.ui.Gui;
 import org.l2jmobius.gameserver.util.Broadcast;
-import org.l2jmobius.gameserver.util.ImagesManager;
 
 import fr.l2cqfd.CustomLoader;
+import fr.l2cqfd.cache.ImagesCache;
 
 public class GameServer
 {
@@ -324,8 +324,8 @@ public class GameServer
 		TransformData.getInstance();
 		BotReportTable.getInstance();
 		// ===== Images Manager =====
-		printSection("Custom Images");
-		ImagesManager.load();
+		printSection("ImagesCache");
+		ImagesCache.getInstance();
 		// ====================================
 		
 		if (Config.SELLBUFF_ENABLED)

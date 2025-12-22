@@ -1482,13 +1482,13 @@
 					<item id="57" min="480" max="976" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="1.3759000301361084">
-					<item id="103" min="1" max="1" chance="0.4598" /> <!-- Tower Shield -->
+					<item id="103" min="1" max="1" chance="0.04598" /> <!-- Tower Shield -->
 					<item id="1978" min="1" max="1" chance="29.2233" /> <!-- Tower Shield Fragment -->
 					<item id="107" min="1" max="1" chance="0.4598" /> <!-- Composite Shield -->
 					<item id="4055" min="1" max="1" chance="29.2233" /> <!-- Composite Shield Fragment -->
-					<item id="517" min="1" max="1" chance="0.322" /> <!-- Composite Helmet -->
+					<item id="517" min="1" max="1" chance="0.0322" /> <!-- Composite Helmet -->
 					<item id="2957" min="1" max="1" chance="19.9949" /> <!-- Composite Helmet Design -->
-					<item id="1149" min="1" max="1" chance="0.322" /> <!-- Shining Circlet -->
+					<item id="1149" min="1" max="1" chance="0.022" /> <!-- Shining Circlet -->
 					<item id="1983" min="1" max="1" chance="19.9949" /> <!-- Shining Circlet Pattern -->
 				</group>
 				<group chance="15.582900047302246">
@@ -5399,13 +5399,13 @@
 					<item id="57" min="983" max="2000" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="0.12460000067949295">
-					<item id="212" min="1" max="1" chance="0.1045" /> <!-- Dasparion's Staff -->
+					<item id="212" min="1" max="1" chance="0.01045" /> <!-- Dasparion's Staff -->
 					<item id="5543" min="1" max="1" chance="25.0791" /> <!-- Dasparion's Staff Head -->
-					<item id="2504" min="1" max="1" chance="0.1045" /> <!-- Meteor Shower -->
+					<item id="2504" min="1" max="1" chance="0.01045" /> <!-- Meteor Shower -->
 					<item id="5532" min="1" max="1" chance="24.8449" /> <!-- Meteor Shower Head -->
-					<item id="7894" min="1" max="1" chance="0.1045" /> <!-- Spiritual Eye -->
+					<item id="7894" min="1" max="1" chance="0.01045" /> <!-- Spiritual Eye -->
 					<item id="8341" min="1" max="1" chance="24.8131" /> <!-- Spiritual Eye Piece -->
-					<item id="7899" min="1" max="1" chance="0.1045" /> <!-- Destroyer Hammer -->
+					<item id="7899" min="1" max="1" chance="0.01045" /> <!-- Destroyer Hammer -->
 					<item id="8346" min="1" max="1" chance="24.8449" /> <!-- Hammer Piece of Destroyer -->
 				</group>
 				<group chance="27.499500274658203">
@@ -7291,11 +7291,11 @@
 					<item id="57" min="1313" max="2680" chance="100" /> <!-- Adena -->
 				</group>
 				<group chance="1.1519999504089355">
-					<item id="6327" min="1" max="1" chance="0.1899" /> <!-- Sealed Majestic Earring -->
+					<item id="6327" min="1" max="1" chance="0.0899" /> <!-- Sealed Majestic Earring -->
 					<item id="6342" min="1" max="1" chance="32.2213" /> <!-- Sealed Majestic Earring Gemstone -->
-					<item id="6326" min="1" max="1" chance="0.1424" /> <!-- Sealed Majestic Necklace -->
+					<item id="6326" min="1" max="1" chance="0.0424" /> <!-- Sealed Majestic Necklace -->
 					<item id="6344" min="1" max="1" chance="20.8518" /> <!-- Sealed Majestic Necklace Beads -->
-					<item id="6328" min="1" max="1" chance="0.2848" /> <!-- Sealed Majestic Ring -->
+					<item id="6328" min="1" max="1" chance="0.0848" /> <!-- Sealed Majestic Ring -->
 					<item id="6346" min="1" max="1" chance="46.3098" /> <!-- Sealed Majestic Ring Gemstone -->
 				</group>
 				<group chance="20.67460060119629">

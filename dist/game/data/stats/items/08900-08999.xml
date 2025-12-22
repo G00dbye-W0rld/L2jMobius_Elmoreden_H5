@@ -188,7 +188,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="200000" />
 	</item>
 	<item id="8919" type="Armor" name="First Mate's Hat">
 		<!-- A hat befitting a favored member of Zaken's crew. Uses 2 hair accessory slots. This item cannot be exchanged or dropped. -->

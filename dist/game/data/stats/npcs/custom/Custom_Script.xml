@@ -172,7 +172,7 @@
 		</parameters>
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+		<stats str="20" int="21" dex="30" wit="20" con="23" men="20">
 			<vitals hp="4039.04270539801" hpRegen="8.5" mp="1812.0" mpRegen="3" />
 			<attack physical="1144.73130112535" magical="781.703083407155" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
 			<defence physical="357.86723" magical="261.87171" />
@@ -285,7 +285,7 @@
     <race>UNDEAD</race>
     <sex>MALE</sex>
     <acquire exp="180" sp="18" />
-    <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+    <stats str="20" int="21" dex="30" wit="20" con="23" men="20">
         <vitals hp="900" hpRegen="2.5" mp="320" mpRegen="1.5" />
         <attack physical="100" magical="115" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
         <defence physical="85" magical="75" />
@@ -327,7 +327,7 @@
     <race>UNDEAD</race>
     <sex>MALE</sex>
     <acquire exp="900" sp="85" />
-    <stats str="40" int="21" dex="30" wit="20" con="48" men="20">
+    <stats str="20" int="21" dex="30" wit="20" con="23" men="20">
         <vitals hp="2800" hpRegen="3.5" mp="550" mpRegen="1.8" />
         <attack physical="280" magical="310" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
         <defence physical="165" magical="145" />
@@ -370,7 +370,7 @@
     <race>UNDEAD</race>
     <sex>MALE</sex>
     <acquire exp="6000" sp="520" />
-    <stats str="40" int="21" dex="30" wit="20" con="51" men="20">
+    <stats str="20" int="21" dex="30" wit="20" con="23" men="20">
         <vitals hp="6200" hpRegen="5.0" mp="820" mpRegen="2.2" />
         <attack physical="600" magical="650" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
         <defence physical="215" magical="195" />
@@ -413,7 +413,7 @@
 		<sex>MALE</sex>
 		<equipment rhand="69" lhand="19" /> <!-- rhand: Bastard Sword lhand: Small Shield -->
 		<acquire exp="3488" sp="224" />
-		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+		<stats str="20" int="21" dex="30" wit="20" con="23" men="20">
 			<vitals hp="7966.57792" hpRegen="4.5" mp="478.8" mpRegen="1.8" />
 			<attack physical="876.36077" magical="720.43155" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="856.55035" magical="814.55675" />
@@ -468,7 +468,7 @@
 		<race>ANIMAL</race>
 		<sex>MALE</sex>
 		<acquire exp="836" sp="47" />
-		<stats str="40" int="21" dex="30" wit="20" con="53" men="20">
+		<stats str="20" int="21" dex="30" wit="20" con="23" men="20">
 			<vitals hp="6668.47132" hpRegen="4.5" mp="358.32" mpRegen="1.8" />
 			<attack physical="706.16525" magical="572.49711" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="625.57727" magical="483.6107570481808" />
@@ -522,7 +522,7 @@
     <race>ANIMAL</race>
     <sex>MALE</sex>
     <acquire exp="110" sp="11" />
-    <stats str="40" int="21" dex="30" wit="20" con="45" men="20">
+    <stats str="20" int="21" dex="30" wit="20" con="23" men="20">
         <vitals hp="720" hpRegen="2.5" mp="220" mpRegen="1.5" />
         <attack physical="90" magical="55" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
         <defence physical="75" magical="60" />
@@ -562,7 +562,7 @@
     <race>ANIMAL</race>
     <sex>MALE</sex>
     <acquire exp="800" sp="75" />
-    <stats str="40" int="21" dex="30" wit="20" con="48" men="20">
+   <stats str="20" int="21" dex="30" wit="20" con="23" men="20">
         <vitals hp="2400" hpRegen="3.5" mp="310" mpRegen="1.8" />
         <attack physical="280" magical="200" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
         <defence physical="220" magical="180" />
@@ -603,7 +603,7 @@
     <race>ANIMAL</race>
     <sex>MALE</sex>
     <acquire exp="4800" sp="420" />
-    <stats str="40" int="21" dex="30" wit="20" con="51" men="20">
+    <stats str="20" int="21" dex="30" wit="20" con="23" men="20">
         <vitals hp="5400" hpRegen="4.5" mp="340" mpRegen="1.8" />
         <attack physical="620" magical="480" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
         <defence physical="540" magical="420" />
@@ -644,7 +644,7 @@
     <sex>MALE</sex>
     <equipment rhand="69" lhand="19" />
     <acquire exp="140" sp="14" />
-    <stats str="40" int="21" dex="30" wit="20" con="40" men="20">
+    <stats str="20" int="21" dex="30" wit="20" con="23" men="20">
         <vitals hp="800" hpRegen="2.5" mp="280" mpRegen="1.5" />
         <attack physical="95" magical="65" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
         <defence physical="80" magical="70" />
@@ -686,7 +686,7 @@
     <sex>MALE</sex>
     <equipment rhand="69" lhand="19" />
     <acquire exp="950" sp="90" />
-    <stats str="40" int="21" dex="30" wit="20" con="45" men="20">
+    <stats str="20" int="21" dex="30" wit="20" con="23" men="20">
         <vitals hp="3000" hpRegen="3.5" mp="410" mpRegen="1.8" />
         <attack physical="320" magical="240" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
         <defence physical="280" magical="260" />
@@ -729,7 +729,7 @@
     <sex>MALE</sex>
     <equipment rhand="69" lhand="19" />
     <acquire exp="5500" sp="480" />
-    <stats str="40" int="21" dex="30" wit="20" con="48" men="20">
+    <stats str="20" int="21" dex="30" wit="20" con="23" men="20">
         <vitals hp="6500" hpRegen="4.5" mp="450" mpRegen="1.8" />
         <attack physical="720" magical="580" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" />
         <defence physical="690" magical="660" />

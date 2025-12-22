@@ -806,7 +806,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="500000" />
 	</item>
 	<item id="8561" type="Armor" name="Piggy Hat">
 		<!-- A fun, pig-shaped hair accessory. -->
@@ -816,7 +816,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="500000" />
 	</item>
 	<item id="8562" type="Armor" name="Jester Hat">
 		<!-- A festive jester hat with a split top. -->
@@ -826,7 +826,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="500000" />
 	</item>
 	<item id="8563" type="Armor" name="Wizard Hat">
 		<!-- A Wizard Hat with a wide brim and bent tip. -->
@@ -836,7 +836,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="500000" />
 	</item>
 	<item id="8564" type="Armor" name="Dapper Cap">
 		<!-- A stylish cap with a visor. -->
@@ -846,7 +846,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="500000" />
 	</item>
 	<item id="8565" type="Armor" name="Romantic Chapeau">
 		<!-- An extravagant chapeau adorned with feathers. -->
@@ -856,7 +856,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="500000" />
 	</item>
 	<item id="8566" type="Armor" name="Iron Circlet">
 		<!-- Hair accessory for overseas event. Uses 2 hair accessory slots. This event item cannot be exchanged or dropped. -->

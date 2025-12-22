@@ -22,7 +22,6 @@ import org.l2jmobius.gameserver.model.actor.Playable;
 import org.l2jmobius.gameserver.model.actor.Player;
 import org.l2jmobius.gameserver.model.item.instance.Item;
 import org.l2jmobius.gameserver.network.serverpackets.NpcHtmlMessage;
-import org.l2jmobius.gameserver.util.CustomImage;
 
 /**
  * @author JIV
@@ -50,7 +49,6 @@ public class Bypass implements IItemHandler
 		{
 			html.setHtml(content);
 			html.replace("%itemId%", String.valueOf(item.getObjectId()));
-			CustomImage.sendPackets(player, html);
 			player.sendPacket(html);
 		}
 		return true;

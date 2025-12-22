@@ -904,7 +904,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="200000" />
 	</item>
 	<item id="10241" type="Armor" name="Purple Viking Circlet">
 		<!-- Purple Viking Circlet. Uses 2 hair accessory slots. -->
@@ -914,7 +914,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="200000" />
 	</item>
 	<item id="10242" type="Armor" name="Golden Viking Circlet">
 		<!-- Golden Viking Circlet. Uses 2 hair accessory slots. -->
@@ -924,7 +924,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="200000" />
 	</item>
 	<item id="10243" type="Armor" name="Panda Hat">
 		<!-- Interesting hair accessory that looks like a panda. Uses 2 hair accessory slots. -->
@@ -934,7 +934,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="200000" />
 	</item>
 	<item id="10244" type="Armor" name="White Sheep Hat">
 		<!-- Funny hair accessory that looks like a white sheep. Uses 2 hair accessory slots. -->
@@ -944,7 +944,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="200000" />
 	</item>
 	<item id="10245" type="Armor" name="Black Sheep Hat">
 		<!-- Funny hair accessory that looks like a black sheep. Uses 2 hair accessory slots. -->
@@ -954,7 +954,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="200000" />
 	</item>
 	<item id="10246" type="Armor" name="Frog Hat">
 		<!-- Interesting hair accessory that looks like a frog. Uses 2 hair accessory slots. -->
@@ -964,7 +964,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="200000" />
 	</item>
 	<item id="10247" type="Armor" name="Fish Hat">
 		<!-- Interesting hair accessory that looks like a fish. Uses 2 hair accessory slots. -->
@@ -974,7 +974,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="200000" />
 	</item>
 	<item id="10248" type="Armor" name="Straw Hat">
 		<!-- Straw Hat. Uses 2 hair accessory slots. -->
@@ -984,7 +984,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="200000" />
 	</item>
 	<item id="10249" type="Armor" name="Chicken Hat">
 		<!-- Interesting hair accessory that looks like a chicken. Uses 2 hair accessory slots. -->
@@ -994,7 +994,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="200000" />
 	</item>
 	<item id="10250" type="Armor" name="Adventurer Hat (Event)">
 		<!-- 1st creation day commemorative adventurer hat. Uses 2 hair accessory slots. No exchange, drop, sale available -->
@@ -1016,7 +1016,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="200000" />
 	</item>
 	<item id="10252" type="Weapon" name="Dynasty Staff">
 		<!-- Bestows one of the following functions: Acumen, Mana Up or Conversion. -->

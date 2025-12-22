@@ -832,7 +832,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="500000" />
+		<set name="price" val="50000" />
 	</item>
 	<item id="7681" type="Armor" name="Outlaw's Eyepatch">
 		<!-- Purple eyepatch accessory -->
@@ -842,7 +842,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="500000" />
+		<set name="price" val="50000" />
 	</item>
 	<item id="7682" type="Armor" name="Maiden's Hairpin">
 		<!-- Pink hairpin. Hair accessory for women only -->
@@ -852,7 +852,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="500000" />
+		<set name="price" val="50000" />
 		<cond msgId="1518">
 			<player sex="1" />
 		</cond>
@@ -865,7 +865,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="500000" />
+		<set name="price" val="50000" />
 	</item>
 	<item id="7684" type="EtcItem" name="Raccoon Ears Fabric">
 		<!-- Main ingredient essentially required to make Raccoon Ears. Can also be sold at ordinary shops. -->
@@ -1003,7 +1003,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="500000" />
+		<set name="price" val="50000" />
 		<cond msgId="1518">
 			<player sex="1" />
 		</cond>
@@ -1016,7 +1016,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="WOOD" />
 		<set name="weight" val="10" />
-		<set name="price" val="500000" />
+		<set name="price" val="50000" />
 		<cond msgId="1518">
 			<player sex="1" />
 		</cond>

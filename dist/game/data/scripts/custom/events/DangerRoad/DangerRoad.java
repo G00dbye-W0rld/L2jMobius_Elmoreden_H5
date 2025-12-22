@@ -751,11 +751,8 @@ public class DangerRoad extends Event
 	
 	private void broadcastEventStart()
 	{
-		Broadcast.toAllOnlinePlayers("*** Par les Dieux ! Les routes d'Elmoreden sont en peril ! ***");
-		Broadcast.toAllOnlinePlayers("Des hordes de brigands et de creatures malfaisantes surgissent !");
-		// Message spécifique à la zone active
-		Broadcast.toAllOnlinePlayers("La menace se concentre sur " + _activeZone.getName() + " ! (niveau " + _activeZone.getMinLevel() + "-" + _activeZone.getMaxLevel() + ")");
-		Broadcast.toAllOnlinePlayers("Nobles aventuriers, votre courage est requis pour purger ces chemins maudits !");
+		
+		Broadcast.toAllOnlinePlayers("Les routes de " + _activeZone.getName() + " sont menacées ! (niveau " + _activeZone.getMinLevel() + "-" + _activeZone.getMaxLevel() + ")");
 		Broadcast.toAllOnlinePlayers("Que la bravoure guide vos lames durant ces " + EVENT_DURATION_MINUTES + " minutes d'epreuve !");
 	}
 	
@@ -768,7 +765,7 @@ public class DangerRoad extends Event
 		
 		if (isReinforcement)
 		{
-			Broadcast.toAllOnlinePlayers("Des creatures d'elite emergent dans " + zone.getName() + " ! Prenez garde, braves guerriers !");
+			Broadcast.toAllOnlinePlayers("De nouveaux dangers arrivent dans " + zone.getName() + " ! Prenez garde !");
 		}
 		
 		for (int i = 0; i < amount; i++)
@@ -839,7 +836,6 @@ public class DangerRoad extends Event
 		}
 		
 		_reinforcementSpawned = true;
-		Broadcast.toAllOnlinePlayers("Des champions repondent a l'appel de leurs freres d'armes !");
 		Broadcast.toAllOnlinePlayers("Preparez-vous, car ces adversaires sont bien plus redoutables !");
 		
 		// MODIFICATION : Spawn reinforcements UNIQUEMENT dans la zone active

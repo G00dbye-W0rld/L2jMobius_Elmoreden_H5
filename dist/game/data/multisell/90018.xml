@@ -6,10 +6,113 @@
   <npcs>
     <npc>85113</npc> <!-- Receleur -->
   </npcs>
+	<!-- ================================================= -->
+	<!-- =============== NEW APPEARANCE SETS ============== -->
+	<!-- ================================================= -->
 
- <item><ingredient id="57" count="1000000"/><production id="32032" count="1"/></item> <!-- Anakim Suit -->
-<item><ingredient id="57" count="1000000"/><production id="32033" count="1"/></item> <!-- Samurai Suit -->
-<item><ingredient id="57" count="1000000"/><production id="32034" count="1"/></item> <!-- Beleth Suit -->
+	<!-- Legendary & Themed Costumes -->
+	<item><ingredient id="57" count="500000"/><production id="32050" count="1"/></item> <!-- Dragon Warrior Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32051" count="1"/></item> <!-- Alaska Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32052" count="1"/></item> <!-- Lion Head Robe -->
+	<item><ingredient id="57" count="500000"/><production id="32053" count="1"/></item> <!-- Lion Head Light -->
+	<item><ingredient id="57" count="500000"/><production id="32054" count="1"/></item> <!-- Lion Head Heavy -->
+
+	<!-- Elemental / Boss Costumes -->
+	<item><ingredient id="57" count="500000"/><production id="32055" count="1"/></item> <!-- Flame Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32056" count="1"/></item> <!-- Eisen Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32058" count="1"/></item> <!-- Aegis Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32059" count="1"/></item> <!-- Valakas Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32061" count="1"/></item> <!-- Blue Tiger Costume -->
+
+	<!-- Elemental Helmets / Masks -->
+	<item><ingredient id="57" count="300000"/><production id="32057" count="1"/></item> <!-- Helmet Eisen -->
+	<item><ingredient id="57" count="300000"/><production id="32060" count="1"/></item> <!-- Helmet Valakas -->
+	<item><ingredient id="57" count="300000"/><production id="32062" count="1"/></item> <!-- Blue Tiger Mask -->
+
+	<!-- Japanese & Eastern Collection -->
+	<item><ingredient id="57" count="500000"/><production id="32063" count="1"/></item> <!-- Freya Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32064" count="1"/></item> <!-- Elegant Japanese Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32066" count="1"/></item> <!-- Japanese National Costume -->
+
+	<item><ingredient id="57" count="350000"/><production id="32065" count="1"/></item> <!-- Elegant Hairstyle with Hair Clips -->
+	<item><ingredient id="57" count="350000"/><production id="32067" count="1"/></item> <!-- Japanese Hairstyle with Hair Clips -->
+
+	<!-- Guard, Knight & Noble Costumes -->
+	<item><ingredient id="57" count="500000"/><production id="32068" count="1"/></item> <!-- Captain of the Guard Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32070" count="1"/></item> <!-- Beastmaster Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32073" count="1"/></item> <!-- Duke Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32074" count="1"/></item> <!-- Lord Cats Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32076" count="1"/></item> <!-- King of Cats Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32078" count="1"/></item> <!-- Elven Knight Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32080" count="1"/></item> <!-- Dark Knight Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32082" count="1"/></item> <!-- Akamanah Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32084" count="1"/></item> <!-- Zariche Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32086" count="1"/></item> <!-- Prince Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32088" count="1"/></item> <!-- Knight Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32090" count="1"/></item> <!-- The Battle Costume -->
+
+	<!-- Helmets, Crowns & Hats (Noble / Knight) -->
+	<item><ingredient id="57" count="300000"/><production id="32069" count="1"/></item> <!-- Helmet Captain of the Guard -->
+	<item><ingredient id="57" count="300000"/><production id="32071" count="1"/></item> <!-- Helmet Beastmaster -->
+	<item><ingredient id="57" count="300000"/><production id="32072" count="1"/></item> <!-- Crown Duke -->
+	<item><ingredient id="57" count="300000"/><production id="32075" count="1"/></item> <!-- Kat the Cat Hat -->
+	<item><ingredient id="57" count="300000"/><production id="32077" count="1"/></item> <!-- Hat King of Cats -->
+	<item><ingredient id="57" count="300000"/><production id="32079" count="1"/></item> <!-- Helmet Elven Knight -->
+	<item><ingredient id="57" count="300000"/><production id="32081" count="1"/></item> <!-- Helmet Dark Knight -->
+	<item><ingredient id="57" count="300000"/><production id="32083" count="1"/></item> <!-- Helmet Akamanah -->
+	<item><ingredient id="57" count="300000"/><production id="32085" count="1"/></item> <!-- Helmet Zariche -->
+	<item><ingredient id="57" count="300000"/><production id="32087" count="1"/></item> <!-- Prince Cap -->
+	<item><ingredient id="57" count="300000"/><production id="32089" count="1"/></item> <!-- Helmet Knight -->
+	<item><ingredient id="57" count="300000"/><production id="32091" count="1"/></item> <!-- The Battle Cap -->
+
+	<!-- Assassin & Special Characters -->
+	<item><ingredient id="57" count="500000"/><production id="32092" count="1"/></item> <!-- Vampire Hunter Costume -->
+	<item><ingredient id="57" count="300000"/><production id="32093" count="1"/></item> <!-- Vampire Accessory -->
+	<item><ingredient id="57" count="500000"/><production id="32094" count="1"/></item> <!-- Captain Goldenberg Dress -->
+	<item><ingredient id="57" count="300000"/><production id="32095" count="1"/></item> <!-- Captain Goldenberg Accessory -->
+
+	<item><ingredient id="57" count="500000"/><production id="32096" count="1"/></item> <!-- Flame Attacker Costume -->
+	<item><ingredient id="57" count="300000"/><production id="32097" count="1"/></item> <!-- Flame Assassin Cloak -->
+	<item><ingredient id="57" count="500000"/><production id="32098" count="1"/></item> <!-- Storm Assassin Costume -->
+	<item><ingredient id="57" count="300000"/><production id="32099" count="1"/></item> <!-- Storm Assassin Cloak -->
+
+	<!-- Pirate & Naval Costumes -->
+	<item><ingredient id="57" count="500000"/><production id="32100" count="1"/></item> <!-- Blackbeard Costume -->
+	<item><ingredient id="57" count="300000"/><production id="32101" count="1"/></item> <!-- Blackbeard's Hat -->
+	<item><ingredient id="57" count="500000"/><production id="32102" count="1"/></item> <!-- Captain Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32103" count="1"/></item> <!-- Pirate Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32104" count="1"/></item> <!-- Musketeer Costume -->
+	<item><ingredient id="57" count="500000"/><production id="32105" count="1"/></item> <!-- Wizard Costume -->
+
+	<item><ingredient id="57" count="300000"/><production id="32106" count="1"/></item> <!-- Captain's Hat -->
+	<item><ingredient id="57" count="300000"/><production id="32107" count="1"/></item> <!-- Pirate Bandana -->
+	<item><ingredient id="57" count="300000"/><production id="32108" count="1"/></item> <!-- Musketeer's Hat -->
+	<item><ingredient id="57" count="300000"/><production id="32109" count="1"/></item> <!-- Wizard's Hat -->
+
+	<!-- Classic & Roleplay Costumes -->
+	<item><ingredient id="57" count="500000"/><production id="32110" count="1"/></item> <!-- Cowboy Costume -->
+	<item><ingredient id="57" count="300000"/><production id="32111" count="1"/></item> <!-- Cowboy Hat -->
+	<item><ingredient id="57" count="500000"/><production id="32112" count="1"/></item> <!-- Archer's Costume -->
+	<item><ingredient id="57" count="300000"/><production id="32113" count="1"/></item> <!-- Bowman's Hat -->
+	<item><ingredient id="57" count="500000"/><production id="32114" count="1"/></item> <!-- King's Costume -->
+	<item><ingredient id="57" count="300000"/><production id="32115" count="1"/></item> <!-- King's Crown -->
+
+	<item><ingredient id="57" count="500000"/><production id="32116" count="1"/></item> <!-- Wizard Costume -->
+	<item><ingredient id="57" count="300000"/><production id="32117" count="1"/></item> <!-- Wizard's Hat -->
+	<item><ingredient id="57" count="500000"/><production id="32118" count="1"/></item> <!-- Musketeer Costume -->
+	<item><ingredient id="57" count="300000"/><production id="32119" count="1"/></item> <!-- Musketeer's Hat -->
+
+	<item><ingredient id="57" count="500000"/><production id="32120" count="1"/></item> <!-- Assassin Costume -->
+	<item><ingredient id="57" count="300000"/><production id="32121" count="1"/></item> <!-- Assassin Hood -->
+	<item><ingredient id="57" count="500000"/><production id="32122" count="1"/></item> <!-- Light Assassin Costume -->
+	<item><ingredient id="57" count="300000"/><production id="32123" count="1"/></item> <!-- Light Assassin Hood -->
+
+	<item><ingredient id="57" count="300000"/><production id="32124" count="1"/></item> <!-- Samurai Helmet -->
+
+
+
+<item><ingredient id="57" count="500000"/><production id="32033" count="1"/></item> <!-- Samurai Suit -->
+<item><ingredient id="57" count="500000"/><production id="32034" count="1"/></item> <!-- Beleth Suit -->
 
 <!-- Sports & Casual -->
 
@@ -17,33 +120,36 @@
 
 
 <!-- Archer & Wizard -->
-<item><ingredient id="57" count="750000"/><production id="32040" count="1"/></item> <!-- Archer Green Suit -->
-<item><ingredient id="57" count="750000"/><production id="32041" count="1"/></item> <!-- Wizard Red Suit -->
+<item><ingredient id="57" count="500000"/><production id="32040" count="1"/></item> <!-- Archer Green Suit -->
+<item><ingredient id="57" count="500000"/><production id="32041" count="1"/></item> <!-- Wizard Red Suit -->
 <item><ingredient id="57" count="500000"/><production id="32042" count="1"/></item> <!-- Cat Suit -->
-<item><ingredient id="57" count="750000"/><production id="32043" count="1"/></item> <!-- Archer Red Suit -->
+<item><ingredient id="57" count="500000"/><production id="32043" count="1"/></item> <!-- Archer Red Suit -->
 
 <!-- Premium Suits -->
-<item><ingredient id="57" count="1000000"/><production id="32044" count="1"/></item> <!-- Lord White Suit -->
-<item><ingredient id="57" count="750000"/><production id="32045" count="1"/></item> <!-- Halloween Suit -->
-<item><ingredient id="57" count="1000000"/><production id="32046" count="1"/></item> <!-- Ice Queen Suit -->
-<item><ingredient id="57" count="1000000"/><production id="32047" count="1"/></item> <!-- Dark Lord Suit -->
-<item><ingredient id="57" count="750000"/><production id="32048" count="1"/></item> <!-- Taiwan Suit -->
+<item><ingredient id="57" count="500000"/><production id="32044" count="1"/></item> <!-- Lord White Suit -->
+<item><ingredient id="57" count="500000"/><production id="32045" count="1"/></item> <!-- Halloween Suit -->
+<item><ingredient id="57" count="500000"/><production id="32046" count="1"/></item> <!-- Ice Queen Suit -->
+<item><ingredient id="57" count="500000"/><production id="32048" count="1"/></item> <!-- Taiwan Suit -->
 
 
-<!-- Hats -->
+<!-- Assassin Costumes -->
+<item><ingredient id="57" count="500000"/><production id="32020" count="1"/></item> <!-- White Assassin Suit -->
+<item><ingredient id="57" count="500000"/><production id="32021" count="1"/></item> <!-- Dark Assassin Suit -->
+<item><ingredient id="57" count="500000"/><production id="32005" count="1"/></item> <!-- Shadows Suit -->
+<!-- Pirate & Noble Suits -->
+<item><ingredient id="57" count="500000"/><production id="32022" count="1"/></item> <!-- Red Zaken Suit -->
+<item><ingredient id="57" count="500000"/><production id="32049" count="1"/></item> <!-- Blue Zaken Suit -->
+<item><ingredient id="57" count="500000"/><production id="32023" count="1"/></item> <!-- Pirate Suit -->
+<item><ingredient id="57" count="500000"/><production id="32024" count="1"/></item> <!-- Musketeer Suit -->
+<item><ingredient id="57" count="500000"/><production id="32031" count="1"/></item> <!-- Musketeer Suit -->
+<item><ingredient id="57" count="500000"/><production id="32025" count="1"/></item> <!-- Lord Suit -->
+<item><ingredient id="57" count="500000"/><production id="32002" count="1"/></item> <!-- Vampire Suit -->
+<!-- School & Western -->
+<item><ingredient id="57" count="500000"/><production id="32028" count="1"/></item> <!-- Cowboy Suit -->
 
-<!-- Basic Hats -->
-<item><ingredient id="57" count="300000"/><production id="32801" count="1"/></item> <!-- Vampire Hunter Halo -->
-<item><ingredient id="57" count="300000"/><production id="32802" count="1"/></item> <!-- Black Beret -->
-<item><ingredient id="57" count="300000"/><production id="32803" count="1"/></item> <!-- Forage Cap -->
-<item><ingredient id="57" count="300000"/><production id="32804" count="1"/></item> <!-- Iron Helmet -->
-<item><ingredient id="57" count="300000"/><production id="32805" count="1"/></item> <!-- Mask of Shadows -->
-
-<!-- Themed Caps -->
-<item><ingredient id="57" count="400000"/><production id="32806" count="1"/></item> <!-- King Cap -->
-<item><ingredient id="57" count="300000"/><production id="32807" count="1"/></item> <!-- Kowboi Cap -->
-<item><ingredient id="57" count="400000"/><production id="32808" count="1"/></item> <!-- Wizard Cap B -->
-
+<!-- Wizard Suits -->
+<item><ingredient id="57" count="500000"/><production id="32029" count="1"/></item> <!-- Wizard Green Suit -->
+<item><ingredient id="57" count="500000"/><production id="32030" count="1"/></item> <!-- Wizard Purple Suit -->
 <item><ingredient id="57" count="350000"/><production id="32820" count="1"/></item> <!-- Healer Hat -->
 <item><ingredient id="57" count="350000"/><production id="32821" count="1"/></item> <!-- White Knight Hat -->
 <item><ingredient id="57" count="350000"/><production id="32822" count="1"/></item> <!-- Barbarian Hat -->
@@ -54,6 +160,31 @@
 <item><ingredient id="57" count="350000"/><production id="32843" count="1"/></item> <!-- Joker Hat -->
 <item><ingredient id="57" count="350000"/><production id="32847" count="1"/></item> <!-- Mariachi Hat -->
 <item><ingredient id="57" count="350000"/><production id="32848" count="1"/></item> <!-- Bandanna Hat -->
+<!-- Christmas & Themed Costumes -->
+<item><ingredient id="57" count="500000"/><production id="32001" count="1"/></item> <!-- Christmas Suit -->
+
+<item><ingredient id="57" count="500000"/><production id="32004" count="1"/></item> <!-- Maids Suit -->
+
+
+<!-- Chinese Dresses -->
+<item><ingredient id="57" count="500000"/><production id="32006" count="1"/></item> <!-- Chinese Suit -->
+<item><ingredient id="57" count="500000"/><production id="32007" count="1"/></item> <!-- Chinese Suit -->
+<item><ingredient id="57" count="500000"/><production id="32008" count="1"/></item> <!-- Chinese Suit -->
+<item><ingredient id="57" count="500000"/><production id="32009" count="1"/></item> <!-- Chinese Suit -->
+
+<!-- Swimwear Collection -->
+<item><ingredient id="57" count="500000"/><production id="32010" count="1"/></item> <!-- Swimwear Suit -->
+<item><ingredient id="57" count="500000"/><production id="32011" count="1"/></item> <!-- Swimwear Suit -->
+<item><ingredient id="57" count="500000"/><production id="32012" count="1"/></item> <!-- Swimwear Suit -->
+<item><ingredient id="57" count="500000"/><production id="32013" count="1"/></item> <!-- Swimwear Suit -->
+<item><ingredient id="57" count="500000"/><production id="32014" count="1"/></item> <!-- Swimwear Suit -->
+<item><ingredient id="57" count="500000"/><production id="32015" count="1"/></item> <!-- Swimwear Suit -->
+
+<!-- Underwear & Tattoos -->
+<item><ingredient id="57" count="500000"/><production id="32016" count="1"/></item> <!-- Underwear Suit -->
+<item><ingredient id="57" count="500000"/><production id="32017" count="1"/></item> <!-- Underwear Suit -->
+<item><ingredient id="57" count="500000"/><production id="32018" count="1"/></item> <!-- Underwear Suit -->
+
 
 
 </list>
