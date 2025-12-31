@@ -8,7 +8,7 @@ import org.l2jmobius.gameserver.model.zone.ZoneId;
 
 /**
  * Handler de commande vocale pour le système de campement Commandes: .camp, .campattaque
- * @author Harda (enhanced with karma system)
+ * @author Harda (v2.0 - improved checks and feedback)
  */
 public class CampVoicedCommand implements IVoicedCommandHandler
 {
@@ -18,11 +18,8 @@ public class CampVoicedCommand implements IVoicedCommandHandler
 		"campattaque"
 	};
 	
-	// Distance maximale pour attaquer un camp
-	private static final int MAX_ATTACK_RANGE = 150;
-	
-	// Karma gagné en détruisant un camp
-	private static final int KARMA_GAIN = 500;
+	// Distance maximale pour attaquer un camp (augmentée pour être plus réaliste)
+	private static final int MAX_ATTACK_RANGE = 250;
 	
 	@Override
 	public boolean useVoicedCommand(String command, Player player, String params)
@@ -41,8 +38,6 @@ public class CampVoicedCommand implements IVoicedCommandHandler
 	
 	/**
 	 * Gère la commande .camp (créer/évoluer son propre campement)
-	 * @param player
-	 * @return
 	 */
 	private boolean handleCampCommand(Player player)
 	{
@@ -64,14 +59,16 @@ public class CampVoicedCommand implements IVoicedCommandHandler
 			player.sendMessage("Vous ne pouvez pas établir de campement dans une zone de paix.");
 			return false;
 		}
+		
 		if (player.isInsideZone(ZoneId.WATER))
 		{
-			player.sendMessage("Vous ne pouvez pas établir de campement ici.");
+			player.sendMessage("Vous ne pouvez pas établir de campement dans l'eau.");
 			return false;
 		}
+		
 		if (player.isInsideZone(ZoneId.DANGER_AREA))
 		{
-			player.sendMessage("Vous ne pouvez pas établir de campement ici. Trop dangereux.");
+			player.sendMessage("Cette zone est trop dangereuse pour établir un campement.");
 			return false;
 		}
 		
@@ -80,6 +77,11 @@ public class CampVoicedCommand implements IVoicedCommandHandler
 		{
 			false
 		};
+		final String[] nearbyOwnerName =
+		{
+			null
+		};
+		
 		World.getInstance().forEachVisibleObjectInRange(player, Player.class, 200, nearbyPlayer ->
 		{
 			if (nearbyPlayer == player)
@@ -91,12 +93,13 @@ public class CampVoicedCommand implements IVoicedCommandHandler
 			if ((nearbyCamp != null) && nearbyCamp.isActive())
 			{
 				tooClose[0] = true;
+				nearbyOwnerName[0] = nearbyPlayer.getName();
 			}
 		});
 		
 		if (tooClose[0])
 		{
-			player.sendMessage("Un autre campement est trop proche. Éloignez-vous d'au moins 200 mètres.");
+			player.sendMessage("Le campement de " + nearbyOwnerName[0] + " est trop proche. Éloignez-vous d'au moins 200 mètres.");
 			return false;
 		}
 		
@@ -134,7 +137,7 @@ public class CampVoicedCommand implements IVoicedCommandHandler
 			Double.MAX_VALUE
 		};
 		
-		World.getInstance().forEachVisibleObjectInRange(player, Player.class, MAX_ATTACK_RANGE + 50, nearbyPlayer ->
+		World.getInstance().forEachVisibleObjectInRange(player, Player.class, MAX_ATTACK_RANGE + 100, nearbyPlayer ->
 		{
 			if (nearbyPlayer == player)
 			{
@@ -157,7 +160,7 @@ public class CampVoicedCommand implements IVoicedCommandHandler
 		// Aucun camp trouvé
 		if (targetCamp[0] == null)
 		{
-			player.sendMessage("Aucun campement à proximité.");
+			player.sendMessage("Aucun campement ennemi à proximité.");
 			return false;
 		}
 		
@@ -206,14 +209,18 @@ public class CampVoicedCommand implements IVoicedCommandHandler
 			return false;
 		}
 		
-		// Avertissement sur le karma
+		// Information sur le karma (mis à jour)
 		if ((campOwner[0] != null) && (campOwner[0] != player))
 		{
-			player.sendMessage("§cATTENTION : Détruire ce campement vous donnera " + KARMA_GAIN + " points de karma !");
-			player.sendMessage("§eVous devez rester immobile pendant 10 secondes pour détruire le campement.");
+			final int karmaGain = campOwner[0].isOnline() ? 100 : 50;
+			final String ownerStatus = campOwner[0].isOnline() ? "§conline" : "§eoffline";
+			
+			player.sendMessage("Propriétaire: " + campOwner[0].getName() + " (" + ownerStatus + ")");
+			player.sendMessage("Karma gagné si destruction: " + karmaGain + " points");
+			player.sendMessage("Vous devez rester immobile pendant 10 secondes pour détruire le campement.");
 		}
 		
-		// Démarrer la destruction progressive (10 secondes)
+		// Démarrer la destruction progressive
 		final boolean started = targetCamp[0].startDestruction(player);
 		
 		return started;

@@ -326,7 +326,7 @@ public class GameServer
 		// ===== Images Manager =====
 		printSection("ImagesCache");
 		ImagesCache.getInstance();
-		// ====================================
+		// ===========================
 		
 		if (Config.SELLBUFF_ENABLED)
 		{

@@ -1,57 +1,31 @@
-/*
- * Copyright (c) 2013 L2jMobius
- * 
- * Permission is hereby granted, free of charge, to any person obtaining a copy
- * of this software and associated documentation files (the "Software"), to deal
- * in the Software without restriction, including without limitation the rights
- * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
- * copies of the Software, and to permit persons to whom the Software is
- * furnished to do so, subject to the following conditions:
- * 
- * The above copyright notice and this permission notice shall be
- * included in all copies or substantial portions of the Software.
- * 
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
- * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
- * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
- * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
- * WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
- * IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
- */
 package fr.l2cqfd.cache;
 
 import java.awt.Color;
+import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
 import java.io.File;
-import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.locks.Lock;
-import java.util.concurrent.locks.ReentrantReadWriteLock;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import javax.imageio.ImageIO;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-
 import org.l2jmobius.Config;
-import org.l2jmobius.gameserver.managers.IdManager;
 import org.l2jmobius.gameserver.model.actor.Player;
 import org.l2jmobius.gameserver.network.serverpackets.PledgeCrest;
 import org.l2jmobius.gameserver.util.DDSConverter;
 
-import gnu.trove.TIntObjectHashMap;
-
-/**
- * @author Krunchy a load dans : GameServer.java import fr.l2cqfd.cache.ImagesCache; printSection("ImagesCache"); ImagesCache.getInstance(); exemple d'utilisation dans la fonction : sendImage
- */
 public class ImagesCache
 {
-	private static final Logger _log = LoggerFactory.getLogger(ImagesCache.class);
-	private static final int[] SIZES =
+	private static final Logger LOGGER = Logger.getLogger(ImagesCache.class.getName());
+	
+	private static final Pattern IMG_PATTERN = Pattern.compile("<img\\s+src=\"img://([^\"]+)\"([^>]*)>", Pattern.CASE_INSENSITIVE);
+	
+	private static final int[] VALID_SIZES =
 	{
 		1,
 		2,
@@ -61,198 +35,236 @@ public class ImagesCache
 		32,
 		64,
 		128,
-		256,
-		512,
-		1024
+		256
 	};
-	private static final int MAX_SIZE = SIZES[(SIZES.length - 1)];
+	private static final int MAX_SIZE = 256;
+	private static final int ID_OFFSET = 50000;
 	
-	public static final Pattern HTML_PATTERN = Pattern.compile("\\%image\\(([^\\)]+)\\)\\%", 32);
+	private final Map<String, ImageData> _images = new HashMap<>();
 	
-	private static final ImagesCache _instance = new ImagesCache();
+	private final Map<Integer, ImageData> _imagesById = new HashMap<>();
 	
-	private final Map<String, Integer> _imagesId = new HashMap<>();
-	
-	private final TIntObjectHashMap _images = new TIntObjectHashMap();
-	
-	private final ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
-	private final Lock readLock = lock.readLock();
-	// private final Lock writeLock = lock.writeLock();
-	
-	public static final ImagesCache getInstance()
+	public static class ImageData
 	{
-		return _instance;
+		public final String name;
+		public final int id;
+		public final byte[] ddsData;
+		public final int width;
+		public final int height;
+		
+		public ImageData(String name, int id, byte[] ddsData, int width, int height)
+		{
+			this.name = name;
+			this.id = id;
+			this.ddsData = ddsData;
+			this.width = width;
+			this.height = height;
+		}
 	}
 	
-	private ImagesCache()
+	protected ImagesCache()
 	{
 		load();
 	}
 	
 	public void load()
 	{
-		File dir = new File(Config.DATAPACK_ROOT, "images");
-		if ((!dir.exists()) || (!dir.isDirectory()))
+		_images.clear();
+		_imagesById.clear();
+		
+		final File imageDir = new File(Config.DATAPACK_ROOT, "images");
+		if (!imageDir.exists())
 		{
-			_log.info("ImagesCache: Files missing, loading aborted.");
+			LOGGER.info("ImageCache: Creating directory: " + imageDir.getAbsolutePath());
+			imageDir.mkdirs();
+			return;
+		}
+		
+		final File[] files = imageDir.listFiles();
+		if ((files == null) || (files.length == 0))
+		{
+			LOGGER.info("ImageCache: No images found.");
 			return;
 		}
 		
 		int count = 0;
-		for (File file : dir.listFiles())
+		for (File file : files)
 		{
-			if (!file.isDirectory())
+			if (file.isDirectory() || file.getName().startsWith("."))
 			{
-				file = resizeImage(file);
-				if (file != null)
-				{
-					count++;
-					
-					String fileName = file.getName();
-					ByteBuffer bf = DDSConverter.convertToDDS(file);
-					byte[] image = bf.array();
-					int imageId = IdManager.getInstance().getNextId();
-					
-					_imagesId.put(fileName.toLowerCase(), Integer.valueOf(imageId));
-					_images.put(imageId, image);
-				}
+				continue;
 			}
-		}
-		_log.info("Loaded: " + count + " images");
-	}
-	
-	private static File resizeImage(File file)
-	{
-		BufferedImage image;
-		try
-		{
-			image = ImageIO.read(file);
-		}
-		catch (IOException ioe)
-		{
-			_log.error("ImagesCache: Error while resizing " + file.getName() + " image.");
-			return null;
-		}
-		
-		if (image == null)
-		{
-			return null;
-		}
-		int width = image.getWidth();
-		int height = image.getHeight();
-		
-		boolean resizeWidth = true;
-		if (width > MAX_SIZE)
-		{
-			image = image.getSubimage(0, 0, MAX_SIZE, height);
-			resizeWidth = false;
-		}
-		
-		boolean resizeHeight = true;
-		if (height > MAX_SIZE)
-		{
-			image = image.getSubimage(0, 0, width, MAX_SIZE);
-			resizeHeight = false;
-		}
-		
-		int resizedWidth = width;
-		if (resizeWidth)
-		{
-			for (int size : SIZES)
+			
+			final String fileName = file.getName();
+			final String fileNameLower = fileName.toLowerCase();
+			
+			if (!fileNameLower.matches(".*\\.(jpg|jpeg|png|bmp|gif)$"))
 			{
-				if (size >= width)
-				{
-					resizedWidth = size;
-					break;
-				}
+				continue;
 			}
-		}
-		int resizedHeight = height;
-		if (resizeHeight)
-		{
-			for (int size : SIZES)
-			{
-				if (size >= height)
-				{
-					resizedHeight = size;
-					break;
-				}
-			}
-		}
-		if ((resizedWidth != width) || (resizedHeight != height))
-		{
-			for (int x = 0; x < resizedWidth; x++)
-			{
-				for (int y = 0; y < resizedHeight; y++)
-				{
-					image.setRGB(x, y, Color.BLACK.getRGB());
-				}
-			}
-			String filename = file.getName();
-			String format = filename.substring(filename.lastIndexOf("."));
+			
 			try
 			{
-				ImageIO.write(image, format, file);
+				final BufferedImage img = ImageIO.read(file);
+				if (img == null)
+				{
+					LOGGER.warning("ImageCache: Failed to load: " + fileName);
+					continue;
+				}
+				
+				final BufferedImage processed = processImage(img);
+				
+				final ByteBuffer dds = DDSConverter.convertToDDS(processed);
+				if (dds == null)
+				{
+					LOGGER.warning("ImageCache: DDS conversion failed: " + fileName);
+					continue;
+				}
+				
+				dds.rewind();
+				final byte[] ddsData = new byte[dds.remaining()];
+				dds.get(ddsData);
+				
+				final String nameNoExt = fileNameLower.substring(0, fileNameLower.lastIndexOf('.'));
+				final int id = generateId(nameNoExt);
+				
+				final ImageData imageData = new ImageData(nameNoExt, id, ddsData, processed.getWidth(), processed.getHeight());
+				
+				_images.put(fileNameLower, imageData);
+				_images.put(nameNoExt, imageData);
+				_imagesById.put(id, imageData);
+				
+				count++;
+				LOGGER.info(String.format("ImageCache: Loaded '%s' -> ID:%d (%dx%d)", fileName, id, imageData.width, imageData.height));
 			}
-			catch (IOException ioe)
+			catch (Exception e)
 			{
-				_log.error("ImagesCache: Error while resizing " + file.getName() + " image.");
-				return null;
+				LOGGER.log(Level.WARNING, "ImageCache: Error loading " + fileName, e);
 			}
 		}
-		return file;
+		
+		LOGGER.info("ImageCache: Loaded " + count + " images.");
 	}
 	
-	public int getImageId(String val)
+	private int generateId(String name)
 	{
-		int imageId = 0;
-		
-		readLock.lock();
-		try
-		{
-			if (_imagesId.get(val.toLowerCase()) != null)
-			{
-				imageId = _imagesId.get(val.toLowerCase()).intValue();
-			}
-		}
-		finally
-		{
-			readLock.unlock();
-		}
-		
-		return imageId;
+		int hash = name.hashCode();
+		hash = Math.abs(hash) % 10000;
+		return ID_OFFSET + hash;
 	}
 	
-	public byte[] getImage(int imageId)
+	private BufferedImage processImage(BufferedImage source)
 	{
-		byte[] image = null;
+		final int w = Math.min(source.getWidth(), MAX_SIZE);
+		final int h = Math.min(source.getHeight(), MAX_SIZE);
+		final int targetW = getNextPowerOfTwo(w);
+		final int targetH = getNextPowerOfTwo(h);
 		
-		readLock.lock();
-		try
+		if ((w == targetW) && (h == targetH) && !source.getColorModel().hasAlpha())
 		{
-			image = (byte[]) _images.get(imageId);
-		}
-		finally
-		{
-			readLock.unlock();
+			return source;
 		}
 		
-		return image;
+		final BufferedImage result = new BufferedImage(targetW, targetH, BufferedImage.TYPE_INT_RGB);
+		final Graphics2D g = result.createGraphics();
+		g.setColor(Color.BLACK);
+		g.fillRect(0, 0, targetW, targetH);
+		g.drawImage(source, 0, 0, Math.min(w, targetW), Math.min(h, targetH), null);
+		g.dispose();
+		
+		return result;
 	}
 	
-	public void sendImage(Player player, String _htmlCode)
+	private int getNextPowerOfTwo(int value)
 	{
-		Matcher m = ImagesCache.HTML_PATTERN.matcher(_htmlCode);
-		while (m.find())
+		for (int size : VALID_SIZES)
 		{
-			String imageName = m.group(1);
-			int imageId = ImagesCache.getInstance().getImageId(imageName);
-			_htmlCode = _htmlCode.replaceAll("%image:" + imageName + "%", "Crest.crest_" + Config.REQUEST_ID + "_" + imageId);
-			byte[] image = ImagesCache.getInstance().getImage(imageId);
-			if (image != null)
+			if (size >= value)
 			{
-				player.sendPacket(new PledgeCrest(imageId, image));
+				return size;
 			}
 		}
+		return MAX_SIZE;
+	}
+	
+	public String processHtml(Player player, String html)
+	{
+		if ((player == null) || (html == null) || html.isEmpty())
+		{
+			return html;
+		}
+		
+		LOGGER.info("ImageCache.processHtml called for player: " + player.getName());
+		LOGGER.info("HTML before: " + html.substring(0, Math.min(200, html.length())));
+		
+		final Matcher matcher = IMG_PATTERN.matcher(html);
+		final StringBuffer result = new StringBuffer();
+		int replacements = 0;
+		
+		while (matcher.find())
+		{
+			final String fileName = matcher.group(1);
+			final String attributes = matcher.group(2);
+			
+			LOGGER.info("ImageCache: Found img:// tag for file: " + fileName);
+			
+			final String fileNameLower = fileName.toLowerCase();
+			final ImageData imageData = _images.get(fileNameLower);
+			
+			if (imageData != null)
+			{
+				player.sendPacket(new PledgeCrest(imageData.id, imageData.ddsData));
+				
+				final String replacement = "<img src=\"Crest.crest_" + Config.SERVER_ID + "_" + imageData.id + "\"" + attributes + ">";
+				matcher.appendReplacement(result, Matcher.quoteReplacement(replacement));
+				
+				replacements++;
+				LOGGER.info("ImageCache: Replaced '" + fileName + "' with crest ID " + imageData.id);
+			}
+			else
+			{
+				
+				LOGGER.warning("ImageCache: Image not found: " + fileName);
+				matcher.appendReplacement(result, Matcher.quoteReplacement(matcher.group(0)));
+			}
+		}
+		
+		matcher.appendTail(result);
+		
+		LOGGER.info("ImageCache: Made " + replacements + " replacements");
+		LOGGER.info("HTML after: " + result.substring(0, Math.min(200, result.length())));
+		
+		return result.toString();
+	}
+	
+	public ImageData getImage(String name)
+	{
+		return _images.get(name.toLowerCase());
+	}
+	
+	public ImageData getImageById(int id)
+	{
+		return _imagesById.get(id);
+	}
+	
+	public void reload()
+	{
+		LOGGER.info("ImageCache: Reloading...");
+		load();
+	}
+	
+	public int getImageCount()
+	{
+		return _imagesById.size();
+	}
+	
+	public static ImagesCache getInstance()
+	{
+		return SingletonHolder.INSTANCE;
+	}
+	
+	private static class SingletonHolder
+	{
+		protected static final ImagesCache INSTANCE = new ImagesCache();
 	}
 }

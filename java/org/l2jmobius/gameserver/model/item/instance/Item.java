@@ -597,10 +597,21 @@ public class Item extends WorldObject
 	}
 	
 	/**
-	 * @return the display Id of the item.
+	 * @return the display Id of the item. TRANSMOG FIX : Si un transmog est appliqué, retourne le transmog ID au lieu de l'ID original.
 	 */
 	public int getDisplayId()
 	{
+		// TRANSMOG : Si un transmog est actif, utiliser son apparence
+		if (Config.ENABLE_TRANSMOG)
+		{
+			final int transmogId = getTransmogId();
+			if (transmogId > 0)
+			{
+				return transmogId; // Retourner l'ID du transmog pour que le client affiche la bonne apparence
+			}
+		}
+		
+		// Sinon, retourner l'apparence normale
 		return _itemTemplate.getDisplayId();
 	}
 	

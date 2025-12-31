@@ -230,7 +230,7 @@
 		<set name="immediate_effect" val="true" />
 		<set name="material" val="STEEL" />
 		<set name="weight" val="10" />
-		<set name="price" val="2000000" />
+		<set name="price" val="200000" />
 	</item>
 	<item id="8923" type="Armor" name="Scar">
 		<!-- A scar. This is a male-only accessory. -->

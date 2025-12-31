@@ -404,4 +404,78 @@
 			<height normal="93.25" />
 		</collision>
 	</npc>
+	<npc id="85007" level="83" type="RaidBoss" name="Demon" title="Raid Boss">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+			<param name="IsAggressive" value="1" />
+			<param name="Aggressive_Time" value="5" />
+			<param name="Skill01_AttackSplash" value="1" />
+			<param name="Skill02_AttackSplash" value="1" />
+			<param name="Skill02_HPTarget" value="0" />
+			<param name="Skill02_HighHP" value="10" />
+			<param name="FieldCycle" value="1" />
+			<param name="Threshold_Level_Min" value="11" />
+			<param name="Threshold_Level_Max" value="11" />
+			<param name="FieldCycle_Quantity" value="300" />
+			<skill name="Skill01_ID" id="5246" level="9" /> <!-- Boss Dark Explosion -->
+			<skill name="Skill02_ID" id="5250" level="1" /> <!-- Stun -->
+		</parameters>
+		<race>DEMONIC</race>
+		<sex>MALE</sex>
+		<acquire exp="3100451" sp="410691.765514266" raidPoints="9" />
+		<stats str="40" int="21" dex="30" wit="20" con="53" men="80">
+			<vitals hp="2230489.48877267" hpRegen="187.223482496798" mp="1846.8" mpRegen="3" />
+			<attack physical="3571.03629544474" magical="2466.91014325959" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
+			<defence physical="931.989957674419" magical="353.810790697674" />
+			<attribute>
+				<attack type="DARK" value="150" />
+				<defence fire="130" water="130" wind="130" earth="130" holy="90" dark="150" default="100" />
+			</attribute>
+			<speed>
+				<walk ground="26" />
+				<run ground="180" />
+			</speed>
+			<hitTime>490</hitTime>
+		</stats>
+		<status undying="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4408" level="2" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="2" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="1" /> <!-- Bare Hands -->
+			<skill id="4416" level="9" /> <!-- Demons -->
+			<skill id="4494" level="1" /> <!-- Raid Boss -->
+			<skill id="5246" level="9" /> <!-- Boss Dark Explosion -->
+			<skill id="5250" level="1" /> <!-- Stun -->
+			<skill id="5467" level="1" /> <!-- Dark Attacks -->
+			<skill id="5476" level="1" /> <!-- Raid Boss - Level 83 -->
+			<skill id="5479" level="1" /> <!-- Boss Petrification Resistance -->
+		</skillList>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" aggroRange="300" clanHelpRange="2000" isAggressive="false">
+			<clanList>
+				<clan>LUCAN</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<item id="6364" min="1" max="1" chance="0.257418009326935" /> <!-- Forgotten Blade -->
+				<item id="6372" min="1" max="1" chance="0.257418009326935" /> <!-- Heaven's Divider -->
+				<item id="6688" min="2" max="4" chance="39.6540918426132" /> <!-- Forgotten Blade Edge -->
+				<item id="6696" min="4" max="12" chance="15.1065733899536" /> <!-- Heavens Divider Edge -->
+				<item id="7575" min="1" max="1" chance="0.772254604480743" /> <!-- Draconic Bow -->
+				<item id="7579" min="3" max="9" chance="60.1647456701775" /> <!-- Draconic Bow Shaft -->
+				<item id="10299" min="1" max="1" chance="0.03" /> <!-- Transformation Sealbook: Ranku -->
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="25" />
+			<height normal="57" />
+		</collision>
+	</npc>
 </list>

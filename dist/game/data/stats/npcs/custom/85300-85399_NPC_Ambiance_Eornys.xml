@@ -218,4 +218,10 @@
 			<height normal="17.5" />
 		</collision>
 	</npc>
+			<npc id="85311" displayId="30879" name="Marin" title="Rune" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="8.5" />
+			<height normal="23" />
+		</collision>
+	</npc>
 </list>

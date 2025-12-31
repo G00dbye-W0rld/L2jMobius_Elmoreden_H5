@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd">
+
+  <npcs>
+    <npc>900206</npc> <!-- Receleur -->
+  </npcs>
+
+
+<item><ingredient id="30101" count="5"/><production id="20004" count="1"/></item> <!-- Vitality Ginseng -->
+<item><ingredient id="30101" count="1"/><production id="728" count="1"/></item> <!-- Mana Potion -->
+<item><ingredient id="30101" count="1"/><production id="13307" count="1"/></item> <!-- Color Name -->
+<item><ingredient id="30101" count="2"/><production id="13422" count="1"/></item> <!-- Box of SoE -->
+<item><ingredient id="30101" count="20"/><production id="52000" count="1"/></item> <!-- Bannière -->
+
+
+
+</list>

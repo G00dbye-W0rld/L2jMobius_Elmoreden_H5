@@ -1,4 +1,5 @@
 /**
+ /**
  * Route Guardian AI avec portée configurable (méthode CreatureSay)
  */
 package ai.areas.Elmoreden;
@@ -18,8 +19,8 @@ import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 import ai.AbstractNpcAI;
 
 /**
- * Route Guardian AI - Système d'IA réutilisable pour les boss des routes d'Elmoreden II Gère l'aggro automatique et les dialogues immersifs RP pour donner vie aux boss. Les déplacements sont gérés via routes.xml. NPCs gérés: - Imperial Déserteur (Lvl 20): Ancien soldat déchu de l'Empire - Cultiste
- * Kainiste (Lvl 40): Adorateur de Kain en quête de sacrifices - Berserkr Orc (Lvl 60): Guerrier orc sombré dans la folie du combat - Esclavagiste (Lvl 80): Chasseur d'esclaves pour le Marché des Lanternes Rouges
+ * Route Guardian AI - Système d'IA réutilisable pour les boss des routes d'Elmoreden II Gère l'aggro automatique et les dialogues immersifs RP pour donner vie aux boss. Les déplacements sont gérés via routes.xml. NPCs gérés: - Mercenaire de Rune (Lvl 15): Mercenaire brutal cherchant à dépouiller
+ * les voyageurs - Imperial Déserteur (Lvl 20): Ancien soldat déchu de l'Empire - Cultiste Kainiste (Lvl 40): Adorateur de Kain en quête de sacrifices - Berserkr Orc (Lvl 60): Guerrier orc sombré dans la folie du combat - Esclavagiste (Lvl 80): Chasseur d'esclaves pour le Marché des Lanternes Rouges
  * @author Harda
  */
 public class RouteGuardianAI extends AbstractNpcAI
@@ -39,6 +40,7 @@ public class RouteGuardianAI extends AbstractNpcAI
 	private static final int COMBAT_SPEECH_RANGE = 450; // Portée des phrases de combat
 	
 	// IDs des boss des routes
+	private static final int MERCENAIRE_RUNE = 900030;
 	private static final int IMPERIAL_DESERTEUR = 900031;
 	private static final int CULTISTE_KAINISTE = 900032;
 	private static final int BERSERKR_ORC = 900033;
@@ -46,6 +48,39 @@ public class RouteGuardianAI extends AbstractNpcAI
 	
 	static
 	{
+		// Configuration du Mercenaire de Rune (Lvl 15)
+		// Mercenaire brutal et opportuniste qui s'en prend aux voyageurs imprudents
+		BOSS_CONFIGS.put(MERCENAIRE_RUNE, new BossConfig("Mercenaire de Rune", new String[]
+		{
+			"Rune est pleine d'idiots à dépouiller...",
+			"Ma lame n'a pas goûté au sang depuis ce matin...",
+			"Rune ne paie plus... il faut bien survivre...",
+			"Les voyageurs sont si naïfs dans cette ville...",
+			"Ma bourse est vide... mais plus pour longtemps...",
+			"Un mercenaire sans contrat reste un guerrier..."
+		}, new String[]
+		{
+			"Tiens, tiens ! Une bourse qui se balade toute seule !",
+			"Tu as regardé de travers le mauvais type, ami !",
+			"Ton équipement m'intéresse... beaucoup !",
+			"File-moi tes adenas ou je les prendrai sur ton cadavre !",
+			"Mauvais endroit, mauvais moment pour toi !",
+			"Tu vas regretter d'avoir croisé ma route !"
+		}, new String[]
+		{
+			"Tu sais te battre ! Dommage pour toi !",
+			"Argh ! Tu commences à m'énerver sérieusement !",
+			"Cette douleur... tu vas la payer cher !",
+			"Je vais te faire ravaler ton arrogance !",
+			"Tu crois vraiment pouvoir me battre ?!",
+			"Chaque coup ne fait qu'augmenter ta dette !"
+		}, new String[]
+		{
+			"Non... pas comme ça... c'était censé être facile...",
+			"Maudit sois-tu... voyageur...",
+			"Je... je n'aurais pas dû... le provoquer..."
+		}, 35000, 70000));
+		
 		// Configuration de l'Imperial Déserteur (Lvl 20)
 		// Ancien soldat tombé en disgrâce, hanté par son passé
 		BOSS_CONFIGS.put(IMPERIAL_DESERTEUR, new BossConfig("Imperial Déserteur", new String[]

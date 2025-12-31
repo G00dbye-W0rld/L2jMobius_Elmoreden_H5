@@ -52,7 +52,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77003" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°3" usingServerSideTitle="true">
+	<npc id="77003" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°3" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -104,7 +104,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77005" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°5" usingServerSideTitle="true">
+	<npc id="77005" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°5" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>
@@ -156,7 +156,7 @@
 			<height normal="8.5" />
 		</collision>
 	</npc>
-	<npc id="77007" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°7" usingServerSideTitle="true">
+	<npc id="77007" displayId="21801" level="21" type="Chest" name="Coffre au trésor" usingServerSideName="true" title="N°7" usingServerSideTitle="true">
 		<!-- Confirmed CT2.5 -->
 		<race>CONSTRUCT</race>
 		<sex>MALE</sex>

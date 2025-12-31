@@ -18,4 +18,11 @@
 			<height normal="23" />
 		</collision>
 	</npc>
+	<npc id="900010" displayId="78010" name="Malle" usingServerSideName="true" title="Grimoire des Illusions" usingServerSideTitle="true" type="Folk">
+	<status attackable="false" />
+		<collision>
+			<radius normal="9" />
+			<height normal="12" />
+		</collision>
+	</npc>
 </list>

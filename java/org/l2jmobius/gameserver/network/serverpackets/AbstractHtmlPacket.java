@@ -22,6 +22,8 @@ import org.l2jmobius.gameserver.network.PacketLogger;
 import org.l2jmobius.gameserver.network.enums.HtmlActionScope;
 import org.l2jmobius.gameserver.util.HtmlUtil;
 
+import fr.l2cqfd.cache.ImagesCache;
+
 /**
  * @author HorridoJoho
  */
@@ -137,6 +139,12 @@ public abstract class AbstractHtmlPacket extends ServerPacket
 		if (player != null)
 		{
 			player.clearHtmlActions(getScope());
+			
+			if ((_html != null) && _html.contains("img://"))
+			{
+				_html = ImagesCache.getInstance().processHtml(player, _html);
+			}
+			
 		}
 		if (_disabledValidation)
 		{

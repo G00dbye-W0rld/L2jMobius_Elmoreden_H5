@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
+	<npc id="78000" level="80" type="Folk" name="Naine" title="Gardienne" usingServerSideName="true" usingServerSideTitle="true">
+		<collision>
+			<radius normal="10" />
+			<height normal="18" />
+		</collision>
+	</npc>
+	<npc id="78001" level="80" name="Nain" title="Soldat" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="10" />
+			<height normal="17.5" />
+		</collision>
+	</npc>
+	<npc id="78002" level="80" name="Bouldur" title="Brave" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="10" />
+			<height normal="17.5" />
+		</collision>
+	</npc>
+	<npc id="78003" level="86" name="Nalae" title="Pretresse de Maphr" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+		<collision>
+			<radius normal="10" />
+			<height normal="17.5" />
+		</collision>
+	</npc>
+		<npc id="78004" level="80" name="Bremuir" title="Brave" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="9" />
+			<height normal="17.5" />
+		</collision>
+	</npc>
+		<npc id="78005" level="80" name="Rudolphe" title="Fouilleur" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="9" />
+			<height normal="17.5" />
+		</collision>
+	</npc>
+		<npc id="78006" level="80" name="Befur" title="Grand Forgeron" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="9" />
+			<height normal="17.5" />
+		</collision>
+	</npc>
+			<npc id="78007" level="80" name="Lyria Aldens" title="Erudit Mystique" type="Folk">
+				<collision>
+			<radius normal="8" />
+			<height normal="17.5" />
+		</collision>
+	</npc>
+			<npc id="78008" level="80" name="Lyria Aldens" title="Erudit Mystique" type="Folk">
+				<collision>
+			<radius normal="8" />
+			<height normal="20.5" />
+		</collision>
+	</npc>
+			<npc id="78009" level="80" name="Lyria Aldens" title="Erudit Mystique" type="Folk">
+				<collision>
+			<radius normal="8" />
+			<height normal="18" />
+		</collision>
+	</npc>
+	<npc id="78010" level="80" name="Mimic" usingServerSideName="true" type="Monster">
+				<parameters>
+			<param name="Skill01_Probablity" value="100" />
+			<param name="Skill02_Probablity" value="100" />
+			<skill name="Skill01_ID" id="6339" level="1" /> <!-- Sacred Hammer Attack -->
+			<skill name="Skill02_ID" id="6340" level="1" /> <!-- Shock -->
+		</parameters>
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="8453" sp="912" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3835.59060587002" hpRegen="8.5" mp="1777.4" mpRegen="3" />
+			<attack physical="1099.42361669366" magical="750.763809564873" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="353.86144" magical="258.94045" />
+			<attribute>
+				<attack type="FIRE" value="150" />
+				<defence fire="170" water="90" wind="140" earth="140" holy="140" dark="140" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="60" />
+				<run ground="180" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4071" level="5" /> <!-- Resist Bow/Crossbow Weapons -->
+			<skill id="4116" level="9" /> <!-- Resist M. Atk. -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="7" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="14" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="6" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="17" /> <!-- Very Strong M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="6" /> <!-- Humanoids -->
+			<skill id="4458" level="1" /> <!-- Spear Weapon Weak Point -->
+			<skill id="5462" level="1" /> <!-- Fire Attacks -->
+			<skill id="5620" level="9" /> <!-- Short-Range Physical Attack Weakness -->
+			<skill id="5663" level="5" /> <!-- Resistance to Ancient Sword -->
+			<skill id="6339" level="1" /> <!-- Sacred Hammer Attack -->
+			<skill id="6340" level="1" /> <!-- Shock -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="false">
+			<clanList>
+				<clan>XEL_PRIVATE</clan>
+			</clanList>
+		</ai>
+		<dropLists>
+			<drop>
+				<group chance="70">
+					<item id="57" min="3195" max="6545" chance="100" /> <!-- Adena -->
+					<item id="30102" min="1" max="1" chance="50" />
+				</group>
+				<group chance="0.6050000190734863">
+					<item id="12265" min="1" max="1" chance="5.5358" /> <!-- Common Item - Sealed Leather Armor of Nightmare -->
+					<item id="5480" min="1" max="1" chance="44.4642" /> <!-- Sealed Leather Armor of Nightmare Fabric -->
+					<item id="12258" min="1" max="1" chance="5.5358" /> <!-- Common Item - Sealed Majestic Leather Armor -->
+					<item id="5481" min="1" max="1" chance="44.4642" /> <!-- Sealed Majestic Leather Armor Fabric -->
+				</group>
+				<group chance="44.41360092163086">
+					<item id="1864" min="5" max="15" chance="10.7986" /> <!-- Stem -->
+					<item id="1865" min="3" max="9" chance="8.9988" /> <!-- Varnish -->
+					<item id="1866" min="3" max="9" chance="5.1422" /> <!-- Suede -->
+					<item id="1873" min="1" max="1" chance="21.5971" /> <!-- Silver Nugget -->
+					<item id="1868" min="1" max="3" chance="35.9952" /> <!-- Thread -->
+					<item id="960" min="1" max="1" chance="0.0216" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+					<item id="8732" min="1" max="1" chance="0.4499" /> <!-- Life Stone - Level 76 -->
+					<item id="8742" min="1" max="1" chance="0.1125" /> <!-- Mid-Grade Life Stone - Level 76 -->
+					<item id="8752" min="1" max="1" chance="0.0112" /> <!-- High-Grade Life Stone - Level 76 -->
+					<item id="1344" min="40" max="120" chance="16.8729" /> <!-- Mithril Arrow -->
+				</group>
+			</drop>
+			<spoil>
+				<item id="5502" min="1" max="1" chance="10.9688" /> <!-- Sealed Boots of Nightmare Lining -->
+				<item id="5277" min="1" max="1" chance="0.2887" /> <!-- Recipe: Greater Spiritshot (S) Compressed Package(100%) -->
+				<item id="5503" min="1" max="1" chance="10.9688" /> <!-- Sealed Majestic Boots Lining -->
+			</spoil>
+		</dropLists>
+		<collision>
+			<radius normal="9" />
+			<height normal="12" />
+		</collision>
+	</npc>
+	<npc id="78011" level="80" name="Medecin" title="Pestilence" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="8.5" />
+			<height normal="22.5" />
+		</collision>
+	</npc>
+	<npc id="78012" level="80" name="Troll" usingServerSideName="true" type="Folk">
+				<collision>
+			<radius normal="16" />
+			<height normal="32" />
+		</collision>
+	</npc>
+		<npc id="78013" level="80" name="Medecin" title="Pestilence" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="8.5" />
+			<height normal="22.5" />
+		</collision>
+	</npc>
+		<npc id="78014" level="80" name="Mercenaire" title="Rune" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="8.5" />
+			<height normal="23" />
+		</collision>
+	</npc>
+		<npc id="78015" level="80" name="Marchand" title="Rune" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="10" />
+			<height normal="27" />
+		</collision>
+	</npc>
+	<npc id="78016" level="80" name="Habitante" title="Rune" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="8.5" />
+			<height normal="23.5" />
+		</collision>
+	</npc>
+	<npc id="78017" level="80" name="Garde" title="Capitaine" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="8.5" />
+			<height normal="23.5" />
+		</collision>
+	</npc>
+
+</list>
