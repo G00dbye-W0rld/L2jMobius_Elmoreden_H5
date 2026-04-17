@@ -33,7 +33,6 @@
 		<npc id="30585" x="-45328" y="-114736" z="-240" heading="0" respawnDelay="60" /> <!-- Tataru Zu Hestui -->
 		<npc id="30587" x="-44624" y="-111873" z="-240" heading="40960" respawnDelay="60" /> <!-- Gantaki Zu Urutu -->
 		<npc id="30592" x="-49542" y="-109564" z="-240" heading="51000" respawnDelay="60" /> <!-- Hestui Totem Spirit -->
-		<npc id="30602" x="-45032" y="-113598" z="-192" heading="32768" respawnDelay="60" /> <!-- Newbie Guide -->
 		<npc id="30994" x="-45266" y="-112468" z="-240" heading="500" respawnDelay="60" /> <!-- Lottery Ticket Seller -->
 		<npc id="31031" x="-44032" y="-114000" z="-236" heading="16384" respawnDelay="5" /> <!-- Broadcasting Tower -->
 		<npc id="31036" x="-41358" y="-122663" z="-336" heading="52108" respawnDelay="60" /> <!-- Centurion -->
@@ -53,5 +52,6 @@
 		<npc id="31786" x="-45616" y="-110320" z="-240" heading="49000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="32478" x="-43728" y="-113472" z="-240" heading="33000" respawnDelay="60" /> <!-- Dimensional Merchant -->
 		<npc id="35645" x="-44172" y="-112236" z="-240" heading="40000" respawnDelay="60" /> <!-- Manor Manager -->
+		<npc id="901010" x="-44605" y="-113606" z="-192" heading="60121" respawnDelay="60" /> <!-- Neros - Gardien des Chroniques -->
 	</spawn>
 </list>

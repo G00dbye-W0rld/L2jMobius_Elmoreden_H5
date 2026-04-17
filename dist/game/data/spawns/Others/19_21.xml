@@ -546,9 +546,7 @@
 		<npc id="30253" x="-15132" y="123282" z="-3107" heading="12288" respawnDelay="60" /> <!-- Simplon -->
 		<npc id="30254" x="-14934" y="124468" z="-3114" heading="61440" respawnDelay="60" /> <!-- Harmony -->
 		<npc id="30255" x="-13132" y="124988" z="-3118" heading="49152" respawnDelay="60" /> <!-- Haprock -->
-		<npc id="30256" x="-12736" y="122816" z="-3114" heading="49152" respawnDelay="60" /> <!-- Bella -->
 		<npc id="30288" x="-13579" y="123017" z="-3103" heading="49152" respawnDelay="60" /> <!-- Rains -->
-		<npc id="30289" x="-12784" y="121709" z="-2952" heading="32768" respawnDelay="60" /> <!-- Raymond -->
 		<npc id="30293" x="-13487" y="121541" z="-2966" heading="16384" respawnDelay="60" /> <!-- Manuel -->
 		<npc id="30294" x="-14933" y="124540" z="-3115" heading="4096" respawnDelay="60" /> <!-- Varan -->
 		<npc id="30297" x="-12892" y="123143" z="-3102" heading="0" respawnDelay="60" /> <!-- Tobias -->
@@ -593,10 +591,8 @@
 		<npc id="30729" x="-15443" y="124913" z="-3130" heading="16384" respawnDelay="60" /> <!-- Borys -->
 		<npc id="30767" x="-14767" y="122955" z="-3120" heading="0" respawnDelay="60" /> <!-- Auctioneer -->
 		<npc id="30827" x="-13908" y="123322" z="-3116" heading="16384" respawnDelay="60" /> <!-- Lundy -->
-		<npc id="30990" x="-12676" y="122821" z="-3112" heading="48000" respawnDelay="5" /> <!-- Lottery Ticket Seller -->
 		<npc id="31031" x="-13188" y="124432" z="-3110" heading="16384" respawnDelay="5" /> <!-- Broadcasting Tower -->
 		<npc id="31047" x="-14708" y="124160" z="-3100" heading="15972" respawnDelay="60" /> <!-- Kell -->
-		<npc id="31077" x="-13920" y="121977" z="-2984" heading="33000" respawnDelay="60" /> <!-- Newbie Guide -->
 		<npc id="31079" x="-13953" y="121454" z="-2984" heading="33000" respawnDelay="60" /> <!-- Priest of Dawn -->
 		<npc id="31086" x="-14748" y="124045" z="-3112" heading="48500" respawnDelay="60" /> <!-- Dusk Priestess -->
 		<npc id="31092" x="-12345" y="121695" z="-2984" heading="0" respawnDelay="60" /> <!-- Black Marketeer of Mammon -->
@@ -628,8 +624,32 @@
 		<npc id="35389" x="-14145" y="125551" z="-3140" heading="32768" respawnDelay="60" /> <!-- Loring -->
 		<npc id="35390" x="-12866" y="124166" z="-3096" heading="57344" respawnDelay="60" /> <!-- Dillon -->
 		<npc id="35391" x="-12693" y="123815" z="-3115" heading="49152" respawnDelay="60" /> <!-- Latif -->
-		<npc id="901010" x="-13434" y="122779" z="-3104" heading="32767" respawnDelay="60" /> <!-- Neros -->
 		<npc id="900009" x="-15383" y="123546" z="-3104" heading="49895" respawnDelay="60" /> <!-- Elandra -->
 		<npc id="85207" x="-16529" y="124161" z="-3112" heading="31650" respawnDelay="60" /> <!-- Aric -->
+		<npc id="900031" x="-29178" y="128122" z="-3496" heading="10772" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="35422" x="-15382" y="122892" z="-3112" heading="10711" respawnDelay="60" /> <!-- Flag of Winner -->
+		<npc id="35422" x="-15621" y="123041" z="-3112" heading="10747" respawnDelay="60" /> <!-- Flag of Winner -->
+		<npc id="85212" x="-14840" y="124040" z="-3112" heading="19315" respawnDelay="60" /> <!-- Citadin - Peuple -->
+		<npc id="85218" x="-14859" y="123132" z="-3112" heading="35018" respawnDelay="60" /> <!-- Villageois - Peuple -->
+		<npc id="85217" x="-14735" y="122944" z="-3112" heading="32767" respawnDelay="60" /> <!-- Citadin - Peuple -->
+		<npc id="85216" x="-15271" y="123099" z="-3112" heading="35151" respawnDelay="60" /> <!-- Villageoise - Peuple -->
+		<npc id="85214" x="-15263" y="123074" z="-3112" heading="33226" respawnDelay="60" /> <!-- Enfant - Peuple -->
+		<npc id="85215" x="-13863" y="123820" z="-3112" heading="27310" respawnDelay="60" /> <!-- Soldat - Peuple -->
+		<npc id="85215" x="-14475" y="121153" z="-2984" heading="47661" respawnDelay="60" /> <!-- Soldat - Peuple -->
+		<npc id="900033" x="-23470" y="125252" z="-3688" heading="63529" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="85218" x="-14343" y="122764" z="-3112" heading="22087" respawnDelay="60" /> <!-- Villageois - Peuple -->
+		<npc id="85217" x="-14378" y="122812" z="-3112" heading="52054" respawnDelay="60" /> <!-- Citadin - Peuple -->
+		<npc id="85212" x="-14389" y="122769" z="-3112" heading="2826" respawnDelay="60" /> <!-- Citadin - Peuple -->
+		<npc id="85220" x="-15456" y="124721" z="-3112" heading="57956" respawnDelay="60" /> <!-- Forge - RP SHOP -->
+		<npc id="85214" x="-13243" y="122585" z="-3032" heading="60557" respawnDelay="60" /> <!-- Enfant - Peuple -->
+		<npc id="85217" x="-13835" y="122259" z="-2984" heading="35848" respawnDelay="60" /> <!-- Citadin - Peuple -->
+		<npc id="85216" x="-13825" y="122236" z="-2984" heading="34701" respawnDelay="60" /> <!-- Villageoise - Peuple -->
+		<npc id="85213" x="-14186" y="122219" z="-2984" heading="22575" respawnDelay="60" /> <!-- Vieillard - Peuple -->
+		<npc id="30256" x="-12730" y="122788" z="-3112" heading="41603" respawnDelay="60" /> <!-- Bella - Gatekeeper -->
+		<npc id="30990" x="-12782" y="122794" z="-3112" heading="44550" respawnDelay="10" /> <!-- Lottery Ticket Seller -->
+		<npc id="77014" x="-1983" y="124626" z="-3715" heading="4886" respawnDelay="60" /> <!-- Coffre au trésor - N°14 -->
+		<npc id="30289" x="-12803" y="121714" z="-2952" heading="22517" respawnDelay="60" /> <!-- Raymond - High Priest -->
+		<npc id="85426" x="-13264" y="122063" z="-2984" heading="19875" respawnDelay="60" /> <!-- Alliée du Creux - Khor Varan -->
+		<npc id="901010" x="-13918" y="121997" z="-2984" heading="25376" respawnDelay="60" /> <!-- Neros - Gardien des Chroniques -->
 	</spawn>
 </list>

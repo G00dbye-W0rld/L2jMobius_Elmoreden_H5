@@ -348,5 +348,10 @@
 		<npc id="27095" x="-57670" y="127102" z="-2944" heading="0" respawnDelay="180" /> <!-- Singing Flower of Phantasm -->
 		<npc id="30409" x="-53760" y="110720" z="-3610" heading="0" respawnDelay="60" /> <!-- Earth Snake -->
 		<npc id="30413" x="-60672" y="126592" z="-2957" heading="0" respawnDelay="60" /> <!-- Water Undine -->
+		<npc id="900031" x="-45166" y="129806" z="-2784" heading="29895" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900032" x="-42462" y="121208" z="-3288" heading="41541" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900032" x="-41384" y="123943" z="-2816" heading="32849" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900033" x="-44124" y="125172" z="-2864" heading="51868" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="77005" x="-62335" y="116615" z="-3395" heading="48512" respawnDelay="60" /> <!-- Coffre au trésor - N°5 -->
 	</spawn>
 </list>

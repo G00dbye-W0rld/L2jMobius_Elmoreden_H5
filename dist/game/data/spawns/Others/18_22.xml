@@ -165,7 +165,6 @@
 		<npc id="20437" x="-44032" y="140134" z="-2880" heading="0" respawnDelay="27" /> <!-- Ol Mahum Recruit -->
 		<npc id="20437" x="-43742" y="142064" z="-2983" heading="6573" respawnDelay="27" /> <!-- Ol Mahum Recruit -->
 		<npc id="20438" x="-57931" y="138031" z="-2782" heading="15978" respawnDelay="27" /> <!-- Ol Mahum General -->
-		<npc id="20438" x="-57779" y="137645" z="-2782" heading="13666" respawnDelay="27" /> <!-- Ol Mahum General -->
 		<npc id="20438" x="-57375" y="139330" z="-2808" heading="0" respawnDelay="27" /> <!-- Ol Mahum General -->
 		<npc id="20438" x="-56979" y="136277" z="-2732" heading="57709" respawnDelay="27" /> <!-- Ol Mahum General -->
 		<npc id="20438" x="-56642" y="140748" z="-2625" heading="16920" respawnDelay="27" /> <!-- Ol Mahum General -->
@@ -227,5 +226,20 @@
 		<npc id="27038" x="-46190" y="143296" z="-2928" heading="0" respawnDelay="180" /> <!-- Cat's Eye Bandit -->
 		<npc id="27038" x="-46027" y="145033" z="-3026" heading="11372" respawnDelay="180" /> <!-- Cat's Eye Bandit -->
 		<npc id="27038" x="-45905" y="146758" z="-2964" heading="17318" respawnDelay="180" /> <!-- Cat's Eye Bandit -->
+		<npc id="32076" x="-59128" y="154712" z="-2640" heading="31" respawnDelay="60" /> <!-- Box -->
+		<npc id="900031" x="-55520" y="156597" z="-2056" heading="54831" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="-52242" y="152250" z="-2568" heading="9231" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="-44491" y="136514" z="-2872" heading="54625" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="-44536" y="136736" z="-2872" heading="18470" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="20438" x="-54928" y="137042" z="-2760" heading="35158" respawnDelay="60" /> <!-- Ol Mahum General -->
+		<npc id="900031" x="-59029" y="154720" z="-2648" heading="31781" respawnDelay="60" /> <!-- Soldat - Deserteur -->
+		<npc id="900031" x="-59308" y="154683" z="-2600" heading="34143" respawnDelay="60" /> <!-- Soldat - Deserteur -->
+		<npc id="900031" x="-59197" y="154812" z="-2648" heading="64442" respawnDelay="60" /> <!-- Soldat - Deserteur -->
+		<npc id="900033" x="-49288" y="146088" z="-2736" heading="27048" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="20438" x="-57458" y="137339" z="-2784" heading="30554" respawnDelay="27" /> <!-- Ol Mahum General -->
+		<npc id="20438" x="-57428" y="137495" z="-2784" heading="12738" respawnDelay="60" /> <!-- Ol Mahum General -->
+		<npc id="20438" x="-57810" y="137857" z="-2784" heading="11673" respawnDelay="60" /> <!-- Ol Mahum General -->
+		<npc id="900031" x="-45789" y="135369" z="-2416" heading="39987" respawnDelay="60" /> <!-- Soldat - Deserteur -->
+		<npc id="77006" x="-60381" y="142915" z="-2063" heading="23347" respawnDelay="60" /> <!-- Coffre au trésor - N°6 -->
 	</spawn>
 </list>

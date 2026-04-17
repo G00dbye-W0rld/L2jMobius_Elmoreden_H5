@@ -38,7 +38,6 @@
 		<npc id="30358" x="10775" y="14190" z="-4240" heading="14500" respawnDelay="60" /> <!-- Thifiell -->
 		<npc id="30359" x="11235" y="14078" z="-4240" heading="24576" respawnDelay="60" /> <!-- Kaitar -->
 		<npc id="30360" x="10447" y="14620" z="-4240" heading="46500" respawnDelay="60" /> <!-- Harant -->
-		<npc id="30600" x="12111" y="16686" z="-4584" heading="63240" respawnDelay="60" /> <!-- Newbie Guide -->
 		<npc id="30992" x="9656" y="15578" z="-4568" heading="6000" respawnDelay="60" /> <!-- Lottery Ticket Seller -->
 		<npc id="31031" x="10675" y="16263" z="-4579" heading="16384" respawnDelay="5" /> <!-- Broadcasting Tower -->
 		<npc id="31034" x="9712" y="27448" z="-3680" heading="61638" respawnDelay="60" /> <!-- Sentry -->
@@ -65,5 +64,6 @@
 		<npc id="31850" x="30450" y="7364" z="-3704" heading="37092" respawnDelay="60" /> <!-- Blight Treant -->
 		<npc id="32478" x="13436" y="17248" z="-4568" heading="47500" respawnDelay="60" /> <!-- Dimensional Merchant -->
 		<npc id="35231" x="9383" y="17746" z="-4568" heading="46256" respawnDelay="60" /> <!-- Manor Manager -->
+		<npc id="901010" x="12103" y="16691" z="-4584" heading="65014" respawnDelay="60" /> <!-- Neros - Gardien des Chroniques -->
 	</spawn>
 </list>

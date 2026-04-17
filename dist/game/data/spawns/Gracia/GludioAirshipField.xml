@@ -16,9 +16,6 @@
 		<npc id="32632" x="16132" y="142821" z="-2696" heading="16384" respawnDelay="60" />
 		<npc id="32632" x="43648" y="-47742" z="-792" heading="50423" respawnDelay="60" />
 		<npc id="32632" x="82832" y="53088" z="-1488" heading="16384" respawnDelay="60" />
-		<npc id="32632" x="83659" y="148382" z="-3400" heading="32768" respawnDelay="60" />
-		<npc id="32632" x="87205" y="-143485" z="-1288" heading="16384" respawnDelay="60" />
-		<npc id="32632" x="111129" y="219189" z="-3536" heading="49151" respawnDelay="60" />
 		<npc id="32632" x="147100" y="25605" z="-2008" heading="16384" respawnDelay="60" />
 		<npc id="32632" x="147843" y="-55146" z="-2728" heading="49152" respawnDelay="60" />
 	</spawn>

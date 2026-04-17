@@ -226,10 +226,17 @@
 		<npc id="31824" x="115552" y="76416" z="-2672" heading="58000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31825" x="114592" y="77904" z="-2604" heading="60000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31826" x="118096" y="74272" z="-2404" heading="0" respawnDelay="60" /> <!-- Adventure Guildsman -->
-		<npc id="32327" x="116935" y="77258" z="-2688" heading="40960" respawnDelay="60" /> <!-- Adventurers' Guide -->
 		<npc id="32478" x="115656" y="76620" z="-2664" heading="60000" respawnDelay="60" /> <!-- Dimensional Merchant -->
 		<npc id="32864" x="117168" y="76834" z="-2688" heading="35672" respawnDelay="60" /> <!-- Separated Soul -->
 		<npc id="32887" x="117410" y="75082" z="-2648" heading="15377" respawnDelay="60" /> <!-- Metar -->
 		<npc id="35277" x="116780" y="75504" z="-2727" heading="20000" respawnDelay="60" /> <!-- Manor Manager -->
+		<npc id="85218" x="116797" y="75886" z="-2728" heading="62785" respawnDelay="60" /> <!-- Villageois - Peuple -->
+		<npc id="85216" x="116833" y="75888" z="-2728" heading="32172" respawnDelay="60" /> <!-- Villageoise - Peuple -->
+		<npc id="900009" x="115658" y="75708" z="-2592" heading="8740" respawnDelay="60" /> <!-- Elandra - Grimoire des Illusions -->
+		<npc id="900033" x="103992" y="76074" z="-2032" heading="56636" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="900031" x="126559" y="76667" z="-2072" heading="15965" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="126574" y="76840" z="-2016" heading="15481" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="31119" x="110455" y="85182" z="-4747" heading="20126" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
+		<npc id="85426" x="117408" y="76719" z="-2688" heading="38092" respawnDelay="60" /> <!-- Alliée du Creux - Khor Varan -->
 	</spawn>
 </list>

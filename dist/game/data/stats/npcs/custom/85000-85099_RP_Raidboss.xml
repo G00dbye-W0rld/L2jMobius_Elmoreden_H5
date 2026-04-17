@@ -14,7 +14,7 @@
 		<sex>MALE</sex>
 		<acquire exp="440000" sp="40000" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
-			<vitals hp="446489.863367776" hpRegen="302.659981219819" mp="1442.4" mpRegen="3" />
+			<vitals hp="246489.863367776" hpRegen="302.659981219819" mp="1442.4" mpRegen="3" />
 			<attack physical="46800.09940116917" magical="3338.16498534774" random="10" critical="4" accuracy="4.75" attackSpeed="253" type="FIST" range="40" distance="80" width="120" />
 			<defence physical="930.08877" magical="453.74" evasion="-18" />
 			<speed>
@@ -104,24 +104,22 @@
 			<height normal="140" />
 		</collision>
 	</npc>
-	<npc id="85003" level="80" type="RaidBoss" name="High Silenos Great Shaman" title="Raid Boss">
+	<npc id="85003" level="80" type="RaidBoss" name="Tanor Silenos Grand Shaman" usingServerSideName="true" title="Raid Boss">
 		<!-- Custom NEVES OMA -->
 		<parameters>
-			<param name="RaidSpawnMusic" value="Rm01_A" />
-			<param name="doSummonNPC" value="1" />
-			<skill name="SelfRangeCancel_a" id="4177" level="10" /> <!-- BOSS Cancel Magic -->
-			<skill name="SelfBuff_a" id="4175" level="10" /> <!-- BOSS Haste -->
-			<skill name="PhysicalSpecial_a" id="4721" level="10" /> <!-- BOSS Strike -->
-			<skill name="SelfRangePhysicalSpecial_a" id="4172" level="10" /> <!-- Stun -->
+			<param name="RaidSpawnMusic" value="Rm03_A" />
+			<skill name="DDMagic_a" id="4195" level="9" /> <!-- BOSS Twister -->
+			<skill name="SelfRangeDebuff_a" id="4184" level="9" /> <!-- Decrease Atk. Spd. -->
+			<skill name="SelfRangeDebuffAnother_a" id="4188" level="9" /> <!-- Bleed -->
 		</parameters>
 		<race>HUMANOID</race>
 		<sex>MALE</sex>
 		<equipment rhand="6716" /> <!-- rhand: Dark Legion's Edge -->
 		<acquire exp="3775960" sp="557272" raidPoints="2132" />
-		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+		<stats str="60" int="66" dex="63" wit="60" con="67" men="60">
 			<vitals hp="689061.278161977" hpRegen="264.824069962994" mp="2051.19" mpRegen="3.21" />
-			<attack physical="3099.18466694754" magical="1426.64874503057" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
-			<defence physical="1185.643995" magical="578.3992" evasion="-11" />
+			<attack physical="1099.18466694754" magical="226.64874503057" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<defence physical="1185.643995" magical="778.3992" evasion="-18" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
 			</attribute>
@@ -132,11 +130,11 @@
 			<hitTime>480</hitTime>
 		</stats>
 		<status undying="false" />
-		<skillList>
+<skillList>
 			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
-			<skill id="4172" level="10" /> <!-- Stun -->
-			<skill id="4175" level="10" /> <!-- BOSS Haste -->
-			<skill id="4177" level="10" /> <!-- BOSS Cancel Magic -->
+			<skill id="4184" level="9" /> <!-- Decrease Atk. Spd. -->
+			<skill id="4188" level="9" /> <!-- Bleed -->
+			<skill id="4195" level="9" /> <!-- BOSS Twister -->
 			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
 			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
 			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
@@ -147,19 +145,20 @@
 			<skill id="4415" level="6" /> <!-- Blunt Weapons -->
 			<skill id="4416" level="6" /> <!-- Humanoids -->
 			<skill id="4494" level="1" /> <!-- Raid Boss -->
-			<skill id="4721" level="10" /> <!-- BOSS Strike -->
-			<skill id="4909" level="1" /> <!-- Raid Boss - Level 80 -->
+			<skill id="4907" level="1" /> <!-- Raid Boss - Level 80 -->
 		</skillList>
 		<exCrtEffect>true</exCrtEffect>
 		<ai type="BALANCED" clanHelpRange="300" isAggressive="false" />
 		<dropLists>
 			<drop>
-				<item id="6678" min="1" max="1" chance="1.85534231465912" /> <!-- Sealed Imperial Crusader Shield -->
-				<item id="6679" min="1" max="1" chance="1.29871585058212" /> <!-- Sealed Imperial Crusader Helmet -->
-				<item id="6683" min="1" max="1" chance="1.29871585058212" /> <!-- Sealed Draconic Leather Helmet -->
-				<item id="6687" min="1" max="1" chance="1.29871585058212" /> <!-- Sealed Major Arcana Circlet -->
+<item id="3121" min="10" max="50" chance="100" /> <!-- Mandragore -->
+				<item id="3265" min="10" max="50" chance="100" /> <!-- Mandragore -->
+				<item id="6678" min="1" max="1" chance="3.85534231465912" /> <!-- Sealed Imperial Crusader Shield -->
+				<item id="6679" min="1" max="1" chance="3.29871585058212" /> <!-- Sealed Imperial Crusader Helmet -->
+				<item id="6683" min="1" max="1" chance="3.29871585058212" /> <!-- Sealed Draconic Leather Helmet -->
+				<item id="6687" min="1" max="1" chance="3.29871585058212" /> <!-- Sealed Major Arcana Circlet -->
 				<item id="6705" min="23" max="67" chance="9.64555757121658" /> <!-- Sealed Imperial Crusader Shield Part -->
-				<item id="6706" min="60" max="180" chance="4.20735207746124" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
+				<item id="6706" min="23" max="42" chance="4.20735207746124" /> <!-- Sealed Imperial Crusader Helmet Pattern -->
 				<item id="6710" min="11" max="31" chance="24.0421392087746" /> <!-- Sealed Draconic Leather Helmet Pattern -->
 				<item id="6714" min="16" max="48" chance="15.7776594267769" /> <!-- Sealed Major Arcana Circlet Pattern -->
 				<item id="6365" min="1" max="1" chance="0.21836153509903" /> <!-- Basalt Battlehammer -->
@@ -170,9 +169,9 @@
 				<item id="6690" min="11" max="31" chance="4.81495124243546" /> <!-- Imperial Staff Head -->
 				<item id="6693" min="6" max="18" chance="8.56255976994705" /> <!-- Dragon Hunter Axe Blade -->
 				<item id="6697" min="3" max="7" chance="19.8040915324516" /> <!-- Arcana Mace Head -->
-				<item id="959" min="1" max="1" chance="3.22760618011475" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
-				<item id="960" min="1" max="1" chance="32.2761338845444" /> <!-- Scroll: Enchant Armor (S-Grade) -->
-				<item id="6577" min="1" max="1" chance="0.537958391151428" /> <!-- Blessed Scroll: Enchant Weapon (S-Grade) -->
+				<item id="959" min="1" max="4" chance="53.22760618011475" /> <!-- Scroll: Enchant Weapon (S-Grade) -->
+				<item id="960" min="1" max="4" chance="52.2761338845444" /> <!-- Scroll: Enchant Armor (S-Grade) -->
+				<item id="6577" min="1" max="1" chance="13.537958391151428" /> <!-- Blessed Scroll: Enchant Weapon (S-Grade) -->
 			</drop>
 		</dropLists>
 		<collision>
@@ -196,7 +195,7 @@
 		<acquire exp="3775960" sp="557272" raidPoints="2132" />
 		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
 			<vitals hp="689061.278161977" hpRegen="264.824069962994" mp="2051.19" mpRegen="3.21" />
-			<attack physical="3099.18466694754" magical="1426.64874503057" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
+			<attack physical="2500.18466694754" magical="1426.64874503057" random="50" critical="1" accuracy="9" attackSpeed="253" type="BLUNT" range="40" distance="80" width="120" />
 			<defence physical="1185.643995" magical="578.3992" evasion="-11" />
 			<attribute>
 				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="20" />
@@ -476,6 +475,136 @@
 		<collision>
 			<radius normal="25" />
 			<height normal="57" />
+		</collision>
+	</npc>
+	<npc id="85008" level="60" type="RaidBoss" name="Zaken Daughter">
+		<!-- Confirmed CT2.5 -->
+		<race>UNDEAD</race>
+		<sex>MALE</sex>
+		<acquire exp="4879745" sp="423589" raidPoints="10448" />
+		<stats str="60" int="76" dex="73" wit="70" con="57" men="80">
+			<vitals hp="360722" hpRegen="346.8" mp="180000.0" mpRegen="100" />
+			<attack physical="3616" magical="1520" random="30" critical="4" accuracy="4.75" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="1981" magical="966.39" evasion="-18" />
+			<attribute>
+				<defence fire="20" water="20" wind="20" earth="20" holy="20" dark="53" />
+			</attribute>
+			<speed>
+				<walk ground="42" />
+				<run ground="190" />
+			</speed>
+			<hitTime>590</hitTime>
+		</stats>
+		<status undying="false" noSleepMode="true" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4408" level="1" /> <!-- HP Increase (1x) -->
+			<skill id="4409" level="1" /> <!-- MP Increase (1x) -->
+			<skill id="4410" level="11" /> <!-- Average P. Atk. -->
+			<skill id="4411" level="11" /> <!-- Average M. Atk. -->
+			<skill id="4412" level="11" /> <!-- Average P. Def. -->
+			<skill id="4413" level="11" /> <!-- Average M. Def. -->
+			<skill id="4414" level="2" /> <!-- Standard Type -->
+			<skill id="4415" level="3" /> <!-- One-handed Sword -->
+			<skill id="4416" level="1" /> <!-- Undead -->
+		</skillList>
+		<corpseTime>300</corpseTime>
+		<exCrtEffect>true</exCrtEffect>
+		<ai type="BALANCED" aggroRange="1000" clanHelpRange="300" isAggressive="false" />
+		<dropLists>
+			<drop>
+				<group chance="30">
+					<item id="135" min="1" max="1" chance="16" /> <!-- Samurai Longsword -->
+					<item id="204" min="1" max="1" chance="4" /> <!-- Deadman's Staff -->
+					<item id="205" min="1" max="1" chance="4" /> <!-- Ghoul's Staff -->
+					<item id="206" min="1" max="1" chance="5" /> <!-- Demon's Staff -->
+					<item id="228" min="1" max="1" chance="16" /> <!-- Crystal Dagger -->
+					<item id="266" min="1" max="1" chance="10" /> <!-- Great Pata -->
+					<item id="286" min="1" max="1" chance="13" /> <!-- Eminence Bow -->
+					<item id="299" min="1" max="1" chance="10" /> <!-- Orcish Poleaxe -->
+					<item id="2503" min="1" max="1" chance="12" /> <!-- Yaksa Mace -->
+					<item id="5286" min="1" max="1" chance="10" /> <!-- Berserker Blade -->
+				</group>
+				<group chance="10">
+					<item id="78" min="1" max="1" chance="10" /> <!-- Great Sword -->
+					<item id="91" min="1" max="1" chance="12" /> <!-- Heavy War Axe -->
+					<item id="92" min="1" max="1" chance="13" /> <!-- Sprite's Staff -->
+					<item id="142" min="1" max="1" chance="8" /> <!-- Keshanberk -->
+					<item id="148" min="1" max="1" chance="8" /> <!-- Sword of Valhalla -->
+					<item id="229" min="1" max="1" chance="8" /> <!-- Kris -->
+					<item id="243" min="1" max="1" chance="8" /> <!-- Hell Knife -->
+					<item id="267" min="1" max="1" chance="10" /> <!-- Arthro Nail -->
+					<item id="284" min="1" max="1" chance="13" /> <!-- Dark Elven Long Bow -->
+					<item id="300" min="1" max="1" chance="10" /> <!-- Great Axe -->
+				</group>
+				<group chance="20">
+					<item id="357" min="1" max="1" chance="25" /> <!-- Zubei's Breastplate -->
+					<item id="2384" min="1" max="1" chance="25" /> <!-- Zubei's Leather Shirt -->
+					<item id="2376" min="1" max="1" chance="25" /> <!-- Avadon Breastplate -->
+					<item id="2397" min="1" max="1" chance="25" /> <!-- Tunic of Zubei -->
+				</group>
+				<group chance="20">
+					<item id="383" min="1" max="1" chance="25" /> <!-- Zubei's Gaiters -->
+					<item id="2379" min="1" max="1" chance="25" /> <!-- Avadon Gaiters -->
+					<item id="2388" min="1" max="1" chance="25" /> <!-- Zubei's Leather Gaiters -->
+					<item id="2402" min="1" max="1" chance="25" /> <!-- Stockings of Zubei -->
+				</group>
+				<group chance="20">
+					<item id="2390" min="1" max="1" chance="50" /> <!-- Avadon Leather Armor -->
+					<item id="2406" min="1" max="1" chance="50" /> <!-- Avadon Robe -->
+				</group>
+				<group chance="30">
+					<item id="503" min="1" max="1" chance="10" /> <!-- Zubei's Helmet -->
+					<item id="554" min="1" max="1" chance="10" /> <!-- Sealed Zubei's Boots -->
+					<item id="600" min="1" max="1" chance="10" /> <!-- Sealed Avadon Boots -->
+					<item id="612" min="1" max="1" chance="10" /> <!-- Sealed Zubei's Gauntlets -->
+					<item id="633" min="1" max="1" chance="10" /> <!-- Zubei's Shield -->
+					<item id="673" min="1" max="1" chance="10" /> <!-- Avadon Shield -->
+					<item id="2415" min="1" max="1" chance="10" /> <!-- Avadon Circlet -->
+					<item id="2464" min="1" max="1" chance="10" /> <!-- Sealed Avadon Gloves -->
+					<item id="947" min="1" max="1" chance="20" /> <!-- Scroll: Enchant Weapon (B-Grade) -->
+				</group>
+				<group chance="100">
+					<item id="57" min="180000" max="220000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="57" min="180000" max="220000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="57" min="180000" max="220000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="57" min="180000" max="220000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="57" min="180000" max="220000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="57" min="180000" max="220000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="100">
+					<item id="57" min="180000" max="220000" chance="100" /> <!-- Adena -->
+				</group>
+				<group chance="85">
+					<item id="6659" min="1" max="1" chance="100" /> <!-- Earring of Zaken -->
+				</group>
+				<group chance="100">
+					<item id="8747" min="2" max="4" chance="45" /> <!-- High-Grade Life Stone - Level 58 -->
+					<item id="8748" min="2" max="4" chance="40" /> <!-- High-Grade Life Stone - Level 61 -->
+					<item id="8757" min="1" max="2" chance="10" /> <!-- Top-Grade Life Stone - Level 58 -->
+					<item id="8758" min="1" max="2" chance="5" /> <!-- Top-Grade Life Stone - Level 61 -->
+				</group>
+				<group chance="1">
+					<item id="8922" min="1" max="1" chance="100" /> <!-- Pirate Hat -->
+				</group>
+				<group chance="1.0">
+					<item id="10295" min="1" max="1" chance="100" /> <!-- Transformation Sealbook: Zaken -->
+				</group>
+			</drop>
+		</dropLists>
+		<collision>
+			<radius normal="16" />
+			<height normal="32" />
 		</collision>
 	</npc>
 </list>

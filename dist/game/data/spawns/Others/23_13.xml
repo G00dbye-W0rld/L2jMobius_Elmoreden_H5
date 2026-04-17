@@ -6,5 +6,47 @@
 		<npc id="32054" x="122269" y="-140689" z="-1522" heading="47229" respawnDelay="60" /> <!-- Ghost of a Railroad Engineer -->
 		<npc id="32055" x="113791" y="-155542" z="-1528" heading="23964" respawnDelay="60" periodOfDay="night" /> <!-- Ghost of an Ancient Railroad Engineer -->
 		<npc id="32076" x="113224" y="-154991" z="-1528" heading="57687" respawnDelay="60" /> <!-- Box -->
+		<npc id="85209" x="112062" y="-152408" z="-1592" heading="19192" respawnDelay="60" /> <!-- Baliste -->
+		<npc id="85312" x="111403" y="-141299" z="-2952" heading="38715" respawnDelay="60" /> <!-- Prisonnier brisé - Schuttgart -->
+		<npc id="85313" x="110813" y="-142426" z="-2952" heading="28533" respawnDelay="60" /> <!-- Prisonnier survivant - Schuttgart -->
+		<npc id="85314" x="110060" y="-141829" z="-2952" respawnDelay="60" /> <!-- Geolier capturé - Sschuttgart -->
+		<npc id="85312" x="108878" y="-142813" z="-2960" heading="8441" respawnDelay="60" /> <!-- Prisonnier brisé - Schuttgart -->
+		<npc id="85312" x="109250" y="-142971" z="-2952" heading="17090" respawnDelay="60" /> <!-- Prisonnier brisé - Schuttgart -->
+		<npc id="85313" x="108515" y="-141182" z="-2952" heading="24901" respawnDelay="60" /> <!-- Prisonnier survivant - Schuttgart -->
+		<npc id="85313" x="108832" y="-140657" z="-2952" heading="37130" respawnDelay="60" /> <!-- Prisonnier survivant - Schuttgart -->
+		<npc id="85314" x="109085" y="-139266" z="-2952" heading="41654" respawnDelay="60" /> <!-- Geolier capturé - Sschuttgart -->
+		<npc id="85314" x="108976" y="-139324" z="-2952" heading="56346" respawnDelay="60" /> <!-- Geolier capturé - Sschuttgart -->
+		<npc id="85313" x="111192" y="-140168" z="-2952" heading="35090" respawnDelay="60" /> <!-- Prisonnier survivant - Schuttgart -->
+		<npc id="85313" x="110585" y="-139624" z="-2952" heading="47484" respawnDelay="60" /> <!-- Prisonnier survivant - Schuttgart -->
+		<npc id="85313" x="110904" y="-139876" z="-2952" heading="40265" respawnDelay="60" /> <!-- Prisonnier survivant - Schuttgart -->
+		<npc id="85313" x="111000" y="-140168" z="-2952" heading="37203" respawnDelay="60" /> <!-- Prisonnier survivant - Schuttgart -->
+		<npc id="85312" x="110471" y="-141135" z="-2952" heading="55079" respawnDelay="60" /> <!-- Prisonnier brisé - Schuttgart -->
+		<npc id="85313" x="110478" y="-141193" z="-2952" heading="9489" respawnDelay="60" /> <!-- Prisonnier survivant - Schuttgart -->
+		<npc id="36017" x="109637" y="-141275" z="-2048" heading="22799" respawnDelay="600" /> <!-- Rebel Private - Archaic Fortress -->
+		<npc id="36017" x="109636" y="-141292" z="-2048" heading="29282" respawnDelay="600" /> <!-- Rebel Private - Archaic Fortress -->
+		<npc id="36017" x="109712" y="-141292" z="-2064" respawnDelay="600" /> <!-- Rebel Private - Archaic Fortress -->
+		<npc id="36019" x="109596" y="-141150" z="-2032" heading="61616" respawnDelay="600" /> <!-- Guard - Archaic Fortress -->
+		<npc id="36019" x="109596" y="-141150" z="-2032" heading="61616" respawnDelay="600" /> <!-- Guard - Archaic Fortress -->
+		<npc id="36019" x="109544" y="-141138" z="-2032" heading="27931" respawnDelay="600" /> <!-- Guard - Archaic Fortress -->
+		<npc id="36019" x="109525" y="-141115" z="-2032" heading="23585" respawnDelay="600" /> <!-- Guard - Archaic Fortress -->
+		<npc id="36019" x="109219" y="-141064" z="-2064" heading="58839" respawnDelay="600" /> <!-- Guard - Archaic Fortress -->
+		<npc id="36019" x="109213" y="-140987" z="-2064" heading="6582" respawnDelay="600" /> <!-- Guard - Archaic Fortress -->
+		<npc id="36019" x="109231" y="-140956" z="-2064" heading="10896" respawnDelay="600" /> <!-- Guard - Archaic Fortress -->
+		<npc id="36018" x="109657" y="-141509" z="-2064" heading="47842" respawnDelay="600" /> <!-- Court Guard - Archaic Fortress -->
+		<npc id="85317" x="110699" y="-140743" z="-2952" heading="18858" respawnDelay="60" /> <!-- Pahrs Ke - Guerrier Mechin -->
+		<npc id="85317" x="110450" y="-140862" z="-2952" heading="28924" respawnDelay="60" /> <!-- Pahrs Ke - Guerrier Mechin -->
+		<npc id="85317" x="111017" y="-140573" z="-2952" heading="8328" respawnDelay="60" /> <!-- Pahrs Ke - Guerrier Mechin -->
+		<npc id="85317" x="110623" y="-140356" z="-2952" heading="27562" respawnDelay="60" /> <!-- Pahrs Ke - Guerrier Mechin -->
+		<npc id="85317" x="110893" y="-141658" z="-2952" heading="50936" respawnDelay="60" /> <!-- Pahrs Ke - Guerrier Mechin -->
+		<npc id="85317" x="110474" y="-141964" z="-2952" heading="39797" respawnDelay="60" /> <!-- Pahrs Ke - Guerrier Mechin -->
+		<npc id="85317" x="109670" y="-142171" z="-2952" heading="33678" respawnDelay="60" /> <!-- Pahrs Ke - Guerrier Mechin -->
+		<npc id="85317" x="109048" y="-142426" z="-2952" heading="36216" respawnDelay="60" /> <!-- Pahrs Ke - Guerrier Mechin -->
+		<npc id="85317" x="108348" y="-141480" z="-2952" heading="22913" respawnDelay="60" /> <!-- Pahrs Ke - Guerrier Mechin -->
+		<npc id="85317" x="108032" y="-140876" z="-2952" heading="21349" respawnDelay="60" /> <!-- Pahrs Ke - Guerrier Mechin -->
+		<npc id="85316" x="108390" y="-140670" z="-2952" heading="61236" respawnDelay="60" /> <!-- Befur - Forgeron -->
+		<npc id="85316" x="108986" y="-139427" z="-2960" heading="10809" respawnDelay="60" /> <!-- Befur - Forgeron -->
+		<npc id="85315" x="109262" y="-140179" z="-2952" heading="58311" respawnDelay="60" /> <!-- Gamin -->
+		<npc id="85315" x="110671" y="-140725" z="-2952" heading="59975" respawnDelay="60" /> <!-- Gamin -->
+		<npc id="85315" x="110445" y="-141171" z="-2952" heading="12082" respawnDelay="60" /> <!-- Gamin -->
 	</spawn>
 </list>

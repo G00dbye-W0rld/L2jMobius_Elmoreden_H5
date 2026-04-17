@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="16_10">
+		<npc id="18368" x="-115966" y="-251150" z="-2992" heading="3868" respawnDelay="60" /> <!-- Prison Guard -->
+		<npc id="22511" x="-116006" y="-251117" z="-2992" heading="30737" respawnDelay="60" /> <!-- Zealot of Infinity -->
+		<npc id="18683" x="-112256" y="-243640" z="-15536" heading="46174" respawnDelay="60" /> <!-- Energy Seed - Dark -->
+		<npc id="18679" x="-112236" y="-243447" z="-15536" heading="15306" respawnDelay="60" /> <!-- Energy Seed - Fire -->
+		<npc id="18681" x="-112243" y="-243548" z="-15536" heading="48430" respawnDelay="60" /> <!-- Energy Seed - Earth -->
+		<npc id="32770" x="-112097" y="-243334" z="-15536" heading="47142" respawnDelay="60" /> <!-- Gracian Soldier's Corpse -->
+		<npc id="32772" x="-112098" y="-243455" z="-15536" heading="49065" respawnDelay="60" /> <!-- Gracian Soldier's Corpse -->
+		<npc id="32736" x="-112001" y="-243383" z="-15536" heading="47836" respawnDelay="60" /> <!-- Ermian - General -->
+		<npc id="22747" x="-111783" y="-243276" z="-15536" heading="5071" respawnDelay="60" /> <!-- Brakian -->
+		<npc id="32738" x="-112002" y="-243471" z="-15536" heading="48826" respawnDelay="60" /> <!-- Injured Soldier -->
+		<npc id="22754" x="-111834" y="-243403" z="-15536" heading="61063" respawnDelay="60" /> <!-- Turtlelian -->
+		<npc id="32546" x="-112004" y="-243559" z="-15536" heading="52365" respawnDelay="60" /> <!-- Asyatei - Soul Trader -->
+		<npc id="136" x="-114909" y="-244210" z="-15536" heading="32976" respawnDelay="60" /> <!-- Shiny Platform -->
+		<npc id="109" x="-114923" y="-244305" z="-15536" heading="30451" respawnDelay="60" /> <!-- Steve Shyagel - Eva's High Priest -->
+		<npc id="32794" x="-114955" y="-244370" z="-15536" heading="21220" respawnDelay="60" /> <!-- Solina - Saintess of Elmore-Aden -->
+		<npc id="32802" x="-114988" y="-244429" z="-15536" heading="18154" respawnDelay="60" /> <!-- Solina Bodyguard - Solina's Guard -->
+		<npc id="120" x="-115057" y="-244455" z="-15536" heading="10027" respawnDelay="60" /> <!-- Skooldie - Jack Game Trainer -->
+		<npc id="32796" x="-115086" y="-244547" z="-15536" heading="26056" respawnDelay="60" /> <!-- Anais - Solina's Disciple -->
+		<npc id="32857" x="-115180" y="-244622" z="-15536" heading="39792" respawnDelay="60" /> <!-- Altar of Hallows -->
+		<npc id="32859" x="-115218" y="-244695" z="-15536" heading="12602" respawnDelay="60" /> <!-- Altar of Hallows -->
+		<npc id="32858" x="-115244" y="-244739" z="-15536" heading="43585" respawnDelay="60" /> <!-- Altar of Hallows -->
+		<npc id="32860" x="-115293" y="-244813" z="-15536" heading="44086" respawnDelay="60" /> <!-- Altar of Hallows -->
+		<npc id="18934" x="-115333" y="-244875" z="-15536" heading="43881" respawnDelay="60" /> <!-- Abbey Treasure Chest -->
+		<npc id="18966" x="-115376" y="-244918" z="-15536" heading="40959" respawnDelay="60" /> <!-- Antharas's Symbol -->
+		<npc id="36037" x="-115437" y="-244986" z="-15536" heading="40959" respawnDelay="60" /> <!-- Archer Captain - Floran Fortress -->
+		<npc id="4328" x="-115520" y="-245040" z="-15536" heading="38784" respawnDelay="60" /> <!-- Altar Guard -->
+		<npc id="13087" x="-115562" y="-245091" z="-15536" heading="41966" respawnDelay="60" /> <!-- Akamanah -->
+		<npc id="13268" x="-115616" y="-245170" z="-15536" heading="42897" respawnDelay="60" /> <!-- Aqua Elf -->
+		<npc id="30222" x="-115653" y="-245201" z="-15536" heading="40042" respawnDelay="60" /> <!-- Alshupes -->
+		<npc id="31149" x="-115689" y="-245252" z="-15536" heading="1154" respawnDelay="60" /> <!-- Alchemist's Mixing Urn -->
+		<npc id="31508" x="-115731" y="-245286" z="-15536" heading="39866" respawnDelay="60" /> <!-- Altar of Saints -->
+		<npc id="31606" x="-115807" y="-245367" z="-15536" heading="41292" respawnDelay="60" /> <!-- Alice de Catrina - Kinsley's Servitor -->
+		<npc id="32741" x="-115845" y="-245415" z="-15536" heading="50097" respawnDelay="60" /> <!-- Ankumi - Researcher -->
+		<npc id="32777" x="-115927" y="-245328" z="-15536" heading="8992" respawnDelay="60" /> <!-- Battalion Leader - Jinia Guild -->
+		<npc id="82016" x="-115870" y="-245274" z="-15536" heading="7910" respawnDelay="60" /> <!-- Blue -->
+		<npc id="139" x="-115803" y="-245191" z="-15536" heading="9300" respawnDelay="60" /> <!-- Birthday Cake -->
+		<npc id="137" x="-115735" y="-245135" z="-15536" heading="44874" respawnDelay="60" /> <!-- Big Wedding Cake -->
+		<npc id="18689" x="-115673" y="-245059" z="-15536" heading="11873" respawnDelay="60" /> <!-- Blue Star Stone -->
+		<npc id="29128" x="-115606" y="-244962" z="-15536" heading="10079" respawnDelay="60" /> <!-- Beleth Presentation Elf -->
+		<npc id="29127" x="-115554" y="-244898" z="-15536" heading="9267" respawnDelay="60" /> <!-- Beleth Presentation Incarnation 2 -->
+		<npc id="31534" x="-115507" y="-244854" z="-15536" heading="7848" respawnDelay="60" /> <!-- Broken Bookshelf -->
+		<npc id="30960" x="-115445" y="-244761" z="-15536" heading="10250" respawnDelay="60" /> <!-- Beer Chest -->
+		<npc id="32558" x="-115390" y="-244686" z="-15536" heading="9784" respawnDelay="60" /> <!-- Barrier Orb -->
+		<npc id="13189" x="-115323" y="-244586" z="-15536" heading="19243" respawnDelay="60" /> <!-- Bull -->
+		<npc id="31547" x="-115258" y="-244496" z="-15536" heading="9859" respawnDelay="60" /> <!-- Beolin -->
+		<npc id="32324" x="-115192" y="-244418" z="-15536" heading="13771" respawnDelay="60" /> <!-- Black Stone Monolith -->
+		<npc id="148" x="-115281" y="-244362" z="-15536" heading="32291" respawnDelay="60" /> <!-- Campfire -->
+		<npc id="1588" x="-115344" y="-244457" z="-15536" heading="49973" respawnDelay="60" /> <!-- Cheerleader Lana -->
+		<npc id="18902" x="-115344" y="-244457" z="-15536" heading="49973" respawnDelay="60" /> <!-- Cougar - Golden -->
+		<npc id="35603" x="-115445" y="-244551" z="-15536" heading="40585" respawnDelay="60" /> <!-- Coordinator -->
+		<npc id="35652" x="-115526" y="-244629" z="-15536" heading="40763" respawnDelay="60" /> <!-- Court Magician - Aden -->
+		<npc id="13006" x="-115588" y="-244687" z="-15536" heading="40612" respawnDelay="60" /> <!-- Christmas Tree -->
+		<npc id="13180" x="-115659" y="-244771" z="-15536" heading="41832" respawnDelay="60" /> <!-- Commander Elite Mercenary -->
+		<npc id="30763" x="-115759" y="-244874" z="-15536" heading="41114" respawnDelay="60" /> <!-- Corpse Of Kurtz -->
+		<npc id="32547" x="-115832" y="-244947" z="-15536" heading="21220" respawnDelay="60" /> <!-- Center Tumor -->
+		<npc id="32252" x="-115883" y="-245032" z="-15536" heading="43515" respawnDelay="60" /> <!-- Caravaner Gort -->
+		<npc id="32871" x="-115922" y="-245078" z="-15536" heading="41817" respawnDelay="60" /> <!-- Dragon Vortex -->
+		<npc id="32886" x="-115922" y="-245078" z="-15536" heading="41817" respawnDelay="60" /> <!-- Dragon Beast -->
+		<npc id="13112" x="-116027" y="-245229" z="-15536" heading="58561" respawnDelay="60" /> <!-- Divine Knight -->
+		<npc id="13113" x="-116150" y="-245125" z="-15536" heading="40014" respawnDelay="60" /> <!-- Divine Warrior -->
+		<npc id="13117" x="-116060" y="-245033" z="-15536" heading="8306" respawnDelay="60" /> <!-- Divine Enchanter -->
+		<npc id="36364" x="-115980" y="-244922" z="-15536" heading="9870" respawnDelay="60" /> <!-- Detention Camp Warden - Monastic Fortress -->
+		<npc id="30871" x="-114662" y="-244103" z="-15536" heading="60333" respawnDelay="60" /> <!-- Bret - Guard -->
+		<npc id="18368" x="-115261" y="-245695" z="-15536" heading="63424" respawnDelay="60" /> <!-- Prison Guard -->
+		<npc id="18955" x="-115261" y="-245695" z="-15536" heading="63424" respawnDelay="60" /> <!-- Solina's Guardian -->
+		<npc id="27407" x="-114968" y="-246077" z="-15536" heading="16734" respawnDelay="60" /> <!-- Solina Lay Brother -->
+		<npc id="27409" x="-114971" y="-246085" z="-15536" heading="17753" respawnDelay="60" /> <!-- Solina Knight Captain -->
+		<npc id="18829" x="-114711" y="-244023" z="-15536" heading="821" respawnDelay="60" /> <!-- Shilen's Evil Thoughts Leader For Presentation -->
+		<npc id="18826" x="-114872" y="-244087" z="-15536" heading="63734" respawnDelay="60" /> <!-- Shilen's Evil Thoughts For Presentation -->
+		<npc id="32788" x="-114812" y="-244056" z="-15536" heading="14368" respawnDelay="60" /> <!-- Elcadia - Abyssal Saintess -->
+		<npc id="122" x="-114756" y="-244152" z="-15536" heading="54660" respawnDelay="60" /> <!-- Environment Lamp -->
+		<npc id="32586" x="-115018" y="-244165" z="-15536" heading="52797" respawnDelay="60" /> <!-- Shunaiman - Emperor of Elmoreden -->
+		<npc id="22124" x="-115285" y="-245873" z="-15536" heading="12160" respawnDelay="60" /> <!-- Solina Brother -->
+		<npc id="32888" x="-115576" y="-245992" z="-15536" heading="36041" respawnDelay="60" /> <!-- Jude van Etina's Evil Thoughts - Solina's Disciple -->
+		<npc id="32795" x="-115746" y="-246071" z="-15536" heading="37305" respawnDelay="60" /> <!-- Eris - Solina's Disciple -->
+		<npc id="27410" x="-115069" y="-245921" z="-15536" heading="60850" respawnDelay="60" /> <!-- Solina Knights -->
+		<npc id="22790" x="-115368" y="-245996" z="-15536" heading="39128" respawnDelay="60" /> <!-- Seeker Solina -->
+		<npc id="22791" x="-115120" y="-245910" z="-15536" heading="42342" respawnDelay="60" /> <!-- Savior Solina -->
+		<npc id="85200" x="-112583" y="-247080" z="-15536" heading="24321" respawnDelay="60" /> <!-- Chevalier - Croisé de l'Inquisition -->
+		<npc id="85201" x="-112524" y="-246998" z="-15536" heading="24677" respawnDelay="60" /> <!-- Frère Khaeltar - Prêtre de l'Inquisition -->
+		<npc id="85202" x="-112470" y="-246937" z="-15536" heading="25392" respawnDelay="60" /> <!-- Lyria Aldens - Erudit Mystique -->
+		<npc id="85203" x="-112436" y="-246888" z="-15536" heading="24575" respawnDelay="60" /> <!-- Sir Vaelor - Capitaine -->
+		<npc id="85204" x="-112387" y="-246835" z="-15536" heading="25590" respawnDelay="60" /> <!-- Sergent Tharion - Patrouille -->
+		<npc id="85206" x="-112347" y="-246793" z="-15536" heading="23421" respawnDelay="60" /> <!-- Milo - Pestiféré -->
+		<npc id="85207" x="-112295" y="-246763" z="-15536" heading="25606" respawnDelay="60" /> <!-- Aric - Le Veilleur -->
+		<npc id="85208" x="-112235" y="-246724" z="-15536" heading="22105" respawnDelay="60" /> <!-- Pestiféré -->
+		<npc id="85101" x="-112849" y="-246708" z="-15536" heading="26118" respawnDelay="60" /> <!-- Fergus - Le Bon Plan -->
+		<npc id="85103" x="-112720" y="-246603" z="-15536" heading="22245" respawnDelay="60" /> <!-- Lanterne Rouge -->
+		<npc id="85104" x="-112659" y="-246579" z="-15536" heading="21628" respawnDelay="60" /> <!-- Déserteur Mendiant -->
+		<npc id="85105" x="-112608" y="-246528" z="-15536" heading="21345" respawnDelay="60" /> <!-- Gredin Pirate -->
+		<npc id="85106" x="-112555" y="-246488" z="-15536" heading="21462" respawnDelay="60" /> <!-- Donzelle Pirate -->
+		<npc id="85107" x="-112499" y="-246448" z="-15536" heading="21719" respawnDelay="60" /> <!-- Boucanier Mahum -->
+		<npc id="85108" x="-112438" y="-246412" z="-15536" heading="22109" respawnDelay="60" /> <!-- Esclave Persécuté -->
+		<npc id="901010" x="-113548" y="-244958" z="-15536" heading="56054" respawnDelay="60" /> <!-- Neros - Gardien des Chroniques -->
+		<npc id="90014" x="-113113" y="-246416" z="-15536" heading="20808" respawnDelay="60" /> <!-- Scribe - Bureau de vote -->
+		<npc id="900011" x="-113728" y="-247553" z="-15536" heading="15844" respawnDelay="60" /> <!-- Bandit Gobelin - Event -->
+		<npc id="900021" x="-113728" y="-247553" z="-15536" heading="15844" respawnDelay="60" /> <!-- Bandit Hobgobelin - Event -->
+		<npc id="900012" x="-113728" y="-247553" z="-15536" heading="15844" respawnDelay="60" /> <!-- Brigand - Event -->
+		<npc id="900022" x="-113728" y="-247553" z="-15536" heading="15844" respawnDelay="60" /> <!-- Brigand Capitaine - Event -->
+		<npc id="900013" x="-113728" y="-247553" z="-15536" heading="15844" respawnDelay="60" /> <!-- Guerrier Orc - Event -->
+		<npc id="900023" x="-113728" y="-247553" z="-15536" heading="15844" respawnDelay="60" /> <!-- Chef de Horde Orc - Event -->
+		<npc id="900014" x="-113728" y="-247553" z="-15536" heading="15844" respawnDelay="60" /> <!-- Mahum - Event -->
+		<npc id="900024" x="-113728" y="-247553" z="-15536" heading="15844" respawnDelay="60" /> <!-- Berserker Mahum - Event -->
+		<npc id="900100" x="-113728" y="-247553" z="-15536" heading="15844" respawnDelay="60" /> <!-- Pillard - Event -->
+		<npc id="900099" x="-113728" y="-247553" z="-15536" heading="15844" respawnDelay="60" /> <!-- Chef Pillard - Event -->
+		<npc id="900015" x="-113693" y="-247598" z="-15536" heading="13321" respawnDelay="60" /> <!-- Invocateur Cultiste - Event -->
+		<npc id="900025" x="-113693" y="-247598" z="-15536" heading="13321" respawnDelay="60" /> <!-- Sacrificateur - Event -->
+		<npc id="900031" x="-113658" y="-247396" z="-15536" heading="12482" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900032" x="-113658" y="-247396" z="-15536" heading="12482" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900033" x="-113658" y="-247396" z="-15536" heading="12482" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="900034" x="-113658" y="-247396" z="-15536" heading="12482" respawnDelay="60" /> <!-- Markarios - L'esclavagiste -->
+		<npc id="85210" x="-112167" y="-246677" z="-15536" heading="25319" respawnDelay="60" /> <!-- Bléssé -->
+		<npc id="85211" x="-112122" y="-246641" z="-15536" heading="33807" respawnDelay="60" /> <!-- Mort -->
+		<npc id="85209" x="-111905" y="-246481" z="-15536" heading="6585" respawnDelay="60" /> <!-- Baliste -->
+		<npc id="18915" x="-115911" y="-244840" z="-15536" heading="36123" respawnDelay="60" /> <!-- Divine Furnace -->
+		<npc id="18935" x="-115846" y="-244758" z="-15536" heading="9392" respawnDelay="60" /> <!-- Divine Sword Protection -->
+		<npc id="13105" x="-115846" y="-244758" z="-15536" heading="9392" respawnDelay="60" /> <!-- Demon Prince -->
+		<npc id="13119" x="-115772" y="-244641" z="-15536" heading="10501" respawnDelay="60" /> <!-- Dwarf Golem -->
+		<npc id="30970" x="-115688" y="-244541" z="-15536" heading="8804" respawnDelay="60" /> <!-- Dorothy - Locksmith -->
+		<npc id="30672" x="-115661" y="-244484" z="-15536" heading="11769" respawnDelay="60" /> <!-- Dubabah - Jailer -->
+		<npc id="32307" x="-114164" y="-246061" z="-15536" heading="6258" respawnDelay="60" /> <!-- Dolmen -->
+		<npc id="31541" x="-115589" y="-244418" z="-15536" heading="44860" respawnDelay="60" /> <!-- Daimon's Altar -->
+		<npc id="13154" x="-115505" y="-244325" z="-15536" heading="8721" respawnDelay="60" /> <!-- Demon Race -->
+		<npc id="30593" x="-115423" y="-244257" z="-15536" heading="1633" respawnDelay="60" /> <!-- Duda-Mara Totem Spirit -->
+		<npc id="31644" x="-115591" y="-244137" z="-15536" heading="42324" respawnDelay="60" /> <!-- Dawn Witness Franz - Witness of Dawn -->
+		<npc id="32501" x="-115643" y="-244197" z="-15536" heading="41703" respawnDelay="60" /> <!-- Devil's Isle Supporter -->
+		<npc id="32498" x="-115688" y="-244257" z="-15536" heading="42440" respawnDelay="60" /> <!-- Devil's Isle Survivor -->
+		<npc id="32536" x="-115730" y="-244315" z="-15536" heading="42614" respawnDelay="60" /> <!-- Destroyed Tumor -->
+		<npc id="32579" x="-115828" y="-244433" z="-15536" heading="41923" respawnDelay="60" /> <!-- Darkness of Dawn - Teleporter -->
+		<npc id="32795" x="-115913" y="-244543" z="-15536" heading="42289" respawnDelay="60" /> <!-- Eris - Solina's Disciple -->
+		<npc id="18833" x="-115957" y="-244611" z="-15536" heading="39920" respawnDelay="60" /> <!-- Emperor's Seal Device -->
+		<npc id="110" x="-116029" y="-244711" z="-15536" heading="42643" respawnDelay="60" /> <!-- Eva's Obelisk -->
+		<npc id="32808" x="-116174" y="-244855" z="-15536" heading="40923" respawnDelay="60" /> <!-- Etis van Etina - Head of the Embryo -->
+		<npc id="122" x="-116245" y="-244942" z="-15536" heading="42012" respawnDelay="60" /> <!-- Environment Lamp -->
+		<npc id="31512" x="-116323" y="-245019" z="-15536" heading="40892" respawnDelay="60" /> <!-- Evil Altar -->
+		<npc id="31619" x="-116458" y="-244909" z="-15536" heading="6133" respawnDelay="60" /> <!-- Erica Ken Weber -->
+		<npc id="32284" x="-116405" y="-244861" z="-15536" heading="7676" respawnDelay="60" /> <!-- Eva's Protector -->
+		<npc id="32736" x="-116322" y="-244761" z="-15536" heading="11850" respawnDelay="60" /> <!-- Ermian - General -->
+		<npc id="32800" x="-116279" y="-244695" z="-15536" heading="12845" respawnDelay="60" /> <!-- Frikios - Guide of Revelation -->
+		<npc id="112" x="-116214" y="-244604" z="-15536" heading="9914" respawnDelay="60" /> <!-- Friendly Sno - Beginner Supporter -->
+		<npc id="128" x="-116161" y="-244545" z="-15536" heading="8750" respawnDelay="60" /> <!-- Flame Box - Flame Box -->
+		<npc id="18905" x="-116099" y="-244471" z="-15536" heading="9109" respawnDelay="60" /> <!-- Farm Ravager - Crazed -->
+		<npc id="18927" x="-116032" y="-244390" z="-15536" heading="9175" respawnDelay="60" /> <!-- Fire -->
+		<npc id="18933" x="-116032" y="-244390" z="-15536" heading="9175" respawnDelay="60" /> <!-- Fire Feed -->
+		<npc id="35657" x="-115985" y="-244335" z="-15536" heading="9008" respawnDelay="60" /> <!-- Flagpole -->
+		<npc id="13153" x="-115900" y="-244240" z="-15536" heading="8770" respawnDelay="60" /> <!-- For Presentation 5 -->
+		<npc id="13296" x="-115910" y="-244245" z="-15536" heading="17722" respawnDelay="60" /> <!-- Freya - Event manager -->
+		<npc id="32771" x="-115841" y="-244187" z="-15536" heading="9113" respawnDelay="60" /> <!-- Gracian Soldier's Corpse -->
+		<npc id="32637" x="-115769" y="-244101" z="-15536" heading="9113" respawnDelay="60" /> <!-- Foundry Teleporter -->
+		<npc id="1523" x="-115709" y="-244038" z="-15536" heading="8446" respawnDelay="60" /> <!-- God of Fortune -->
+		<npc id="18690" x="-115709" y="-244038" z="-15536" heading="8446" respawnDelay="60" /> <!-- Green Star Stone -->
+		<npc id="1585" x="-115826" y="-243914" z="-15536" heading="25294" respawnDelay="60" /> <!-- Granny Tiger -->
+		<npc id="35643" x="-115612" y="-243886" z="-15536" heading="1357" respawnDelay="60" /> <!-- Gate -->
+		<npc id="35693" x="-115879" y="-243885" z="-15536" heading="36991" respawnDelay="60" /> <!-- General - Southern Fortress -->
+		<npc id="35691" x="-115941" y="-243962" z="-15536" heading="42081" respawnDelay="60" /> <!-- Guard Captain - Southern Fortress -->
+		<npc id="18971" x="-115987" y="-244009" z="-15536" heading="41072" respawnDelay="60" /> <!-- Gem Dragon Hatchling -->
+		<npc id="13035" x="-116086" y="-244103" z="-15536" heading="40689" respawnDelay="60" /> <!-- Golden Pig -->
+		<npc id="13083" x="-116124" y="-244154" z="-15536" heading="42472" respawnDelay="60" /> <!-- Golem Guardian -->
+		<npc id="13102" x="-116171" y="-244227" z="-15536" heading="43185" respawnDelay="60" /> <!-- Gordon -->
+		<npc id="13120" x="-116261" y="-244303" z="-15536" heading="40082" respawnDelay="60" /> <!-- Giant rat -->
+		<npc id="32030" x="-116328" y="-244365" z="-15536" heading="40555" respawnDelay="60" /> <!-- Garden Sculpture -->
+		<npc id="16055" x="-116359" y="-244412" z="-15536" heading="43070" respawnDelay="60" /> <!-- Griffon -->
+		<npc id="36489" x="-114842" y="-244255" z="-15536" heading="48765" respawnDelay="60" /> <!-- Mercenary Captain - Schuttgart -->
+		<npc id="27410" x="-114842" y="-244255" z="-15536" heading="9083" respawnDelay="60" /> <!-- Solina Knights -->
+		<npc id="13197" x="-116404" y="-244454" z="-15536" heading="28380" respawnDelay="60" /> <!-- Guardian's Strider -->
+		<npc id="32069" x="-116506" y="-244557" z="-15536" heading="41010" respawnDelay="60" /> <!-- Gutenhagen - Collector -->
+		<npc id="16055" x="-116574" y="-244635" z="-15536" heading="41673" respawnDelay="60" /> <!-- Griffon -->
+		<npc id="18473" x="-116574" y="-244635" z="-15536" heading="41673" respawnDelay="60" /> <!-- Hall Captain -->
+		<npc id="13165" x="-116658" y="-244681" z="-15536" heading="37993" respawnDelay="60" /> <!-- Heavy Tow -->
+		<npc id="32028" x="-116696" y="-244741" z="-15536" heading="47381" respawnDelay="60" /> <!-- Holy Grail -->
+		<npc id="27420" x="-116720" y="-244808" z="-15536" heading="45564" respawnDelay="60" /> <!-- Instructor Solina -->
+		<npc id="32021" x="-116857" y="-244743" z="-15536" heading="25376" respawnDelay="60" /> <!-- Ice Sculpture -->
+		<npc id="30969" x="-116791" y="-244654" z="-15536" heading="9728" respawnDelay="60" /> <!-- Iason Heine -->
+		<npc id="32023" x="-116731" y="-244587" z="-15536" heading="8766" respawnDelay="60" /> <!-- Ice Shelf -->
+		<npc id="32615" x="-116636" y="-244470" z="-15536" heading="9270" respawnDelay="60" /> <!-- Ishuma - Maestro -->
+		<npc id="32889" x="-116529" y="-244375" z="-15536" heading="7573" respawnDelay="60" /> <!-- Jude van Etina's Evil Thoughts - Solina's Disciple -->
+		<npc id="138" x="-116460" y="-244272" z="-15536" heading="8191" respawnDelay="60" /> <!-- Jetbike -->
+		<npc id="32356" x="-116326" y="-244130" z="-15536" heading="44195" respawnDelay="60" /> <!-- Jude -->
+		<npc id="13016" x="-116263" y="-244032" z="-15536" heading="10424" respawnDelay="60" /> <!-- King Squash -->
+		<npc id="13104" x="-116201" y="-243932" z="-15536" respawnDelay="60" /> <!-- Kiyachi -->
+		<npc id="1003000" x="-116129" y="-243858" z="-15536" heading="7910" respawnDelay="60" /> <!-- Kadmos - Noblesse Master -->
+		<npc id="30552" x="-116086" y="-243817" z="-15536" heading="7943" respawnDelay="60" /> <!-- Kiril Sparkystone -->
+		<npc id="13179" x="-116025" y="-243763" z="-15536" heading="7557" respawnDelay="60" /> <!-- Knight Leader Elite Mercenary -->
+		<npc id="31639" x="-115939" y="-243691" z="-15536" heading="7270" respawnDelay="60" /> <!-- Kain Van Halter -->
+		<npc id="31558" x="-116066" y="-243595" z="-15536" heading="43920" respawnDelay="60" /> <!-- Ketra's Holy Altar -->
+		<npc id="13130" x="-116152" y="-243668" z="-15536" heading="40109" respawnDelay="60" /> <!-- Light Purple Maned Horse -->
+		<npc id="13146" x="-116244" y="-243747" z="-15536" heading="38594" respawnDelay="60" /> <!-- Tawny-Maned Lion -->
+		<npc id="85220" x="-116029" y="-244711" z="-15536" heading="4769" respawnDelay="60" /> <!-- Forge -->
+		<npc id="85220" x="-112385" y="-246322" z="-15536" heading="56390" respawnDelay="60" /> <!-- Forge -->
+		<npc id="85219" x="-111516" y="-246263" z="-15536" heading="64473" respawnDelay="60" /> <!-- Barrière -->
+		<npc id="85218" x="-112234" y="-246223" z="-15536" heading="21871" respawnDelay="60" /> <!-- Villageois -->
+		<npc id="85217" x="-112189" y="-246176" z="-15536" heading="22210" respawnDelay="60" /> <!-- Citadin -->
+		<npc id="85216" x="-112143" y="-246130" z="-15536" heading="23186" respawnDelay="60" /> <!-- Villageoise -->
+		<npc id="85215" x="-112097" y="-246090" z="-15536" heading="17301" respawnDelay="60" /> <!-- Soldat -->
+		<npc id="85214" x="-112069" y="-246037" z="-15536" heading="28241" respawnDelay="60" /> <!-- Enfant -->
+		<npc id="85213" x="-112060" y="-245986" z="-15536" heading="24575" respawnDelay="60" /> <!-- Vieillard -->
+		<npc id="85212" x="-112027" y="-245941" z="-15536" heading="26845" respawnDelay="60" /> <!-- Citadin -->
+		<npc id="85211" x="-112010" y="-245873" z="-15536" heading="32408" respawnDelay="60" /> <!-- Mort -->
+		<npc id="85102" x="-113003" y="-246790" z="-15536" heading="23676" respawnDelay="60" /> <!-- Markarios - Esclavagiste -->
+		<npc id="85103" x="-113138" y="-246841" z="-15536" heading="16651" respawnDelay="60" /> <!-- Lanterne Rouge -->
+		<npc id="85104" x="-113209" y="-246874" z="-15536" heading="18442" respawnDelay="60" /> <!-- Déserteur Mendiant -->
+		<npc id="85110" x="-113294" y="-246919" z="-15536" heading="8587" respawnDelay="60" /> <!-- Sachs - Change -->
+		<npc id="85111" x="-113390" y="-246956" z="-15536" heading="22785" respawnDelay="60" /> <!-- Elon - Capsules -->
+		<npc id="85112" x="-113351" y="-247036" z="-15536" heading="29686" respawnDelay="60" /> <!-- Pieri - Palefrenier -->
+		<npc id="85113" x="-113243" y="-247003" z="-15536" heading="3093" respawnDelay="60" /> <!-- Karl - Friperie -->
+		<npc id="85114" x="-113205" y="-247060" z="-15536" heading="55285" respawnDelay="60" /> <!-- Hephe - Contrebande -->
+		<npc id="85115" x="-113290" y="-247089" z="-15536" heading="36197" respawnDelay="60" /> <!-- Marlay - Apothicaire -->
+		<npc id="85116" x="-113255" y="-247169" z="-15536" heading="56543" respawnDelay="60" /> <!-- Sephura - Cosmétiques -->
+		<npc id="85117" x="-113149" y="-247097" z="-15536" heading="6223" respawnDelay="60" /> <!-- Receleur - Pièces d'Argent -->
+		<npc id="85118" x="-113106" y="-247148" z="-15536" heading="56458" respawnDelay="60" /> <!-- Receleur - Pièces d'Or -->
+		<npc id="129" x="-114550" y="-244125" z="-15536" heading="27313" respawnDelay="60" /> <!-- White-Bearded Santa - Merry Christmas~ -->
+		<npc id="18914" x="-115281" y="-243877" z="-15536" heading="33832" respawnDelay="60" /> <!-- Furnace -->
+		<npc id="18927" x="-115315" y="-243965" z="-15536" heading="45306" respawnDelay="60" /> <!-- Fire -->
+		<npc id="18933" x="-115271" y="-244013" z="-15536" heading="31470" respawnDelay="60" /> <!-- Fire Feed -->
+		<npc id="31527" x="-115074" y="-243784" z="-15536" heading="8974" respawnDelay="60" /> <!-- Well -->
+		<npc id="31627" x="-115324" y="-243635" z="-15536" heading="37530" respawnDelay="60" /> <!-- Mist - Information Broker -->
+		<npc id="30627" x="-115147" y="-243421" z="-15536" heading="13986" respawnDelay="60" /> <!-- Tree -->
+		<npc id="35422" x="-115573" y="-243146" z="-15536" heading="28460" respawnDelay="60" /> <!-- Flag of Winner -->
+		<npc id="20809" x="-115938" y="-242865" z="-15536" heading="25924" respawnDelay="60" /> <!-- Ghost of the Tower -->
+		<npc id="22018" x="-115829" y="-242934" z="-15536" heading="59649" respawnDelay="60" /> <!-- Bandit Hound -->
+		<npc id="22022" x="-115779" y="-242722" z="-15536" heading="14948" respawnDelay="60" /> <!-- Bandit Assassin -->
+		<npc id="22026" x="-115635" y="-242741" z="-15536" heading="49923" respawnDelay="60" /> <!-- Bandit Captain -->
+		<npc id="30146" x="-115895" y="-245533" z="-15536" heading="62180" respawnDelay="60" /> <!-- Mirabel - Gatekeeper -->
+		<npc id="77001" x="-113360" y="-244676" z="-15531" heading="6348" respawnDelay="60" /> <!-- Coffre au trésor - N°1 -->
+		<npc id="77002" x="-113396" y="-244567" z="-15536" heading="37821" respawnDelay="60" /> <!-- Coffre au trésor - N°2 -->
+		<npc id="30368" x="-116336" y="-243812" z="-15536" heading="26056" respawnDelay="60" /> <!-- Lilith -->
+		<npc id="31208" x="-116387" y="-243840" z="-15536" heading="38004" respawnDelay="60" /> <!-- La Grange -->
+		<npc id="32715" x="-116465" y="-243910" z="-15536" heading="44028" respawnDelay="60" /> <!-- Lilith - Holy Mother of Abyss -->
+		<npc id="18825" x="-116560" y="-244002" z="-15536" heading="40792" respawnDelay="60" /> <!-- Merchant of Mammon B -->
+		<npc id="18969" x="-116621" y="-244081" z="-15536" heading="42293" respawnDelay="60" /> <!-- Magma Drake Mother -->
+		<npc id="18970" x="-116737" y="-244214" z="-15536" heading="41671" respawnDelay="60" /> <!-- Magma Drake Hatchling -->
+		<npc id="27405" x="-116829" y="-244316" z="-15536" heading="39805" respawnDelay="60" /> <!-- Monastic Pilgrim -->
+		<npc id="32767" x="-116899" y="-244385" z="-15536" heading="40884" respawnDelay="60" /> <!-- McLaren - Soldier -->
+		<npc id="31031" x="-116961" y="-244462" z="-15536" heading="10250" respawnDelay="60" /> <!-- Broadcasting Tower -->
+		<npc id="900009" x="-113181" y="-246994" z="-15536" heading="32767" respawnDelay="60" /> <!-- Elandra - Grimoire des Illusions -->
+		<npc id="78000" x="-111955" y="-245733" z="-15536" heading="33943" respawnDelay="60" /> <!-- Naine - Gardienne -->
+		<npc id="78001" x="-111955" y="-245660" z="-15536" heading="30068" respawnDelay="60" /> <!-- Nain - Soldat -->
+		<npc id="78002" x="-111944" y="-245604" z="-15536" heading="30946" respawnDelay="60" /> <!-- Bouldur - Brave -->
+		<npc id="78003" x="-111945" y="-245530" z="-15536" heading="33989" respawnDelay="60" /> <!-- Nalae - Pretresse de Maphr -->
+		<npc id="78004" x="-111950" y="-245459" z="-15536" heading="29412" respawnDelay="60" /> <!-- Bremuir - Brave -->
+		<npc id="78005" x="-111952" y="-245395" z="-15536" heading="25928" respawnDelay="60" /> <!-- Rudolphe - Fouilleur -->
+		<npc id="78006" x="-111953" y="-245331" z="-15536" heading="27131" respawnDelay="60" /> <!-- Befur - Grand Forgeron -->
+		<npc id="134" x="-111244" y="-245315" z="-15536" heading="10734" respawnDelay="60" /> <!-- Dragon Master Lee -->
+		<npc id="132" x="-111729" y="-245235" z="-15536" heading="62103" respawnDelay="60" /> <!-- Trejuo - Blessed Child -->
+		<npc id="133" x="-111734" y="-245345" z="-15536" heading="24014" respawnDelay="60" /> <!-- Sujin - Blessed Child -->
+		<npc id="13298" x="-111619" y="-245308" z="-15536" heading="11614" respawnDelay="60" /> <!-- Game Manager - Customer Joining -->
+		<npc id="22792" x="-111511" y="-245109" z="-15536" heading="8564" respawnDelay="60" /> <!-- Disciple Solina -->
+		<npc id="135" x="-111269" y="-245373" z="-15536" heading="49882" respawnDelay="60" /> <!-- Dragon Master Karin -->
+		<npc id="32759" x="-111266" y="-245219" z="-15536" heading="9423" respawnDelay="60" /> <!-- Gumiel - Treasure Seeker -->
+		<npc id="35050" x="-111384" y="-245111" z="-15536" heading="13058" respawnDelay="60" /> <!-- Recruit -->
+		<npc id="35051" x="-111358" y="-245109" z="-15536" heading="16383" respawnDelay="60" /> <!-- Recruit -->
+		<npc id="35052" x="-111322" y="-245094" z="-15536" heading="16383" respawnDelay="60" /> <!-- Recruit -->
+		<npc id="35053" x="-111286" y="-245064" z="-15536" heading="20540" respawnDelay="60" /> <!-- Recruit -->
+		<npc id="35054" x="-111256" y="-245053" z="-15536" heading="24141" respawnDelay="60" /> <!-- Recruit -->
+		<npc id="13086" x="-112675" y="-246165" z="-15536" heading="10296" respawnDelay="60" /> <!-- Zariche -->
+		<npc id="78040" x="-111150" y="-242051" z="-15536" heading="8082" respawnDelay="60" /> <!-- Orc Sawmill -->
+		<npc id="78041" x="-110781" y="-241750" z="-15536" heading="7137" respawnDelay="60" /> <!-- Human Sawmill -->
+		<npc id="78042" x="-110370" y="-241411" z="-15536" heading="6370" respawnDelay="60" /> <!-- Dark Elf Sawmill -->
+		<npc id="78043" x="-109795" y="-241025" z="-15536" heading="64802" respawnDelay="60" /> <!-- Elf Sawmill -->
+		<npc id="78044" x="-109197" y="-240919" z="-15536" heading="60699" respawnDelay="60" /> <!-- Dwarf Sawmill -->
+		<npc id="78045" x="-108715" y="-241057" z="-15536" heading="437" respawnDelay="60" /> <!-- Human Farm -->
+		<npc id="78046" x="-106677" y="-240834" z="-15536" heading="1559" respawnDelay="60" /> <!-- Dark Elf Farm -->
+		<npc id="78047" x="-105457" y="-240733" z="-15536" heading="6917" respawnDelay="60" /> <!-- Elf Farm -->
+		<npc id="78049" x="-104250" y="-241388" z="-15536" heading="59100" respawnDelay="60" /> <!-- Orc Farm -->
+		<npc id="78050" x="-104321" y="-242670" z="-15536" heading="48574" respawnDelay="60" /> <!-- Dark Elf Drill -->
+		<npc id="78051" x="-103692" y="-242649" z="-15536" heading="348" respawnDelay="60" /> <!-- Dwarf Drill -->
+		<npc id="78052" x="-103914" y="-243915" z="-15536" heading="50601" respawnDelay="60" /> <!-- Elf Drill -->
+		<npc id="78053" x="-104556" y="-244096" z="-15536" heading="35634" respawnDelay="60" /> <!-- Human Drill -->
+		<npc id="78054" x="-106086" y="-244579" z="-15536" heading="35822" respawnDelay="60" /> <!-- Orc Drill -->
+		<npc id="78056" x="-105663" y="-245236" z="-15536" heading="54939" respawnDelay="60" /> <!-- Resource Pile -->
+		<npc id="78058" x="-104027" y="-246111" z="-15536" heading="60845" respawnDelay="60" /> <!-- Elf Building 4BA2 -->
+		<npc id="78055" x="-104535" y="-247778" z="-15536" heading="32186" respawnDelay="60" /> <!-- Mine Wagon -->
+		<npc id="78056" x="-104627" y="-247930" z="-15536" heading="43474" respawnDelay="60" /> <!-- Resource Pile -->
+	</spawn>
+</list>

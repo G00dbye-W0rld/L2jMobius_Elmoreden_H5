@@ -41,5 +41,9 @@
 		<npc id="31812" x="85373" y="16200" z="-3665" heading="49000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31813" x="85232" y="15568" z="-3609" heading="49000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="32323" x="85333" y="15779" z="-2809" heading="19030" respawnDelay="60" /> <!-- Avant-Garde -->
+		<npc id="900034" x="92336" y="23615" z="-3432" heading="59410" respawnDelay="60" /> <!-- Markarios - L'esclavagiste -->
+		<npc id="900031" x="75864" y="29626" z="-3560" heading="19875" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="75786" y="29641" z="-3560" heading="30786" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="75747" y="29707" z="-3552" heading="21950" respawnDelay="60" /> <!-- Imperial - Deserteur -->
 	</spawn>
 </list>

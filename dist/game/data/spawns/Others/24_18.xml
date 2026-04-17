@@ -90,7 +90,6 @@
 		<npc id="32025" x="150279" y="28136" z="-2274" heading="16205" respawnDelay="60" /> <!-- Ilia -->
 		<npc id="32321" x="147257" y="28611" z="-2264" heading="56124" respawnDelay="60" /> <!-- Item Broker -->
 		<npc id="32325" x="150276" y="27849" z="-2274" heading="49152" respawnDelay="60" /> <!-- Yin -->
-		<npc id="32327" x="147099" y="25939" z="-2008" heading="49151" respawnDelay="60" /> <!-- Adventurers' Guide -->
 		<npc id="32478" x="148400" y="26576" z="-2200" heading="16500" respawnDelay="60" /> <!-- Dimensional Merchant -->
 		<npc id="32571" x="147569" y="29362" z="-2264" heading="24576" respawnDelay="60" /> <!-- Colin -->
 		<npc id="32593" x="147004" y="23754" z="-2000" heading="0" respawnDelay="60" /> <!-- Wood -->
@@ -116,5 +115,10 @@
 		<npc id="85203" x="147749" y="26550" z="-2200" heading="22625" respawnDelay="60" /> <!-- Capitaine -->
 		<npc id="85204" x="147820" y="25609" z="-2008" heading="17766" respawnDelay="60" /> <!-- Sergent -->
 		<npc id="85202" x="146555" y="25550" z="-2008" heading="28257" respawnDelay="60" /> <!-- Erudit -->
+		<npc id="900032" x="138349" y="22386" z="-3168" heading="46449" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900009" x="146401" y="28391" z="-2264" heading="45183" respawnDelay="60" /> <!-- Elandra - Grimoire des Illusions -->
+		<npc id="900034" x="158750" y="20754" z="-3688" heading="37108" respawnDelay="60" /> <!-- Markarios - L'esclavagiste -->
+		<npc id="32783" x="147376" y="25519" z="-1992" heading="13028" respawnDelay="0" /> <!-- Priest of Blessing -->
+		<npc id="85426" x="147162" y="26550" z="-2200" heading="8770" respawnDelay="60" /> <!-- Alliée du Creux - Khor Varan -->
 	</spawn>
 </list>

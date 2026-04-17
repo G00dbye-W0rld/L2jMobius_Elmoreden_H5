@@ -43,7 +43,6 @@
 		<npc id="30370" x="46048" y="41200" z="-3504" heading="17000" respawnDelay="60" /> <!-- Nerupa -->
 		<npc id="30400" x="46112" y="41200" z="-3504" heading="17000" respawnDelay="60" /> <!-- Newbie Helper -->
 		<npc id="30414" x="43673" y="49683" z="-3048" heading="0" respawnDelay="60" /> <!-- Rosella -->
-		<npc id="30599" x="45475" y="48359" z="-3056" heading="49152" respawnDelay="60" /> <!-- Newbie Guide -->
 		<npc id="30991" x="46960" y="51506" z="-2976" heading="47000" respawnDelay="60" /> <!-- Lottery Ticket Seller -->
 		<npc id="31031" x="46450" y="50822" z="-3056" heading="16384" respawnDelay="5" /> <!-- Broadcasting Tower -->
 		<npc id="31033" x="38222" y="44301" z="-3648" heading="0" respawnDelay="60" /> <!-- Sentinel -->
@@ -95,5 +94,6 @@
 		<npc id="32529" x="47191" y="39625" z="-3510" heading="0" respawnDelay="60" />
 		<npc id="32529" x="47307" y="40265" z="-3511" heading="0" respawnDelay="60" />
 		<npc id="35230" x="43849" y="50558" z="-3056" heading="1448" respawnDelay="60" /> <!-- Manor Manager -->
+		<npc id="901010" x="46527" y="51581" z="-2992" heading="59989" respawnDelay="60" /> <!-- Neros - Gardien des Chroniques -->
 	</spawn>
 </list>

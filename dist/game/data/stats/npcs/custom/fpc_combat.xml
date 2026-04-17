@@ -1,44 +1,450 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    ════════════════════════════════════════════════════════════════
+    ELMOREDEN II — fpc_combat.xml                    RÉVISION FINALE
+    ════════════════════════════════════════════════════════════════
+
+    SETS ARMURES UTILISÉS (armorSets.xml B-grade) :
+    ──────────────────────────────────────────────────────────────
+    Set 32 Blue Wolf Heavy : chest=358,  legs=2380, head=2416, gloves=5718, feet=5734
+    Set 33 Doom Heavy      : chest=2381, head=2417, gloves=5722, feet=5738
+    Set 35 Doom Light      : chest=2392, head=2417, gloves=5723, feet=5739
+    Set 36 Blue Wolf Robe  : chest=2398, legs=2403, head=2416, gloves=5720, feet=5736
+    Set 37 Doom Robe       : chest=2399, legs=2404, head=2417, gloves=5724, feet=5740
+
+    CLANS DÉFINIS :
+    ──────────────────────────────────────────────────────────────
+    FAKE_MERC   : Mercenaires (81001-81003) 
+    FAKE_PLAYER : Aventuriers (81004-81006) 
+    FAKE_BANDIT : Pillards    (81007-81009) 
+    ════════════════════════════════════════════════════════════════
+-->
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
-	<!-- Duelist -->
-	<npc id="81001" level="85" type="Monster" name="Gladus" title="Duelist">
-		<race>HUMAN</race>
-		<sex>MALE</sex>
-		<stats str="88" int="39" dex="55" wit="39" con="82" men="38">
-			<vitals hp="22228" hpRegen="10.8" mp="3681" mpRegen="3.0" />
-			<attack physical="4425" magical="1284" random="30" critical="94" accuracy="206" attackSpeed="517" type="SWORD" range="40" distance="80" width="120" />
-			<defence physical="3613" magical="2307" />
-			<attribute>
-				<defence fire="250" water="250" wind="250" earth="250" holy="250" dark="250" />
-				<attack type="WATER" value="330" />
-			</attribute>
-			<speed>
-				<walk ground="82" />
-				<run ground="132" />
-			</speed>
-		</stats>
-		<status talkable="false" attackable="true" />
-		<fakePlayer classId="88" hair="0" hairColor="0" face="0" equipRHand="5706" equipHead="2419" equipGloves="5774" equipChest="2383" equipFeet="5786" />
-		<ai type="FIGHTER" clanHelpRange="1000" aggroRange="1000" isAggressive="true"> <!-- FIGHTER, ARCHER, BALANCED, MAGE, HEALER -->
-			<clanList>
-				<clan>FAKE_PLAYER</clan>
-			</clanList>
-		</ai>
-		<collision>
-			<radius normal="9" />
-			<height normal="23" />
-		</collision>
-		<parameters>
-			<skill name="Skill01_ID" id="261" level="22" />
-			<skill name="Skill02_ID" id="1" level="37" />
-			<skill name="Skill03_ID" id="6" level="37" />
-			<skill name="Skill04_ID" id="8" level="7" />
-		</parameters>
-		<skillList>
-			<skill id="261" level="22" /> <!-- Triple Sonic Slash -->
-			<skill id="1" level="37" /> <!-- Triple Slash -->
-			<skill id="6" level="37" /> <!-- Sonic Blaster -->
-			<skill id="8" level="7" /> <!-- Sonic Focus -->
-		</skillList>
-	</npc>
+
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  GROUPE 1 — MERCENAIRES DE ROUTE                            -->
+    <!--  Anciens légionnaires qui vendent leurs épées.              -->
+    <!--  Attaquent dès approche, se soignent entre eux.             -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+
+    <!-- 81001 · ALDGAR · Duelist (classId=88) · Blue Wolf Heavy -->
+    <npc id="81001" level="76" type="Monster" name="Aldgar" title="Mercenaire">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="92" int="40" dex="58" wit="38" con="86" men="37">
+            <vitals hp="32000" hpRegen="14.0" mp="3200" mpRegen="2.5" />
+            <attack physical="5200" magical="1400" random="30" critical="100" accuracy="190" attackSpeed="530" type="SWORD" range="40" distance="80" width="120" />
+            <defence physical="4800" magical="2800" />
+            <attribute>
+                <defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
+            </attribute>
+            <speed>
+                <walk ground="77" />
+                <run ground="120" />
+            </speed>
+        </stats>
+        <status talkable="false" attackable="true" />
+        <fakePlayer classId="88" hair="0" hairColor="3" face="2"
+            equipHead="2416" equipChest="358" equipLegs="2380"
+            equipGloves="5718" equipFeet="5734" equipRHand="5706" />
+        <ai type="FIGHTER" clanHelpRange="500" aggroRange="300" isAggressive="true">
+            <clanList>
+                <clan>FAKE_MERC</clan>
+            </clanList>
+        </ai>
+        <collision>
+            <radius normal="9" />
+            <height normal="23" />
+        </collision>
+        <parameters>
+            <skill name="Skill01_ID" id="261" level="22" /> <!-- Triple Sonic Slash -->
+            <skill name="Skill02_ID" id="1"   level="37" /> <!-- Triple Slash       -->
+            <skill name="Skill03_ID" id="6"   level="37" /> <!-- Sonic Blaster      -->
+            <skill name="Skill04_ID" id="190" level="6"  /> <!-- Fatal Strike (max 6)-->
+        </parameters>
+        <skillList>
+            <skill id="261" level="22" />
+            <skill id="1"   level="37" />
+            <skill id="6"   level="37" />
+            <skill id="190" level="6"  />
+        </skillList>
+    </npc>
+
+
+    <!-- 81002 · VESKA · Hawkeye (classId=34) · Doom Light -->
+    <!-- Bow Mastery = id 208 (Silver Ranger tree). 167 N'EXISTE PAS. -->
+    <npc id="81002" level="74" type="Monster" name="Veska" title="Mercenaire">
+        <race>HUMAN</race>
+        <sex>FEMALE</sex>
+        <stats str="70" int="48" dex="82" wit="42" con="72" men="38">
+            <vitals hp="27000" hpRegen="11.0" mp="3400" mpRegen="2.8" />
+            <attack physical="4600" magical="1300" random="30" critical="130" accuracy="220" attackSpeed="600" type="BOW" range="500" distance="900" width="120" />
+            <defence physical="3200" magical="2400" />
+            <attribute>
+                <defence fire="150" water="150" wind="250" earth="150" holy="150" dark="150" />
+            </attribute>
+            <speed>
+                <walk ground="85" />
+                <run ground="140" />
+            </speed>
+        </stats>
+        <status talkable="false" attackable="true" />
+        <fakePlayer classId="34" hair="2" hairColor="0" face="0"
+            equipHead="2417" equipChest="2392" equipGloves="5723" equipFeet="5739"
+            equipRHand="4928" />
+        <ai type="ARCHER" clanHelpRange="600" aggroRange="500" isAggressive="true">
+            <clanList>
+                <clan>FAKE_MERC</clan>
+            </clanList>
+        </ai>
+        <collision>
+            <radius normal="8" />
+            <height normal="22" />
+        </collision>
+        <parameters>
+            <skill name="Skill01_ID" id="208" level="21" /> <!-- Bow Mastery (max 21 à lv43) -->
+            <skill name="Skill02_ID" id="101" level="6"  /> <!-- Stun Shot               -->
+            <skill name="Skill03_ID" id="19"  level="4"  /> <!-- Double Shot             -->
+            <skill name="Skill04_ID" id="102" level="3"  /> <!-- Entangle               -->
+        </parameters>
+        <skillList>
+            <skill id="208" level="21" />
+            <skill id="101" level="6"  />
+            <skill id="19"  level="4"  />
+            <skill id="102" level="3"  />
+        </skillList>
+    </npc>
+
+
+    <!-- 81003 · BRANN · Bishop (classId=16) · Doom Robe -->
+    <!-- Skills issus des arbres TempleKnight/Paladin (seuls disponibles)   -->
+    <!-- Heal(4)=max2, Might(68)=inexistant, DivProtection(84)=max3 → tous remplacés -->
+    <npc id="81003" level="72" type="Monster" name="Brann" title="Mercenaire">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="62" int="68" dex="52" wit="62" con="70" men="72">
+            <vitals hp="22000" hpRegen="12.0" mp="6500" mpRegen="6.0" />
+            <attack physical="2800" magical="3200" random="30" critical="70" accuracy="155" attackSpeed="460" type="BLUNT" range="40" distance="80" width="120" />
+            <defence physical="3000" magical="3600" />
+            <attribute>
+                <defence fire="200" water="200" wind="200" earth="200" holy="400" dark="200" />
+            </attribute>
+            <speed>
+                <walk ground="70" />
+                <run ground="110" />
+            </speed>
+        </stats>
+        <status talkable="false" attackable="true" />
+        <fakePlayer classId="16" hair="1" hairColor="1" face="1"
+            equipHead="2417" equipChest="2399" equipLegs="2404"
+            equipGloves="5724" equipFeet="5740" equipRHand="2373" />
+        <ai type="HEALER" clanHelpRange="700" aggroRange="0" isAggressive="false">
+            <clanList>
+                <clan>FAKE_MERC</clan>
+            </clanList>
+        </ai>
+        <collision>
+            <radius normal="8" />
+            <height normal="23" />
+        </collision>
+        <parameters>
+            <skill name="Skill01_ID" id="58"  level="21" /> <!-- Elemental Heal (max 21 à lv40) -->
+            <skill name="Skill02_ID" id="262" level="6"  /> <!-- Divine Blessing  (max 6 à lv43)-->
+            <skill name="Skill03_ID" id="28"  level="15" /> <!-- Aggression        (confirmé)   -->
+            <skill name="Skill04_ID" id="18"  level="6"  /> <!-- Aura of Hate      (max 6 à lv43)-->
+        </parameters>
+        <skillList>
+            <skill id="58"  level="21" />
+            <skill id="262" level="6"  />
+            <skill id="28"  level="15" />
+            <skill id="18"  level="6"  />
+        </skillList>
+    </npc>
+
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  GROUPE 2 — AVENTURIERS EN TRANSIT                          -->
+    <!--  isAggressive=false — répondent seulement si attaqués.      -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+
+    <!-- 81004 · TORAN · Destroyer (classId=55) · Doom Heavy -->
+    <!-- Hammer Crush = id 260 (Destroyer tree). 96=max6. -->
+    <npc id="81004" level="70" type="Monster" name="Toran" title="Aventurier">
+        <race>DWARF</race>
+        <sex>MALE</sex>
+        <stats str="96" int="38" dex="52" wit="35" con="90" men="38">
+            <vitals hp="36000" hpRegen="15.0" mp="2800" mpRegen="2.0" />
+            <attack physical="5600" magical="1100" random="35" critical="95" accuracy="175" attackSpeed="490" type="BLUNT" range="40" distance="80" width="120" />
+            <defence physical="5200" magical="2400" />
+            <attribute>
+                <defence fire="250" water="250" wind="250" earth="350" holy="250" dark="250" />
+            </attribute>
+            <speed>
+                <walk ground="70" />
+                <run ground="110" />
+            </speed>
+        </stats>
+        <status talkable="false" attackable="true" />
+        <fakePlayer classId="55" hair="0" hairColor="3" face="0"
+            equipHead="2417" equipChest="2381"
+            equipGloves="5722" equipFeet="5738" equipRHand="5707" />
+        <ai type="FIGHTER" clanHelpRange="400" aggroRange="0" isAggressive="false">
+            <clanList>
+                <clan>FAKE_PLAYER</clan>
+            </clanList>
+        </ai>
+        <collision>
+            <radius normal="7" />
+            <height normal="19" />
+        </collision>
+        <parameters>
+            <skill name="Skill01_ID" id="260" level="6"  /> <!-- Hammer Crush (max 6)   -->
+            <skill name="Skill02_ID" id="36"  level="6"  /> <!-- Whirlwind    (max 6)   -->
+            <skill name="Skill03_ID" id="190" level="6"  /> <!-- Fatal Strike  (max 6)  -->
+            <skill name="Skill04_ID" id="312" level="7"  /> <!-- Vicious Stance (max 7) -->
+        </parameters>
+        <skillList>
+            <skill id="260" level="6"  />
+            <skill id="36"  level="6"  />
+            <skill id="190" level="6"  />
+            <skill id="312" level="7"  />
+        </skillList>
+    </npc>
+
+
+    <!-- 81005 · SYLARA · Mystic Muse (classId=105) · Blue Wolf Robe -->
+    <!-- 1078 max=6 (log serveur), 1065 inexistant → remplacé     -->
+    <!-- Skills issus de Sorcerer tree                              -->
+    <npc id="81005" level="75" type="Monster" name="Sylara" title="Aventurière">
+        <race>ELF</race>
+        <sex>FEMALE</sex>
+        <stats str="56" int="82" dex="70" wit="78" con="60" men="75">
+            <vitals hp="20000" hpRegen="9.0" mp="8000" mpRegen="8.0" />
+            <attack physical="2200" magical="5800" random="30" critical="80" accuracy="160" attackSpeed="500" type="BLUNT" range="600" distance="900" width="120" />
+            <defence physical="2600" magical="4200" />
+            <attribute>
+                <defence fire="200" water="350" wind="350" earth="200" holy="300" dark="200" />
+            </attribute>
+            <speed>
+                <walk ground="82" />
+                <run ground="134" />
+            </speed>
+        </stats>
+        <status talkable="false" attackable="true" />
+        <fakePlayer classId="105" hair="2" hairColor="0" face="0"
+            equipHead="2416" equipChest="2398" equipLegs="2403"
+            equipGloves="5720" equipFeet="5736" equipRHand="6360" />
+        <ai type="MAGE" clanHelpRange="500" aggroRange="0" isAggressive="false">
+            <clanList>
+                <clan>FAKE_PLAYER</clan>
+            </clanList>
+        </ai>
+        <collision>
+            <radius normal="7.5" />
+            <height normal="22" />
+        </collision>
+        <parameters>
+            <skill name="Skill01_ID" id="1078" level="6"  /> <!-- Concentration  (max=6, log confirmé) -->
+            <skill name="Skill02_ID" id="1231" level="4"  /> <!-- Aura Flare     (Sorcerer tree lv44)  -->
+            <skill name="Skill03_ID" id="1230" level="4"  /> <!-- Prominence     (Sorcerer tree lv44)  -->
+            <skill name="Skill04_ID" id="1069" level="15" /> <!-- Sleep          (Spellhowler lv44)    -->
+        </parameters>
+        <skillList>
+            <skill id="1078" level="6"  />
+            <skill id="1231" level="4"  />
+            <skill id="1230" level="4"  />
+            <skill id="1069" level="15" />
+        </skillList>
+    </npc>
+
+
+    <!-- 81006 · KEROS · Tyrant (classId=56) · Blue Wolf Heavy -->
+    <!-- Battle Roar = id 121 (Destroyer/Warlord tree). 311 max=1.   -->
+    <!-- Burning Fist = id 260 est Hammer Crush. 310 max=1 aussi.    -->
+    <!-- Might(68) inexistant → Vicious Stance(312)                  -->
+    <npc id="81006" level="73" type="Monster" name="Keros" title="Aventurier">
+        <race>ORC</race>
+        <sex>MALE</sex>
+        <stats str="100" int="38" dex="55" wit="36" con="92" men="40">
+            <vitals hp="34000" hpRegen="14.0" mp="3000" mpRegen="2.2" />
+            <attack physical="5400" magical="1200" random="30" critical="98" accuracy="182" attackSpeed="510" type="FIST" range="40" distance="80" width="120" />
+            <defence physical="4900" magical="2600" />
+            <attribute>
+                <defence fire="350" water="200" wind="200" earth="200" holy="200" dark="250" />
+            </attribute>
+            <speed>
+                <walk ground="80" />
+                <run ground="128" />
+            </speed>
+        </stats>
+        <status talkable="false" attackable="true" />
+        <fakePlayer classId="56" hair="0" hairColor="3" face="0"
+            equipHead="2416" equipChest="358" equipLegs="2380"
+            equipGloves="5718" equipFeet="5734" equipRHand="5706" />
+        <ai type="FIGHTER" clanHelpRange="400" aggroRange="0" isAggressive="false">
+            <clanList>
+                <clan>FAKE_PLAYER</clan>
+            </clanList>
+        </ai>
+        <collision>
+            <radius normal="10" />
+            <height normal="25" />
+        </collision>
+        <parameters>
+            <skill name="Skill01_ID" id="260" level="6"  /> <!-- Hammer Crush (Destroyer tree, max 6) -->
+            <skill name="Skill02_ID" id="36"  level="6"  /> <!-- Whirlwind (max 6)                   -->
+            <skill name="Skill03_ID" id="121" level="2"  /> <!-- Battle Roar (Destroyer/Warlord, max 2)-->
+            <skill name="Skill04_ID" id="312" level="7"  /> <!-- Vicious Stance (max 7)              -->
+        </parameters>
+        <skillList>
+            <skill id="260" level="6"  />
+            <skill id="36"  level="6"  />
+            <skill id="121" level="2"  />
+            <skill id="312" level="7"  />
+        </skillList>
+    </npc>
+
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  GROUPE 3 — DÉSERTEURS PILLARDS                             -->
+    <!--  isAggressive=true / aggroRange=600.                        -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+
+    <!-- 81007 · RENARD · Gladiator (classId=2) · Armure incomplète  -->
+    <!-- 343/344 max=1 → remplacés par skills Gladiator confirmés    -->
+    <npc id="81007" level="72" type="Monster" name="Renard" title="Déserteur">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="88" int="40" dex="60" wit="38" con="84" men="36">
+            <vitals hp="28000" hpRegen="13.0" mp="2800" mpRegen="2.0" />
+            <attack physical="4800" magical="1300" random="30" critical="105" accuracy="185" attackSpeed="520" type="SWORD" range="40" distance="80" width="120" />
+            <defence physical="4200" magical="2400" />
+            <attribute>
+                <defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
+            </attribute>
+            <speed>
+                <walk ground="77" />
+                <run ground="120" />
+            </speed>
+        </stats>
+        <status talkable="false" attackable="true" />
+        <!-- Armure impériale récupérée — pièces dépareillées, pas de set -->
+        <fakePlayer classId="2" hair="0" hairColor="3" face="2"
+            equipChest="358" equipLegs="2380" equipRHand="5706" />
+        <ai type="FIGHTER" clanHelpRange="700" aggroRange="600" isAggressive="true">
+            <clanList>
+                <clan>FAKE_BANDIT</clan>
+            </clanList>
+        </ai>
+        <collision>
+            <radius normal="9" />
+            <height normal="23" />
+        </collision>
+        <parameters>
+            <skill name="Skill01_ID" id="261" level="12" /> <!-- Triple Sonic Slash -->
+            <skill name="Skill02_ID" id="1"   level="25" /> <!-- Triple Slash       -->
+            <skill name="Skill03_ID" id="6"   level="25" /> <!-- Sonic Blaster      -->
+            <skill name="Skill04_ID" id="190" level="5"  /> <!-- Fatal Strike       -->
+        </parameters>
+        <skillList>
+            <skill id="261" level="12" />
+            <skill id="1"   level="25" />
+            <skill id="6"   level="25" />
+            <skill id="190" level="5"  />
+        </skillList>
+    </npc>
+
+
+    <!-- 81008 · SOLKA · Silver Ranger (classId=33) · Doom Light partiel -->
+    <!-- 350/349/357 max=1, 167 inexistant → Bow Mastery=208 (Silver Ranger tree) -->
+    <npc id="81008" level="70" type="Monster" name="Solka" title="Déserteur">
+        <race>HUMAN</race>
+        <sex>FEMALE</sex>
+        <stats str="68" int="45" dex="80" wit="40" con="70" men="36">
+            <vitals hp="22000" hpRegen="10.0" mp="2900" mpRegen="2.3" />
+            <attack physical="4100" magical="1100" random="30" critical="125" accuracy="210" attackSpeed="580" type="BOW" range="500" distance="900" width="120" />
+            <defence physical="2900" magical="2000" />
+            <attribute>
+                <defence fire="150" water="150" wind="200" earth="150" holy="150" dark="150" />
+            </attribute>
+            <speed>
+                <walk ground="85" />
+                <run ground="140" />
+            </speed>
+        </stats>
+        <status talkable="false" attackable="true" />
+        <fakePlayer classId="33" hair="1" hairColor="2" face="0"
+            equipChest="2392" equipGloves="5723" equipFeet="5739"
+            equipRHand="4928" />
+        <ai type="ARCHER" clanHelpRange="700" aggroRange="600" isAggressive="true">
+            <clanList>
+                <clan>FAKE_BANDIT</clan>
+            </clanList>
+        </ai>
+        <collision>
+            <radius normal="8" />
+            <height normal="22" />
+        </collision>
+        <parameters>
+            <skill name="Skill01_ID" id="208" level="18" /> <!-- Bow Mastery (Silver Ranger lv40) -->
+            <skill name="Skill02_ID" id="101" level="5"  /> <!-- Stun Shot                       -->
+            <skill name="Skill03_ID" id="19"  level="3"  /> <!-- Double Shot                    -->
+            <skill name="Skill04_ID" id="102" level="2"  /> <!-- Entangle                       -->
+        </parameters>
+        <skillList>
+            <skill id="208" level="18" />
+            <skill id="101" level="5"  />
+            <skill id="19"  level="3"  />
+            <skill id="102" level="2"  />
+        </skillList>
+    </npc>
+
+
+    <!-- 81009 · VAREK · Necromancer (classId=22) · Doom Robe          -->
+    <!-- 1068 max=3 (on mettait 4), 1086 max=2 (on mettait 4) → tous remplacés -->
+    <!-- 1097 (Drain Energy) absent de l'arbre → retiré               -->
+    <!-- Skills 100% vérifiés dans Necromancer tree                    -->
+    <npc id="81009" level="74" type="Monster" name="Varek" title="Déserteur">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="55" int="80" dex="55" wit="76" con="60" men="68">
+            <vitals hp="20000" hpRegen="9.0" mp="7800" mpRegen="7.5" />
+            <attack physical="2200" magical="5400" random="30" critical="78" accuracy="155" attackSpeed="480" type="BLUNT" range="600" distance="900" width="120" />
+            <defence physical="2800" magical="3800" />
+            <attribute>
+                <defence fire="200" water="200" wind="200" earth="200" holy="200" dark="400" />
+            </attribute>
+            <speed>
+                <walk ground="75" />
+                <run ground="118" />
+            </speed>
+        </stats>
+        <status talkable="false" attackable="true" />
+        <fakePlayer classId="22" hair="1" hairColor="1" face="1"
+            equipHead="2417" equipChest="2399" equipLegs="2404"
+            equipGloves="5724" equipFeet="5740" equipRHand="6360" />
+        <ai type="MAGE" clanHelpRange="700" aggroRange="600" isAggressive="true">
+            <clanList>
+                <clan>FAKE_BANDIT</clan>
+            </clanList>
+        </ai>
+        <collision>
+            <radius normal="8" />
+            <height normal="23" />
+        </collision>
+        <parameters>
+            <skill name="Skill01_ID" id="1069" level="12" /> <!-- Sleep              (Necro lv40)       -->
+            <skill name="Skill02_ID" id="1234" level="4"  /> <!-- Vampiric Claw      (Necro lv44, max 4)-->
+            <skill name="Skill03_ID" id="1151" level="4"  /> <!-- Corpse Life Drain  (Necro lv44, max 4)-->
+            <skill name="Skill04_ID" id="1064" level="2"  /> <!-- Silence            (Necro lv44, max 2)-->
+        </parameters>
+        <skillList>
+            <skill id="1069" level="12" />
+            <skill id="1234" level="4"  />
+            <skill id="1151" level="4"  />
+            <skill id="1064" level="2"  />
+        </skillList>
+    </npc>
+
 </list>

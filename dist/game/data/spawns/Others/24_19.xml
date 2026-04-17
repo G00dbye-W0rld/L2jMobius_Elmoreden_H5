@@ -23,5 +23,8 @@
 		<npc id="31745" x="143200" y="44000" z="-3040" heading="0" respawnDelay="60" /> <!-- Lady of the Lake -->
 		<npc id="32573" x="138476" y="61269" z="-3660" heading="40960" respawnDelay="60" /> <!-- Tess -->
 		<npc id="32574" x="142807" y="46493" z="-3380" heading="24576" respawnDelay="60" /> <!-- Kuta -->
+		<npc id="900032" x="148839" y="35420" z="-3072" heading="8588" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900031" x="141764" y="36136" z="-3128" heading="58176" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="147512" y="33766" z="-2703" heading="58983" respawnDelay="60" /> <!-- Imperial - Deserteur -->
 	</spawn>
 </list>

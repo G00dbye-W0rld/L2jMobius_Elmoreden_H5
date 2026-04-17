@@ -321,6 +321,19 @@
 		<npc id="31117" x="140032" y="79680" z="-5427" heading="32500" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
 		<npc id="31123" x="140784" y="79680" z="-5425" heading="16500" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
 		<npc id="31501" x="140532" y="79384" z="-5424" heading="16000" respawnDelay="60" /> <!-- Dimensional Gate Keeper -->
-		<npc id="32572" x="137327" y="70583" z="-3680" heading="0" respawnDelay="60" /> <!-- Frog -->
+		<npc id="31117" x="136584" y="79992" z="-3647" heading="15442" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
+		<npc id="30627" x="142211" y="69675" z="-3664" heading="56226" respawnDelay="60" /> <!-- Tree -->
+		<npc id="30627" x="142535" y="69657" z="-3664" heading="54098" respawnDelay="60" /> <!-- Tree -->
+		<npc id="30627" x="142636" y="69996" z="-3672" heading="42781" respawnDelay="60" /> <!-- Tree -->
+		<npc id="30627" x="142349" y="70287" z="-3704" heading="17791" respawnDelay="60" /> <!-- Tree -->
+		<npc id="30627" x="142723" y="70442" z="-3728" heading="12900" respawnDelay="60" /> <!-- Tree -->
+		<npc id="30627" x="143019" y="69945" z="-3664" heading="11305" respawnDelay="60" /> <!-- Tree -->
+		<npc id="18690" x="139948" y="72440" z="-3648" heading="19854" respawnDelay="60" /> <!-- Green Star Stone -->
+		<npc id="18690" x="141731" y="70238" z="-3712" heading="54666" respawnDelay="60" /> <!-- Green Star Stone -->
+		<npc id="18690" x="142971" y="69532" z="-3656" heading="31470" respawnDelay="60" /> <!-- Green Star Stone -->
+		<npc id="32572" x="138034" y="69058" z="-3680" heading="54434" respawnDelay="60" /> <!-- Frog - Great King -->
+		<npc id="20639" x="137497" y="71178" z="-3632" heading="40403" respawnDelay="60" /> <!-- Mirror -->
+		<npc id="20639" x="137601" y="70809" z="-3688" heading="56344" respawnDelay="60" /> <!-- Mirror -->
+		<npc id="20639" x="136074" y="70909" z="-3672" heading="27977" respawnDelay="60" /> <!-- Mirror -->
 	</spawn>
 </list>

@@ -7,5 +7,6 @@
 		<npc id="32643" x="81181" y="226516" z="-3584" heading="0" respawnDelay="60" /> <!-- Athenia -->
 		<npc id="32644" x="81404" y="226771" z="-3600" heading="50960" respawnDelay="60" /> <!-- Piazza -->
 		<npc id="32647" x="81232" y="226688" z="-3584" heading="57000" respawnDelay="60" /> <!-- Atra -->
+		<npc id="31102" x="79398" y="208896" z="-3704" heading="39065" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
 	</spawn>
 </list>

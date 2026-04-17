@@ -56,7 +56,6 @@
 		<npc id="30312" x="-78939" y="240305" z="-3440" heading="28672" respawnDelay="60" /> <!-- Rockswell -->
 		<npc id="30368" x="-85301" y="244587" z="-3720" heading="24576" respawnDelay="60" /> <!-- Lilith -->
 		<npc id="30406" x="-92622" y="254108" z="-3304" heading="0" respawnDelay="60" /> <!-- Matheo -->
-		<npc id="30598" x="-84081" y="243227" z="-3728" heading="9000" respawnDelay="60" /> <!-- Newbie Guide -->
 		<npc id="30733" x="-97211" y="258230" z="-3544" heading="57343" respawnDelay="60" /> <!-- Guard -->
 		<npc id="30733" x="-87847" y="250564" z="-3608" heading="4096" respawnDelay="60" /> <!-- Guard -->
 		<npc id="30733" x="-87406" y="250079" z="-3592" heading="8192" respawnDelay="60" /> <!-- Guard -->
@@ -85,5 +84,6 @@
 		<npc id="31776" x="-86080" y="241488" z="-3728" heading="57000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="32478" x="-81920" y="243360" z="-3728" heading="40000" respawnDelay="60" /> <!-- Dimensional Merchant -->
 		<npc id="35103" x="-83536" y="243280" z="-3728" heading="24400" respawnDelay="60" /> <!-- Manor Manager -->
+		<npc id="901010" x="-84413" y="243123" z="-3704" heading="32073" respawnDelay="60" /> <!-- Neros - Gardien des Chroniques -->
 	</spawn>
 </list>

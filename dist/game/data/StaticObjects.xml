@@ -25,7 +25,55 @@
 	<object id="23250010" name="innadrile_castle_throne" type="1" x="116024" y="249768" z="-782" />
 	<object id="24160024" name="godad_castle_throne" type="1" x="147462" y="-49342" z="-2132" />
 	<object id="24180017" name="aden_castle_throne" type="1" x="147456" y="3272" z="-42" />
-	<!-- Signboards -->
+<!-- ============================================== -->
+	<!-- CUSTOM MAP CHAIRS - 35 sièges (Near Hunters Village) -->
+	<!-- Z ajusté +30 pour alignement assise           -->
+	<!-- ============================================== -->
+	
+	<!-- Groupe 1 - Table Nord -->
+	<object id="25200010" name="custom_chair_10" type="1" x="177762" y="88314" z="-2570" />
+	<object id="25200011" name="custom_chair_11" type="1" x="177784" y="88267" z="-2569" />
+	<object id="25200012" name="custom_chair_12" type="1" x="177826" y="88249" z="-2569" />
+	<object id="25200013" name="custom_chair_13" type="1" x="177874" y="88270" z="-2570" />
+	<object id="25200014" name="custom_chair_14" type="1" x="177894" y="88315" z="-2572" />
+	<object id="25200015" name="custom_chair_15" type="1" x="177875" y="88364" z="-2569" />
+	<object id="25200016" name="custom_chair_16" type="1" x="177832" y="88379" z="-2569" />
+	
+	<!-- Groupe 2 - Table Centre -->
+	<object id="25200020" name="custom_chair_20" type="1" x="177817" y="88648" z="-2576" />
+	<object id="25200021" name="custom_chair_21" type="1" x="177802" y="88694" z="-2573" />
+	<object id="25200022" name="custom_chair_22" type="1" x="177818" y="88743" z="-2576" />
+	<object id="25200023" name="custom_chair_23" type="1" x="177862" y="88763" z="-2574" />
+	<object id="25200024" name="custom_chair_24" type="1" x="177911" y="88743" z="-2574" />
+	<object id="25200025" name="custom_chair_25" type="1" x="177928" y="88704" z="-2570" />
+	<object id="25200026" name="custom_chair_26" type="1" x="177910" y="88658" z="-2572" />
+	
+	<!-- Groupe 3 - Table Sud -->
+	<object id="25200030" name="custom_chair_30" type="1" x="177790" y="88845" z="-2569" />
+	<object id="25200031" name="custom_chair_31" type="1" x="177742" y="88825" z="-2570" />
+	<object id="25200032" name="custom_chair_32" type="1" x="177677" y="88885" z="-2571" />
+	<object id="25200033" name="custom_chair_33" type="1" x="177692" y="88931" z="-2569" />
+	<object id="25200034" name="custom_chair_34" type="1" x="177737" y="88949" z="-2569" />
+	<object id="25200035" name="custom_chair_35" type="1" x="177781" y="88934" z="-2569" />
+	<object id="25200036" name="custom_chair_36" type="1" x="177801" y="88885" z="-2569" />
+	
+	<!-- Groupe 4 - Table Ouest -->
+	<object id="25200040" name="custom_chair_40" type="1" x="177075" y="88532" z="-2575" />
+	<object id="25200041" name="custom_chair_41" type="1" x="177110" y="88497" z="-2570" />
+	<object id="25200042" name="custom_chair_42" type="1" x="177111" y="88443" z="-2573" />
+	<object id="25200043" name="custom_chair_43" type="1" x="177078" y="88411" z="-2572" />
+	<object id="25200044" name="custom_chair_44" type="1" x="177024" y="88407" z="-2572" />
+	<object id="25200045" name="custom_chair_45" type="1" x="176991" y="88489" z="-2570" />
+	<object id="25200046" name="custom_chair_46" type="1" x="177018" y="88526" z="-2569" />
+	
+	<!-- Groupe 5 - Table Sud-Ouest -->
+	<object id="25200050" name="custom_chair_50" type="1" x="177135" y="88296" z="-2568" />
+	<object id="25200051" name="custom_chair_51" type="1" x="177134" y="88244" z="-2568" />
+	<object id="25200052" name="custom_chair_52" type="1" x="177169" y="88211" z="-2569" />
+	<object id="25200053" name="custom_chair_53" type="1" x="177220" y="88210" z="-2569" />
+	<object id="25200054" name="custom_chair_54" type="1" x="177254" y="88246" z="-2569" />
+	<object id="25200055" name="custom_chair_55" type="1" x="177254" y="88293" z="-2569" />
+	<object id="25200056" name="custom_chair_56" type="1" x="177221" y="88328" z="-2568" />
 	<object id="17220015" name="pvp_signboard_gl_1" type="2" x="-88696" y="142315" z="-3621" />
 	<object id="17220016" name="pvp_signboard_gl_2" type="2" x="-87136" y="142490" z="-3623" />
 	<object id="22220001" name="giran_arena_001" type="2" x="73766" y="142489" z="-3748" />

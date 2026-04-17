@@ -19,5 +19,34 @@
 		<npc id="30632" x="45411" y="149100" z="-3681" heading="42000" respawnDelay="60" /> <!-- Endrigo -->
 		<npc id="30979" x="50693" y="158674" z="376" heading="0" respawnDelay="60" /> <!-- Holy Ark of Secrecy 3 -->
 		<npc id="31114" x="42608" y="143952" z="-5379" heading="32500" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
+		<npc id="900032" x="41947" y="147085" z="-3680" heading="48765" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900032" x="56132" y="152795" z="-2456" heading="5132" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900032" x="55917" y="153280" z="-2384" heading="16851" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900032" x="41097" y="148835" z="-3832" heading="59512" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900032" x="57167" y="153838" z="-2416" heading="4223" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900032" x="39816" y="148904" z="-3832" heading="35236" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="31114" x="39118" y="144391" z="-3598" heading="25590" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
+		<npc id="85222" x="53816" y="143892" z="-3832" heading="36123" respawnDelay="60" /> <!-- Cristal -->
+		<npc id="20939" x="56010" y="163755" z="-2648" heading="19667" respawnDelay="60" /> <!-- Tanor Silenos Warrior -->
+		<npc id="20937" x="57220" y="162669" z="-2764" heading="52083" respawnDelay="60" /> <!-- Tanor Silenos Grunt -->
+		<npc id="20939" x="55256" y="163632" z="-2656" heading="22933" respawnDelay="45" /> <!-- Tanor Silenos Warrior -->
+		<npc id="35606" x="55665" y="163745" z="-2640" heading="24871" respawnDelay="60" /> <!-- Victor's Flag -->
+		<npc id="35606" x="55419" y="163147" z="-2736" heading="38404" respawnDelay="60" /> <!-- Victor's Flag -->
+		<npc id="35425" x="55551" y="162816" z="-2808" heading="1559" respawnDelay="60" /> <!-- Green Flag -->
+		<npc id="35422" x="55779" y="162646" z="-2832" heading="13263" respawnDelay="60" /> <!-- Flag of Winner -->
+		<npc id="35422" x="56133" y="162625" z="-2816" heading="17538" respawnDelay="60" /> <!-- Flag of Winner -->
+		<npc id="35425" x="56423" y="162815" z="-2776" heading="21381" respawnDelay="60" /> <!-- Green Flag -->
+		<npc id="32076" x="55888" y="163167" z="-2704" heading="29094" respawnDelay="60" /> <!-- Box -->
+		<npc id="32076" x="55915" y="163230" z="-2696" heading="12160" respawnDelay="60" /> <!-- Box -->
+		<npc id="32076" x="55937" y="163179" z="-2704" heading="40078" respawnDelay="60" /> <!-- Box -->
+		<npc id="20938" x="56186" y="163014" z="-2728" heading="1959" respawnDelay="60" /> <!-- Tanor Silenos Scout -->
+		<npc id="20938" x="55689" y="163010" z="-2736" heading="32376" respawnDelay="60" /> <!-- Tanor Silenos Scout -->
+		<npc id="20939" x="57362" y="163742" z="-2716" heading="4228" respawnDelay="60" /> <!-- Tanor Silenos Warrior -->
+		<npc id="35606" x="56615" y="163726" z="-2672" heading="24780" respawnDelay="60" /> <!-- Victor's Flag -->
+		<npc id="35606" x="56505" y="163101" z="-2729" heading="46910" respawnDelay="60" /> <!-- Victor's Flag -->
+		<npc id="20938" x="56564" y="163184" z="-2728" heading="59807" respawnDelay="60" /> <!-- Tanor Silenos Scout -->
+		<npc id="20937" x="56045" y="163169" z="-2704" heading="46299" respawnDelay="60" /> <!-- Tanor Silenos Grunt -->
+		<npc id="18927" x="56146" y="163769" z="-2648" heading="43699" respawnDelay="60" /> <!-- Fire -->
+		<npc id="18933" x="56146" y="163769" z="-2648" heading="43699" respawnDelay="60" /> <!-- Fire Feed -->
 	</spawn>
 </list>

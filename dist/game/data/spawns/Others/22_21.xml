@@ -273,5 +273,9 @@
 		<npc id="32723" x="93110" y="111366" z="-2976" heading="25280" respawnDelay="60" />
 		<npc id="32865" x="73306" y="118423" z="-3704" heading="54054" respawnDelay="60" /> <!-- Separated Soul -->
 		<npc id="32871" x="92225" y="113873" z="-3062" heading="0" respawnDelay="60" /> <!-- Dragon Vortex -->
+		<npc id="900033" x="69051" y="116019" z="-3528" heading="56313" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="900033" x="70127" y="116798" z="-3553" heading="7221" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="900032" x="69835" y="118752" z="-3456" heading="45691" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900032" x="69826" y="118667" z="-3464" heading="48051" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
 	</spawn>
 </list>

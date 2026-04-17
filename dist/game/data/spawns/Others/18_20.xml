@@ -204,5 +204,6 @@
 		<npc id="31850" x="-58139" y="73386" z="-3192" heading="59546" respawnDelay="60" /> <!-- Blight Treant -->
 		<npc id="31850" x="-53724" y="79155" z="-3248" heading="17779" respawnDelay="60" /> <!-- Blight Treant -->
 		<npc id="31850" x="-52258" y="72756" z="-3176" heading="7348" respawnDelay="60" /> <!-- Blight Treant -->
+		<npc id="31099" x="-55242" y="79088" z="-2959" heading="17999" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
 	</spawn>
 </list>

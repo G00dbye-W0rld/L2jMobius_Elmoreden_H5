@@ -63,7 +63,6 @@
 		<npc id="31816" x="81692" y="56128" z="-1523" heading="49000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31817" x="81136" y="54832" z="-1523" heading="33000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31818" x="79776" y="54032" z="-1558" heading="0" respawnDelay="60" /> <!-- Adventure Guildsman -->
-		<npc id="32327" x="82385" y="53283" z="-1488" heading="16384" respawnDelay="60" /> <!-- Adventurers' Guide -->
 		<npc id="32478" x="81792" y="55376" z="-1520" heading="16500" respawnDelay="60" /> <!-- Dimensional Merchant -->
 		<npc id="32482" x="80913" y="53053" z="-1560" heading="4722" respawnDelay="60" /> <!-- Emdrere -->
 		<npc id="32484" x="80960" y="56455" z="-1552" heading="49464" respawnDelay="60" /> <!-- Pathfinder Worker -->
@@ -72,5 +71,31 @@
 		<npc id="32879" x="83754" y="55548" z="-1512" heading="37322" respawnDelay="60" /> <!-- Drawin -->
 		<npc id="35229" x="80091" y="53464" z="-1558" heading="57784" respawnDelay="60" /> <!-- Manor Manager -->
 		<npc id="35229" x="82682" y="55280" z="-1523" heading="27280" respawnDelay="60" /> <!-- Manor Manager -->
+		<npc id="85210" x="80834" y="53309" z="-1552" respawnDelay="60" /> <!-- Bléssé -->
+		<npc id="85212" x="81068" y="54544" z="-1520" heading="14325" respawnDelay="60" /> <!-- Citadin - Peuple -->
+		<npc id="85210" x="82019" y="53832" z="-1488" heading="10747" respawnDelay="60" /> <!-- Bléssé -->
+		<npc id="85210" x="82036" y="53802" z="-1488" heading="6532" respawnDelay="60" /> <!-- Bléssé -->
+		<npc id="85216" x="82526" y="54246" z="-1488" heading="16339" respawnDelay="60" /> <!-- Villageoise - Peuple -->
+		<npc id="85215" x="82070" y="53859" z="-1488" heading="41219" respawnDelay="60" /> <!-- Soldat - Peuple -->
+		<npc id="900009" x="80075" y="53748" z="-1560" heading="64096" respawnDelay="60" /> <!-- Elandra - Grimoire des Illusions -->
+		<npc id="85215" x="80841" y="53378" z="-1552" heading="45152" respawnDelay="60" /> <!-- Soldat - Peuple -->
+		<npc id="85215" x="79504" y="52823" z="-1552" heading="39425" respawnDelay="60" /> <!-- Soldat - Peuple -->
+		<npc id="85215" x="79508" y="52764" z="-1552" heading="38337" respawnDelay="60" /> <!-- Soldat - Peuple -->
+		<npc id="85215" x="79865" y="54404" z="-1552" heading="33653" respawnDelay="60" /> <!-- Soldat - Peuple -->
+		<npc id="85215" x="79868" y="54367" z="-1552" heading="32258" respawnDelay="60" /> <!-- Soldat - Peuple -->
+		<npc id="85215" x="79909" y="54376" z="-1552" heading="32302" respawnDelay="60" /> <!-- Soldat - Peuple -->
+		<npc id="85215" x="79752" y="55912" z="-1552" heading="25330" respawnDelay="60" /> <!-- Soldat - Peuple -->
+		<npc id="85215" x="79816" y="55992" z="-1552" heading="26904" respawnDelay="60" /> <!-- Soldat - Peuple -->
+		<npc id="85209" x="82140" y="54936" z="-1520" heading="64422" respawnDelay="60" /> <!-- Baliste -->
+		<npc id="90007" x="82569" y="52961" z="-1488" heading="15404" respawnDelay="60" /> <!-- Contact - Guilde de la Main -->
+		<npc id="900033" x="76031" y="43804" z="-3040" heading="16267" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="32783" x="82088" y="53819" z="-1488" heading="34490" respawnDelay="0" /> <!-- Priest of Blessing -->
+		<npc id="85209" x="81008" y="53501" z="-1552" heading="47836" respawnDelay="60" /> <!-- Baliste -->
+		<npc id="85209" x="80017" y="54278" z="-1552" heading="32614" respawnDelay="60" /> <!-- Baliste -->
+		<npc id="85209" x="81530" y="55997" z="-1520" heading="16508" respawnDelay="60" /> <!-- Baliste -->
+		<npc id="900032" x="76263" y="42814" z="-3040" heading="43344" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900033" x="75202" y="38621" z="-2992" heading="43116" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="900034" x="73247" y="35409" z="-3504" heading="53084" respawnDelay="60" /> <!-- Markarios - L'esclavagiste -->
+		<npc id="85426" x="81896" y="53241" z="-1488" heading="8507" respawnDelay="60" /> <!-- Alliée du Creux - Khor Varan -->
 	</spawn>
 </list>

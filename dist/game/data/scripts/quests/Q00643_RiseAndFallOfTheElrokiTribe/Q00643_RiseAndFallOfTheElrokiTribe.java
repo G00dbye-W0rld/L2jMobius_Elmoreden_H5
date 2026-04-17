@@ -141,7 +141,7 @@ public class Q00643_RiseAndFallOfTheElrokiTribe extends Quest
 			}
 			case "32106-09.html":
 			{
-				giveAdena(player, 1374 * getQuestItemsCount(player, BONES_OF_A_PLAINS_DINOSAUR), true);
+				giveAdena(player, 137 * getQuestItemsCount(player, BONES_OF_A_PLAINS_DINOSAUR), true);
 				takeItems(player, BONES_OF_A_PLAINS_DINOSAUR, -1);
 				htmltext = event;
 				break;
@@ -154,7 +154,7 @@ public class Q00643_RiseAndFallOfTheElrokiTribe extends Quest
 				}
 				else
 				{
-					giveAdena(player, 1374 * getQuestItemsCount(player, BONES_OF_A_PLAINS_DINOSAUR), true);
+					giveAdena(player, 137 * getQuestItemsCount(player, BONES_OF_A_PLAINS_DINOSAUR), true);
 					htmltext = "32106-12.html";
 				}
 				qs.exitQuest(true, true);

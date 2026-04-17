@@ -66,7 +66,6 @@
 		<npc id="31820" x="111296" y="218472" z="-3459" heading="16500" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31821" x="115920" y="219472" z="-3663" heading="33000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31822" x="106992" y="218464" z="-3676" heading="0" respawnDelay="60" /> <!-- Adventure Guildsman -->
-		<npc id="32327" x="111168" y="221008" z="-3544" heading="0" respawnDelay="60" /> <!-- Adventurers' Guide -->
 		<npc id="32478" x="109952" y="220608" z="-3472" heading="16500" respawnDelay="60" /> <!-- Dimensional Merchant -->
 		<npc id="32481" x="106942" y="218040" z="-3672" heading="0" respawnDelay="60" /> <!-- Saige -->
 		<npc id="32484" x="108384" y="221614" z="-3592" heading="0" respawnDelay="60" /> <!-- Pathfinder Worker -->
@@ -96,7 +95,31 @@
 		<npc id="18927" x="110882" y="220600" z="-3664" heading="29748" respawnDelay="60" /> <!-- Camp -->
 		<npc id="35422" x="110681" y="220727" z="-3664" heading="56543" respawnDelay="60" /> <!-- tente -->
 		<npc id="35606" x="110996" y="220157" z="-3672" heading="29748" respawnDelay="60" /> <!-- Flag -->
-		<npc id="35606" x="111783" y="220155" z="-3672" heading="56543" respawnDelay="60" /> <!-- Flag -->
 		
+		<npc id="1595" x="110767" y="219091" z="-3536" heading="34444" respawnDelay="60" /> <!-- Zakensword Agathion - Zakensword Agathion -->
+		<npc id="1575" x="110730" y="219085" z="-3536" heading="55547" respawnDelay="60" /> <!-- Samduyong -->
+		<npc id="32705" x="111262" y="219274" z="-3544" heading="23368" respawnDelay="60" /> <!-- Zaken's Candle -->
+		<npc id="85107" x="110170" y="220089" z="-3600" heading="58289" respawnDelay="60" /> <!-- Boucanier Mahum -->
+		<npc id="85106" x="110413" y="221666" z="-3608" heading="63826" respawnDelay="60" /> <!-- Donzelle Pirate -->
+		<npc id="32632" x="110983" y="218950" z="-3536" heading="2330" respawnDelay="60" /> <!-- Gracian Survivor -->
+		<npc id="32705" x="110246" y="219304" z="-3472" heading="47791" respawnDelay="60" /> <!-- Zaken's Candle -->
+		<npc id="32705" x="111012" y="220228" z="-3664" heading="42948" respawnDelay="60" /> <!-- Zaken's Candle -->
+		<npc id="32705" x="112153" y="221869" z="-3672" heading="29412" respawnDelay="60" /> <!-- Zaken's Candle -->
+		<npc id="32705" x="111443" y="220696" z="-3664" heading="43325" respawnDelay="60" /> <!-- Zaken's Candle -->
+		<npc id="32705" x="111329" y="220686" z="-3664" heading="49568" respawnDelay="60" /> <!-- Zaken's Candle -->
+		<npc id="32705" x="110812" y="220733" z="-3664" heading="59471" respawnDelay="60" /> <!-- Zaken's Candle -->
+		<npc id="85109" x="111382" y="220679" z="-3672" heading="37604" respawnDelay="60" /> <!-- Rovan - Main-salée -->
+		<npc id="85108" x="110587" y="220628" z="-3664" heading="57343" respawnDelay="60" /> <!-- Esclave Persécuté -->
+		<npc id="85108" x="110516" y="220586" z="-3664" heading="40959" respawnDelay="60" /> <!-- Esclave Persécuté -->
+		<npc id="32076" x="110589" y="220568" z="-3664" heading="21649" respawnDelay="60" /> <!-- Box -->
+		<npc id="35422" x="111988" y="220839" z="-3664" heading="48826" respawnDelay="60" /> <!-- Flag of Winner -->
+		<npc id="32076" x="111868" y="220827" z="-3664" heading="2645" respawnDelay="60" /> <!-- Box -->
+		<npc id="32076" x="111988" y="220839" z="-3664" heading="64545" respawnDelay="60" /> <!-- Box -->
+		<npc id="32705" x="111860" y="220776" z="-3664" heading="24799" respawnDelay="60" /> <!-- Zaken's Candle -->
+		<npc id="35422" x="112181" y="220710" z="-3664" heading="41783" respawnDelay="60" /> <!-- Flag of Winner -->
+		<npc id="35606" x="111753" y="220172" z="-3672" heading="22020" respawnDelay="60" /> <!-- Victor's Flag -->
+		<npc id="85107" x="110970" y="220087" z="-3664" heading="36952" respawnDelay="60" /> <!-- Boucanier Mahum -->
+		<npc id="85105" x="111665" y="220181" z="-3672" heading="17924" respawnDelay="60" /> <!-- Gredin Pirate -->
+		<npc id="85426" x="111735" y="218873" z="-3536" heading="16905" respawnDelay="60" /> <!-- Alliée du Creux - Khor Varan -->
 	</spawn>
 </list>

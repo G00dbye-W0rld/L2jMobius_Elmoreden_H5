@@ -550,5 +550,6 @@
 		<npc id="31496" x="44953" y="123778" z="-5408" heading="0" respawnDelay="60" /> <!-- Dimensional Gate Keeper -->
 		<npc id="35382" x="50343" y="111282" z="-1976" heading="0" respawnDelay="60" /> <!-- Brakel -->
 		<npc id="35383" x="43129" y="108841" z="-1984" heading="0" respawnDelay="60" /> <!-- Tamutak -->
+		<npc id="31096" x="45723" y="126906" z="-3630" heading="54067" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
 	</spawn>
 </list>

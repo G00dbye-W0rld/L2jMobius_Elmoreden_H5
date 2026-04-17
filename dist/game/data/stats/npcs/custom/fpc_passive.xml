@@ -1,27 +1,322 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    ════════════════════════════════════════════════════════════════
+    ELMOREDEN II — fpcpassive_additions.xml
+    RÉVISION FINALE — IDs armures corrigés d'après armorSets.xml
+    ════════════════════════════════════════════════════════════════
+
+    PROBLÈME CORRIGÉ : tous les équip IDs précédents étaient invalides.
+    ─ 6611-6615 (Brennan)  → inexistants dans les sets fournis
+    ─ 2405-2408 (civils)   → inexistants / mauvaise attribution
+      (2406 = chest Avadon Robe, PAS des stockings Blue Wolf !)
+    ─ 2369-2372 (Corvus)   → inexistants dans les sets fournis
+
+    IDs VALIDÉS contre armorSets.xml (B-grade + C-grade) :
+    ─────────────────────────────────────────────────────────────
+    B-GRADE :
+    Set 32 Blue Wolf Heavy : chest=358,  legs=2380, head=2416, gloves=5718, feet=5734
+    Set 33 Doom Heavy      : chest=2381, head=2417, gloves=5722, feet=5738
+    Set 35 Doom Light      : chest=2392, head=2417, gloves=5723, feet=5739
+    Set 36 Blue Wolf Robe  : chest=2398, legs=2403, head=2416, gloves=5720, feet=5736
+    Set 37 Doom Robe       : chest=2399, legs=2404, head=2417, gloves=5724, feet=5740
+    C-GRADE :
+    Set 13 Chain Mail      : chest=354, legs=381, head=2413
+    Set 14 Karmian Robe    : chest=439, legs=471, gloves=2454
+    Set 20 Demon Robe      : chest=441, legs=472, gloves=2459
+    Set 23 Full Plate      : chest=356, head=2414
+
+    LOGIQUE RP DES ARMURES :
+    ─────────────────────────────────────────────────────────────
+    Brennan (vétéran)   → Blue Wolf Heavy B-grade  (soldat reconverti)
+    Lysa    (marchande) → Blue Wolf Robe  B-grade  (prospère, bien habillée)
+    Aldric  (prêtre)    → Doom Robe       B-grade  (robe ecclésiastique sombre)
+    Mira    (habitante) → Karmian Robe    C-grade  (civile modeste)
+    Corvus  (éclaireur) → Doom Light      B-grade  (armure légère de scout)
+    Nelle   (réfugiée)  → Blue Wolf Robe  B-grade  (elfique, légère)
+
+    TYPE Folk + attackable="true" + undying="false" = PNJ tuables
+    → Tuer = PK flag (géré par Config.FAKE_PLAYER_KILL_KARMA côté serveur)
+    ════════════════════════════════════════════════════════════════
+-->
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
-	<!-- Spectral Dancer -->
-	<npc id="80000" level="78" type="Folk" name="Evi">
-		<race>DARK_ELF</race>
-		<sex>FEMALE</sex>
-		<stats str="103" int="40" dex="53" wit="37" con="84" men="39">
-			<vitals hp="18857" hpRegen="10.8" mp="3863" mpRegen="3.0" />
-			<attack physical="10198" magical="1305" random="30" critical="132" accuracy="177" attackSpeed="588" type="FIST" range="40" distance="80" width="120" />
-			<defence physical="3388" magical="2450" />
-			<attribute>
-				<defence fire="200" water="250" wind="250" earth="250" holy="250" dark="250" />
-				<attack type="WATER" value="330" />
-			</attribute>
-			<speed>
-				<walk ground="85" />
-				<run ground="139" />
-			</speed>
-		</stats>
-		<status talkable="false" undying="true" attackable="false" />
-		<fakePlayer classId="107" hair="1" hairColor="0" face="0" equipRHand="5706" equipHead="2419" equipGloves="5774" equipChest="2383" equipFeet="5786" />
-		<collision>
-			<radius normal="7.5" />
-			<height normal="24" />
-		</collision>
-	</npc>
+
+
+    <!-- NPC de référence existant — conservé tel quel -->
+    <npc id="80000" level="78" type="Folk" name="Evi">
+        <race>DARK_ELF</race>
+        <sex>FEMALE</sex>
+        <stats str="103" int="40" dex="53" wit="37" con="84" men="39">
+            <vitals hp="18857" hpRegen="10.8" mp="3863" mpRegen="3.0" />
+            <attack physical="10198" magical="1305" random="30" critical="132" accuracy="177" attackSpeed="588" type="FIST" range="40" distance="80" width="120" />
+            <defence physical="3388" magical="2450" />
+            <attribute>
+                <defence fire="200" water="250" wind="250" earth="250" holy="250" dark="250" />
+                <attack type="WATER" value="330" />
+            </attribute>
+            <speed>
+                <walk ground="85" />
+                <run ground="139" />
+            </speed>
+        </stats>
+        <status talkable="false" undying="true" attackable="false" />
+        <fakePlayer classId="107" hair="1" hairColor="0" face="0"
+            equipRHand="5706" equipHead="2419" equipGloves="5774"
+            equipChest="2383" equipFeet="5786" />
+        <collision>
+            <radius normal="7.5" />
+            <height normal="24" />
+        </collision>
+    </npc>
+
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  GIRAN                                                      -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+
+    <!--
+        80001 · BRENNAN · Ancien Légionnaire · Giran
+        Vétéran de la 3e Légion Impériale, rôde près du marché.
+        Blue Wolf Heavy (set 32) — armure de campagne B-grade.
+        Tuer = PK flag (civil armé, mais non combattant).
+    -->
+    <npc id="80001" level="72" type="Folk" name="Brennan" title="Ancien Légionnaire">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="88" int="39" dex="55" wit="39" con="82" men="38">
+            <vitals hp="20000" hpRegen="10.8" mp="3500" mpRegen="3.0" />
+            <attack physical="4200" magical="1200" random="30" critical="94" accuracy="180" attackSpeed="500" type="SWORD" range="40" distance="80" width="120" />
+            <defence physical="3400" magical="2200" />
+            <attribute>
+                <defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
+            </attribute>
+            <speed>
+                <walk ground="77" />
+                <run ground="120" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="89"
+            hair="0" hairColor="3" face="2"
+            equipHead="2416"
+            equipChest="358"
+            equipLegs="2380"
+            equipGloves="5718"
+            equipFeet="5734"
+            equipRHand="5706"
+            armorEnchantLevel="3"
+            weaponEnchantLevel="0"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="9" />
+            <height normal="23" />
+        </collision>
+    </npc>
+
+
+    <!--
+        80002 · LYSA · Marchande · Giran
+        Tient un étal au marché. Robes de qualité marchande.
+        Blue Wolf Robe (set 36) — tissu B-grade, commerçante prospère.
+    -->
+    <npc id="80002" level="68" type="Folk" name="Lysa" title="Marchande">
+        <race>HUMAN</race>
+        <sex>FEMALE</sex>
+        <stats str="60" int="60" dex="55" wit="45" con="65" men="40">
+            <vitals hp="12000" hpRegen="9.0" mp="3800" mpRegen="3.5" />
+            <attack physical="2800" magical="1800" random="30" critical="80" accuracy="160" attackSpeed="480" type="FIST" range="40" distance="80" width="120" />
+            <defence physical="2600" magical="2100" />
+            <attribute>
+                <defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" />
+            </attribute>
+            <speed>
+                <walk ground="80" />
+                <run ground="130" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="11"
+            hair="2" hairColor="2" face="0"
+            equipHead="2416"
+            equipChest="2398"
+            equipLegs="2403"
+            equipGloves="5720"
+            equipFeet="5736"
+            armorEnchantLevel="2"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="8" />
+            <height normal="22" />
+        </collision>
+    </npc>
+
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  GLUDIO                                                     -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+
+    <!--
+        80003 · ALDRIC · Prêtre d'Einhasad · Gludio
+        Officie dans le temple dévasté. Robe ecclésiastique sombre.
+        Doom Robe (set 37) — couleur sombre appropriée à un prêtre en deuil.
+    -->
+    <npc id="80003" level="65" type="Folk" name="Aldric" title="Prêtre d'Einhasad">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="55" int="65" dex="45" wit="60" con="60" men="70">
+            <vitals hp="14000" hpRegen="8.0" mp="5000" mpRegen="5.0" />
+            <attack physical="1800" magical="2200" random="30" critical="60" accuracy="140" attackSpeed="440" type="BLUNT" range="40" distance="80" width="120" />
+            <defence physical="2200" magical="2800" />
+            <attribute>
+                <defence fire="200" water="200" wind="200" earth="200" holy="400" dark="200" />
+            </attribute>
+            <speed>
+                <walk ground="70" />
+                <run ground="110" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="15"
+            hair="0" hairColor="1" face="1"
+            equipHead="2417"
+            equipChest="2399"
+            equipLegs="2404"
+            equipGloves="5724"
+            equipFeet="5740"
+            equipRHand="2373"
+            armorEnchantLevel="0"
+            weaponEnchantLevel="0"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="8" />
+            <height normal="23" />
+        </collision>
+    </npc>
+
+
+    <!--
+        80004 · MIRA · Habitante de Gludio
+        Mère de famille, survit dans les ruines. Vêtements modestes.
+        Karmian Robe (set 14, C-grade) — robe civile, pas d'armure.
+        HP très faibles, tuer = crime évident.
+    -->
+    <npc id="80004" level="35" type="Folk" name="Mira" title="Habitante de Gludio">
+        <race>HUMAN</race>
+        <sex>FEMALE</sex>
+        <stats str="50" int="40" dex="50" wit="35" con="55" men="35">
+            <vitals hp="6000" hpRegen="6.0" mp="2000" mpRegen="2.0" />
+            <attack physical="500" magical="800" random="30" critical="50" accuracy="120" attackSpeed="400" type="FIST" range="40" distance="80" width="120" />
+            <defence physical="800" magical="1500" />
+            <attribute>
+                <defence fire="100" water="100" wind="100" earth="100" holy="100" dark="100" />
+            </attribute>
+            <speed>
+                <walk ground="75" />
+                <run ground="125" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="10"
+            hair="3" hairColor="0" face="0"
+            equipChest="439"
+            equipLegs="471"
+            equipGloves="2454"
+            armorEnchantLevel="0"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="7.5" />
+            <height normal="21" />
+        </collision>
+    </npc>
+
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  DION                                                       -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+
+    <!--
+        80005 · CORVUS · Éclaireur · Dion
+        Ex-éclaireur impérial reconverti en informateur.
+        Doom Light (set 35) — armure légère de scout.
+    -->
+    <npc id="80005" level="75" type="Folk" name="Corvus" title="Éclaireur">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="70" int="45" dex="75" wit="40" con="72" men="38">
+            <vitals hp="17000" hpRegen="9.5" mp="3200" mpRegen="3.0" />
+            <attack physical="2800" magical="1100" random="30" critical="120" accuracy="200" attackSpeed="560" type="BOW" range="500" distance="900" width="120" />
+            <defence physical="900" magical="2000" />
+            <attribute>
+                <defence fire="150" water="150" wind="200" earth="150" holy="150" dark="150" />
+            </attribute>
+            <speed>
+                <walk ground="85" />
+                <run ground="140" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="34"
+            hair="1" hairColor="3" face="0"
+            equipHead="2417"
+            equipChest="2392"
+            equipGloves="5723"
+            equipFeet="5739"
+            equipLHand="4928"
+            armorEnchantLevel="4"
+            weaponEnchantLevel="0"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="8" />
+            <height normal="23" />
+        </collision>
+    </npc>
+
+
+    <!--
+        80006 · NELLE · Réfugiée Elfique · Dion
+        Elfe de Gludin fuyant le chaos. Robes elfiques légères.
+        Blue Wolf Robe (set 36) — tissu B-grade, tenue elfique.
+    -->
+    <npc id="80006" level="70" type="Folk" name="Nelle" title="Réfugiée Elfique">
+        <race>ELF</race>
+        <sex>FEMALE</sex>
+        <stats str="60" int="70" dex="65" wit="65" con="58" men="65">
+            <vitals hp="13000" hpRegen="9.0" mp="5500" mpRegen="5.5" />
+            <attack physical="400" magical="2800" random="30" critical="90" accuracy="170" attackSpeed="520" type="BLUNT" range="40" distance="80" width="120" />
+            <defence physical="400" magical="3000" />
+            <attribute>
+                <defence fire="200" water="300" wind="300" earth="200" holy="300" dark="200" />
+            </attribute>
+            <speed>
+                <walk ground="82" />
+                <run ground="134" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="40"
+            hair="2" hairColor="0" face="0"
+            equipHead="2416"
+            equipChest="2398"
+            equipLegs="2403"
+            equipGloves="5720"
+            equipFeet="5736"
+            armorEnchantLevel="0"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="7.5" />
+            <height normal="22" />
+        </collision>
+    </npc>
+
 </list>

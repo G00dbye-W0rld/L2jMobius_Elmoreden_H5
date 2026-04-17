@@ -229,5 +229,9 @@
 		<npc id="27116" x="-60816" y="182384" z="-4821" heading="0" respawnDelay="60" /> <!-- Lava Salamander -->
 		<npc id="30410" x="-45040" y="179909" z="-3680" heading="16312" respawnDelay="60" /> <!-- Wasteland Lizardman -->
 		<npc id="30412" x="-41452" y="167329" z="-3560" heading="12288" respawnDelay="60" /> <!-- Wind Sylph -->
+		<npc id="900033" x="-50866" y="179705" z="-3120" heading="455" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="900034" x="-45985" y="179820" z="-3720" heading="8968" respawnDelay="60" /> <!-- Markarios - L'esclavagiste -->
+		<npc id="77009" x="-61302" y="181750" z="-2929" heading="23372" respawnDelay="60" /> <!-- Coffre au trésor - N°9 -->
+		<npc id="77010" x="-54070" y="185027" z="-4611" heading="4886" respawnDelay="60" /> <!-- Coffre au trésor - N°10 -->
 	</spawn>
 </list>

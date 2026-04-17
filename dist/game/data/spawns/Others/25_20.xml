@@ -33,5 +33,112 @@
 		<npc id="20645" x="165796" y="81166" z="-2046" heading="10525" respawnDelay="23" /> <!-- Harit Lizardman Matriarch -->
 		<npc id="20645" x="165993" y="88314" z="-2370" heading="12693" respawnDelay="23" /> <!-- Harit Lizardman Matriarch -->
 		<npc id="20645" x="167421" y="86382" z="-2004" heading="56452" respawnDelay="23" /> <!-- Harit Lizardman Matriarch -->
+		<npc id="31035" x="177842" y="87845" z="-2624" heading="62035" respawnDelay="60" /> <!-- Defender -->
+		<npc id="31035" x="179116" y="87904" z="-3392" heading="23938" respawnDelay="60" /> <!-- Defender -->
+		<npc id="31035" x="177917" y="86898" z="-3392" heading="651" respawnDelay="60" /> <!-- Defender -->
+		<npc id="900009" x="180388" y="87623" z="-3392" heading="60593" respawnDelay="60" /> <!-- Elandra - Grimoire des Illusions -->
+		<npc id="31035" x="175406" y="88467" z="-2848" heading="55138" respawnDelay="60" /> <!-- Defender -->
+		<npc id="31035" x="175265" y="89121" z="-2784" heading="42857" respawnDelay="60" /> <!-- Defender -->
+		<npc id="31035" x="174284" y="89976" z="-2576" heading="15680" respawnDelay="60" /> <!-- Defender -->
+		<npc id="31035" x="174733" y="89799" z="-2624" heading="18913" respawnDelay="60" /> <!-- Defender -->
+		<npc id="31035" x="178429" y="88523" z="-3200" heading="843" respawnDelay="60" /> <!-- Defender -->
+		<npc id="31043" x="177835" y="89007" z="-2608" heading="25774" respawnDelay="60" /> <!-- Octavia - Melody Maestro -->
+		<npc id="31264" x="177285" y="88079" z="-2608" heading="11018" respawnDelay="60" /> <!-- Olsun - Symbol Maker -->
+		<npc id="32322" x="180497" y="84753" z="-3680" heading="46596" respawnDelay="60" /> <!-- Item Broker - Adventure Guildsman -->
+		<npc id="901010" x="176872" y="88360" z="-2608" heading="60934" respawnDelay="60" /> <!-- Neros - Gardien des Chroniques -->
+		<npc id="32783" x="178614" y="87500" z="-3392" heading="1382" respawnDelay="60" /> <!-- Priest of Blessing -->
+		<npc id="31035" x="178714" y="90455" z="-3280" heading="24216" respawnDelay="60" /> <!-- Defender -->
+		<npc id="31035" x="178354" y="89352" z="-3392" heading="22666" respawnDelay="60" /> <!-- Defender -->
+		<npc id="32340" x="177971" y="85955" z="-3392" heading="4708" respawnDelay="60" /> <!-- Adventure Guildsman -->
+		<npc id="31770" x="177989" y="87894" z="-3392" heading="55468" respawnDelay="60" /> <!-- Monument of Heroes -->
+		<npc id="31688" x="178086" y="87887" z="-3392" heading="59935" respawnDelay="60" /> <!-- Grand Olympiad Manager -->
+		<npc id="85220" x="181556" y="87342" z="-3392" heading="39292" respawnDelay="60" /> <!-- Forge - RP SHOP -->
+		<npc id="30527" x="181404" y="87484" z="-3392" heading="40959" respawnDelay="60" /> <!-- Silvera - Blacksmith -->
+		<npc id="32615" x="181384" y="87346" z="-3392" heading="37369" respawnDelay="60" /> <!-- Ishuma - Maestro -->
+		<npc id="30960" x="178204" y="89620" z="-2640" heading="57007" respawnDelay="60" /> <!-- Beer Chest -->
+		<npc id="30960" x="178212" y="89723" z="-2656" heading="49151" respawnDelay="60" /> <!-- Beer Chest -->
+		<npc id="30960" x="178206" y="89684" z="-2656" heading="44315" respawnDelay="60" /> <!-- Beer Chest -->
+		<npc id="30960" x="178164" y="89671" z="-2640" heading="39179" respawnDelay="60" /> <!-- Beer Chest -->
+		<npc id="31782" x="179630" y="88897" z="-3392" heading="46111" respawnDelay="60" /> <!-- Adventure Guildsman -->
+		<npc id="85400" x="177496" y="88120" z="-2608" heading="11547" respawnDelay="60" /> <!-- Dorgrim Brisechaîne - Tavernier - Juge -->
+		<npc id="85403" x="177392" y="88244" z="-2608" heading="54295" respawnDelay="60" /> <!-- Torik Brisechaine - Taverne du Creux -->
+		<npc id="85406" x="176984" y="88753" z="-2608" heading="61234" respawnDelay="60" /> <!-- Krek - Videur -->
+		<npc id="85408" x="179225" y="87035" z="-3392" heading="27789" respawnDelay="60" /> <!-- Troll Domestique - Khor Varan -->
+		<npc id="85409" x="179165" y="86959" z="-3392" heading="28799" respawnDelay="60" /> <!-- Greela - Pet Manager -->
+		<npc id="85401" x="177716" y="86060" z="-3392" heading="5389" respawnDelay="60" /> <!-- Golem du Creux - Khor Varan -->
+		<npc id="85411" x="180794" y="85142" z="-3712" heading="57343" respawnDelay="60" /> <!-- Veylin - Rue sans Nom -->
+		<npc id="85412" x="178136" y="89112" z="-2624" heading="63477" respawnDelay="60" /> <!-- Aventurière -->
+		<npc id="85407" x="178078" y="89448" z="-2624" heading="4156" respawnDelay="60" /> <!-- Pervers -->
+		<npc id="85402" x="177643" y="86091" z="-3392" heading="12664" respawnDelay="60" /> <!-- Ingénieur - Khor Varan -->
+		<npc id="85414" x="178795" y="85965" z="-3392" heading="22165" respawnDelay="60" /> <!-- Gamin -->
+		<npc id="85417" x="178952" y="86520" z="-3392" heading="23421" respawnDelay="60" /> <!-- Tonneau -->
+		<npc id="85421" x="178199" y="83841" z="-3392" heading="7246" respawnDelay="60" /> <!-- Frère Malachai - Gran Kain -->
+		<npc id="85418" x="178648" y="83867" z="-3392" heading="17943" respawnDelay="60" /> <!-- Soeur Agnès - Einhasad -->
+		<npc id="85422" x="178702" y="87447" z="-3371" heading="11341" respawnDelay="60" /> <!-- Milena - Passeuse -->
+		<npc id="85415" x="178619" y="88375" z="-3392" heading="56765" respawnDelay="60" /> <!-- Veilleur - Khor Varan -->
+		<npc id="85415" x="179343" y="88245" z="-3392" heading="27766" respawnDelay="60" /> <!-- Veilleur - Khor Varan -->
+		<npc id="85419" x="179352" y="87336" z="-3392" heading="30454" respawnDelay="60" /> <!-- Habitant - Khor Varan -->
+		<npc id="85420" x="179294" y="87340" z="-3392" heading="62366" respawnDelay="60" /> <!-- Habitant - Khor Varan -->
+		<npc id="85416" x="181404" y="85131" z="-3712" heading="20671" respawnDelay="60" /> <!-- Zarak - Rue sans nom -->
+		<npc id="85410" x="177514" y="89086" z="-2608" heading="49648" respawnDelay="60" /> <!-- Silas Ombrefine - Grocer -->
+		<npc id="12774" x="181853" y="85726" z="-3632" heading="3742" respawnDelay="60" /> <!-- Young Squash -->
+		<npc id="12774" x="181901" y="85670" z="-3632" heading="56543" respawnDelay="60" /> <!-- Young Squash -->
+		<npc id="12774" x="181969" y="85769" z="-3600" heading="31151" respawnDelay="60" /> <!-- Young Squash -->
+		<npc id="12774" x="182063" y="85614" z="-3600" heading="55982" respawnDelay="60" /> <!-- Young Squash -->
+		<npc id="12774" x="181939" y="85567" z="-3616" heading="36546" respawnDelay="60" /> <!-- Young Squash -->
+		<npc id="12774" x="181822" y="85554" z="-3648" heading="4135" respawnDelay="60" /> <!-- Young Squash -->
+		<npc id="85415" x="178538" y="90425" z="-3280" heading="16383" respawnDelay="60" /> <!-- Veilleur - Khor Varan -->
+		<npc id="85415" x="178113" y="85883" z="-3392" heading="6447" respawnDelay="60" /> <!-- Veilleur - Khor Varan -->
+		<npc id="85415" x="175217" y="88832" z="-2816" heading="24842" respawnDelay="60" /> <!-- Veilleur - Khor Varan -->
+		<npc id="31997" x="176120" y="86600" z="-3200" heading="2555" respawnDelay="60" /> <!-- Priest of Dawn -->
+		<npc id="32096" x="176559" y="87464" z="-3152" heading="32767" respawnDelay="60" /> <!-- Helminter - Grand Master -->
+		<npc id="31975" x="176622" y="87291" z="-3248" heading="41528" respawnDelay="60" /> <!-- Aerina - Master -->
+		<npc id="31945" x="181301" y="87590" z="-3392" heading="31761" respawnDelay="60" /> <!-- Auzendorff - Weapon Merchant -->
+		<npc id="31948" x="181042" y="88265" z="-3392" heading="47157" respawnDelay="60" /> <!-- Adrian - Armor Merchant -->
+		<npc id="32092" x="180490" y="86886" z="-3376" heading="6894" respawnDelay="60" /> <!-- Alder - Warehouse Chief -->
+		<npc id="31957" x="180609" y="86843" z="-3424" heading="4836" respawnDelay="60" /> <!-- Cherbal - Warehouse Keeper -->
+		<npc id="31980" x="176097" y="89992" z="-2816" heading="46058" respawnDelay="60" /> <!-- Rumba - Amulet Seller -->
+		<npc id="31092" x="181039" y="84663" z="-3696" heading="27657" respawnDelay="60" /> <!-- Black Marketeer of Mammon -->
+		<npc id="31963" x="181568" y="87201" z="-3408" heading="39138" respawnDelay="60" /> <!-- Hitchi - Mineral Trader -->
+		<npc id="32882" x="181696" y="87011" z="-3392" heading="42928" respawnDelay="60" /> <!-- Prouse - Recipe Merchant -->
+		<npc id="32093" x="181402" y="87408" z="-3392" heading="38503" respawnDelay="60" /> <!-- Bolin - Head Blacksmith -->
+		<npc id="31950" x="180459" y="87293" z="-3392" heading="8856" respawnDelay="60" /> <!-- Mailland - Accessory Merchant -->
+		<npc id="31953" x="180271" y="88616" z="-3392" heading="50662" respawnDelay="60" /> <!-- Rankar - Symbol Maker -->
+		<npc id="31998" x="176418" y="88598" z="-2928" heading="30709" respawnDelay="60" /> <!-- Dusk Priestess -->
+		<npc id="31282" x="178147" y="83716" z="-3392" heading="10711" respawnDelay="60" /> <!-- Justin - Magister -->
+		<npc id="85413" x="178447" y="83135" z="-3280" heading="15001" respawnDelay="60" /> <!-- Bran Rocbrisé - Khor Varan -->
+		<npc id="85423" x="178382" y="83111" z="-3280" heading="15290" respawnDelay="60" /> <!-- Harl Rochesacré - Maphr -->
+		<npc id="31608" x="178591" y="83768" z="-3392" heading="5414" respawnDelay="60" /> <!-- Belinda - Summoner -->
+		<npc id="31281" x="178591" y="83670" z="-3392" heading="1592" respawnDelay="60" /> <!-- Cerenas - Priest -->
+		<npc id="31283" x="178674" y="83687" z="-3392" heading="24575" respawnDelay="60" /> <!-- Alminas - Magister -->
+		<npc id="31280" x="178688" y="83722" z="-3392" heading="31800" respawnDelay="60" /> <!-- Bastian - Priest -->
+		<npc id="31277" x="180645" y="84317" z="-3616" heading="21494" respawnDelay="60" /> <!-- Felix - Master -->
+		<npc id="31278" x="181234" y="88254" z="-3392" heading="40738" respawnDelay="60" /> <!-- Bronwyn - Master -->
+		<npc id="31691" x="181128" y="88168" z="-3392" heading="39877" respawnDelay="60" /> <!-- Training Dummy -->
+		<npc id="32228" x="176459" y="88011" z="-3024" heading="20458" respawnDelay="60" /> <!-- Medea - Master -->
+		<npc id="32226" x="176503" y="87922" z="-3008" heading="33600" respawnDelay="60" /> <!-- Raula - Grand Master -->
+		<npc id="32227" x="176393" y="87866" z="-3072" heading="23630" respawnDelay="60" /> <!-- Digler - Master -->
+		<npc id="31978" x="175941" y="89866" z="-2816" heading="45116" respawnDelay="60" /> <!-- Tazeer - Prefect -->
+		<npc id="32097" x="175861" y="89777" z="-2816" heading="56927" respawnDelay="60" /> <!-- Finker - High Prefect -->
+		<npc id="31979" x="175801" y="89579" z="-2816" heading="58726" respawnDelay="60" /> <!-- Moira - Seer -->
+		<npc id="31287" x="176455" y="87522" z="-3152" heading="30603" respawnDelay="60" /> <!-- Kamilen - Magister -->
+		<npc id="32478" x="178098" y="89500" z="-2624" heading="36672" respawnDelay="60" /> <!-- Dimensional Merchant - Life Energy -->
+		<npc id="30834" x="177613" y="89135" z="-2608" heading="51707" respawnDelay="60" /> <!-- Cema - Magic Trader -->
+		<npc id="85424" x="182103" y="85688" z="-3584" heading="20607" respawnDelay="60" /> <!-- Champignon -->
+		<npc id="85424" x="182003" y="85823" z="-3600" heading="25864" respawnDelay="60" /> <!-- Champignon -->
+		<npc id="85424" x="182163" y="85853" z="-3568" heading="1933" respawnDelay="60" /> <!-- Champignon -->
+		<npc id="85424" x="181863" y="85621" z="-3648" heading="21592" respawnDelay="60" /> <!-- Champignon -->
+		<npc id="85424" x="181659" y="85626" z="-3680" heading="19175" respawnDelay="60" /> <!-- Champignon -->
+		<npc id="85405" x="181831" y="85884" z="-3616" heading="45847" respawnDelay="60" /> <!-- Gorm - Champignonnière -->
+		<npc id="12774" x="182126" y="85821" z="-3584" heading="60315" respawnDelay="60" /> <!-- Young Squash -->
+		<npc id="12774" x="182257" y="85684" z="-3568" heading="57110" respawnDelay="60" /> <!-- Young Squash -->
+		<npc id="12774" x="181553" y="85529" z="-3712" heading="14661" respawnDelay="60" /> <!-- Young Squash -->
+		<npc id="85424" x="181667" y="85530" z="-3680" heading="36991" respawnDelay="60" /> <!-- Champignon -->
+		<npc id="85424" x="181762" y="85722" z="-3632" heading="47547" respawnDelay="60" /> <!-- Champignon -->
+		<npc id="85222" x="178674" y="87393" z="-3422" heading="9183" respawnDelay="60" /> <!-- Cristal -->
+		<npc id="85415" x="172433" y="92255" z="-2016" heading="29421" respawnDelay="60" /> <!-- Veilleur - Khor Varan -->
+		<npc id="85404" x="177222" y="88419" z="-2608" heading="30077" respawnDelay="60" /> <!-- Helga - Taverne du Creux -->
+		<npc id="85419" x="177028" y="88242" z="-2608" heading="46414" respawnDelay="60" /> <!-- Habitant - Khor Varan -->
+		<npc id="85427" x="181474" y="87249" z="-3392" heading="28717" respawnDelay="60" /> <!-- Befur - Forgeron Médiocre -->
 	</spawn>
 </list>

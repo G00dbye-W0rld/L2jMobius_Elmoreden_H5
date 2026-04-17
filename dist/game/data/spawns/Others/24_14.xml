@@ -15,12 +15,35 @@
 		<npc id="31627" x="145232" y="-104736" z="-3681" heading="0" respawnDelay="60" /> <!-- Mist -->
 		<npc id="31628" x="145043" y="-104577" z="-3664" heading="58000" respawnDelay="60" /> <!-- Lilly -->
 		<npc id="31697" x="149568" y="-112768" z="-2065" heading="8000" respawnDelay="60" /> <!-- Eindarkner -->
-		<npc id="32007" x="140968" y="-123600" z="-1904" heading="18000" respawnDelay="60" /> <!-- Galba -->
-		<npc id="35601" x="141152" y="-124272" z="-1864" heading="10000" respawnDelay="60" /> <!-- Doorman -->
 		<npc id="35602" x="140704" y="-124020" z="-1904" heading="34000" respawnDelay="60" /> <!-- Doorman -->
-		<npc id="35602" x="140732" y="-123796" z="-1904" heading="2000" respawnDelay="60" /> <!-- Doorman -->
 		<npc id="35603" x="152924" y="-126604" z="-2304" heading="33000" respawnDelay="60" /> <!-- Coordinator -->
 		<npc id="35604" x="143944" y="-119196" z="-2133" heading="1000" respawnDelay="60" /> <!-- Messenger -->
 		<npc id="35605" x="140824" y="-124844" z="-1864" heading="10000" respawnDelay="60" /> <!-- Angout -->
+		<npc id="31547" x="139506" y="-124368" z="-1896" heading="26990" respawnDelay="60" /> <!-- Beolin -->
+		<npc id="31547" x="139582" y="-124677" z="-1904" heading="51155" respawnDelay="60" /> <!-- Beolin -->
+		<npc id="31547" x="139205" y="-124379" z="-1944" heading="19574" respawnDelay="60" /> <!-- Beolin -->
+		<npc id="31547" x="139796" y="-123825" z="-1920" heading="28153" respawnDelay="60" /> <!-- Beolin -->
+		<npc id="31547" x="139673" y="-124012" z="-1896" heading="17015" respawnDelay="60" /> <!-- Beolin -->
+		<npc id="13268" x="139898" y="-123928" z="-1904" heading="9512" respawnDelay="60" /> <!-- Aqua Elf -->
+		<npc id="13268" x="139968" y="-124412" z="-1904" heading="59962" respawnDelay="60" /> <!-- Aqua Elf -->
+		<npc id="13268" x="139514" y="-124469" z="-1904" heading="42386" respawnDelay="60" /> <!-- Aqua Elf -->
+		<npc id="13268" x="139434" y="-124038" z="-1904" heading="28544" respawnDelay="60" /> <!-- Aqua Elf -->
+		<npc id="13268" x="140546" y="-124540" z="-1864" heading="22259" respawnDelay="60" /> <!-- Aqua Elf -->
+		<npc id="13268" x="140798" y="-124198" z="-1864" heading="30817" respawnDelay="60" /> <!-- Aqua Elf -->
+		<npc id="35601" x="141149" y="-124247" z="-1864" heading="12266" respawnDelay="60" /> <!-- Doorman -->
+		<npc id="85300" x="141925" y="-123611" z="-1904" heading="22322" respawnDelay="60" /> <!-- Barrière -->
+		<npc id="85300" x="142185" y="-123958" z="-1904" heading="53907" respawnDelay="60" /> <!-- Barrière -->
+		<npc id="85300" x="142293" y="-123649" z="-1880" heading="5768" respawnDelay="60" /> <!-- Barrière -->
+		<npc id="13146" x="142136" y="-123693" z="-1896" heading="57028" respawnDelay="60" /> <!-- Tawny-Maned Lion -->
+		<npc id="13146" x="141936" y="-123790" z="-1904" heading="37478" respawnDelay="60" /> <!-- Tawny-Maned Lion -->
+		<npc id="13146" x="141919" y="-123890" z="-1904" heading="47395" respawnDelay="60" /> <!-- Tawny-Maned Lion -->
+		<npc id="13146" x="142106" y="-123766" z="-1904" heading="6107" respawnDelay="60" /> <!-- Tawny-Maned Lion -->
+		<npc id="85304" x="141224" y="-123862" z="-1904" heading="3719" respawnDelay="60" /> <!-- Cultiste -->
+		<npc id="85302" x="140962" y="-123563" z="-1904" heading="23153" respawnDelay="60" /> <!-- Garde - . -->
+		<npc id="85305" x="140080" y="-123860" z="-1904" heading="30698" respawnDelay="60" /> <!-- Sacrificateur -->
+		<npc id="85306" x="141492" y="-123437" z="-1904" heading="19859" respawnDelay="60" /> <!-- Sacrifié -->
+		<npc id="85303" x="141102" y="-123531" z="-1904" heading="14256" respawnDelay="60" /> <!-- Garde - . -->
+		<npc id="85308" x="139968" y="-124430" z="-1896" heading="4722" respawnDelay="60" /> <!-- Pervers -->
+		<npc id="85307" x="140423" y="-124336" z="-1896" heading="25461" respawnDelay="60" /> <!-- Gardienne - . -->
 	</spawn>
 </list>

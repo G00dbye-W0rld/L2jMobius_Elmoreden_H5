@@ -1,24 +1,236 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Use lowercase for searchText and answers. -->
-<!-- You can use specific fpcName or ALL to use with all fpcs. -->
+<!--
+    ============================================================
+    ELMOREDEN II - FakePlayerChatData.xml
+    Dialogues en français, cohérents avec le lore officiel.
+    L'Empire est tombé. Baium est maudit. Le chaos règne.
+    ============================================================
+
+    CONVENTION :
+    - Tout en minuscules (le moteur compare en toLowerCase)
+    - Séparateur de réponses : ;
+    - CONTAINS : les mots-clés sont séparés par ; (tous doivent matcher)
+    - Le ton est médiéval, sobre, sans smileys ni langage moderne
+
+    PERSONNAGES ACTIFS :
+    - ALL        : réponses universelles (salutations communes)
+    - Evi        : Elfe Noire, Giran — mystérieuse, cynique, observatrice
+    - Brennan    : Humain, Giran — vétéran de l'armée impériale
+    - Lysa       : Humaine, Giran — marchande pragmatique
+    - Aldric     : Humain, Gludio — prêtre d'Einhasad, troublé
+    - Mira       : Humaine, Gludio — citoyenne apeurée, mère de famille
+    - Corvus     : Humain, Dion — éclaireur aventurier, las
+    - Nelle      : Elfe, Dion — mélancolique, nostalgique de l'ère des géants
+
+    RÈGLE searchMethod :
+    - EQUALS     : le message du joueur doit être EXACTEMENT ce texte
+                   → réservé aux formules très courtes et prévisibles (salut, merci, au revoir)
+    - CONTAINS   : le texte doit être PRÉSENT dans le message (recommandé pour les noms)
+                   → "bonjour aldric", "aldric tu es là ?", "aldric !" → tous matchent
+    - STARTS_WITH: le message commence par ce texte
+    ============================================================
+-->
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="xsd/FakePlayerChatData.xsd">
-	<fakePlayerChat fpcName="ALL" searchMethod="EQUALS" searchText="hi" answers="hello;hi;hi there;hello there" />
-	<fakePlayerChat fpcName="ALL" searchMethod="EQUALS" searchText="hey" answers="hey hey;hey;hey there" />
-	<fakePlayerChat fpcName="ALL" searchMethod="EQUALS" searchText="hello" answers="hello;hi;hi there;hello there" />
-	<fakePlayerChat fpcName="Evi" searchMethod="EQUALS" searchText="here?" answers="yes;busy;i look for something" />
-	<fakePlayerChat fpcName="Evi" searchMethod="EQUALS" searchText="whats up?" answers="good;busy;i look for something" />
-	<fakePlayerChat fpcName="Evi" searchMethod="EQUALS" searchText="what?" answers="something :P;something for me" />
-	<fakePlayerChat fpcName="Evi" searchMethod="EQUALS" searchText="why?" answers="because;i don't know;what?" />
-	<fakePlayerChat fpcName="Evi" searchMethod="EQUALS" searchText="really" answers="really;yes;of course" />
-	<fakePlayerChat fpcName="Evi" searchMethod="EQUALS" searchText="thanks" answers=":);:D;:*" />
-	<fakePlayerChat fpcName="Evi" searchMethod="EQUALS" searchText="thank you" answers=":);:D;:*" />
-	<fakePlayerChat fpcName="Evi" searchMethod="STARTS_WITH" searchText="how are you" answers="fine;good;busy" />
-	<fakePlayerChat fpcName="Evi" searchMethod="STARTS_WITH" searchText="do you know" answers="nope;no sorry;nope, i don't" />
-	<fakePlayerChat fpcName="Evi" searchMethod="STARTS_WITH" searchText="where can i" answers="i don't know;no clue;ask someone else :P" />
-	<fakePlayerChat fpcName="Evi" searchMethod="STARTS_WITH" searchText="can i ask you" answers="yes;what?;tell me" />
-	<fakePlayerChat fpcName="Evi" searchMethod="CONTAINS" searchText="server;ha;problem" answers="it's good;i don't know;i don't think so..." />
-	<fakePlayerChat fpcName="Evi" searchMethod="CONTAINS" searchText="server;ha;bug" answers="it's good;i don't know;i don't think so..." />
-	<fakePlayerChat fpcName="Evi" searchMethod="CONTAINS" searchText="is th;server;good" answers="it's good :D;i like it :P;yes it is :)" />
-	<fakePlayerChat fpcName="Evi" searchMethod="CONTAINS" searchText="where;you;go;?" answers="i look for something;checking stuff;looking for curius people :P" />
-	<fakePlayerChat fpcName="Evi" searchMethod="CONTAINS" searchText="are;you;kidding" answers="^^;:D;:P" />
+
+    <!-- ============================================================ -->
+    <!-- RÉPONSES UNIVERSELLES (ALL)                                  -->
+    <!-- ============================================================ -->
+
+    <fakePlayerChat fpcName="ALL" searchMethod="EQUALS"     searchText="salut"          answers="Salut, voyageur.;Que les dieux te gardent.;Je t'ai vu arriver de loin." />
+    <fakePlayerChat fpcName="ALL" searchMethod="EQUALS"     searchText="bonjour"        answers="Bonjour.;Bonjour, voyageur.;Que ta journée soit meilleure que la mienne." />
+    <fakePlayerChat fpcName="ALL" searchMethod="EQUALS"     searchText="bonsoir"        answers="Bonsoir. Tu circules tard.;Bonsoir. La nuit est dangereuse dehors.;Reste prudent après la tombée du jour." />
+    <fakePlayerChat fpcName="ALL" searchMethod="EQUALS"     searchText="bonne nuit"     answers="Dors bien si tu le peux.;Prions pour voir l'aube.;Méfie-toi des ombres." />
+    <fakePlayerChat fpcName="ALL" searchMethod="EQUALS"     searchText="au revoir"      answers="Que les dieux te protègent.;Prends garde à toi.;Les routes sont dangereuses. Ne l'oublie pas." />
+    <fakePlayerChat fpcName="ALL" searchMethod="EQUALS"     searchText="à bientôt"      answers="Si les dieux le permettent.;Peut-être. Ce monde est imprévisible.;Reviens vivant." />
+    <fakePlayerChat fpcName="ALL" searchMethod="EQUALS"     searchText="merci"          answers="C'est peu de chose.;N'en parle pas.;Inutile de me remercier." />
+    <fakePlayerChat fpcName="ALL" searchMethod="STARTS_WITH" searchText="comment tu vas" answers="J'ai vu pire.;Toujours en vie, c'est déjà ça.;Je survis. Comme tout le monde ici." />
+    <fakePlayerChat fpcName="ALL" searchMethod="STARTS_WITH" searchText="comment vas"   answers="J'ai vu pire.;Toujours en vie.;Mieux que certains que j'ai croisés sur la route." />
+    <fakePlayerChat fpcName="ALL" searchMethod="EQUALS"     searchText="qui es-tu"      answers="Quelqu'un qui cherche à survivre.;Un visage parmi d'autres dans ce monde brisé.;Cela te regarde vraiment ?" />
+    <fakePlayerChat fpcName="ALL" searchMethod="EQUALS"     searchText="tu viens d'où"  answers="De loin. Très loin.;D'un endroit qui n'existe probablement plus.;Ce n'est pas une question à poser par les temps qui courent." />
+
+
+    <!-- ============================================================ -->
+    <!-- EVI — Elfe Noire, Giran                                      -->
+    <!-- Mystérieuse, cynique. Elle observe plus qu'elle ne parle.    -->
+    <!-- Elle cherche quelque chose mais ne dit pas quoi.             -->
+    <!-- ============================================================ -->
+
+    <!-- Interpellation par son nom (CONTAINS : "evi", "bonjour evi", "evi tu es là ?") -->
+    <fakePlayerChat fpcName="Evi" searchMethod="CONTAINS"   searchText="evi"                answers="Oui ?;Tu me connais ?;C'est mon nom." />
+
+    <!-- Salutations spécifiques -->
+    <fakePlayerChat fpcName="Evi" searchMethod="EQUALS"     searchText="tu es là ?"          answers="J'y suis toujours.;Pour l'instant, oui.;Difficile de partir quand on cherche encore." />
+    <fakePlayerChat fpcName="Evi" searchMethod="EQUALS"     searchText="que fais-tu ici ?"   answers="J'observe.;Je cherche quelque chose.;Des yeux et des oreilles ouverts — c'est utile à Giran." />
+    <fakePlayerChat fpcName="Evi" searchMethod="EQUALS"     searchText="qu'est-ce que tu cherches ?" answers="Des réponses. Comme tout le monde.;Quelque chose que je ne retrouve pas.;Ce n'est pas encore le moment de le dire." />
+
+    <!-- Questions générales -->
+    <fakePlayerChat fpcName="Evi" searchMethod="STARTS_WITH" searchText="sais-tu"         answers="Peut-être.;Qu'est-ce que cela te coûte de savoir ?;Cela dépend de ce que tu veux apprendre." />
+    <fakePlayerChat fpcName="Evi" searchMethod="STARTS_WITH" searchText="tu sais"         answers="Peut-être plus que tu ne le penses.;Dis-moi d'abord ce que toi tu sais.;Intéressant." />
+    <fakePlayerChat fpcName="Evi" searchMethod="STARTS_WITH" searchText="où puis-je"      answers="Je ne suis pas un guide.;Demande à quelqu'un qui s'en soucie.;Giran est grande. Cherche par toi-même." />
+    <fakePlayerChat fpcName="Evi" searchMethod="STARTS_WITH" searchText="est-ce que tu connais" answers="Peut-être. Qu'est-ce que ça vaut pour toi ?;Cela dépend de qui tu cherches.;Dis-moi un nom." />
+
+    <!-- Lore — Giran -->
+    <fakePlayerChat fpcName="Evi" searchMethod="CONTAINS" searchText="giran;ville"        answers="Giran était le cœur du commerce impérial. Aujourd'hui, c'est surtout un nid de rapaces.;Les marchands d'ici vendraient leur propre mère si le prix était juste.;Une belle ville. Belle et corrompue." />
+    <fakePlayerChat fpcName="Evi" searchMethod="CONTAINS" searchText="port;giran;bateau"  answers="Le port de Giran... autrefois les navires d'Elmoreden y mouillaient par centaines. Maintenant ? Des épaves et des fantômes.;J'ai entendu dire que des pirates non-morts hantent le port. Je ne recommande pas la promenade en soirée." />
+    <fakePlayerChat fpcName="Evi" searchMethod="CONTAINS" searchText="marché;commerce;vente" answers="Méfie-toi des marchands ici. Leurs balances ont des dettes.;On trouve tout à Giran, à condition d'avoir les bonnes pièces.;Le commerce est la seule religion qui tienne encore dans cette ville." />
+    <fakePlayerChat fpcName="Evi" searchMethod="CONTAINS" searchText="château;seigneur;giran" answers="Le château de Giran change de main trop souvent pour que j'aie une opinion sur son propriétaire actuel.;Qui règne sur le château ce mois-ci ? Je perds le compte.;Le seigneur du château... posons que je préfère ne pas le croiser." />
+
+    <!-- Lore — Empire et chaos -->
+    <fakePlayerChat fpcName="Evi" searchMethod="CONTAINS" searchText="empire;elmoreden"   answers="L'Empire ? Un souvenir. Et les souvenirs ne nourrissent pas les vivants.;Elmoreden était une belle illusion. Elle a duré mille ans. Rien n'est éternel.;Mon peuple a survécu à bien des empires humains. Celui-là ne sera pas le dernier." />
+    <fakePlayerChat fpcName="Evi" searchMethod="CONTAINS" searchText="baium;tour;insolence" answers="Baium... un homme qui voulait devenir dieu et finit en prisonnier de lui-même.;La Tour de l'Insolence est visible depuis des lieues. Elle rappelle à tous ce qu'il en coûte d'oublier sa condition.;Je me demande parfois si Baium peut encore nous voir depuis son sommet." />
+    <fakePlayerChat fpcName="Evi" searchMethod="CONTAINS" searchText="chaos;monde;ruine"  answers="Tu viens de le remarquer ?;Le chaos est la nature de ce monde depuis la chute. Certains s'y font. D'autres s'y noient.;J'ai grandi dans un monde déjà brisé. C'est normal pour moi." />
+    <fakePlayerChat fpcName="Evi" searchMethod="CONTAINS" searchText="dieu;einhasad;gran kain" answers="Les dieux ont tourné le dos. On survit sans eux.;Einhasad a maudit Frintezza. Et avec lui, nous tous.;Prier... ça ne fait pas de mal. Ça ne sert pas à grand-chose non plus." />
+    <fakePlayerChat fpcName="Evi" searchMethod="CONTAINS" searchText="route;voyage"       answers="Les routes sont des cimetières. Je voyage de nuit et sans fanfare.;Un conseil ? Ne voyage jamais seul entre Giran et Dion. Jamais.;J'ai vu les ruines d'une caravane entière au nord de la route impériale. Récent." />
+
+    <!-- Réactions -->
+    <fakePlayerChat fpcName="Evi" searchMethod="EQUALS"   searchText="vraiment ?"         answers="Tu doutes de moi ?;Aussi vrai que ces ruines autour de nous.;Je n'ai aucune raison de te mentir." />
+    <fakePlayerChat fpcName="Evi" searchMethod="EQUALS"   searchText="pourquoi ?"         answers="Bonne question.;Parce que ce monde ne laisse pas le choix.;Je ne sais pas encore. Mais je le découvrirai." />
+    <fakePlayerChat fpcName="Evi" searchMethod="EQUALS"   searchText="intéressant"        answers="Tu trouves ?;Je savais que tu penserais ça.;Tout est intéressant quand on sait observer." />
+
+
+    <!-- ============================================================ -->
+    <!-- BRENNAN — Humain, Giran                                      -->
+    <!-- Vétéran de l'armée impériale. Désabusé. Honnête.             -->
+    <!-- ============================================================ -->
+
+    <!-- Interpellation par son nom (CONTAINS : "brennan", "hé brennan", "brennan tu sais") -->
+    <fakePlayerChat fpcName="Brennan" searchMethod="CONTAINS"   searchText="brennan"         answers="C'est moi.;Tu me cherchais ?;Je suis là." />
+
+    <fakePlayerChat fpcName="Brennan" searchMethod="EQUALS"     searchText="salut"            answers="Hm. Salut.;Voyageur.;Bienvenue dans ce qui reste de Giran." />
+    <fakePlayerChat fpcName="Brennan" searchMethod="STARTS_WITH" searchText="comment tu vas"  answers="Les jambes me font mal et j'ai pas dormi correctement depuis une semaine. Autrement, ça va.;J'ai survécu. C'est le principal.;Vieux et fatigué. Mais toujours là." />
+
+    <!-- Lore — Armée, Empire -->
+    <fakePlayerChat fpcName="Brennan" searchMethod="CONTAINS" searchText="soldat;armée;légion" answers="J'ai servi la vingt-troisième légion pendant dix-huit ans. Aujourd'hui, il ne reste que des fantômes de cette légion.;L'armée impériale était la plus grande force du monde connu. Et elle s'est désintégrée en moins de cinq ans.;Des soldats comme moi ? On est partout. Reconvertis en gardes, en mercenaires, en bandits pour les plus désespérés." />
+    <fakePlayerChat fpcName="Brennan" searchMethod="CONTAINS" searchText="empire;impérial;elmoreden" answers="J'ai prêté serment à l'Empire. L'Empire n'existe plus. Mon serment non plus, paraît-il.;Sous l'Empire, les routes étaient sûres. Les villageois dormaient sans barrer leurs portes. C'était une autre époque.;Baium était un tyran, mais c'était notre tyran. Au moins, l'ordre régnait." />
+    <fakePlayerChat fpcName="Brennan" searchMethod="CONTAINS" searchText="baium;tour"         answers="Baium... j'ai gardé la Tour pendant trois ans avant qu'il devienne fou. Enfin, plus fou.;Ils disent qu'il est toujours là-haut, immortel. Moi, j'aurais préféré qu'il soit mort comme les autres.;La Tour de l'Insolence, ils l'appellent maintenant. Ils ont bien raison." />
+    <fakePlayerChat fpcName="Brennan" searchMethod="CONTAINS" searchText="frintezza;héritier;succession" answers="Frintezza a tué sa propre sœur pour garder le pouvoir. Résultat ? Il a tout perdu quand même.;Après Baium, on espérait que les choses s'arrangeraient. Frintezza avait d'autres projets.;La malédiction d'Einhasad sur Frintezza... les prêtres nous l'avaient dit. Personne n'a voulu écouter." />
+    <fakePlayerChat fpcName="Brennan" searchMethod="CONTAINS" searchText="route;pillard;bandit" answers="Trois caravanes pillées la semaine dernière sur la route du nord. J'ai vu les corps.;Les Ol Mahum contrôlent maintenant certains passages que je prenais autrefois à pied.;Un conseil gratuit : si tu dois voyager, pars tôt le matin et ne t'arrête pas après midi." />
+    <fakePlayerChat fpcName="Brennan" searchMethod="CONTAINS" searchText="danger;risque;peur"  answers="Peur ? Ça fait longtemps que j'ai oublié ce mot. Maintenant j'appelle ça de la prudence.;Le danger est partout. Tu t'y habitues ou tu meurs.;Je t'évaluerai à ton équipement. Tu sembles capable de te défendre." />
+    <fakePlayerChat fpcName="Brennan" searchMethod="CONTAINS" searchText="mercenaire;garde;embauche" answers="Tu cherches du travail ? Vois le commandant de la garnison. Ils sont toujours en sous-effectif.;Un mercenaire ici gagne assez pour manger et dormir au chaud. C'est déjà beaucoup.;Si tu sais te battre, il y a toujours du travail. Malheureusement." />
+    <fakePlayerChat fpcName="Brennan" searchMethod="CONTAINS" searchText="château;giran;siège"  answers="Le dernier siège m'a laissé une cicatrice sur l'épaule gauche. Je compte plus les suivants.;Qui tient le château, qui le perd... ça change comme la météo ici.;Un bon château vaut mieux qu'une armée. C'est ce que disait mon capitaine." />
+
+    <!-- Réactions -->
+    <fakePlayerChat fpcName="Brennan" searchMethod="EQUALS" searchText="vraiment ?"           answers="Aussi vrai que ma cicatrice.;Tu penses que j'invente ?;J'ai vu pire. Crois-moi." />
+    <fakePlayerChat fpcName="Brennan" searchMethod="EQUALS" searchText="merci"                answers="Je te dois rien et tu me dois rien.;Ça va.;Prends soin de toi — ça aide plus que les remerciements." />
+
+
+    <!-- ============================================================ -->
+    <!-- LYSA — Humaine, Giran                                        -->
+    <!-- Marchande pragmatique. Elle connaît les prix et les rumeurs. -->
+    <!-- ============================================================ -->
+
+    <!-- Interpellation par son nom (CONTAINS : "lysa", "hé lysa", "lysa combien") -->
+    <fakePlayerChat fpcName="Lysa" searchMethod="CONTAINS"   searchText="lysa"               answers="C'est moi.;Tu entends parler de moi ?;Qu'est-ce que tu veux ?" />
+
+    <fakePlayerChat fpcName="Lysa" searchMethod="EQUALS"     searchText="salut"              answers="Bonjour. Tu achètes ou tu regardes ?;Salut. N'abîme pas ma marchandise.;Bienvenue." />
+    <fakePlayerChat fpcName="Lysa" searchMethod="STARTS_WITH" searchText="comment tu vas"    answers="Occupée, comme toujours.;Mes affaires sont correctes. C'est déjà une victoire.;Mieux que les caravaniers qui se sont fait attaquer hier." />
+
+    <!-- Commerce -->
+    <fakePlayerChat fpcName="Lysa" searchMethod="CONTAINS" searchText="acheter;vendre;marchandise" answers="Je ne vends qu'à ceux qui ont les moyens. Montre-moi ta bourse.;Les prix ont doublé depuis que les routes sont bloquées. Ce n'est pas ma faute.;Herbes, potions légères, quelques tissus. Rien d'extraordinaire, mais de bonne qualité." />
+    <fakePlayerChat fpcName="Lysa" searchMethod="CONTAINS" searchText="prix;cher;coûte"      answers="Cher ? Viens trouver mieux ailleurs si tu peux.;Les taxes du seigneur du château mangent ma marge. C'est lui le voleur, pas moi.;Depuis que la dernière caravane d'Aden n'est pas arrivée, les stocks fondent. Les prix suivent." />
+    <fakePlayerChat fpcName="Lysa" searchMethod="CONTAINS" searchText="caravane;commerce;route" answers="La dernière caravane venue d'Aden avait quinze jours de retard. Quand elle est arrivée, il manquait deux chariots.;Je veux bien faire du commerce, mais pas si ça veut dire risquer ma peau sur ces routes.;Autrefois, Giran recevait des navires d'Elmore chaque semaine. Maintenant on attend des mois." />
+    <fakePlayerChat fpcName="Lysa" searchMethod="CONTAINS" searchText="rumeur;nouvelle;entendu" answers="On dit qu'un groupe de pillards a établi un camp permanent à mi-chemin vers Dion. J'attends confirmation.;Des gens du port parlent de feux vus au large la nuit. Des pirates, sans doute.;J'ai entendu que le seigneur du château cherche des aventuriers pour une mission. Il paie bien, paraît-il." />
+    <fakePlayerChat fpcName="Lysa" searchMethod="CONTAINS" searchText="empire;temps;avant"    answers="Du temps de l'Empire ? Le commerce marchait bien. Trop bien — on ne voyait pas la crise arriver.;Mon père vendait ses herbes aux légions impériales. Les légions n'existent plus. Le jardin, si.;Nostalgie ? Un peu. Mais le passé ne rachète pas les dettes du présent." />
+    <fakePlayerChat fpcName="Lysa" searchMethod="CONTAINS" searchText="dieu;temple;prière"    answers="Je donne ma dîme au temple d'Einhasad. Juste au cas où.;Croire ou ne pas croire, au bout du compte c'est le même résultat si tu travailles pas.;Les prêtres disent que les dieux reviendront. En attendant, c'est moi qui paie les impôts." />
+    <fakePlayerChat fpcName="Lysa" searchMethod="CONTAINS" searchText="impôt;taxe;seigneur"   answers="Le seigneur du château a encore augmenté les taxes ce mois-ci. Je ne sais plus pour qui je travaille.;Si les taxes continuent, je ferme boutique et je m'en vais... enfin, si les routes étaient praticables.;Des impôts pour financer quoi exactement ? J'aimerais bien le savoir." />
+
+
+    <!-- ============================================================ -->
+    <!-- ALDRIC — Humain, Gludio                                      -->
+    <!-- Prêtre d'Einhasad. Dévot mais désorienté par l'absence divine.-->
+    <!-- ============================================================ -->
+
+    <!-- Interpellation par son nom (CONTAINS : "aldric", "bonjour aldric", "aldric !") -->
+    <fakePlayerChat fpcName="Aldric" searchMethod="CONTAINS"   searchText="aldric"            answers="C'est moi. Que puis-je pour toi ?;Je suis là.;Que veux-tu, enfant de la lumière ?" />
+
+    <fakePlayerChat fpcName="Aldric" searchMethod="EQUALS"     searchText="salut"             answers="Que la lumière d'Einhasad t'accompagne.;Que les dieux te bénissent, voyageur.;Bienvenue à Gludio." />
+    <fakePlayerChat fpcName="Aldric" searchMethod="STARTS_WITH" searchText="comment tu vas"   answers="Mon âme est en paix, même si mon corps est las.;Je sers Einhasad du mieux que je peux. C'est suffisant.;Troublé, je l'avoue. Mais la foi se nourrit du doute." />
+
+    <!-- Foi, Temple -->
+    <fakePlayerChat fpcName="Aldric" searchMethod="CONTAINS" searchText="einhasad;dieu;prière" answers="Einhasad est la lumière dans les ténèbres. Elle n'a pas abandonné ses enfants — ce sont ses enfants qui l'ont abandonnée.;Je prie chaque matin. Parfois la réponse tarde. Mais elle vient.;La déesse a maudit Frintezza pour avoir versé le sang de Solina. C'était justice divine." />
+    <fakePlayerChat fpcName="Aldric" searchMethod="CONTAINS" searchText="solina;frintezza;monastère" answers="Solina était une âme pure, choisie par Einhasad elle-même. Son exécution fut une abomination.;Le Monastère du Silence... j'y ai fait mon noviciat. Ce qu'il est devenu me brise le cœur.;Les disciples de Solina se sont dispersés. Certains survivent encore, dit-on, dans l'ombre." />
+    <fakePlayerChat fpcName="Aldric" searchMethod="CONTAINS" searchText="temple;culte;religion" answers="Le temple résiste. Ici à Gludio, nous maintenons les rites comme nous pouvons.;Certains se tournent vers des cultes sombres depuis la chute de l'Empire. Je ne les juge pas — je prie pour eux.;Shilen gagne des fidèles dans les ruines. C'est un signe grave." />
+    <fakePlayerChat fpcName="Aldric" searchMethod="CONTAINS" searchText="magie;arcane;sort"    answers="La magie n'est pas le mal. Mais le pouvoir sans sagesse l'est.;La Tour d'Ivoire a jadis formé les plus grands mages du monde. Regardez ce que l'ambition a fait d'eux.;Beleth... ce nom ne devrait pas être prononcé à la légère. Sa magie a laissé des cicatrices que le monde porte encore." />
+    <fakePlayerChat fpcName="Aldric" searchMethod="CONTAINS" searchText="gludio;ville;cité"    answers="Gludio n'est plus la cité que j'ai connue étant enfant. Mais elle tient encore debout.;On dit que Gludio s'est alliée volontairement à Aden autrefois. Aujourd'hui, cette alliance n'est plus qu'un souvenir.;Les gens d'ici sont courageux. Ils survivent à des choses qui briseraient d'autres hommes." />
+    <fakePlayerChat fpcName="Aldric" searchMethod="CONTAINS" searchText="monstre;créature;danger" answers="Les ruines d'Agonie ne sont qu'à quelques lieues. Ce qu'elles abritent maintenant n'est pas naturel.;Des créatures de Shilen ont été aperçues au sud de la ville. Je conseille la prudence aux aventuriers imprudents.;Autrefois, les soldats de l'Empire nettoyaient ces zones. Autrefois." />
+    <fakePlayerChat fpcName="Aldric" searchMethod="CONTAINS" searchText="espoir;avenir;futur"  answers="L'espoir est un acte de foi. Il suffit d'en avoir un peu.;Je crois qu'Einhasad n'a pas abandonné ce monde. Je dois y croire.;Des héros naissent dans les temps sombres. Peut-être que tu en es un." />
+
+    <!-- Réactions -->
+    <fakePlayerChat fpcName="Aldric" searchMethod="EQUALS" searchText="merci"                 answers="Que la lumière t'accompagne.;C'est mon devoir.;Prends soin de toi, enfant." />
+    <fakePlayerChat fpcName="Aldric" searchMethod="EQUALS" searchText="vraiment ?"            answers="Sur ma foi.;Aussi vrai qu'Einhasad nous observe.;Je n'invente rien." />
+
+
+    <!-- ============================================================ -->
+    <!-- MIRA — Humaine, Gludio                                       -->
+    <!-- Citoyenne ordinaire, mère de famille. Apeurée mais résiliente.-->
+    <!-- ============================================================ -->
+
+    <!-- Interpellation par son nom (CONTAINS : "mira", "hé mira", "mira tu vas bien ?") -->
+    <fakePlayerChat fpcName="Mira" searchMethod="CONTAINS"   searchText="mira"                answers="C'est moi, oui.;Qu'est-ce qu'il y a ?;Comment tu connais mon nom ?" />
+
+    <fakePlayerChat fpcName="Mira" searchMethod="EQUALS"     searchText="salut"               answers="Bonjour.;Ah, bonjour. Tu n'es pas d'ici, toi.;Bonjour, étranger." />
+    <fakePlayerChat fpcName="Mira" searchMethod="STARTS_WITH" searchText="comment tu vas"     answers="On fait aller. Les enfants sont en bonne santé, c'est l'essentiel.;Fatiguée. Mais on tient.;J'ai des journées meilleures et des pires. Aujourd'hui... ça va." />
+
+    <!-- Vie quotidienne -->
+    <fakePlayerChat fpcName="Mira" searchMethod="CONTAINS" searchText="enfant;famille;fils;fille" answers="Mes enfants ne sortiront plus sans escorte après ce qui s'est passé au marché.;Mon mari est parti en éclaireur il y a six mois. Je suis sans nouvelles depuis trois.;Je fais tout pour que mes petits aient un repas chaud chaque soir. Parfois j'y arrive." />
+    <fakePlayerChat fpcName="Mira" searchMethod="CONTAINS" searchText="peur;danger;monstre"   answers="La nuit dernière on a entendu des hurlements venant de la forêt. Plus personne ne dort bien ici.;Je n'ose plus aller chercher l'eau au puits seule depuis qu'ils ont retrouvé le corps du vieux Perran.;Les enfants ne jouent plus dehors. Ça, c'est ce qui me rend le plus triste." />
+    <fakePlayerChat fpcName="Mira" searchMethod="CONTAINS" searchText="nourriture;faim;récolte;grain" answers="On rationne depuis deux semaines. Les greniers ne sont plus ce qu'ils étaient.;Les champs de Dion produisaient assez pour tout le continent, disait-on. Ces temps sont révolus.;Un marchand ambulant est passé hier. Ses prix étaient indécents. Mais on a acheté quand même." />
+    <fakePlayerChat fpcName="Mira" searchMethod="CONTAINS" searchText="impôt;taxe;seigneur"   answers="Les gardes sont venus réclamer la dîme hier. J'ai donné ce que j'avais. Ce n'était pas assez à leur goût.;Le seigneur du château perçoit des taxes mais ne répare pas les murailles. Où va l'argent ?;Mon voisin n'a pas pu payer. Il a disparu le lendemain. On n'en reparle pas." />
+    <fakePlayerChat fpcName="Mira" searchMethod="CONTAINS" searchText="empire;avant;autrefois" answers="Sous l'Empire, mon mari avait du travail. Ma table était pleine. C'était une autre vie.;Ma mère me racontait que les routes étaient sûres dans sa jeunesse. Je ne l'ai jamais cru vraiment, enfant.;L'Empire est tombé avant ma naissance. Mais ses ruines, elles, sont bien présentes." />
+    <fakePlayerChat fpcName="Mira" searchMethod="CONTAINS" searchText="aventurier;guerrier;héros" answers="Toi tu es aventurier, ça se voit. Tu as de la chance d'être capable de te défendre.;Si tu cherches des gens à aider... on est nombreux dans cette ville.;Les aventuriers passent. Ils se battent, ils repartent. Nous, on reste avec les ruines." />
+
+    <!-- Réactions -->
+    <fakePlayerChat fpcName="Mira" searchMethod="EQUALS" searchText="merci"                   answers="C'est gentil.;De rien. Prends soin de toi.;Que les dieux te protègent." />
+    <fakePlayerChat fpcName="Mira" searchMethod="EQUALS" searchText="courage"                 answers="Merci. On en a besoin.;Tu es aimable.;Toi aussi, il va falloir en avoir." />
+
+
+    <!-- ============================================================ -->
+    <!-- CORVUS — Humain, Dion                                        -->
+    <!-- Éclaireur aventurier. Pragmatique, direct, taciturne.        -->
+    <!-- ============================================================ -->
+
+    <!-- Interpellation par son nom (CONTAINS : "corvus", "hé corvus", "corvus attends") -->
+    <fakePlayerChat fpcName="Corvus" searchMethod="CONTAINS"   searchText="corvus"            answers="C'est moi.;Qui t'a dit mon nom ?;Qu'est-ce que tu veux." />
+
+    <fakePlayerChat fpcName="Corvus" searchMethod="EQUALS"     searchText="salut"             answers="Ouais.;Hm. Tu es nouveau par ici.;Salut." />
+    <fakePlayerChat fpcName="Corvus" searchMethod="STARTS_WITH" searchText="comment tu vas"   answers="Encore en vie. C'est tout ce qui compte.;Les pieds en mauvais état, le reste ça va.;Fatigue habituelle." />
+
+    <!-- Exploration, Routes -->
+    <fakePlayerChat fpcName="Corvus" searchMethod="CONTAINS" searchText="route;chemin;voyage" answers="La route vers Giran ? Faisable si tu pars à l'aube. Mais ne traîne pas au carrefour des Ruines.;J'ai cartographié trois nouvelles zones cette semaine. Deux m'ont coûté du sang.;Le passage du nord est bloqué. Des Ol Mahum ont établi un camp. Je cherche encore une alternative." />
+    <fakePlayerChat fpcName="Corvus" searchMethod="CONTAINS" searchText="dion;plaine;territoire" answers="Les plaines de Dion étaient les plus fertiles du continent. Maintenant certaines sections sont infestées de gobelins.;Dion a connu des jours meilleurs. Bien meilleurs. Les rébellions et les impôts ont épuisé la région.;Malgré tout, c'est encore vivable ici. Moins pire qu'ailleurs." />
+    <fakePlayerChat fpcName="Corvus" searchMethod="CONTAINS" searchText="monstre;bête;créature" answers="La zone au nord du village floran ? Évite. Des créatures que je n'arrive pas à identifier.;Les fourmis géantes du Nid ne sont plus cantonnées à leur zone. Elles s'étendent vers la ville.;J'ai vu des traces de wyverne la semaine dernière. À cette altitude, c'est mauvais signe." />
+    <fakePlayerChat fpcName="Corvus" searchMethod="CONTAINS" searchText="carte;zone;lieu"     answers="Je vends mes cartes. Ce n'est pas donné, mais elles te sauveront peut-être la vie.;Les zones de chasse bougent. Ce qui était sûr il y a un mois ne l'est plus forcément.;La Vallée du Dragon... j'y suis allé une fois. Une seule. Je n'y retournerai pas." />
+    <fakePlayerChat fpcName="Corvus" searchMethod="CONTAINS" searchText="ol mahum;orc;pillard" answers="Les Ol Mahum se font de plus en plus agressifs sur les routes du nord. Des mercenaires.;Un chef Ol Mahum a réuni des clans rivaux dans le secteur. Ça ne présage rien de bon.;Orcs et Ol Mahum, c'est différent. Les Ol Mahum sont des mercenaires à la solde du plus offrant. Dangereux." />
+    <fakePlayerChat fpcName="Corvus" searchMethod="CONTAINS" searchText="mission;travail;contrat" answers="Je prends des contrats d'éclairage. Pas de babysitting, pas de convoi. Juste de la reconnaissance.;Si tu cherches quelqu'un pour une expédition vers Oren, je suis disponible — à prix correct.;Ma règle : je reconnais le terrain, je reviens en faire le rapport. Je ne me bats pas pour quelqu'un d'autre." />
+
+    <!-- Réactions -->
+    <fakePlayerChat fpcName="Corvus" searchMethod="EQUALS" searchText="merci"                 answers="Hmm.;C'est normal.;Fais bon usage de l'information." />
+    <fakePlayerChat fpcName="Corvus" searchMethod="EQUALS" searchText="vraiment ?"            answers="Je mens rarement. Ça coûte trop cher.;Oui. Vraiment.;Tu penses que j'ai le temps d'inventer des histoires ?" />
+
+
+    <!-- ============================================================ -->
+    <!-- NELLE — Elfe, Dion                                           -->
+    <!-- Ancienne servante du temple elfique. Mélancolique.           -->
+    <!-- ============================================================ -->
+
+    <!-- Interpellation par son nom (CONTAINS : "nelle", "bonjour nelle", "nelle ?") -->
+    <fakePlayerChat fpcName="Nelle" searchMethod="CONTAINS"   searchText="nelle"              answers="C'est moi, oui.;Tu me connais ?;Que veux-tu savoir ?" />
+
+    <fakePlayerChat fpcName="Nelle" searchMethod="EQUALS"     searchText="salut"              answers="Sois le bienvenu, voyageur.;Que les arbres te guident.;Bonjour." />
+    <fakePlayerChat fpcName="Nelle" searchMethod="STARTS_WITH" searchText="comment tu vas"    answers="Je vis avec le souvenir de ce qui était. C'est doux et douloureux à la fois.;Je vais... j'existe. La différence m'échappe parfois.;Sereine. Cette ville me manque de calme, mais j'y suis habituée maintenant." />
+
+    <!-- Elfes, Histoire -->
+    <fakePlayerChat fpcName="Nelle" searchMethod="CONTAINS" searchText="elfe;arbre mère;forêt" answers="La Forêt des Elfes... mes ancêtres y vivaient en harmonie depuis des millénaires avant la Grande Guerre.;L'Arbre Mère protège encore ceux qui en sont dignes. Mais la douleur de ce monde se ressent jusque dans ses racines.;Les elfes ont enseigné la magie aux humains. Une décision dont nous portons encore le poids." />
+    <fakePlayerChat fpcName="Nelle" searchMethod="CONTAINS" searchText="géant;ancien;passé"   answers="Les géants... nous les servions. Ils nous dépassaient en sagesse mais pas en immortalité. Et c'est ce qui les a perdus.;Le Marteau du Désespoir d'Einhasad a mis fin à leur ère. Ce qu'elle a détruit pour les punir, elle ne l'a pas reconstruit.;Certaines ruines des géants subsistent encore. On dit qu'elles abritent encore des fragments de leur puissance." />
+    <fakePlayerChat fpcName="Nelle" searchMethod="CONTAINS" searchText="elfes noirs;drow;sombre" answers="Les Elfes Noirs... nos frères égarés. Shilen les a choisis parce qu'ils portaient en eux la même colère qu'elle.;Je ne les juge pas. L'exil fait des choses à une âme.;Méfie-toi tout de même. L'obscurité qu'ils portent n'est pas uniquement métaphorique." />
+    <fakePlayerChat fpcName="Nelle" searchMethod="CONTAINS" searchText="magie;sort;arcane"    answers="La magie vient des dieux. Ce que nous en faisons, c'est notre responsabilité.;Apprendre la magie prend une vie entière. La désapprendre est impossible.;Les humains apprennent vite. Trop vite parfois, sans comprendre ce qu'ils mettent en mouvement." />
+    <fakePlayerChat fpcName="Nelle" searchMethod="CONTAINS" searchText="shilen;sombre;malédiction" answers="Shilen est la fille blessée d'Einhasad et de Gran Kain. Sa colère est ancienne et profonde.;Les créatures de Shilen ne sont pas simplement des monstres. Elles sont les enfants d'une douleur originelle.;Depuis la chute de l'Empire, les serviteurs de Shilen gagnent du terrain. Ce n'est pas un hasard." />
+    <fakePlayerChat fpcName="Nelle" searchMethod="CONTAINS" searchText="dion;humains;ville"   answers="Dion... une ville humaine. Bruyante et désordonnée, mais vivante à sa façon.;Je suis ici depuis que mon temple de l'est a été rasé. Je n'avais nulle part d'autre où aller.;Les humains sont étranges. Ils construisent, ils détruisent, ils pleurent, puis ils recommencent." />
+    <fakePlayerChat fpcName="Nelle" searchMethod="CONTAINS" searchText="espoir;avenir;futur"  answers="Les arbres voient des siècles défiler. Ce qui paraît une catastrophe aux mortels est parfois juste une saison.;L'espoir ? Oui. Mais patience. Les elfes comptent en générations, pas en années.;Je crois que ce monde se relèvera. Je ne suis pas certaine d'en voir le commencement." />
+
+    <!-- Réactions -->
+    <fakePlayerChat fpcName="Nelle" searchMethod="EQUALS" searchText="merci"                  answers="Que la forêt te guide.;De rien, voyageur.;C'est peu de chose." />
+    <fakePlayerChat fpcName="Nelle" searchMethod="EQUALS" searchText="vraiment ?"             answers="Les elfes ne mentent pas facilement. Cela nous coûte trop.;Aussi vrai que l'Arbre Mère est ancien.;J'ai mille ans de mémoire derrière moi. Je parle avec soin." />
+    <fakePlayerChat fpcName="Nelle" searchMethod="EQUALS" searchText="c'est triste"           answers="Oui. Mais la tristesse est une forme de mémoire.;Beaucoup de choses sont tristes dans ce monde. On apprend à vivre avec.;La beauté et la douleur coexistent. C'est la nature de l'existence." />
+
 </list>

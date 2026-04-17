@@ -59,6 +59,7 @@ import org.l2jmobius.gameserver.network.serverpackets.NpcSay;
 import org.l2jmobius.gameserver.network.serverpackets.RecipeShopManageList;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
+import org.l2jmobius.gameserver.network.serverpackets.ValidateLocation;
 import org.l2jmobius.gameserver.taskmanagers.AttackStanceTaskManager;
 
 /**
@@ -1049,16 +1050,30 @@ public class RequestActionUse extends ClientPacket
 		{
 			return false;
 		}
-		
+
 		if (!player.isSitting() && (target instanceof StaticObject) && (((StaticObject) target).getType() == 1) && player.isInsideRadius2D(target, StaticObject.INTERACTION_DISTANCE))
 		{
 			final ChairSit cs = new ChairSit(player, target.getId());
 			player.sendPacket(cs);
 			player.sitDown();
 			player.broadcastPacket(cs);
+			
+			// Ajustement de hauteur pour les tabourets custom (IDs 25200010 à 25200056)
+			// Les tabourets sont plus hauts que les trônes de château,
+			// on remonte le personnage pour qu'il soit posé sur l'assise.
+			final int objectId = ((StaticObject) target).getId();
+			if ((objectId >= 25200010) && (objectId <= 25200056))
+			{
+				// Décalage Z : valeur positive = remonter le personnage
+				// Ajuster cette valeur selon le résultat visuel (essayer 20, 30, 40...)
+				final int chairZOffset = 10;
+				player.setXYZ(player.getX(), player.getY(), player.getZ() + chairZOffset);
+				player.broadcastPacket(new ValidateLocation(player));
+			}
+			
 			return true;
 		}
-		
+
 		if (player.isFakeDeath())
 		{
 			player.stopEffects(EffectType.FAKE_DEATH);

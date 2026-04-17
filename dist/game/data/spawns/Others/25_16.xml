@@ -53,5 +53,6 @@
 		<npc id="31683" x="183584" y="-53552" z="-1903" heading="25000" respawnDelay="60" /> <!-- Eye of Argos -->
 		<npc id="31705" x="191280" y="-49552" z="-2976" heading="0" respawnDelay="60" /> <!-- Daimon the White-Eyed -->
 		<npc id="31920" x="164304" y="-47600" z="-3507" heading="-25104" respawnDelay="60" /> <!-- Ghost Chamberlain of Elmoreden -->
+		<npc id="900033" x="165724" y="-46434" z="-3544" heading="16225" respawnDelay="60" /> <!-- Berserkr - Brute -->
 	</spawn>
 </list>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="22_23">
+		<npc id="900033" x="70910" y="166009" z="-3352" heading="31728" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="900034" x="84888" y="164168" z="-3248" heading="18373" respawnDelay="60" /> <!-- Markarios - L'esclavagiste -->
+		<npc id="900034" x="68164" y="177312" z="-2976" heading="8303" respawnDelay="60" /> <!-- Markarios - L'esclavagiste -->
+	</spawn>
+</list>

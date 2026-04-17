@@ -12,5 +12,7 @@
 		<npc id="35419" x="177408" y="-17904" z="-2229" heading="6000" respawnDelay="60" /> <!-- Hephaeston -->
 		<npc id="35420" x="179040" y="-13717" z="-2263" heading="5456" respawnDelay="60" /> <!-- Loken -->
 		<npc id="35421" x="177598" y="-18610" z="-2238" heading="0" respawnDelay="60" /> <!-- Biggerstaff -->
+		<npc id="31101" x="171936" y="-17600" z="-4899" heading="48543" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
+		<npc id="31101" x="169258" y="-17939" z="-3168" heading="14057" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
 	</spawn>
 </list>

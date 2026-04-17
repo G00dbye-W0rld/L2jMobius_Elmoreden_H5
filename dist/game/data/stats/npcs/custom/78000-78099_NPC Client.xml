@@ -187,5 +187,1229 @@
 			<height normal="23.5" />
 		</collision>
 	</npc>
+		<npc id="78018" level="80" name="Diane" title="Serveuse" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="8.5" />
+			<height normal="22.3" />
+		</collision>
+	</npc>
+			<npc id="78019" level="80" name="Pameline" title="Serveuse" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="8.5" />
+			<height normal="22.2" />
+		</collision>
+	</npc>
+			<npc id="78020" level="80" name="Agathine" title="Serveuse" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="8.5" />
+			<height normal="22.2" />
+		</collision>
+	</npc>
+<!-- ========== SHEV NPCs 78020-78036 ========== -->
+	
+	<npc id="78021" level="60" name="Kunda A" usingServerSideName="true" type="Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6820" sp="742" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3862" hpRegen="11.85" mp="1493" mpRegen="2.78" />
+			<attack physical="1314" magical="470" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="780" magical="382" />
+			<attribute>
+				<attack type="EARTH" value="0" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="28" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="14" /> <!-- HP Increase -->
+			<skill id="4410" level="9" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Humanoids -->
+			<skill id="4275" level="2" /> <!-- Resist Daggers -->
+			<skill id="4278" level="1" /> <!-- Sword/Spear Resistance -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="true">
+			<clanList>
+				<clan>SHEV</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="8" />
+			<height normal="31" />
+		</collision>
+	</npc>
 
+	<npc id="78022" level="60" name="Spa Engineer" usingServerSideName="true" type="Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6820" sp="742" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3862" hpRegen="11.85" mp="1493" mpRegen="2.78" />
+			<attack physical="1314" magical="470" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="780" magical="382" />
+			<attribute>
+				<attack type="EARTH" value="0" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="28" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="14" /> <!-- HP Increase -->
+			<skill id="4410" level="9" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Humanoids -->
+			<skill id="4275" level="2" /> <!-- Resist Daggers -->
+			<skill id="4278" level="1" /> <!-- Sword/Spear Resistance -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="true">
+			<clanList>
+				<clan>SHEV</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="35" />
+			<height normal="32" />
+		</collision>
+	</npc>
+
+	<npc id="78023" level="60" name="Kunda B" usingServerSideName="true" type="Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6820" sp="742" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3862" hpRegen="11.85" mp="1493" mpRegen="2.78" />
+			<attack physical="1314" magical="470" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="780" magical="382" />
+			<attribute>
+				<attack type="EARTH" value="0" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="28" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="14" /> <!-- HP Increase -->
+			<skill id="4410" level="9" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Humanoids -->
+			<skill id="4275" level="2" /> <!-- Resist Daggers -->
+			<skill id="4278" level="1" /> <!-- Sword/Spear Resistance -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="true">
+			<clanList>
+				<clan>SHEV</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="8" />
+			<height normal="31" />
+		</collision>
+	</npc>
+
+	<npc id="78024" level="60" name="Kunda C" usingServerSideName="true" type="Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6820" sp="742" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3862" hpRegen="11.85" mp="1493" mpRegen="2.78" />
+			<attack physical="1314" magical="470" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="780" magical="382" />
+			<attribute>
+				<attack type="EARTH" value="0" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="28" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="14" /> <!-- HP Increase -->
+			<skill id="4410" level="9" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Humanoids -->
+			<skill id="4275" level="2" /> <!-- Resist Daggers -->
+			<skill id="4278" level="1" /> <!-- Sword/Spear Resistance -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="true">
+			<clanList>
+				<clan>SHEV</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="8" />
+			<height normal="31" />
+		</collision>
+	</npc>
+
+	<npc id="78025" level="60" name="Spa Normal" usingServerSideName="true" type="Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6820" sp="742" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3862" hpRegen="11.85" mp="1493" mpRegen="2.78" />
+			<attack physical="1314" magical="470" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="780" magical="382" />
+			<attribute>
+				<attack type="EARTH" value="0" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="28" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="14" /> <!-- HP Increase -->
+			<skill id="4410" level="9" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Humanoids -->
+			<skill id="4275" level="2" /> <!-- Resist Daggers -->
+			<skill id="4278" level="1" /> <!-- Sword/Spear Resistance -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="true">
+			<clanList>
+				<clan>SHEV</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="8" />
+			<height normal="31" />
+		</collision>
+	</npc>
+
+	<npc id="78026" level="60" name="Spa Proletariat Female" usingServerSideName="true" type="Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6820" sp="742" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3862" hpRegen="11.85" mp="1493" mpRegen="2.78" />
+			<attack physical="1314" magical="470" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="780" magical="382" />
+			<attribute>
+				<attack type="EARTH" value="0" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="28" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="14" /> <!-- HP Increase -->
+			<skill id="4410" level="9" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Humanoids -->
+			<skill id="4275" level="2" /> <!-- Resist Daggers -->
+			<skill id="4278" level="1" /> <!-- Sword/Spear Resistance -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="true">
+			<clanList>
+				<clan>SHEV</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="8" />
+			<height normal="31" />
+		</collision>
+	</npc>
+
+	<npc id="78027" level="60" name="Spa Proletariat Male" usingServerSideName="true" type="Monster">
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="6820" sp="742" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3862" hpRegen="11.85" mp="1493" mpRegen="2.78" />
+			<attack physical="1314" magical="470" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="780" magical="382" />
+			<attribute>
+				<attack type="EARTH" value="0" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="28" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="14" /> <!-- HP Increase -->
+			<skill id="4410" level="9" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Humanoids -->
+			<skill id="4275" level="2" /> <!-- Resist Daggers -->
+			<skill id="4278" level="1" /> <!-- Sword/Spear Resistance -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="true">
+			<clanList>
+				<clan>SHEV</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="8" />
+			<height normal="31" />
+		</collision>
+	</npc>
+
+	<npc id="78028" level="60" name="Tauti Pre" usingServerSideName="true" type="Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6820" sp="742" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3862" hpRegen="11.85" mp="1493" mpRegen="2.78" />
+			<attack physical="1314" magical="470" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="780" magical="382" />
+			<attribute>
+				<attack type="EARTH" value="0" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="28" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="14" /> <!-- HP Increase -->
+			<skill id="4410" level="9" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Humanoids -->
+			<skill id="4275" level="2" /> <!-- Resist Daggers -->
+			<skill id="4278" level="1" /> <!-- Sword/Spear Resistance -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="true">
+			<clanList>
+				<clan>SHEV</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="40" />
+			<height normal="52" />
+		</collision>
+	</npc>
+
+	<npc id="78029" level="60" name="Kunda A" usingServerSideName="true" type="Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6820" sp="742" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3862" hpRegen="11.85" mp="1493" mpRegen="2.78" />
+			<attack physical="1314" magical="470" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="780" magical="382" />
+			<attribute>
+				<attack type="EARTH" value="0" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="28" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="14" /> <!-- HP Increase -->
+			<skill id="4410" level="9" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Humanoids -->
+			<skill id="4275" level="2" /> <!-- Resist Daggers -->
+			<skill id="4278" level="1" /> <!-- Sword/Spear Resistance -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="true">
+			<clanList>
+				<clan>SHEV</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="8" />
+			<height normal="31" />
+		</collision>
+	</npc>
+
+	<npc id="78030" level="60" name="Spa Engineer" usingServerSideName="true" type="Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6820" sp="742" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3862" hpRegen="11.85" mp="1493" mpRegen="2.78" />
+			<attack physical="1314" magical="470" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="780" magical="382" />
+			<attribute>
+				<attack type="EARTH" value="0" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="28" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="14" /> <!-- HP Increase -->
+			<skill id="4410" level="9" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Humanoids -->
+			<skill id="4275" level="2" /> <!-- Resist Daggers -->
+			<skill id="4278" level="1" /> <!-- Sword/Spear Resistance -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="true">
+			<clanList>
+				<clan>SHEV</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="35" />
+			<height normal="32" />
+		</collision>
+	</npc>
+
+	<npc id="78031" level="60" name="Kunda B" usingServerSideName="true" type="Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6820" sp="742" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3862" hpRegen="11.85" mp="1493" mpRegen="2.78" />
+			<attack physical="1314" magical="470" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="780" magical="382" />
+			<attribute>
+				<attack type="EARTH" value="0" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="28" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="14" /> <!-- HP Increase -->
+			<skill id="4410" level="9" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Humanoids -->
+			<skill id="4275" level="2" /> <!-- Resist Daggers -->
+			<skill id="4278" level="1" /> <!-- Sword/Spear Resistance -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="true">
+			<clanList>
+				<clan>SHEV</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="8" />
+			<height normal="31" />
+		</collision>
+	</npc>
+
+	<npc id="78032" level="60" name="Kunda C" usingServerSideName="true" type="Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6820" sp="742" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3862" hpRegen="11.85" mp="1493" mpRegen="2.78" />
+			<attack physical="1314" magical="470" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="780" magical="382" />
+			<attribute>
+				<attack type="EARTH" value="0" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="28" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="14" /> <!-- HP Increase -->
+			<skill id="4410" level="9" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Humanoids -->
+			<skill id="4275" level="2" /> <!-- Resist Daggers -->
+			<skill id="4278" level="1" /> <!-- Sword/Spear Resistance -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="true">
+			<clanList>
+				<clan>SHEV</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="8" />
+			<height normal="31" />
+		</collision>
+	</npc>
+
+	<npc id="78033" level="60" name="Spa Normal" usingServerSideName="true" type="Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6820" sp="742" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3862" hpRegen="11.85" mp="1493" mpRegen="2.78" />
+			<attack physical="1314" magical="470" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="780" magical="382" />
+			<attribute>
+				<attack type="EARTH" value="0" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="28" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="14" /> <!-- HP Increase -->
+			<skill id="4410" level="9" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Humanoids -->
+			<skill id="4275" level="2" /> <!-- Resist Daggers -->
+			<skill id="4278" level="1" /> <!-- Sword/Spear Resistance -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="true">
+			<clanList>
+				<clan>SHEV</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="8" />
+			<height normal="31" />
+		</collision>
+	</npc>
+
+	<npc id="78034" level="60" name="Spa Proletariat Female" usingServerSideName="true" type="Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6820" sp="742" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3862" hpRegen="11.85" mp="1493" mpRegen="2.78" />
+			<attack physical="1314" magical="470" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="780" magical="382" />
+			<attribute>
+				<attack type="EARTH" value="0" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="28" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="14" /> <!-- HP Increase -->
+			<skill id="4410" level="9" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Humanoids -->
+			<skill id="4275" level="2" /> <!-- Resist Daggers -->
+			<skill id="4278" level="1" /> <!-- Sword/Spear Resistance -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="true">
+			<clanList>
+				<clan>SHEV</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="8" />
+			<height normal="31" />
+		</collision>
+	</npc>
+
+	<npc id="78035" level="60" name="Spa Proletariat Male" usingServerSideName="true" type="Monster">
+		<race>HUMANOID</race>
+		<sex>MALE</sex>
+		<acquire exp="6820" sp="742" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3862" hpRegen="11.85" mp="1493" mpRegen="2.78" />
+			<attack physical="1314" magical="470" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="780" magical="382" />
+			<attribute>
+				<attack type="EARTH" value="0" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="28" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="14" /> <!-- HP Increase -->
+			<skill id="4410" level="9" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Humanoids -->
+			<skill id="4275" level="2" /> <!-- Resist Daggers -->
+			<skill id="4278" level="1" /> <!-- Sword/Spear Resistance -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="true">
+			<clanList>
+				<clan>SHEV</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="8" />
+			<height normal="31" />
+		</collision>
+	</npc>
+
+	<npc id="78036" level="60" name="Tauti Pre" usingServerSideName="true" type="Monster">
+		<race>HUMANOID</race>
+		<sex>FEMALE</sex>
+		<acquire exp="6820" sp="742" />
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3862" hpRegen="11.85" mp="1493" mpRegen="2.78" />
+			<attack physical="1314" magical="470" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="780" magical="382" />
+			<attribute>
+				<attack type="EARTH" value="0" />
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="28" />
+				<run ground="132" />
+			</speed>
+		</stats>
+		<status undying="false" canBeSown="true" />
+		<skillList>
+			<skill id="4408" level="14" /> <!-- HP Increase -->
+			<skill id="4410" level="9" /> <!-- Weak P. Atk. -->
+			<skill id="4411" level="9" /> <!-- Strong M. Atk. -->
+			<skill id="4412" level="13" /> <!-- Very Weak P. Def. -->
+			<skill id="4413" level="13" /> <!-- Very Strong M. Def. -->
+			<skill id="4416" level="1" /> <!-- Humanoids -->
+			<skill id="4275" level="2" /> <!-- Resist Daggers -->
+			<skill id="4278" level="1" /> <!-- Sword/Spear Resistance -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="300" clanHelpRange="800" isAggressive="true">
+			<clanList>
+				<clan>SHEV</clan>
+			</clanList>
+		</ai>
+		<collision>
+			<radius normal="40" />
+			<height normal="52" />
+		</collision>
+	</npc>
+<!-- ========== WOG Buildings 78040-78077 ========== -->
+	
+	<!-- SAWMILLS (78040-78044) -->
+	<npc id="78040" level="1" type="Folk" name="Orc Sawmill">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+		</parameters>
+		<race>ETC</race>
+		<sex>ETC</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+			<attack physical="100" magical="100" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="100" magical="100" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="0" />
+				<run ground="0" />
+			</speed>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4045" level="1" /> <!-- Resist Full Magic Attack -->
+			<skill id="4390" level="1" /> <!-- NPC Abnormal Immunity -->
+			<skill id="4416" level="13" /> <!-- Humanoids -->
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="0" clanHelpRange="0" />
+		<collision>
+			<radius normal="50" />
+			<height normal="100" />
+		</collision>
+	</npc>
+
+	<npc id="78041" level="1" type="Folk" name="Human Sawmill">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+		</parameters>
+		<race>ETC</race>
+		<sex>ETC</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+			<attack physical="100" magical="100" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="100" magical="100" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="0" />
+				<run ground="0" />
+			</speed>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4390" level="1" />
+			<skill id="4416" level="13" />
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="0" clanHelpRange="0" />
+		<collision>
+			<radius normal="50" />
+			<height normal="100" />
+		</collision>
+	</npc>
+
+	<npc id="78042" level="1" type="Folk" name="Dark Elf Sawmill">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+		</parameters>
+		<race>ETC</race>
+		<sex>ETC</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+			<attack physical="100" magical="100" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="100" magical="100" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="0" />
+				<run ground="0" />
+			</speed>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4390" level="1" />
+			<skill id="4416" level="13" />
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="0" clanHelpRange="0" />
+		<collision>
+			<radius normal="50" />
+			<height normal="100" />
+		</collision>
+	</npc>
+
+	<npc id="78043" level="1" type="Folk" name="Elf Sawmill">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+		</parameters>
+		<race>ETC</race>
+		<sex>ETC</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+			<attack physical="100" magical="100" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="100" magical="100" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="0" />
+				<run ground="0" />
+			</speed>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4390" level="1" />
+			<skill id="4416" level="13" />
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="0" clanHelpRange="0" />
+		<collision>
+			<radius normal="50" />
+			<height normal="100" />
+		</collision>
+	</npc>
+
+	<npc id="78044" level="1" type="Folk" name="Dwarf Sawmill">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+		</parameters>
+		<race>ETC</race>
+		<sex>ETC</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+			<attack physical="100" magical="100" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="100" magical="100" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="0" />
+				<run ground="0" />
+			</speed>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4390" level="1" />
+			<skill id="4416" level="13" />
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="0" clanHelpRange="0" />
+		<collision>
+			<radius normal="50" />
+			<height normal="100" />
+		</collision>
+	</npc>
+
+	<!-- FARMS (78045-78049) -->
+	<npc id="78045" level="1" type="Folk" name="Human Farm">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+		</parameters>
+		<race>ETC</race>
+		<sex>ETC</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+			<attack physical="100" magical="100" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="100" magical="100" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="0" />
+				<run ground="0" />
+			</speed>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4390" level="1" />
+			<skill id="4416" level="13" />
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="0" clanHelpRange="0" />
+		<collision>
+			<radius normal="150" />
+			<height normal="45" />
+		</collision>
+	</npc>
+
+	<npc id="78046" level="1" type="Folk" name="Dark Elf Farm">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+		</parameters>
+		<race>ETC</race>
+		<sex>ETC</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+			<attack physical="100" magical="100" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="100" magical="100" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="0" />
+				<run ground="0" />
+			</speed>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4390" level="1" />
+			<skill id="4416" level="13" />
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="0" clanHelpRange="0" />
+		<collision>
+			<radius normal="150" />
+			<height normal="45" />
+		</collision>
+	</npc>
+
+	<npc id="78047" level="1" type="Folk" name="Elf Farm">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+		</parameters>
+		<race>ETC</race>
+		<sex>ETC</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+			<attack physical="100" magical="100" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="100" magical="100" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="0" />
+				<run ground="0" />
+			</speed>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4390" level="1" />
+			<skill id="4416" level="13" />
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="0" clanHelpRange="0" />
+		<collision>
+			<radius normal="150" />
+			<height normal="45" />
+		</collision>
+	</npc>
+
+	<npc id="78048" level="1" type="Folk" name="Dwarf Farm">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+		</parameters>
+		<race>ETC</race>
+		<sex>ETC</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+			<attack physical="100" magical="100" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="100" magical="100" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="0" />
+				<run ground="0" />
+			</speed>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4390" level="1" />
+			<skill id="4416" level="13" />
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="0" clanHelpRange="0" />
+		<collision>
+			<radius normal="150" />
+			<height normal="45" />
+		</collision>
+	</npc>
+
+	<npc id="78049" level="1" type="Folk" name="Orc Farm">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+		</parameters>
+		<race>ETC</race>
+		<sex>ETC</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+			<attack physical="100" magical="100" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="100" magical="100" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="0" />
+				<run ground="0" />
+			</speed>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4390" level="1" />
+			<skill id="4416" level="13" />
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="0" clanHelpRange="0" />
+		<collision>
+			<radius normal="150" />
+			<height normal="45" />
+		</collision>
+	</npc>
+
+	<!-- DRILLS (78050-78054) -->
+	<npc id="78050" level="1" type="Folk" name="Dark Elf Drill">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+		</parameters>
+		<race>ETC</race>
+		<sex>ETC</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+			<attack physical="100" magical="100" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="100" magical="100" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="0" />
+				<run ground="0" />
+			</speed>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4390" level="1" />
+			<skill id="4416" level="13" />
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="0" clanHelpRange="0" />
+		<collision>
+			<radius normal="60" />
+			<height normal="40" />
+		</collision>
+	</npc>
+
+	<npc id="78051" level="1" type="Folk" name="Dwarf Drill">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+		</parameters>
+		<race>ETC</race>
+		<sex>ETC</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+			<attack physical="100" magical="100" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="100" magical="100" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="0" />
+				<run ground="0" />
+			</speed>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4390" level="1" />
+			<skill id="4416" level="13" />
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="0" clanHelpRange="0" />
+		<collision>
+			<radius normal="60" />
+			<height normal="40" />
+		</collision>
+	</npc>
+
+	<npc id="78052" level="1" type="Folk" name="Elf Drill">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+		</parameters>
+		<race>ETC</race>
+		<sex>ETC</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+			<attack physical="100" magical="100" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="100" magical="100" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="0" />
+				<run ground="0" />
+			</speed>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4390" level="1" />
+			<skill id="4416" level="13" />
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="0" clanHelpRange="0" />
+		<collision>
+			<radius normal="60" />
+			<height normal="40" />
+		</collision>
+	</npc>
+
+	<npc id="78053" level="1" type="Folk" name="Human Drill">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+		</parameters>
+		<race>ETC</race>
+		<sex>ETC</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+			<attack physical="100" magical="100" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="100" magical="100" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="0" />
+				<run ground="0" />
+			</speed>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4390" level="1" />
+			<skill id="4416" level="13" />
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="0" clanHelpRange="0" />
+		<collision>
+			<radius normal="60" />
+			<height normal="40" />
+		</collision>
+	</npc>
+
+	<npc id="78054" level="1" type="Folk" name="Orc Drill">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+		</parameters>
+		<race>ETC</race>
+		<sex>ETC</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+			<attack physical="100" magical="100" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="100" magical="100" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="0" />
+				<run ground="0" />
+			</speed>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4390" level="1" />
+			<skill id="4416" level="13" />
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="0" clanHelpRange="0" />
+		<collision>
+			<radius normal="60" />
+			<height normal="40" />
+		</collision>
+	</npc>
+
+	<!-- MINE WAGONS & RESOURCES (78055-78056) -->
+	<npc id="78055" level="1" type="Folk" name="Mine Wagon">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+		</parameters>
+		<race>ETC</race>
+		<sex>ETC</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+			<attack physical="100" magical="100" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="100" magical="100" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="0" />
+				<run ground="0" />
+			</speed>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4390" level="1" />
+			<skill id="4416" level="13" />
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="0" clanHelpRange="0" />
+		<collision>
+			<radius normal="20" />
+			<height normal="0.5" />
+		</collision>
+	</npc>
+
+	<npc id="78056" level="1" type="Folk" name="Resource Pile">
+		<parameters>
+			<param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="0" />
+		</parameters>
+		<race>ETC</race>
+		<sex>ETC</sex>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+			<attack physical="100" magical="100" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="100" magical="100" />
+			<attribute>
+				<defence fire="150" water="150" wind="150" earth="150" holy="150" dark="150" default="150" />
+			</attribute>
+			<speed>
+				<walk ground="0" />
+				<run ground="0" />
+			</speed>
+		</stats>
+		<status attackable="false" />
+		<skillList>
+			<skill id="4045" level="1" />
+			<skill id="4390" level="1" />
+			<skill id="4416" level="13" />
+		</skillList>
+		<exCrtEffect>false</exCrtEffect>
+		<ai aggroRange="0" clanHelpRange="0" />
+		<collision>
+			<radius normal="20" />
+			<height normal="0.5" />
+		</collision>
+	</npc>
 </list>

@@ -1,5 +1,4 @@
 /**
- /**
  * Route Guardian AI avec portée configurable (méthode CreatureSay)
  */
 package ai.areas.Elmoreden;
@@ -21,6 +20,7 @@ import ai.AbstractNpcAI;
 /**
  * Route Guardian AI - Système d'IA réutilisable pour les boss des routes d'Elmoreden II Gère l'aggro automatique et les dialogues immersifs RP pour donner vie aux boss. Les déplacements sont gérés via routes.xml. NPCs gérés: - Mercenaire de Rune (Lvl 15): Mercenaire brutal cherchant à dépouiller
  * les voyageurs - Imperial Déserteur (Lvl 20): Ancien soldat déchu de l'Empire - Cultiste Kainiste (Lvl 40): Adorateur de Kain en quête de sacrifices - Berserkr Orc (Lvl 60): Guerrier orc sombré dans la folie du combat - Esclavagiste (Lvl 80): Chasseur d'esclaves pour le Marché des Lanternes Rouges
+ * - Geôlier de Schuttgart: Gardien strict des prisons de la cité - Exécuteur de Schuttgart: Bourreau impitoyable au service de Schuttgart
  * @author Harda
  */
 public class RouteGuardianAI extends AbstractNpcAI
@@ -45,6 +45,8 @@ public class RouteGuardianAI extends AbstractNpcAI
 	private static final int CULTISTE_KAINISTE = 900032;
 	private static final int BERSERKR_ORC = 900033;
 	private static final int ESCLAVAGISTE = 900034;
+	private static final int GEOLIER_SCHUTTGART = 900035;
+	private static final int EXECUTEUR_SCHUTTGART = 900036;
 	
 	static
 	{
@@ -206,6 +208,69 @@ public class RouteGuardianAI extends AbstractNpcAI
 			"Je ne verrai pas... les Lanternes Rouges...",
 			"Ma dernière chasse... fut un échec..."
 		}, 40000, 90000));
+		
+		// Configuration du Geôlier de Schuttgart
+		// Gardien strict et incorruptible des prisons de Schuttgart
+		BOSS_CONFIGS.put(GEOLIER_SCHUTTGART, new BossConfig("Geôlier de Schuttgart", new String[]
+		{
+			"Ces cellules sont mon royaume...",
+			"Personne n'échappe à ma vigilance...",
+			"La justice de Schuttgart est inflexible...",
+			"Les chaînes résonnent... un son familier...",
+			"Chaque prisonnier porte son poids de fautes...",
+			"Les murs de pierre gardent bien des secrets..."
+		}, new String[]
+		{
+			"Vous n'avez rien à faire ici.",
+			"Entrée interdite ! Faites demi-tour immédiatement !",
+			"Vous osez défier l'autorité de Schuttgart ?",
+			"Cette zone est strictement surveillée !",
+			"Vous venez de franchir une ligne dangereuse !"
+		}, new String[]
+		{
+			"Reculez, maintenant !",
+			"Vous allez trop loin !",
+			"L'ordre sera maintenu, coûte que coûte !",
+			"Vous regretterez votre insolence !",
+			"Ma vigilance ne faillit jamais !"
+		}, new String[]
+		{
+			"La cité… ne laissera pas passer ça…",
+			"Les prisons... resteront... gardées...",
+			"Schuttgart... vengera... son geôlier..."
+		}, DEFAULT_IDLE_MIN_DELAY, DEFAULT_IDLE_MAX_DELAY));
+		
+		// Configuration de l'Exécuteur de Schuttgart
+		// Bourreau impitoyable et redoutable au service de la justice de Schuttgart
+		BOSS_CONFIGS.put(EXECUTEUR_SCHUTTGART, new BossConfig("Exécuteur de Schuttgart", new String[]
+		{
+			"Ma lame a déjà tranché tant de têtes...",
+			"La justice de Schuttgart est sans appel...",
+			"Chaque condamné supplie... mais en vain...",
+			"L'échafaud m'attend pour sa prochaine victime...",
+			"Mon travail est sombre... mais nécessaire...",
+			"La mort est mon métier... et j'excelle..."
+		}, new String[]
+		{
+			"Vous avez signé votre arrêt de mort.",
+			"Votre exécution sera rapide... ou longue, selon mon humeur !",
+			"Un nouveau condamné pour ma collection !",
+			"La lame du bourreau ne rate jamais sa cible !",
+			"Préparez-vous à rencontrer votre fin !"
+		}, new String[]
+		{
+			"Vous pensez être des héros ?",
+			"On va nettoyer après vous.",
+			"Votre résistance ne fait que prolonger l'agonie !",
+			"J'ai exécuté des centaines comme vous !",
+			"La douleur n'est que le début !"
+		}, new String[]
+		{
+			"Impossible... le bourreau... ne peut tomber...",
+			"Ma lame... échappera... à jamais...",
+			"Schuttgart... perdra... son exécuteur...",
+			"La mort... me prend... ironiquement..."
+		}, 35000, 75000));
 	}
 	
 	public RouteGuardianAI()

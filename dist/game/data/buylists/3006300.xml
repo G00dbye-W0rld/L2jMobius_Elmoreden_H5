@@ -2,6 +2,7 @@
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/buylist.xsd">
 	<npcs>
 		<npc>30063</npc> <!-- Lara -->
+		<npc>85410</npc>
 	</npcs>
 	<item id="1835" /> <!-- Soulshot: No Grade -->
 	<item id="2509" /> <!-- Spiritshot: No Grade -->

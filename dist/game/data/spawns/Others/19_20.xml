@@ -151,5 +151,16 @@
 		<npc id="31500" x="-21635" y="77075" z="-5168" heading="16000" respawnDelay="60" /> <!-- Dimensional Gate Keeper -->
 		<npc id="31845" x="-19909" y="68742" z="-3552" heading="37366" respawnDelay="60" /> <!-- Bloody Pixy -->
 		<npc id="31850" x="-24483" y="76369" z="-3584" heading="4223" respawnDelay="60" /> <!-- Blight Treant -->
+		<npc id="32076" x="-13978" y="73035" z="-3448" heading="41733" respawnDelay="60" /> <!-- Box -->
+		<npc id="900031" x="-14004" y="72967" z="-3448" heading="45342" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="-13912" y="73050" z="-3456" heading="16872" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="-13912" y="73050" z="-3456" heading="16872" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="32076" x="-3581" y="77272" z="-3552" heading="32447" respawnDelay="60" /> <!-- Box -->
+		<npc id="900031" x="-3581" y="77199" z="-3552" heading="49151" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="-3744" y="77254" z="-3552" heading="29373" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="-3744" y="77254" z="-3552" heading="29373" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="31098" x="-25667" y="77334" z="-3389" heading="33358" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
+		<npc id="77016" x="-7263" y="95083" z="-2691" heading="24461" respawnDelay="60" /> <!-- Coffre au trésor - N°16 -->
+		<npc id="77017" x="-16874" y="91491" z="-3219" heading="24461" respawnDelay="60" /> <!-- Coffre au trésor - N°17 -->
 	</spawn>
 </list>

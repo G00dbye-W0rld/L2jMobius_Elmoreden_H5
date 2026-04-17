@@ -226,7 +226,6 @@
 		<npc id="21107" x="25527" y="163820" z="-3370" heading="0" respawnDelay="30" /> <!-- Delu Lizardman Commander -->
 		<npc id="30057" x="20777" y="144971" z="-3068" heading="53248" respawnDelay="60" /> <!-- Aldo -->
 		<npc id="30058" x="20750" y="144432" z="-3068" heading="8192" respawnDelay="60" /> <!-- Holvas -->
-		<npc id="30059" x="15631" y="142885" z="-2704" heading="16000" respawnDelay="60" /> <!-- Trisha -->
 		<npc id="30060" x="17999" y="144484" z="-3046" heading="6000" respawnDelay="60" /> <!-- Sabrin -->
 		<npc id="30061" x="17948" y="144560" z="-3046" heading="6000" respawnDelay="60" /> <!-- Casey -->
 		<npc id="30062" x="19313" y="146229" z="-3069" heading="49152" respawnDelay="60" /> <!-- Sonia -->
@@ -295,7 +294,6 @@
 		<npc id="31798" x="17388" y="146912" z="-3104" heading="3000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31799" x="21088" y="145424" z="-3088" heading="16500" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31800" x="19248" y="143040" z="-3040" heading="31000" respawnDelay="60" /> <!-- Adventure Guildsman -->
-		<npc id="32327" x="17136" y="144896" z="-3008" heading="26624" respawnDelay="60" /> <!-- Adventurers' Guide -->
 		<npc id="32478" x="20560" y="144768" z="-3080" heading="33000" respawnDelay="60" /> <!-- Dimensional Merchant -->
 		<npc id="32480" x="17282" y="147500" z="-3120" heading="34422" respawnDelay="60" /> <!-- Ronde -->
 		<npc id="32484" x="18228" y="146030" z="-3088" heading="41852" respawnDelay="60" /> <!-- Pathfinder Worker -->
@@ -308,5 +306,42 @@
 		<npc id="35405" x="18634" y="143342" z="-3010" heading="64500" respawnDelay="60" /> <!-- Flynn -->
 		<npc id="35406" x="20237" y="145941" z="-3124" heading="49152" respawnDelay="60" /> <!-- Jabilo -->
 		<npc id="35407" x="19996" y="146216" z="-3111" heading="57344" respawnDelay="60" /> <!-- Seth -->
+		<npc id="90007" x="17806" y="145256" z="-3032" heading="38901" respawnDelay="60" /> <!-- Contact - Guilde de la Main -->
+		<npc id="35062" x="17521" y="145224" z="-3048" heading="22020" respawnDelay="60" /> <!-- Headquarters -->
+		<npc id="32076" x="17479" y="145177" z="-3048" heading="37192" respawnDelay="60" /> <!-- Box -->
+		<npc id="32076" x="17478" y="145217" z="-3048" heading="16644" respawnDelay="60" /> <!-- Box -->
+		<npc id="32076" x="17711" y="144996" z="-3032" heading="22517" respawnDelay="60" /> <!-- Box -->
+		<npc id="139" x="17711" y="144996" z="-3032" heading="22517" respawnDelay="60" /> <!-- Birthday Cake -->
+		<npc id="32076" x="17731" y="145009" z="-3032" heading="23023" respawnDelay="60" /> <!-- Box -->
+		<npc id="32028" x="17731" y="145009" z="-3032" heading="23023" respawnDelay="60" /> <!-- Holy Grail -->
+		<npc id="32076" x="17751" y="145022" z="-3032" heading="23246" respawnDelay="60" /> <!-- Box -->
+		<npc id="85218" x="17735" y="145038" z="-3032" heading="48792" respawnDelay="60" /> <!-- Villageois -->
+		<npc id="900031" x="7196" y="143230" z="-3368" heading="4401" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900032" x="26822" y="142941" z="-2840" heading="55653" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900032" x="26667" y="143191" z="-2864" heading="22172" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900031" x="16257" y="161631" z="-3568" heading="44244" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="16452" y="161564" z="-3600" heading="24793" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="16347" y="161672" z="-3568" heading="44057" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900009" x="18079" y="144844" z="-3040" heading="49151" respawnDelay="60" /> <!-- Elandra - Grimoire des Illusions -->
+		<npc id="85217" x="17656" y="145305" z="-3048" heading="55991" respawnDelay="60" /> <!-- Citadin - Peuple -->
+		<npc id="85215" x="18154" y="146070" z="-3088" heading="4765" respawnDelay="60" /> <!-- Soldat - Peuple -->
+		<npc id="85214" x="18416" y="145079" z="-3080" heading="38404" respawnDelay="60" /> <!-- Enfant - Peuple -->
+		<npc id="85212" x="18839" y="145558" z="-3112" heading="64839" respawnDelay="60" /> <!-- Citadin - Peuple -->
+		<npc id="85216" x="18872" y="145553" z="-3112" heading="28544" respawnDelay="60" /> <!-- Villageoise - Peuple -->
+		<npc id="85218" x="18866" y="145585" z="-3104" heading="41227" respawnDelay="60" /> <!-- Villageois - Peuple -->
+		<npc id="85213" x="17501" y="145261" z="-3048" heading="61212" respawnDelay="60" /> <!-- Vieillard - Peuple -->
+		<npc id="50007" x="16669" y="142173" z="-2688" heading="28318" respawnDelay="60" /> <!-- Andromeda - Wedding Manager -->
+		<npc id="900031" x="17919" y="154684" z="-3552" heading="23095" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="21540" y="148284" z="-3176" heading="18011" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900033" x="15028" y="150487" z="-3352" heading="24394" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="900033" x="2321" y="132307" z="-3608" heading="25294" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="85213" x="16242" y="143792" z="-2896" heading="9470" respawnDelay="60" /> <!-- Vieillard - Peuple -->
+		<npc id="85222" x="15987" y="142184" z="-2688" heading="19543" respawnDelay="60" /> <!-- Cristal -->
+		<npc id="30059" x="15815" y="142877" z="-2696" heading="10969" respawnDelay="60" /> <!-- Trisha - Gatekeeper -->
+		<npc id="77011" x="11872" y="147915" z="-3035" heading="4886" respawnDelay="60" /> <!-- Coffre au trésor - N°11 -->
+		<npc id="77012" x="16216" y="154056" z="-3555" heading="4886" respawnDelay="60" /> <!-- Coffre au trésor - N°12 -->
+		<npc id="900400" x="17593" y="145015" z="-3032" heading="5753" respawnDelay="60" /> <!-- De Larivière - Medecin de Peste -->
+		<npc id="85426" x="16171" y="144187" z="-2984" heading="49895" respawnDelay="60" /> <!-- Alliée du Creux - Khor Varan -->
+		<npc id="81001" x="22734" y="145022" z="-3344" heading="57654" respawnDelay="60" /> <!-- Gladus - Duelist -->
 	</spawn>
 </list>

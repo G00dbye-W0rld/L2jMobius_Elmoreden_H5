@@ -96,7 +96,6 @@
 		<npc id="30990" x="-80785" y="149735" z="-3040" heading="23000" respawnDelay="5" /> <!-- Lottery Ticket Seller -->
 		<npc id="31031" x="-81280" y="154369" z="-3165" heading="16384" respawnDelay="5" /> <!-- Broadcasting Tower -->
 		<npc id="31046" x="-81520" y="152256" z="-3120" heading="-16160" respawnDelay="60" /> <!-- Marsden -->
-		<npc id="31076" x="-83123" y="150868" z="-3120" heading="0" respawnDelay="60" /> <!-- Newbie Guide -->
 		<npc id="31078" x="-80555" y="150387" z="-3040" heading="45000" respawnDelay="60" /> <!-- Priest of Dawn -->
 		<npc id="31085" x="-82368" y="151618" z="-3120" heading="48000" respawnDelay="60" /> <!-- Dusk Priestess -->
 		<npc id="31092" x="-84745" y="151732" z="-3128" heading="50000" respawnDelay="60" /> <!-- Black Marketeer of Mammon -->
@@ -128,5 +127,27 @@
 		<npc id="35399" x="-79803" y="150032" z="-3044" heading="32768" respawnDelay="60" /> <!-- Luce -->
 		<npc id="35400" x="-79587" y="151436" z="-3041" heading="8192" respawnDelay="60" /> <!-- Horner -->
 		<npc id="35401" x="-79800" y="151598" z="-3044" heading="32768" respawnDelay="60" /> <!-- Amiel -->
+		<npc id="900031" x="-88982" y="150962" z="-3560" heading="61603" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="-88926" y="151251" z="-3544" heading="9284" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="901010" x="-83113" y="150797" z="-3120" heading="4287" respawnDelay="60" /> <!-- Neros - Gardien des Chroniques -->
+		<npc id="900031" x="-77865" y="157334" z="-3208" heading="27931" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="-77893" y="157082" z="-3192" heading="816" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900032" x="-78952" y="155976" z="-3152" heading="17078" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="35422" x="-81283" y="149643" z="-3120" heading="15610" respawnDelay="60" /> <!-- Flag of Winner -->
+		<npc id="900009" x="-81280" y="149796" z="-3120" heading="17184" respawnDelay="60" /> <!-- Elandra - Grimoire des Illusions -->
+		<npc id="32076" x="-81327" y="149795" z="-3120" heading="60520" respawnDelay="60" /> <!-- Box -->
+		<npc id="32076" x="-81359" y="149825" z="-3120" heading="39694" respawnDelay="60" /> <!-- Box -->
+		<npc id="85212" x="-82017" y="151311" z="-3120" heading="27353" respawnDelay="60" /> <!-- Citadin - Peuple -->
+		<npc id="85216" x="-81019" y="150302" z="-3040" heading="25072" respawnDelay="60" /> <!-- Villageoise - Peuple -->
+		<npc id="85217" x="-82050" y="151332" z="-3120" heading="55163" respawnDelay="60" /> <!-- Citadin - Peuple -->
+		<npc id="85214" x="-81019" y="150321" z="-3040" heading="32767" respawnDelay="60" /> <!-- Enfant - Peuple -->
+		<npc id="85213" x="-82006" y="151350" z="-3120" heading="32500" respawnDelay="60" /> <!-- Vieillard - Peuple -->
+		<npc id="85213" x="-83078" y="152430" z="-3128" heading="16610" respawnDelay="60" /> <!-- Vieillard - Peuple -->
+		<npc id="31093" x="-79993" y="150005" z="-3040" heading="63231" respawnDelay="60" /> <!-- Preacher of Doom -->
+		<npc id="85113" x="-81302" y="152230" z="-3120" heading="50306" respawnDelay="60" /> <!-- Karl - Friperie -->
+		<npc id="77001" x="-94869" y="147417" z="-2672" heading="46168" respawnDelay="60" /> <!-- Coffre au trésor - N°1 -->
+		<npc id="77002" x="-85231" y="134302" z="-3032" heading="35808" respawnDelay="60" /> <!-- Coffre au trésor - N°2 -->
+		<npc id="77007" x="-73216" y="154031" z="-1477" heading="18767" respawnDelay="60" /> <!-- Coffre au trésor - N°7 -->
+		<npc id="85426" x="-80163" y="150295" z="-3040" heading="36694" respawnDelay="60" /> <!-- Alliée du Creux - Khor Varan -->
 	</spawn>
 </list>

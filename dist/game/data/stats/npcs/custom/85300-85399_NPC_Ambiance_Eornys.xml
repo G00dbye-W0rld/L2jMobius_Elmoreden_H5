@@ -224,4 +224,56 @@
 			<height normal="23" />
 		</collision>
 	</npc>
+	<npc id="85312" displayId="32632" name="Prisonnier brisé" title="Schuttgart" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="9.5" />
+			<height normal="22.5" />
+		</collision>
+	</npc>
+	<npc id="85313" displayId="32632" name="Prisonnier survivant" title="Schuttgart" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="9.5" />
+			<height normal="22.5" />
+		</collision>
+	</npc>
+		<npc id="85314" displayId="78001" level="80" name="Geolier capturé" title="Sschuttgart" usingServerSideName="true"  usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="10" />
+			<height normal="17.5" />
+		</collision>
+	</npc>
+	<npc id="85315" displayId="32071" level="83" name="Gamin" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+		<!-- Confirmed CT2.5 -->
+		<parameters>
+		    <param name="MoveAroundSocial" value="0" />
+			<param name="MoveAroundSocial1" value="110" />
+			<param name="MoveAroundSocial2" value="110" />
+		</parameters>
+		<stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+			<vitals hp="3835.59060587002" hpRegen="8.5" mp="1777.4" mpRegen="3" />
+			<attack physical="1099.42361669366" magical="750.763809564873" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+			<defence physical="353.86144" magical="258.94045" />
+			<speed>
+				<walk ground="45" />
+				<run ground="180" />
+			</speed>
+			<hitTime>430</hitTime>
+		</stats>
+		<collision>
+			<radius normal="5" />
+			<height normal="12.3" />
+		</collision>
+	</npc>
+	<npc id="85316" displayId="78006" level="80" name="Befur" title="Forgeron" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="9" />
+			<height normal="17.5" />
+		</collision>
+	</npc>
+	<npc id="85317" displayId="78014" level="80" name="Pahrs Ke" title="Guerrier Mechin" usingServerSideName="true" usingServerSideTitle="true" type="Folk">
+				<collision>
+			<radius normal="8.5" />
+			<height normal="23" />
+		</collision>
+	</npc>
 </list>

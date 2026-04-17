@@ -542,6 +542,7 @@ import quests.Q10503_FrintezzaEmbroideredSoulCloak.Q10503_FrintezzaEmbroideredSo
 import quests.Q10504_JewelOfAntharas.Q10504_JewelOfAntharas;
 import quests.Q10505_JewelOfValakas.Q10505_JewelOfValakas;
 import quests.Q10506_Herborist.Q10506_Herborist;
+import quests.Q10507_GiranAntidote.Q10507_GiranAntidote;
 
 /**
  * @author NosBit, Mobius
@@ -1071,6 +1072,7 @@ public class QuestMasterHandler
 		Q10504_JewelOfAntharas.class,
 		Q10505_JewelOfValakas.class,
 		Q10506_Herborist.class,
+		Q10507_GiranAntidote.class,
 	};
 	
 	public static void main(String[] args)

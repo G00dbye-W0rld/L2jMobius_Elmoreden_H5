@@ -22,5 +22,6 @@
 		<npc id="31845" x="-14748" y="29766" z="-3576" heading="16977" respawnDelay="60" /> <!-- Bloody Pixy -->
 		<npc id="31850" x="-8547" y="18117" z="-3384" heading="51896" respawnDelay="60" /> <!-- Blight Treant -->
 		<npc id="31850" x="-6151" y="26309" z="-3344" heading="14324" respawnDelay="60" /> <!-- Blight Treant -->
+		<npc id="31118" x="-22573" y="13929" z="-3118" heading="27986" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
 	</spawn>
 </list>

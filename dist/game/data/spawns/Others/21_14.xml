@@ -218,5 +218,7 @@
 		<npc id="32090" x="35652" y="-117571" z="-1272" heading="57344" respawnDelay="60" /> <!-- Dead Leopard's Carcass -->
 		<npc id="32656" x="62440" y="-117169" z="-3064" heading="0" respawnDelay="60" />
 		<npc id="32656" x="63089" y="-106595" z="-2384" heading="0" respawnDelay="60" />
+		<npc id="35422" x="63929" y="-122676" z="-2912" heading="58563" respawnDelay="60" /> <!-- Flag of Winner -->
+		<npc id="18927" x="63628" y="-122622" z="-2888" heading="22688" respawnDelay="60" /> <!-- Fire -->
 	</spawn>
 </list>

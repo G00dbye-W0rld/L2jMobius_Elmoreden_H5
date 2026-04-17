@@ -25,6 +25,7 @@ import java.util.logging.Logger;
 import org.l2jmobius.Config;
 import org.l2jmobius.gameserver.handler.ChatHandler;
 import org.l2jmobius.gameserver.handler.IChatHandler;
+import org.l2jmobius.gameserver.managers.FakePlayerChatManager;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.model.World;
 import org.l2jmobius.gameserver.model.WorldObject;
@@ -211,6 +212,15 @@ public class Say2 extends ClientPacket
 		if (Config.USE_SAY_FILTER)
 		{
 			checkText();
+		}
+		
+		// Elmoreden II — FPC écoutent le chat /all dans un rayon.
+		// onGeneralChat() sélectionne le FPC le plus proche (ou celui dont le nom
+		// est mentionné) et programme sa réponse avec un délai naturel.
+		// Pas de return : le message continue son broadcast normal vers les joueurs.
+		if (chatType == ChatType.GENERAL)
+		{
+			FakePlayerChatManager.getInstance().onGeneralChat(player, _text);
 		}
 		
 		final IChatHandler handler = ChatHandler.getInstance().getHandler(chatType);

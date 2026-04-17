@@ -36,7 +36,6 @@
 		<npc id="20356" x="-47163" y="211311" z="-3356" heading="1754" respawnDelay="20" /> <!-- Langk Lizardman Leader -->
 		<npc id="20356" x="-46972" y="206767" z="-3437" heading="20657" respawnDelay="20" /> <!-- Langk Lizardman Leader -->
 		<npc id="20356" x="-46372" y="211450" z="-3324" heading="0" respawnDelay="20" /> <!-- Langk Lizardman Leader -->
-		<npc id="20356" x="-46296" y="213910" z="-3490" heading="22872" respawnDelay="20" /> <!-- Langk Lizardman Leader -->
 		<npc id="20356" x="-45704" y="205661" z="-3670" heading="0" respawnDelay="20" /> <!-- Langk Lizardman Leader -->
 		<npc id="20356" x="-45667" y="211628" z="-3324" heading="0" respawnDelay="20" /> <!-- Langk Lizardman Leader -->
 		<npc id="20356" x="-43502" y="208668" z="-3403" heading="0" respawnDelay="20" /> <!-- Langk Lizardman Leader -->
@@ -77,7 +76,6 @@
 		<npc id="20548" x="-50906" y="209854" z="-3600" heading="0" respawnDelay="20" /> <!-- Ol Mahum Deserter -->
 		<npc id="20548" x="-50677" y="211200" z="-2994" heading="6724" respawnDelay="20" /> <!-- Ol Mahum Deserter -->
 		<npc id="20548" x="-48188" y="211926" z="-3286" heading="6787" respawnDelay="20" /> <!-- Ol Mahum Deserter -->
-		<npc id="20548" x="-46661" y="212816" z="-3425" heading="4363" respawnDelay="20" /> <!-- Ol Mahum Deserter -->
 		<npc id="20548" x="-46365" y="208366" z="-3510" heading="25092" respawnDelay="20" /> <!-- Ol Mahum Deserter -->
 		<npc id="20548" x="-46272" y="210916" z="-3376" heading="0" respawnDelay="20" /> <!-- Ol Mahum Deserter -->
 		<npc id="20548" x="-46157" y="207403" z="-3482" heading="29580" respawnDelay="20" /> <!-- Ol Mahum Deserter -->
@@ -127,7 +125,6 @@
 		<npc id="21101" x="-46574" y="211094" z="-3376" heading="0" respawnDelay="20" /> <!-- Langk Lizardman Shaman -->
 		<npc id="21101" x="-46191" y="210097" z="-3389" heading="23678" respawnDelay="20" /> <!-- Langk Lizardman Shaman -->
 		<npc id="21101" x="-45832" y="211180" z="-3372" heading="12559" respawnDelay="20" /> <!-- Langk Lizardman Shaman -->
-		<npc id="21101" x="-44924" y="213852" z="-3324" heading="14071" respawnDelay="20" /> <!-- Langk Lizardman Shaman -->
 		<npc id="21101" x="-42854" y="211530" z="-3533" heading="0" respawnDelay="20" /> <!-- Langk Lizardman Shaman -->
 		<npc id="21101" x="-42350" y="211708" z="-3608" heading="0" respawnDelay="20" /> <!-- Langk Lizardman Shaman -->
 		<npc id="21101" x="-42148" y="210640" z="-3344" heading="0" respawnDelay="20" /> <!-- Langk Lizardman Shaman -->
@@ -143,5 +140,9 @@
 		<npc id="31095" x="-41568" y="209344" z="-5085" heading="49000" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
 		<npc id="31103" x="-41568" y="210128" z="-5088" heading="16500" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
 		<npc id="31494" x="-41251" y="209886" z="-5085" heading="32000" respawnDelay="60" /> <!-- Dimensional Gate Keeper -->
+		<npc id="20356" x="-46153" y="215034" z="-3512" heading="7116" respawnDelay="20" /> <!-- Langk Lizardman Leader -->
+		<npc id="20548" x="-46409" y="213918" z="-3504" heading="46800" respawnDelay="20" /> <!-- Ol Mahum Deserter -->
+		<npc id="21101" x="-44927" y="214435" z="-3240" heading="17730" respawnDelay="20" /> <!-- Langk Lizardman Shaman -->
+		<npc id="31095" x="-42005" y="205848" z="-3305" heading="53554" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
 	</spawn>
 </list>

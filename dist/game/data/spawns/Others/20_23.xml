@@ -125,5 +125,8 @@
 		<npc id="31801" x="17972" y="169945" z="-3496" heading="20000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31802" x="14784" y="168800" z="-3504" heading="58000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31803" x="13520" y="169840" z="-3712" heading="2000" respawnDelay="60" /> <!-- Adventure Guildsman -->
+		<npc id="77019" x="24931" y="166730" z="-3259" heading="24461" respawnDelay="60" /> <!-- Coffre au trésor - N°19 -->
+		<npc id="77020" x="9847" y="169407" z="-3523" heading="23713" respawnDelay="60" /> <!-- Coffre au trésor - N°20 -->
+		<npc id="85426" x="18207" y="170042" z="-3488" heading="29276" respawnDelay="60" /> <!-- Alliée du Creux - Khor Varan -->
 	</spawn>
 </list>

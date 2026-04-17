@@ -533,5 +533,11 @@
 		<npc id="32742" x="86351" y="85797" z="-2864" heading="64112" respawnDelay="60" /> <!-- Laki -->
 		<npc id="32743" x="86381" y="85967" z="-2864" heading="59652" respawnDelay="60" /> <!-- Sally -->
 		<npc id="32744" x="86522" y="85792" z="-2888" heading="57244" respawnDelay="60" /> <!-- Johnny -->
+		<npc id="900033" x="74979" y="89906" z="-3144" heading="55826" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="900034" x="88495" y="71107" z="-3450" heading="4056" respawnDelay="60" /> <!-- Markarios - L'esclavagiste -->
+		<npc id="900033" x="76122" y="88843" z="-3168" heading="49151" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="900032" x="96744" y="76757" z="-3560" heading="52331" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900032" x="97104" y="76343" z="-3552" heading="58672" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="31116" x="73949" y="78783" z="-3342" heading="39976" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
 	</spawn>
 </list>

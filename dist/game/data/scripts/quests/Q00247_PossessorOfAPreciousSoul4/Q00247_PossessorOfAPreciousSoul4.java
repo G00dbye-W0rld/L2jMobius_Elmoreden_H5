@@ -135,7 +135,11 @@ public class Q00247_PossessorOfAPreciousSoul4 extends Quest
 			}
 			case LADY_OF_LAKE:
 			{
-				if (st.isCond(2))
+				if (st.isCompleted())
+				{
+					htmltext = getAlreadyCompletedMsg(player);
+				}
+				else if (st.isCond(2))
 				{
 					htmltext = "31745-1.html";
 				}

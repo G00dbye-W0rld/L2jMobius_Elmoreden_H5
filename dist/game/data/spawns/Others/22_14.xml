@@ -651,5 +651,10 @@
 		<npc id="32656" x="74373" y="-116917" z="-2216" heading="0" respawnDelay="60" />
 		<npc id="32656" x="74378" y="-121639" z="-3024" heading="0" respawnDelay="60" />
 		<npc id="32656" x="76154" y="-127437" z="-3144" heading="744" respawnDelay="60" />
+		<npc id="85211" x="70026" y="-111593" z="-1768" heading="62664" respawnDelay="60" /> <!-- Mort -->
+		<npc id="85211" x="69882" y="-111431" z="-1784" heading="23963" respawnDelay="60" /> <!-- Mort -->
+		<npc id="85211" x="69756" y="-111514" z="-1784" heading="38843" respawnDelay="60" /> <!-- Mort -->
+		<npc id="85211" x="69919" y="-111589" z="-1776" heading="61038" respawnDelay="60" /> <!-- Mort -->
+		<npc id="85211" x="70782" y="-111261" z="-1816" heading="3767" respawnDelay="60" /> <!-- Mort -->
 	</spawn>
 </list>

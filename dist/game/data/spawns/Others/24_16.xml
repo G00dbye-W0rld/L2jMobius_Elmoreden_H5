@@ -83,7 +83,6 @@
 		<npc id="31839" x="148548" y="-56376" z="-2779" heading="5000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31840" x="147556" y="-57828" z="-2979" heading="49000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31841" x="150748" y="-57372" z="-2979" heading="28000" respawnDelay="60" /> <!-- Adventure Guildsman -->
-		<npc id="32327" x="148077" y="-55367" z="-2728" heading="32768" respawnDelay="60" /> <!-- Adventurers' Guide -->
 		<npc id="32478" x="146144" y="-57900" z="-2976" heading="44000" respawnDelay="60" /> <!-- Dimensional Merchant -->
 		<npc id="32499" x="143472" y="-58991" z="-3464" heading="40959" respawnDelay="60" /> <!-- Ketra Orc Shaman -->
 		<npc id="32594" x="147558" y="-55157" z="-2728" heading="53248" respawnDelay="60" /> <!-- Leopard -->
@@ -99,5 +98,8 @@
 		<npc id="35466" x="148224" y="-56496" z="-2779" heading="21000" respawnDelay="60" /> <!-- Gerard -->
 		<npc id="35467" x="149024" y="-55456" z="-2765" heading="0" respawnDelay="60" /> <!-- Branhillde -->
 		<npc id="35468" x="148912" y="-55568" z="-2779" heading="32000" respawnDelay="60" /> <!-- Lambert -->
+		<npc id="900033" x="136125" y="-56155" z="-3384" heading="56471" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="900033" x="138017" y="-56812" z="-3512" heading="56471" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="85426" x="147368" y="-56543" z="-2776" heading="5344" respawnDelay="60" /> <!-- Alliée du Creux - Khor Varan -->
 	</spawn>
 </list>

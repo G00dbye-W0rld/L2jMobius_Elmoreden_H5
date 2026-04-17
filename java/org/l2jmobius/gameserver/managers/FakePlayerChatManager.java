@@ -23,6 +23,8 @@ package org.l2jmobius.gameserver.managers;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
 
 import org.w3c.dom.Document;
@@ -37,6 +39,7 @@ import org.l2jmobius.gameserver.data.xml.FakePlayerData;
 import org.l2jmobius.gameserver.geoengine.GeoEngine;
 import org.l2jmobius.gameserver.model.Spawn;
 import org.l2jmobius.gameserver.model.StatSet;
+import org.l2jmobius.gameserver.model.World;
 import org.l2jmobius.gameserver.model.actor.Npc;
 import org.l2jmobius.gameserver.model.actor.Player;
 import org.l2jmobius.gameserver.network.enums.ChatType;
@@ -44,14 +47,38 @@ import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
  * @author Mobius
+ * @patch Elmoreden II — chat /all (GENERAL) en rayon au lieu du TELL/whisper.
  */
 public class FakePlayerChatManager implements IXmlReader
 {
 	private static final Logger LOGGER = Logger.getLogger(FakePlayerChatManager.class.getName());
 	
 	private static final List<FakePlayerChatHolder> MESSAGES = new ArrayList<>();
-	private static final int MIN_DELAY = 5000;
-	private static final int MAX_DELAY = 15000;
+	
+	// Délais de réponse (ms) — réduits par rapport au vanilla (5000-15000)
+	private static final int MIN_DELAY = 800;
+	private static final int MAX_DELAY = 2500;
+	
+	// Si le joueur interpelle le FPC par son nom : réponse un peu plus rapide
+	private static final int REPLY_DELAY_NAMED_MIN = 600;
+	private static final int REPLY_DELAY_NAMED_MAX = 1400;
+	
+	// Rayon d'écoute du chat /all (identique au rayon client)
+	private static final int CHAT_LISTEN_RADIUS = 1200;
+	
+	// Probabilité de réponse quand personne n'est interpellé directement (%)
+	// Si le nom du FPC est dans le message : toujours 100%
+	private static final int REPLY_CHANCE_PERCENT = 75;
+	
+	// Anti-spam : cooldown par FPC (ms)
+	private static final long REPLY_COOLDOWN_MS = 4000;
+	
+	// objectId -> timestamp dernière réponse
+	private final Map<Integer, Long> _lastReplyTime = new ConcurrentHashMap<>();
+	
+	// -------------------------------------------------------------------------
+	// CHARGEMENT XML (inchangé)
+	// -------------------------------------------------------------------------
 	
 	protected FakePlayerChatManager()
 	{
@@ -78,13 +105,87 @@ public class FakePlayerChatManager implements IXmlReader
 	{
 		forEach(document, "list", listNode -> forEach(listNode, "fakePlayerChat", fakePlayerChatNode ->
 		{
-			// Parse attributes of the "fakePlayerChat" element.
 			final StatSet set = new StatSet(parseAttributes(fakePlayerChatNode));
-			
-			// Add a new FakePlayerChatHolder to the MESSAGES collection.
 			MESSAGES.add(new FakePlayerChatHolder(set.getString("fpcName"), set.getString("searchMethod"), set.getString("searchText"), set.getString("answers")));
 		}));
 	}
+	
+	// -------------------------------------------------------------------------
+	// POINT D'ENTREE : chat /all (GENERAL)
+	// -------------------------------------------------------------------------
+	
+	/**
+	 * Appelé depuis Say2Received quand chatType == ChatType.GENERAL. Modification dans Say2Received.java : Remplacer le bloc ChatType.TELL/WHISPER par : if (chatType == ChatType.GENERAL) { FakePlayerChatManager.getInstance().onGeneralChat(player, text); // Pas de return ici : le message continue
+	 * son broadcast normal }
+	 */
+	public void onGeneralChat(Player player, String text)
+	{
+		if ((player == null) || (text == null) || text.isEmpty())
+		{
+			return;
+		}
+		
+		final String textLower = text.toLowerCase().trim();
+		
+		// Collecter les FPC talkables dans le rayon
+		final List<Npc> nearbyFpc = new ArrayList<>();
+		World.getInstance().forEachVisibleObjectInRange(player, Npc.class, CHAT_LISTEN_RADIUS, npc ->
+		{
+			if (npc.isFakePlayer() && npc.getTemplate().isTalkable())
+			{
+				nearbyFpc.add(npc);
+			}
+		});
+		
+		if (nearbyFpc.isEmpty())
+		{
+			return;
+		}
+		
+		// Sélection du répondant
+		// Priorité 1 : FPC dont le nom apparaît dans le message → réponse garantie
+		// Priorité 2 : FPC le plus proche → réponse à REPLY_CHANCE_PERCENT%
+		Npc selectedFpc = null;
+		boolean nameExplicitlyMentioned = false;
+		
+		for (Npc fpc : nearbyFpc)
+		{
+			if (textLower.contains(fpc.getName().toLowerCase()))
+			{
+				selectedFpc = fpc;
+				nameExplicitlyMentioned = true;
+				break;
+			}
+		}
+		
+		if (selectedFpc == null)
+		{
+			selectedFpc = getClosestFpc(player, nearbyFpc);
+			if (Rnd.get(100) >= REPLY_CHANCE_PERCENT)
+			{
+				return;
+			}
+		}
+		
+		// Anti-spam cooldown
+		final long now = System.currentTimeMillis();
+		final Long lastReply = _lastReplyTime.get(selectedFpc.getObjectId());
+		if ((lastReply != null) && ((now - lastReply) < REPLY_COOLDOWN_MS))
+		{
+			return;
+		}
+		_lastReplyTime.put(selectedFpc.getObjectId(), now);
+		
+		// Programmer la réponse avec délai naturel
+		final String fpcName = selectedFpc.getName();
+		final int delay = nameExplicitlyMentioned ? Rnd.get(REPLY_DELAY_NAMED_MIN, REPLY_DELAY_NAMED_MAX) : Rnd.get(MIN_DELAY, MAX_DELAY);
+		
+		ThreadPool.schedule(() -> manageResponce(player, fpcName, textLower), delay);
+	}
+	
+	// -------------------------------------------------------------------------
+	// MÉTHODES VANILLA (conservées, délais mis à jour)
+	// -------------------------------------------------------------------------
 	
 	public void manageChat(Player player, String fpcName, String message)
 	{
@@ -105,8 +206,8 @@ public class FakePlayerChatManager implements IXmlReader
 		
 		final String text = message.toLowerCase();
 		
-		// tricky question
-		if (text.contains("can you see me"))
+		// Easter egg : "tu me vois ?" (version FR du vanilla "can you see me")
+		if (text.contains("tu me vois") || text.contains("tu peux me voir") || text.contains("vous me voyez"))
 		{
 			final Spawn spawn = SpawnTable.getInstance().getAnySpawn(FakePlayerData.getInstance().getNpcIdByName(fpcName));
 			if (spawn != null)
@@ -118,22 +219,23 @@ public class FakePlayerChatManager implements IXmlReader
 					{
 						if (GeoEngine.getInstance().canSeeTarget(npc, player) && !player.isInvisible())
 						{
-							sendChat(player, fpcName, Rnd.nextBoolean() ? "i am not blind" : Rnd.nextBoolean() ? "of course i can" : "yes");
+							sendChat(player, fpcName, Rnd.nextBoolean() ? "Je ne suis pas aveugle." : Rnd.nextBoolean() ? "Bien sûr que je te vois." : "Oui. Et alors ?");
 						}
 						else
 						{
-							sendChat(player, fpcName, Rnd.nextBoolean() ? "i know you are around" : Rnd.nextBoolean() ? "not at the moment :P" : "no, where are you?");
+							sendChat(player, fpcName, Rnd.nextBoolean() ? "Je sais que tu es dans le coin." : Rnd.nextBoolean() ? "Pas en ce moment... où te caches-tu ?" : "Non. Montre-toi.");
 						}
 					}
 					else
 					{
-						sendChat(player, fpcName, Rnd.nextBoolean() ? "nope, can't see you" : Rnd.nextBoolean() ? "nope" : "no");
+						sendChat(player, fpcName, Rnd.nextBoolean() ? "Non, tu es trop loin." : Rnd.nextBoolean() ? "Pas de là où je suis." : "Non.");
 					}
 					return;
 				}
 			}
 		}
 		
+		// Parcours des entrées de chat (logique vanilla inchangée)
 		for (FakePlayerChatHolder chatHolder : MESSAGES)
 		{
 			if (!chatHolder.getFpcName().equals(fpcName) && !chatHolder.getFpcName().equals("ALL"))
@@ -179,6 +281,9 @@ public class FakePlayerChatManager implements IXmlReader
 		}
 	}
 	
+	/**
+	 * Envoie la réponse du FPC en chat GENERAL (visible de tous les joueurs proches). PATCH : remplace ChatType.WHISPER du vanilla par ChatType.GENERAL + broadcastPacket.
+	 */
 	public void sendChat(Player player, String fpcName, String message)
 	{
 		final Spawn spawn = SpawnTable.getInstance().getAnySpawn(FakePlayerData.getInstance().getNpcIdByName(fpcName));
@@ -187,10 +292,34 @@ public class FakePlayerChatManager implements IXmlReader
 			final Npc npc = spawn.getLastSpawn();
 			if (npc != null)
 			{
-				player.sendPacket(new CreatureSay(npc, ChatType.WHISPER, fpcName, message));
+				npc.broadcastPacket(new CreatureSay(npc, ChatType.GENERAL, fpcName, message));
 			}
 		}
 	}
+	
+	// -------------------------------------------------------------------------
+	// UTILITAIRES
+	// -------------------------------------------------------------------------
+	
+	private Npc getClosestFpc(Player player, List<Npc> fpcList)
+	{
+		Npc closest = null;
+		double closestDist = Double.MAX_VALUE;
+		for (Npc fpc : fpcList)
+		{
+			final double dist = player.calculateDistance3D(fpc);
+			if (dist < closestDist)
+			{
+				closestDist = dist;
+				closest = fpc;
+			}
+		}
+		return closest;
+	}
+	
+	// -------------------------------------------------------------------------
+	// SINGLETON
+	// -------------------------------------------------------------------------
 	
 	public static FakePlayerChatManager getInstance()
 	{

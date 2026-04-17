@@ -102,7 +102,7 @@ public class Camp
 	// ═══════════════════════════════════════════════════════════════
 	// CONFIGURATION DES ATTAQUES - FACILEMENT MODIFIABLE
 	// ═══════════════════════════════════════════════════════════════
-	private static final long ATTACK_CHECK_INTERVAL = 10 * 60 * 1000; // Interval entre chaque vérification (10 min)
+	private static final long ATTACK_CHECK_INTERVAL = 8 * 60 * 1000; // Interval entre chaque vérification (10 min)
 	private static final long ATTACK_WARNING_TIME = 2 * 60 * 1000; // Avertissement 2 min avant (NE PAS MODIFIER)
 	private static final int ATTACK_CHANCE = 10; // 10% de chance d'attaque normale à chaque check
 	private static final int STORM_CHANCE = 15; // 15% de chance de tempête

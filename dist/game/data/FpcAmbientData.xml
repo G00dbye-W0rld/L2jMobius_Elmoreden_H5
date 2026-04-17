@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    ============================================================
+    ELMOREDEN II — FpcAmbientData.xml
+    
+    Phrases spontanées dites par les FakePlayer passifs en /say.
+    Ces phrases s'affichent périodiquement aux joueurs proches,
+    sans qu'ils aient à interagir.
+    
+    Séparateur entre les phrases : ;
+    Tout en minuscules recommandé (cohérence avec le chat whisper)
+    mais la casse est libre ici (c'est du /say, visible par tous).
+    
+    OBJECTIF : donner vie aux villes. Ces phrases doivent
+    sembler naturelles, non répétitives, et lore-cohérentes.
+    
+    Format : <fpcAmbient fpcName="NomExact" lines="phrase1;phrase2;..." />
+    ============================================================
+-->
+<list>
+
+    <!-- ============================================================ -->
+    <!-- BRENNAN — Vétéran, Giran                                     -->
+    <!-- Grommelle, observe, donne des conseils non-sollicités.       -->
+    <!-- ============================================================ -->
+    <fpcAmbient fpcName="Brennan" lines="
+        Ces entrepôts ne sont plus aussi bien gardés qu'avant. J'ai vu deux gardes s'assoupir ce matin.;
+        Des traces de pas inhabituelles près du port cette nuit. Je les signale au commandant.;
+        Autrefois, les légions patrouillaient ces rues. Maintenant ? Deux gardes fatigués et moi.;
+        Le bruit du marché couvre trop de choses. Restez vigilants, les amis.;
+        Je repère trois visages inconnus depuis ce matin. Peut-être des voyageurs. Peut-être pas.;
+        Ces routes sont devenues des cimetières depuis la chute de l'Empire.;
+        Un bon soldat observe avant d'agir. C'est ce que m'a appris mon capitaine.;
+        La garnison manque de recrues. On prend presque n'importe qui maintenant. Ça m'inquiète.;
+        J'ai entendu dire qu'une caravane est arrivée de Dion avec deux hommes de moins. Attaque sur la route.;
+        Ce marché est bruyant. Trop bruyant pour entendre ce qui approche derrière vous.
+    " />
+
+
+    <!-- ============================================================ -->
+    <!-- LYSA — Marchande, Giran                                      -->
+    <!-- Vante sa marchandise, se plaint des taxes, raconte des       -->
+    <!-- rumeurs commerciales.                                        -->
+    <!-- ============================================================ -->
+    <fpcAmbient fpcName="Lysa" lines="
+        Herbes fraîches de la Forêt des Elfes ! Avant que les routes ne soient fermées !;
+        Ces taxes vont me ruiner. Je travaille pour le seigneur du château ou pour moi ?;
+        La dernière caravane d'Aden avait quinze jours de retard. Mes stocks fondent.;
+        Si quelqu'un cherche des potions de soin correctes, j'en ai encore quelques-unes.;
+        On m'a raconté qu'un nain propose des armes ensorcelées près du port. Méfiance.;
+        Les prix du métal ont encore augmenté. Tout augmente. Sauf mes revenus.;
+        Vous cherchez des informations sur les routes ? Je connais quelqu'un qui s'y connaît.;
+        Mon fournisseur d'herbes de Dion n'a plus donné signe de vie depuis un mois.;
+        Giran était le cœur du commerce impérial. Aujourd'hui c'est... toujours un cœur, mais qui bat plus fort pour les voleurs.
+    " />
+
+
+    <!-- ============================================================ -->
+    <!-- ALDRIC — Prêtre d'Einhasad, Gludio                          -->
+    <!-- Prie à voix basse, bénit les passants, partage ses          -->
+    <!-- inquiétudes théologiques.                                    -->
+    <!-- ============================================================ -->
+    <fpcAmbient fpcName="Aldric" lines="
+        Que la lumière d'Einhasad guide vos pas, voyageurs.;
+        Le temple est ouvert. Si votre âme porte un fardeau, venez.;
+        J'ai prié toute la nuit pour les familles que les monstres ont touchées. Einhasad les entend.;
+        Des créatures de Shilen ont été aperçues au sud hier soir. Restez dans les murs après la cloche.;
+        La foi n'est pas une faiblesse. C'est ce qui reste quand tout le reste part.;
+        Solina avait vu ce chaos venir. Si seulement on l'avait écoutée...;
+        L'absence des dieux n'est pas un abandon. C'est une épreuve. Je le crois.;
+        Priez pour les légionnaires tombés. Leur sacrifice mérite mémoire.;
+        Les cultes de Shilen gagnent du terrain dans les ruines à l'est. Cela m'inquiète profondément.;
+        Quiconque apporte des nouvelles de survivants du Monastère du Silence sera récompensé par notre gratitude.;
+        Einhasad n'a pas créé ce monde pour le voir brûler. J'y crois encore.
+    " />
+
+
+    <!-- ============================================================ -->
+    <!-- MIRA — Citoyenne, Gludio                                     -->
+    <!-- Parle à elle-même, s'inquiète, commente la vie quotidienne. -->
+    <!-- ============================================================ -->
+    <fpcAmbient fpcName="Mira" lines="
+        Les enfants... il faudrait les faire rentrer avant la nuit. Les hurlements recommencent dans la forêt.;
+        Mon voisin dit qu'il a vu des flambeaux au loin cette nuit. Des pillards, peut-être.;
+        Le pain a encore augmenté. Comment on va faire, moi je vous demande.;
+        Quelqu'un a vu mon mari ? Grand, cheveux gris, armure de guilde ? Il est parti en éclaireur il y a six semaines.;
+        Ces aventuriers qui passent... j'espère qu'ils font du bien et pas que du bruit.;
+        L'eau du puits a un goût bizarre depuis deux jours. Je fais bouillir, mais quand même.;
+        Mon fils voulait s'engager dans la garnison. Je lui ai dit non. Il est trop jeune pour mourir.;
+        Les nuits sont longues. Et les portes ne semblent plus aussi solides qu'avant.;
+        Si les récoltes ne rentrent pas bientôt, on va encore rationner. Les enfants mangent si peu déjà.;
+        J'entends des bruits de pas dans la ruelle la nuit. Peut-être des gardes. Peut-être pas.
+    " />
+
+
+    <!-- ============================================================ -->
+    <!-- CORVUS — Éclaireur, Dion                                     -->
+    <!-- Donne des alertes, partage ses observations de terrain,      -->
+    <!-- s'adresse aux aventuriers.                                   -->
+    <!-- ============================================================ -->
+    <fpcAmbient fpcName="Corvus" lines="
+        Avis aux aventuriers : le passage nord est surveillé par des Ol Mahum armés. Trois au moins.;
+        J'ai repéré des traces de wyverne à une heure de marche à l'est. Ne vous y aventurez pas seuls.;
+        Les plaines de Dion... autrefois le grenier du continent. Maintenant une zone de tension permanente.;
+        Quelqu'un pour un contrat d'éclairage ? Je cherche un second pour une sortie vers Oren.;
+        La Fourmilière s'étend vers le sud depuis ce printemps. C'est anormal.;
+        J'ai vu une lumière étrange au loin vers Floran hier. Je n'y retournerai pas de nuit.;
+        Un bon aventurier connaît ses limites. Savoir fuir, c'est aussi un art.;
+        Les routes sont dégagées vers le nord ce matin. Profitez-en avant midi ça change vite.;
+        Trois colons de Floran Village manquent à l'appel depuis hier. J'en cherche deux autres pour fouiller la zone.
+    " />
+
+
+    <!-- ============================================================ -->
+    <!-- NELLE — Réfugiée Elfique, Dion                              -->
+    <!-- Philosophique, mélancolique. Elle partage des réflexions     -->
+    <!-- sur le monde, la nature, la mémoire.                        -->
+    <!-- ============================================================ -->
+    <fpcAmbient fpcName="Nelle" lines="
+        Les arbres de cette ville sont jeunes. Ils n'ont pas vu ce que les anciens ont vu.;
+        Je cherche encore des traces de magie elfique ancienne dans ces pierres. L'Empire en a effacé tant.;
+        Ce monde était différent avant. Moi-même je n'en ai que des échos.;
+        Les humains construisent si vite... et oublient si vite aussi.;
+        Le Marteau du Désespoir d'Einhasad a laissé des cicatrices que les cartes ne montrent pas.;
+        Shilen souffre depuis des millénaires. Sa douleur se répand. Ça se sent dans la terre.;
+        Un elfe ne meurt pas facilement. Mais l'exil, lui, tue quelque chose que les armes ne touchent pas.;
+        Les ruines impériales que vous voyez ici ? Des géants ont construit sur ces mêmes pierres, jadis.;
+        La mémoire d'un elfe est une bibliothèque. Certaines pages sont trop douloureuses à relire.;
+        Ce silence près de l'ancien terrain d'éxécution... il signifie quelque chose. Les animaux ne se taisent pas sans raison.
+    " />
+
+</list>

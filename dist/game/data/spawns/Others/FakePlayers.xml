@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
 	<spawn name="FakePlayers">
-		<npc id="80000" x="83485" y="147998" z="-3407" heading="23509" respawnDelay="60" /> <!-- Evi -->
+		<npc id="80000" x="83485"  y="147998" z="-3407" heading="23509" respawnDelay="60" /> <!-- Evi     — Giran  -->
+		<npc id="80001" x="82461"  y="149552" z="-3464" heading="16384" respawnDelay="60" /> <!-- Brennan — Giran  -->
+		<npc id="80002" x="82651"  y="146714" z="-3466" heading="32768" respawnDelay="60" /> <!-- Lysa    — Giran  -->
+		<npc id="80003" x="-12808" y="122763" z="-3112" heading="49152" respawnDelay="60" /> <!-- Aldric  — Gludio -->
+		<npc id="80004" x="-14850" y="123432" z="-3104" heading="0"     respawnDelay="60" /> <!-- Mira    — Gludio -->
+		<npc id="80005" x="18117"  y="146019" z="-3096" heading="32768" respawnDelay="60" /> <!-- Corvus  — Dion ⚠ corriger Routes.xml : spawnX="181170" → "18117" -->
+		<npc id="80006" x="18357"  y="145114" z="-3072" heading="16384" respawnDelay="60" /> <!-- Nelle   — Dion   -->
 	</spawn>
 </list>

@@ -373,5 +373,10 @@
 		<npc id="35625" x="55184" y="-93040" z="-1360" heading="35000" respawnDelay="60" /> <!-- Outer Doorman -->
 		<npc id="35626" x="55400" y="-93008" z="-1360" heading="3000" respawnDelay="60" /> <!-- Outer Doorman -->
 		<npc id="35627" x="53508" y="-93776" z="-1584" heading="36000" respawnDelay="60" /> <!-- Messenger -->
+		<npc id="900033" x="44865" y="-70834" z="-3021" heading="58242" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="900034" x="54812" y="-71814" z="-3480" heading="56644" respawnDelay="60" /> <!-- Markarios - L'esclavagiste -->
+		<npc id="900032" x="45261" y="-73587" z="-3112" heading="25014" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900031" x="60944" y="-70139" z="-3296" heading="16940" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="60997" y="-70191" z="-3288" heading="19739" respawnDelay="60" /> <!-- Imperial - Deserteur -->
 	</spawn>
 </list>

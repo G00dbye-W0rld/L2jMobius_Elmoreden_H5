@@ -789,7 +789,6 @@
 		<npc id="31348" x="35480" y="-48224" z="899" heading="0" respawnDelay="60" /> <!-- Agripel -->
 		<npc id="31349" x="35408" y="-48368" z="899" heading="0" respawnDelay="60" /> <!-- Benedict -->
 		<npc id="31350" x="35416" y="-48076" z="899" heading="0" respawnDelay="60" /> <!-- Dominic -->
-		<npc id="31351" x="37762" y="-37946" z="-3668" heading="49000" respawnDelay="60" /> <!-- Volker -->
 		<npc id="31386" x="59618" y="-42774" z="-3000" heading="0" respawnDelay="240" periodOfDay="day" /> <!-- Violet -->
 		<npc id="31387" x="58790" y="-42646" z="-3000" heading="0" respawnDelay="240" periodOfDay="day" /> <!-- Kurstin -->
 		<npc id="31388" x="59626" y="-41684" z="-3000" heading="0" respawnDelay="240" periodOfDay="day" /> <!-- Mina -->
@@ -838,7 +837,6 @@
 		<npc id="31691" x="38020" y="-46912" z="-1143" heading="0" respawnDelay="60" /> <!-- Training Dummy -->
 		<npc id="31694" x="45664" y="-50368" z="-800" heading="29000" respawnDelay="60" /> <!-- Priest of Dawn -->
 		<npc id="31695" x="44528" y="-48420" z="-800" heading="17000" respawnDelay="60" /> <!-- Priest of Dusk -->
-		<npc id="31696" x="37600" y="-37952" z="-3643" heading="49000" respawnDelay="60" /> <!-- Platis -->
 		<npc id="31698" x="38208" y="-48048" z="899" heading="0" respawnDelay="60" /> <!-- Arisha -->
 		<npc id="31699" x="38384" y="-48064" z="-1151" heading="49000" respawnDelay="60" /> <!-- Stanislava -->
 		<npc id="31742" x="32960" y="-48224" z="1780" heading="33000" respawnDelay="60" /> <!-- Virgil -->
@@ -855,7 +853,6 @@
 		<npc id="32039" x="34842" y="-49756" z="-763" heading="63641" respawnDelay="60" /> <!-- Triol's Mirror -->
 		<npc id="32322" x="44113" y="-47596" z="-792" heading="55308" respawnDelay="60" /> <!-- Item Broker -->
 		<npc id="32326" x="44480" y="-49536" z="-792" heading="42012" respawnDelay="60" /> <!-- Yang -->
-		<npc id="32327" x="43556" y="-47608" z="-792" heading="36864" respawnDelay="60" /> <!-- Adventurers' Guide -->
 		<npc id="32478" x="43568" y="-48976" z="-792" heading="1000" respawnDelay="60" /> <!-- Dimensional Merchant -->
 		<npc id="32484" x="42665" y="-47924" z="-792" heading="54596" respawnDelay="60" /> <!-- Pathfinder Worker -->
 		<npc id="32596" x="37069" y="-49877" z="-1128" heading="16384" respawnDelay="60" /> <!-- Sophia -->
@@ -878,5 +875,48 @@
 		<npc id="35579" x="37811" y="-46092" z="897" heading="46596" respawnDelay="60" /> <!-- Egon -->
 		<npc id="36478" x="43456" y="-49579" z="-796" heading="3743" respawnDelay="60" /> <!-- Mickey -->
 		<npc id="36480" x="36058" y="-48333" z="-1096" heading="0" respawnDelay="60" /> <!-- Scipio -->
+		<npc id="35422" x="37192" y="-39051" z="-3600" heading="22829" respawnDelay="60" /> <!-- Flag of Winner -->
+		<npc id="35422" x="37545" y="-38764" z="-3600" heading="20501" respawnDelay="60" /> <!-- Flag of Winner -->
+		<npc id="32076" x="37996" y="-38758" z="-3584" heading="49151" respawnDelay="60" /> <!-- Box -->
+		<npc id="32076" x="38036" y="-38755" z="-3584" heading="24321" respawnDelay="60" /> <!-- Box -->
+		<npc id="32076" x="38036" y="-38728" z="-3584" heading="42093" respawnDelay="60" /> <!-- Box -->
+		<npc id="32705" x="37998" y="-38720" z="-3584" heading="2215" respawnDelay="60" /> <!-- Zaken's Candle -->
+		<npc id="32705" x="37560" y="-38570" z="-3600" heading="2215" respawnDelay="60" /> <!-- Zaken's Candle -->
+		<npc id="32076" x="37569" y="-38594" z="-3600" heading="7185" respawnDelay="60" /> <!-- Box -->
+		<npc id="32705" x="36977" y="-39057" z="-3600" heading="19739" respawnDelay="60" /> <!-- Zaken's Candle -->
+		<npc id="32076" x="36996" y="-39034" z="-3600" heading="29990" respawnDelay="60" /> <!-- Box -->
+		<npc id="35606" x="37238" y="-38001" z="-3640" heading="41319" respawnDelay="60" /> <!-- Victor's Flag -->
+		<npc id="35606" x="36768" y="-38599" z="-3640" heading="48125" respawnDelay="60" /> <!-- Victor's Flag -->
+		<npc id="32076" x="36672" y="-38593" z="-3640" heading="9112" respawnDelay="60" /> <!-- Box -->
+		<npc id="32076" x="36670" y="-38639" z="-3640" heading="50744" respawnDelay="60" /> <!-- Box -->
+		<npc id="32705" x="37287" y="-38086" z="-3640" heading="39962" respawnDelay="60" /> <!-- Zaken's Candle -->
+		<npc id="31696" x="37082" y="-38122" z="-3640" heading="54863" respawnDelay="60" /> <!-- Platis - Fishing Guild Member -->
+		<npc id="85104" x="38041" y="-38685" z="-3584" heading="904" respawnDelay="60" /> <!-- Déserteur Mendiant -->
+		<npc id="1584" x="37419" y="-38872" z="-3600" heading="19286" respawnDelay="60" /> <!-- Penalty Kick -->
+		<npc id="13130" x="37447" y="-38910" z="-3600" heading="25557" respawnDelay="60" /> <!-- Light Purple Maned Horse -->
+		<npc id="31748" x="37428" y="-38859" z="-3600" heading="49441" respawnDelay="60" /> <!-- Cornerstone of Restraining -->
+		<npc id="31748" x="37343" y="-38943" z="-3600" heading="40898" respawnDelay="60" /> <!-- Cornerstone of Restraining -->
+		<npc id="35422" x="36995" y="-38256" z="-3640" heading="56312" respawnDelay="60" /> <!-- Flag of Winner -->
+		<npc id="13146" x="37383" y="-38978" z="-3600" heading="25063" respawnDelay="60" /> <!-- Tawny-Maned Lion -->
+		<npc id="31351" x="37833" y="-37947" z="-3640" heading="50785" respawnDelay="60" /> <!-- Volker - Wharf Manager -->
+		<npc id="900031" x="42149" y="-42241" z="-2256" heading="35629" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900032" x="47989" y="-55007" z="-3016" heading="5440" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900032" x="48814" y="-53830" z="-2968" heading="6036" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="90007" x="44074" y="-47428" z="-792" heading="61258" respawnDelay="60" /> <!-- Contact - Guilde de la Main -->
+		<npc id="900009" x="44306" y="-47642" z="-792" heading="45796" respawnDelay="60" /> <!-- Elandra - Grimoire des Illusions -->
+		<npc id="900032" x="52997" y="-53281" z="-3184" heading="4377" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="85309" x="38973" y="-38029" z="-3640" heading="34677" respawnDelay="60" /> <!-- Contrebandier - Passeur -->
+		<npc id="900031" x="42101" y="-42048" z="-2228" heading="26590" respawnDelay="60" /> <!-- Soldat - Deserteur -->
+		<npc id="78014" x="43006" y="-47896" z="-792" heading="53988" respawnDelay="60" /> <!-- Mercenaire - Rune -->
+		<npc id="78015" x="43626" y="-48508" z="-792" heading="39673" respawnDelay="60" /> <!-- Marchand - Rune -->
+		<npc id="85311" x="44228" y="-48315" z="-792" heading="33028" respawnDelay="60" /> <!-- Marin - Rune -->
+		<npc id="78016" x="44189" y="-48322" z="-792" heading="2201" respawnDelay="60" /> <!-- Habitante - Rune -->
+		<npc id="900030" x="43223" y="-47388" z="-792" heading="55111" respawnDelay="60" /> <!-- Mercenaire - Brute -->
+		<npc id="900030" x="45936" y="-47986" z="-792" heading="28799" respawnDelay="60" /> <!-- Mercenaire - Brute -->
+		<npc id="900030" x="45687" y="-49365" z="-792" heading="43263" respawnDelay="60" /> <!-- Mercenaire - Brute -->
+		<npc id="900030" x="44901" y="-50050" z="-792" heading="42135" respawnDelay="60" /> <!-- Mercenaire - Brute -->
+		<npc id="900030" x="44055" y="-50261" z="-792" heading="34153" respawnDelay="60" /> <!-- Mercenaire - Brute -->
+		<npc id="900030" x="43444" y="-50848" z="-792" heading="40848" respawnDelay="60" /> <!-- Mercenaire - Brute -->
+		<npc id="85426" x="43096" y="-48474" z="-792" heading="17830" respawnDelay="60" /> <!-- Alliée du Creux - Khor Varan -->
 	</spawn>
 </list>

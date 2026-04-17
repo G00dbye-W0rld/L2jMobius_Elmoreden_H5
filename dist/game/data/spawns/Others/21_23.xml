@@ -10,5 +10,53 @@
 		<npc id="31573" x="48816" y="186240" z="-3484" heading="40000" respawnDelay="60" /> <!-- Monakan -->
 		<npc id="32243" x="36180" y="192030" z="-3744" heading="43260" respawnDelay="60" /> <!-- Cargo Box -->
 		<npc id="32712" x="48158" y="186843" z="-3480" heading="45055" respawnDelay="60" /> <!-- Somulitan -->
+		<npc id="900031" x="43050" y="182593" z="-3376" heading="11873" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="43185" y="182681" z="-3384" heading="24669" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="900031" x="43284" y="182591" z="-3384" heading="57840" respawnDelay="60" /> <!-- Imperial - Deserteur -->
+		<npc id="32076" x="43215" y="182630" z="-3376" heading="30845" respawnDelay="60" /> <!-- Box -->
+		<npc id="900033" x="48004" y="180413" z="-3200" heading="64689" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="30829" x="47754" y="186946" z="-3480" heading="49700" respawnDelay="60" /> <!-- Cooper - Pet Manager -->
+		<npc id="31205" x="47779" y="186926" z="-3480" heading="39558" respawnDelay="60" /> <!-- Katz -->
+		<npc id="900033" x="43642" y="170916" z="-3264" heading="49673" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="31115" x="42464" y="170686" z="-3198" heading="35407" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
+		<npc id="32076" x="47355" y="187303" z="-3480" heading="14988" respawnDelay="60" /> <!-- Box -->
+		<npc id="32076" x="47326" y="187297" z="-3480" heading="22913" respawnDelay="60" /> <!-- Box -->
+		<npc id="32076" x="47356" y="187247" z="-3480" heading="15665" respawnDelay="60" /> <!-- Box -->
+		<npc id="85310" x="47305" y="187238" z="-3480" heading="40959" respawnDelay="60" /> <!-- Contrebandier - Passeur -->
+		<npc id="35606" x="47214" y="187333" z="-3480" heading="63852" respawnDelay="60" /> <!-- Victor's Flag -->
+		<npc id="35422" x="46258" y="187554" z="-3480" heading="60804" respawnDelay="60" /> <!-- Flag of Winner -->
+		<npc id="32076" x="46246" y="187409" z="-3480" heading="27865" respawnDelay="60" /> <!-- Box -->
+		<npc id="32076" x="46236" y="187370" z="-3480" heading="46533" respawnDelay="60" /> <!-- Box -->
+		<npc id="32076" x="46280" y="187393" z="-3480" heading="15719" respawnDelay="60" /> <!-- Box -->
+		<npc id="77013" x="39544" y="168760" z="-3331" heading="4886" respawnDelay="60" /> <!-- Coffre au trésor - N°13 -->
+		<npc id="35422" x="56324" y="164255" z="-2672" heading="46374" respawnDelay="60" /> <!-- Flag of Winner -->
+		<npc id="35422" x="55977" y="164218" z="-2648" heading="53478" respawnDelay="60" /> <!-- Flag of Winner -->
+		<npc id="35425" x="56602" y="163956" z="-2656" heading="61850" respawnDelay="60" /> <!-- Green Flag -->
+		<npc id="35425" x="55790" y="163899" z="-2632" heading="61850" respawnDelay="60" /> <!-- Green Flag -->
+		<npc id="20937" x="57198" y="163950" z="-2704" heading="42053" respawnDelay="60" /> <!-- Tanor Silenos Grunt -->
+		<npc id="20314" x="40545" y="192861" z="-4647" heading="50003" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="40694" y="193102" z="-4665" heading="10608" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="40538" y="193145" z="-4664" heading="29962" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="40731" y="192714" z="-4643" heading="53543" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="40632" y="193111" z="-4648" heading="20211" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="40357" y="193063" z="-4653" heading="39386" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="40059" y="192651" z="-4630" heading="42721" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="40183" y="192499" z="-4626" heading="56289" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="40188" y="193237" z="-4683" heading="17846" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="40486" y="193969" z="-4665" heading="13654" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="40281" y="193743" z="-4665" heading="43684" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="40991" y="194351" z="-4671" heading="11107" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="41021" y="193935" z="-4666" heading="45357" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="20314" x="40439" y="193518" z="-4668" heading="40533" respawnDelay="60" /> <!-- Great White Shark -->
+		<npc id="148" x="57269" y="180269" z="-2656" heading="50119" respawnDelay="60" /> <!-- Campfire -->
+		<npc id="18933" x="57271" y="180263" z="-2656" heading="58498" respawnDelay="60" /> <!-- Fire Feed -->
+		<npc id="31527" x="57425" y="180217" z="-2656" heading="44119" respawnDelay="60" /> <!-- Well -->
+		<npc id="78006" x="46357" y="187433" z="-3480" heading="41966" respawnDelay="60" /> <!-- Befur - Grand Forgeron -->
+		<npc id="32076" x="46413" y="187625" z="-3480" heading="56159" respawnDelay="60" /> <!-- Box -->
+		<npc id="78055" x="46413" y="187625" z="-3480" heading="56159" respawnDelay="60" /> <!-- Mine Wagon -->
+		<npc id="78048" x="48570" y="184969" z="-3480" heading="40087" respawnDelay="60" /> <!-- Dwarf Farm -->
+		<npc id="32076" x="48485" y="185686" z="-3480" heading="18616" respawnDelay="60" /> <!-- Box -->
+		<npc id="32076" x="48433" y="185642" z="-3480" heading="40092" respawnDelay="60" /> <!-- Box -->
+		<npc id="32076" x="48441" y="185699" z="-3480" heading="14929" respawnDelay="60" /> <!-- Box -->
 	</spawn>
 </list>

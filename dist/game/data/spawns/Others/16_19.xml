@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="16_19">
+		<npc id="901010" x="-116935" y="46620" z="360" heading="39268" respawnDelay="60" /> <!-- Neros - Gardien des Chroniques -->
+	</spawn>
+</list>

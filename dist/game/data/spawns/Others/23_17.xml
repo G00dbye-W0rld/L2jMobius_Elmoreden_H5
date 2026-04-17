@@ -90,5 +90,41 @@
 		<npc id="31681" x="118816" y="-19536" z="-2992" heading="50000" respawnDelay="60" /> <!-- Frontier Guard -->
 		<npc id="31681" x="118912" y="-19584" z="-3024" heading="50000" respawnDelay="60" /> <!-- Frontier Guard -->
 		<npc id="31681" x="119011" y="-19518" z="-2647" heading="60000" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="900032" x="107049" y="-4375" z="-3256" heading="27735" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900032" x="107549" y="-2543" z="-3288" heading="62171" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900032" x="105944" y="-2717" z="-3432" heading="37052" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
+		<npc id="900033" x="102877" y="-1061" z="-3461" heading="39245" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="900033" x="113133" y="-12916" z="-1656" heading="65348" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="900033" x="109814" y="-12113" z="-1688" heading="17432" respawnDelay="60" /> <!-- Berserkr - Brute -->
+		<npc id="31677" x="111941" y="-12236" z="-1728" heading="65271" respawnDelay="60" /> <!-- Border Patrol -->
+		<npc id="31677" x="112127" y="-11859" z="-1720" heading="11603" respawnDelay="60" /> <!-- Border Patrol -->
+		<npc id="31677" x="111586" y="-11811" z="-1712" heading="29130" respawnDelay="60" /> <!-- Border Patrol -->
+		<npc id="31677" x="111177" y="-11831" z="-1712" heading="10356" respawnDelay="60" /> <!-- Border Patrol -->
+		<npc id="31677" x="111168" y="-10567" z="-1864" heading="29476" respawnDelay="60" /> <!-- Border Patrol -->
+		<npc id="31677" x="110892" y="-9997" z="-2008" heading="20788" respawnDelay="60" /> <!-- Border Patrol -->
+		<npc id="31677" x="110947" y="-10118" z="-1968" heading="53601" respawnDelay="60" /> <!-- Border Patrol -->
+		<npc id="31677" x="110346" y="-10412" z="-1944" heading="13584" respawnDelay="60" /> <!-- Border Patrol -->
+		<npc id="31677" x="110147" y="-10303" z="-1968" heading="10694" respawnDelay="60" /> <!-- Border Patrol -->
+		<npc id="30886" x="110239" y="-10363" z="-1952" heading="16749" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="110687" y="-11104" z="-1776" heading="45235" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="110333" y="-11107" z="-1720" heading="32390" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="109969" y="-11396" z="-1552" heading="42771" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="109780" y="-11687" z="-1440" heading="42208" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="109423" y="-11995" z="-1312" heading="41497" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="109182" y="-12279" z="-1232" heading="41812" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="108864" y="-12624" z="-1152" heading="41384" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="108602" y="-12879" z="-1048" heading="38636" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="108824" y="-13136" z="-992" heading="27259" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="109569" y="-13146" z="-992" heading="65506" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="110379" y="-13147" z="-992" heading="65523" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="111367" y="-13169" z="-992" heading="65364" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="112478" y="-13158" z="-992" heading="2223" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="113229" y="-13194" z="-992" heading="65036" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="113887" y="-13161" z="-992" heading="34197" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="114385" y="-12614" z="-1008" heading="15273" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="114243" y="-11957" z="-1144" heading="18604" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="114243" y="-11957" z="-1144" heading="18604" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="113493" y="-11238" z="-1240" heading="24891" respawnDelay="60" /> <!-- Frontier Guard -->
+		<npc id="30886" x="112813" y="-10582" z="-1328" heading="24517" respawnDelay="60" /> <!-- Frontier Guard -->
 	</spawn>
 </list>

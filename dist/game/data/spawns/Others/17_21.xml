@@ -204,5 +204,7 @@
 		<npc id="31129" x="-75072" y="111968" z="-4897" heading="32500" respawnDelay="60" /> <!-- Festival Guide -->
 		<npc id="31130" x="-75920" y="111376" z="-4897" heading="16500" respawnDelay="60" /> <!-- Festival Guide -->
 		<npc id="31131" x="-78928" y="110768" z="-4897" heading="16500" respawnDelay="60" /> <!-- Festival Guide -->
+		<npc id="77003" x="-81649" y="125447" z="-3592" heading="19231" respawnDelay="60" /> <!-- Coffre au trésor - N°3 -->
+		<npc id="77004" x="-74240" y="120650" z="-3624" heading="51870" respawnDelay="60" /> <!-- Coffre au trésor - N°4 -->
 	</spawn>
 </list>

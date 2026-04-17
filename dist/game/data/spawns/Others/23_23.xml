@@ -4,5 +4,6 @@
 		<npc id="31097" x="110848" y="174016" z="-5437" heading="32500" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
 		<npc id="31105" x="111600" y="174016" z="-5440" heading="16500" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
 		<npc id="31498" x="111379" y="173725" z="-5432" heading="16000" respawnDelay="60" /> <!-- Dimensional Gate Keeper -->
+		<npc id="31097" x="108286" y="174393" z="-3657" heading="62743" respawnDelay="60" /> <!-- Gatekeeper Ziggurat -->
 	</spawn>
 </list>

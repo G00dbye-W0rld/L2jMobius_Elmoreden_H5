@@ -2,6 +2,7 @@
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/buylist.xsd">
 	<npcs>
 		<npc>32887</npc> <!-- Metar -->
+		<npc>85402</npc>
 	</npcs>
 	<item id="1814" /> <!-- Recipe: Leather -->
 	<item id="2135" /> <!-- Recipe: Braided Hemp -->

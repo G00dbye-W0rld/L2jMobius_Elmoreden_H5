@@ -80,5 +80,6 @@
 		<npc id="20310" x="-78808" y="163971" z="-3699" heading="24364" respawnDelay="21" /> <!-- Brown Bear -->
 		<npc id="20310" x="-77527" y="167428" z="-3696" heading="17067" respawnDelay="21" /> <!-- Brown Bear -->
 		<npc id="20310" x="-68707" y="165842" z="-3660" heading="15525" respawnDelay="21" /> <!-- Brown Bear -->
+		<npc id="77008" x="-74739" y="165630" z="-3653" heading="23408" respawnDelay="60" /> <!-- Coffre au trésor - N°8 -->
 	</spawn>
 </list>

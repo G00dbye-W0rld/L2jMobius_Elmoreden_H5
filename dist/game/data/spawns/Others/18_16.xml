@@ -15,5 +15,18 @@
 		<npc id="32523" x="-57395" y="-61488" z="-2376" heading="16384" respawnDelay="60" /> <!-- Entrance Manager -->
 		<npc id="32524" x="-57240" y="-61493" z="-2376" heading="16384" respawnDelay="60" /> <!-- Entrance Manager -->
 		<npc id="32613" x="-57470" y="-60765" z="-2360" heading="16384" respawnDelay="60" /> <!-- Handy -->
+		<npc id="78020" x="-56977" y="-56748" z="-2080" heading="22754" respawnDelay="60" /> <!-- Kunda A -->
+		<npc id="78022" x="-57052" y="-56467" z="-2096" heading="25497" respawnDelay="60" /> <!-- Spa Engineer -->
+		<npc id="78023" x="-57117" y="-56291" z="-2088" heading="1973" respawnDelay="60" /> <!-- Kunda B -->
+		<npc id="78024" x="-56993" y="-56218" z="-2096" heading="65333" respawnDelay="60" /> <!-- Kunda C -->
+		<npc id="78025" x="-57060" y="-56202" z="-2096" heading="30322" respawnDelay="60" /> <!-- Spa Normal -->
+		<npc id="78026" x="-56903" y="-56219" z="-2096" heading="55161" respawnDelay="60" /> <!-- Spa Proletariat Female -->
+		<npc id="78027" x="-56888" y="-56481" z="-2096" heading="41520" respawnDelay="60" /> <!-- Spa Proletariat Male -->
+		<npc id="78028" x="-56905" y="-56609" z="-2096" heading="55681" respawnDelay="60" /> <!-- Tauti Pre -->
+		<npc id="1550" x="-58973" y="-57149" z="-2032" heading="61086" respawnDelay="60" /> <!-- Naonin Agathion -->
+		<npc id="78017" x="-56931" y="-56839" z="-2080" heading="62180" respawnDelay="60" /> <!-- Garde - Capitaine -->
+		<npc id="78018" x="-56940" y="-56791" z="-2080" respawnDelay="60" /> <!-- Diane - Serveuse -->
+		<npc id="78019" x="-57011" y="-56717" z="-2080" heading="11934" respawnDelay="60" /> <!-- Pameline - Serveuse -->
+		<npc id="78029" x="-57288" y="-56887" z="-2016" heading="22795" respawnDelay="60" /> <!-- Kunda A -->
 	</spawn>
 </list>

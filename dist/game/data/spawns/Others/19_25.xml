@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
+	<spawn name="19_25">
+		<npc id="32345" x="-12183" y="236269" z="-3264" heading="15438" respawnDelay="60" /> <!-- Buron - Tailor -->
+	</spawn>
+</list>

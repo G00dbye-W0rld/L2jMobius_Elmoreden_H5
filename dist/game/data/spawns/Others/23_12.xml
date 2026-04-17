@@ -44,7 +44,6 @@
 		<npc id="30553" x="116852" y="-183595" z="-1568" heading="32768" respawnDelay="60" /> <!-- Maryse Redbonnet -->
 		<npc id="30554" x="112656" y="-174864" z="-608" heading="8192" respawnDelay="60" /> <!-- Bolter -->
 		<npc id="30555" x="114866" y="-180328" z="-881" heading="16384" respawnDelay="60" /> <!-- Torocco -->
-		<npc id="30601" x="115632" y="-177996" z="-896" heading="32768" respawnDelay="60" /> <!-- Newbie Guide -->
 		<npc id="30650" x="114990" y="-177294" z="-856" heading="0" respawnDelay="60" /> <!-- Gerald -->
 		<npc id="30651" x="116164" y="-184029" z="-1488" heading="8192" respawnDelay="60" /> <!-- Dorf -->
 		<npc id="30670" x="125832" y="-180002" z="-1773" heading="57344" respawnDelay="60" /> <!-- Nyakuri -->
@@ -62,10 +61,11 @@
 		<npc id="31566" x="116272" y="-177248" z="-880" heading="40000" respawnDelay="60" /> <!-- Ropfi -->
 		<npc id="31688" x="115488" y="-179616" z="-888" heading="0" respawnDelay="60" /> <!-- Grand Olympiad Manager -->
 		<npc id="31772" x="115488" y="-179664" z="-888" heading="0" respawnDelay="60" /> <!-- Monument of Heroes -->
-		<npc id="31782" x="115627" y="-177970" z="-896" heading="40000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31783" x="116640" y="-183952" z="-1560" heading="39000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="32478" x="115020" y="-179728" z="-880" heading="0" respawnDelay="60" /> <!-- Dimensional Merchant -->
 		<npc id="32486" x="117057" y="-183091" z="-1520" heading="28672" respawnDelay="60" /> <!-- Inventor Maru -->
 		<npc id="35644" x="116176" y="-181600" z="-1360" heading="0" respawnDelay="60" /> <!-- Manor Manager -->
+		<npc id="31782" x="115764" y="-178143" z="-920" heading="23708" respawnDelay="60" /> <!-- Adventure Guildsman -->
+		<npc id="901010" x="115586" y="-177926" z="-904" heading="43515" respawnDelay="60" /> <!-- Neros - Gardien des Chroniques -->
 	</spawn>
 </list>

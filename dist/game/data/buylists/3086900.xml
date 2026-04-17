@@ -2,6 +2,7 @@
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/buylist.xsd">
 	<npcs>
 		<npc>30869</npc> <!-- Lemper -->
+		<npc>85409</npc>
 	</npcs>
 	<item id="2505" /> <!-- Iron Canine -->
 	<item id="3439" /> <!-- Shining Canine -->

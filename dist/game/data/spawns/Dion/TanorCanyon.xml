@@ -19,16 +19,6 @@
 		<npc id="20939" count="8" respawnDelay="45" /> <!-- Tanor Silenos Warrior -->
 		<npc id="20944" count="4" respawnDelay="45" /> <!-- Nightmare Lord -->
 	</spawn>
-	<spawn zone="dion13_2122_03">
-		<territory minZ="-2943" maxZ="-2143">
-			<node x="50358" y="162813" />
-			<node x="54555" y="161502" />
-			<node x="58663" y="163640" />
-			<node x="51849" y="163652" />
-		</territory>
-		<npc id="20939" count="2" respawnDelay="45" /> <!-- Tanor Silenos Warrior -->
-		<npc id="20944" count="4" respawnDelay="45" /> <!-- Nightmare Lord -->
-	</spawn>
 	<spawn zone="dion13_2122_04">
 		<territory minZ="-3729" maxZ="-2429">
 			<node x="56219" y="162213" />

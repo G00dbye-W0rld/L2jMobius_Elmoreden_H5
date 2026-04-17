@@ -20,5 +20,6 @@
 		<npc id="31032" x="-104951" y="246489" z="-3496" heading="2616" respawnDelay="60" /> <!-- Guard -->
 		<npc id="31032" x="-102089" y="242425" z="-3576" heading="58749" respawnDelay="60" /> <!-- Guard -->
 		<npc id="31032" x="-99511" y="230949" z="-3624" heading="7555" respawnDelay="60" /> <!-- Guard -->
+		<npc id="900031" x="-100533" y="235650" z="-3440" heading="45856" respawnDelay="60" /> <!-- Imperial - Deserteur -->
 	</spawn>
 </list>

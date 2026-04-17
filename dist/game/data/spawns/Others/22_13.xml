@@ -97,7 +97,6 @@
 		<npc id="32096" x="90582" y="-141999" z="-1527" heading="33876" respawnDelay="60" /> <!-- Helminter -->
 		<npc id="32097" x="89964" y="-143221" z="-1527" heading="61567" respawnDelay="60" /> <!-- Finker -->
 		<npc id="32098" x="88571" y="-145073" z="-1293" heading="46596" respawnDelay="60" /> <!-- Celes -->
-		<npc id="32327" x="87152" y="-141328" z="-1336" heading="49296" respawnDelay="60" /> <!-- Adventurers' Guide -->
 		<npc id="32478" x="88940" y="-140816" z="-1536" heading="11000" respawnDelay="60" /> <!-- Dimensional Merchant -->
 		<npc id="32484" x="85894" y="-142108" z="-1336" heading="59284" respawnDelay="60" /> <!-- Pathfinder Worker -->
 		<npc id="32882" x="88254" y="-139601" z="-1528" heading="44098" respawnDelay="60" /> <!-- Prouse -->
@@ -110,5 +109,31 @@
 		<npc id="35585" x="87984" y="-142303" z="-1343" heading="36736" respawnDelay="60" /> <!-- Alice -->
 		<npc id="35586" x="88664" y="-143140" z="-1327" heading="27132" respawnDelay="60" /> <!-- Serena -->
 		<npc id="35587" x="88550" y="-143274" z="-1343" heading="27132" respawnDelay="60" /> <!-- Neria -->
+		<npc id="900052" x="86232" y="-142977" z="-1336" heading="3598" respawnDelay="60" /> <!-- Gardien - Prison de Schuttgart -->
+		<npc id="900052" x="87702" y="-142822" z="-1320" heading="29654" respawnDelay="60" /> <!-- Gardien - Prison de Schuttgart -->
+		<npc id="900052" x="87031" y="-142826" z="-1320" heading="63902" respawnDelay="60" /> <!-- Gardien - Prison de Schuttgart -->
+		<npc id="900052" x="88045" y="-142441" z="-1336" heading="38679" respawnDelay="60" /> <!-- Gardien - Prison de Schuttgart -->
+		<npc id="32632" x="88099" y="-142363" z="-1336" heading="38621" respawnDelay="60" /> <!-- Gracian Survivor -->
+		<npc id="85221" x="87140" y="-142486" z="-1336" heading="32865" respawnDelay="60" /> <!-- Prisonnier -->
+		<npc id="85221" x="87136" y="-142509" z="-1336" heading="27353" respawnDelay="60" /> <!-- Prisonnier -->
+		<npc id="85221" x="87173" y="-142500" z="-1336" heading="27329" respawnDelay="60" /> <!-- Prisonnier -->
+		<npc id="900052" x="87149" y="-142463" z="-1336" heading="36167" respawnDelay="60" /> <!-- Gardien - Prison de Schuttgart -->
+		<npc id="900052" x="87138" y="-142531" z="-1336" heading="21084" respawnDelay="60" /> <!-- Gardien - Prison de Schuttgart -->
+		<npc id="85221" x="88452" y="-142592" z="-1336" heading="36274" respawnDelay="60" /> <!-- Prisonnier -->
+		<npc id="85221" x="88467" y="-142611" z="-1336" heading="30804" respawnDelay="60" /> <!-- Prisonnier -->
+		<npc id="85221" x="88513" y="-142607" z="-1336" heading="31674" respawnDelay="60" /> <!-- Prisonnier -->
+		<npc id="85221" x="88500" y="-142579" z="-1336" heading="35256" respawnDelay="60" /> <!-- Prisonnier -->
+		<npc id="900052" x="88537" y="-142562" z="-1336" heading="30248" respawnDelay="60" /> <!-- Gardien - Prison de Schuttgart -->
+		<npc id="900052" x="88455" y="-142621" z="-1336" heading="29453" respawnDelay="60" /> <!-- Gardien - Prison de Schuttgart -->
+		<npc id="900052" x="88435" y="-142570" z="-1336" heading="38057" respawnDelay="60" /> <!-- Gardien - Prison de Schuttgart -->
+		<npc id="78005" x="87995" y="-142759" z="-1336" heading="53514" respawnDelay="60" /> <!-- Rudolphe - Fouilleur -->
+		<npc id="78006" x="88018" y="-142780" z="-1336" heading="26634" respawnDelay="60" /> <!-- Befur - Grand Forgeron -->
+		<npc id="900052" x="88516" y="-142523" z="-1336" heading="36952" respawnDelay="60" /> <!-- Gardien - Prison de Schuttgart -->
+		<npc id="78001" x="88853" y="-142172" z="-1336" heading="36345" respawnDelay="60" /> <!-- Nain - Soldat -->
+		<npc id="78001" x="88990" y="-142384" z="-1336" heading="36345" respawnDelay="60" /> <!-- Nain - Soldat -->
+		<npc id="900052" x="87630" y="-142067" z="-1336" heading="38368" respawnDelay="60" /> <!-- Gardien - Prison de Schuttgart -->
+		<npc id="78001" x="87486" y="-141469" z="-1336" heading="44516" respawnDelay="60" /> <!-- Nain - Soldat -->
+		<npc id="78001" x="87234" y="-141464" z="-1336" heading="45409" respawnDelay="60" /> <!-- Nain - Soldat -->
+		<npc id="85426" x="87705" y="-143321" z="-1288" heading="22625" respawnDelay="60" /> <!-- Alliée du Creux - Khor Varan -->
 	</spawn>
 </list>

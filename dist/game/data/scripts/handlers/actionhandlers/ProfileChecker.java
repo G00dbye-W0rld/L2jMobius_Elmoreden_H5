@@ -3,7 +3,12 @@ package handlers.actionhandlers;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.Timestamp;
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 import java.util.logging.Logger;
 
@@ -17,7 +22,6 @@ import org.l2jmobius.gameserver.model.events.annotations.RegisterEvent;
 import org.l2jmobius.gameserver.model.events.annotations.RegisterType;
 import org.l2jmobius.gameserver.model.events.holders.actor.player.OnPlayerLogin;
 import org.l2jmobius.gameserver.model.skill.AbnormalType;
-import org.l2jmobius.gameserver.model.skill.BuffInfo;
 import org.l2jmobius.gameserver.model.skill.Skill;
 import org.l2jmobius.gameserver.model.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.network.enums.ChatType;
@@ -25,22 +29,82 @@ import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 import ai.AbstractNpcAI;
 
+/**
+ * Vérifie qu'un joueur a une fiche RP liée à son personnage.
+ * <p>
+ * Comportement :
+ * </p>
+ * <ul>
+ * <li>Fiche liée (char_obj_id présent en BDD) → joueur libre.</li>
+ * <li>Pas de fiche, première connexion → crée une deadline par personnage dans characters.profile_deadline (NOW + GRACE_PERIOD_HOURS), whisper.</li>
+ * <li>Pas de fiche, dans le délai → whisper d'avertissement, pas de paralysie.</li>
+ * <li>Pas de fiche, délai expiré → paralysie + whisper, re-check toutes les 5s.</li>
+ * </ul>
+ * <p>
+ * Prérequis BDD :
+ * </p>
+ * 
+ * <pre>
+ * ALTER TABLE characters
+ *     ADD COLUMN profile_deadline DATETIME NULL DEFAULT NULL;
+ * </pre>
+ * <p>
+ * Pourquoi {@code characters} et pas {@code accounts} :
+ * </p>
+ * Le check se fait via {@code player.getObjectId()} (charId). Un compte peut avoir plusieurs personnages — chacun nécessite sa propre deadline indépendante.
+ * @author Harda
+ */
 public class ProfileChecker extends AbstractNpcAI
 {
 	private static final Logger LOGGER = Logger.getLogger(ProfileChecker.class.getName());
 	
+	// -------------------------------------------------------------------------
+	// Configuration
+	// -------------------------------------------------------------------------
+	
+	/** ID du skill de paralysie appliqué hors délai. */
 	private static final int PARALYZE_SKILL_ID = 4319;
 	private static final int PARALYZE_SKILL_LEVEL = 1;
 	
-	private static final int CHECK_DELAY = 10; // secondes
-	private static final int RECHECK_INTERVAL = 5; // secondes
+	/** Délai (secondes) avant le premier check après login. */
+	private static final int CHECK_DELAY_SECONDS = 10;
 	
+	/** Intervalle (secondes) de re-vérification pour les personnages en attente. */
+	private static final int RECHECK_INTERVAL_SECONDS = 5;
+	
+	/** Durée de la période de grâce en heures. */
+	private static final int GRACE_PERIOD_HOURS = 48;
+	
+	/** Cooldown entre deux messages au joueur (en secondes). */
+	private static final int MESSAGE_COOLDOWN_SECONDS = 900; // 5 minutes
+	
+	/** URL du site affichée dans les whispers. */
+	private static final String SITE_URL = "www.elmoreden.fr";
+	
+	/** Nom affiché dans les whispers. */
+	private static final String WHISPER_SENDER = "STAFF";
+	
+	// -------------------------------------------------------------------------
+	// État en mémoire
+	// -------------------------------------------------------------------------
+	
+	/** ObjectId des personnages actuellement paralysés (anti-doublon). */
 	private final Set<Integer> _paralyzedPlayers = new HashSet<>();
+	
+	/** Timestamp du dernier message envoyé par joueur (anti-spam). */
+	private final Map<Integer, Long> _lastMessageTime = new HashMap<>();
+	// -------------------------------------------------------------------------
+	// Constructeur
+	// -------------------------------------------------------------------------
 	
 	public ProfileChecker()
 	{
-		LOGGER.info("ProfileEnforcer: Script initialisé");
+		LOGGER.info("ProfileChecker: Initialisé (délai de grâce = " + GRACE_PERIOD_HOURS + "h, vérification par charId dans characters).");
 	}
+	
+	// =========================================================================
+	// ÉVÉNEMENT : LOGIN
+	// =========================================================================
 	
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
@@ -52,142 +116,280 @@ public class ProfileChecker extends AbstractNpcAI
 			return;
 		}
 		
-		ThreadPool.schedule(() -> checkPlayerProfile(player), CHECK_DELAY * 1000L); // H5: delay en ms
+		// On laisse quelques secondes pour que le client soit bien initialisé
+		ThreadPool.schedule(() -> checkPlayerProfile(player), CHECK_DELAY_SECONDS * 1000L);
 	}
 	
+	/**
+	 * Vérifie si on peut envoyer un message au joueur (cooldown anti-spam).
+	 */
+	private boolean canSendMessage(Player player)
+	{
+		final long now = System.currentTimeMillis();
+		final long last = _lastMessageTime.getOrDefault(player.getObjectId(), 0L);
+		
+		if ((now - last) >= (MESSAGE_COOLDOWN_SECONDS * 1000L))
+		{
+			_lastMessageTime.put(player.getObjectId(), now);
+			return true;
+		}
+		return false;
+	}
+	
+	// =========================================================================
+	// LOGIQUE PRINCIPALE
+	// =========================================================================
+	
+	/**
+	 * Point d'entrée du check : fiche liée ou pas ?
+	 */
 	private void checkPlayerProfile(Player player)
 	{
-		if ((player == null) || !player.isOnline())
-		{
-			return;
-		}
-		
-		boolean hasProfile = hasLinkedProfile(player.getObjectId());
-		
-		if (!hasProfile)
-		{
-			sendWhisperWarning(player);
-			applyParalyze(player);
-			_paralyzedPlayers.add(player.getObjectId());
-			
-			ThreadPool.schedule(() -> checkAndMaintainParalyze(player), RECHECK_INTERVAL * 1000L);
-		}
-		else
-		{
-			removeParalyze(player);
-			_paralyzedPlayers.remove(player.getObjectId());
-		}
-	}
-	
-	private void checkAndMaintainParalyze(Player player)
-	{
-		if ((player == null) || !player.isOnline())
+		if (!isOnline(player))
 		{
 			return;
 		}
 		
 		if (hasLinkedProfile(player.getObjectId()))
 		{
-			removeParalyze(player);
-			_paralyzedPlayers.remove(player.getObjectId());
-			player.sendMessage("Fiche RP détectée ! Vous êtes maintenant libre de vous déplacer.");
+			// Fiche liée : on libère si besoin et on s'arrête
+			freePlayer(player);
+			return;
+		}
+		
+		// Pas de fiche liée : gestion du délai de grâce
+		handleMissingProfile(player);
+	}
+	
+	/**
+	 * Gère un personnage sans fiche liée : crée la deadline si nécessaire, puis avertit ou paralyse selon que le délai est actif ou expiré.
+	 */
+	private void handleMissingProfile(Player player)
+	{
+		final GraceStatus grace = getOrCreateGrace(player.getObjectId());
+		
+		if (grace == null)
+		{
+			// Erreur BDD : on ne bloque pas le joueur par défaut
+			LOGGER.warning("ProfileChecker: Impossible de vérifier la grâce pour " + player.getName() + " (charId=" + player.getObjectId() + "). Accès autorisé par défaut.");
+			return;
+		}
+		
+		if (grace.isActive)
+		{
+			// Encore dans le délai → whisper sans paralysie
+			sendGraceWarning(player, grace.hoursLeft);
+			scheduleRecheck(player);
 		}
 		else
 		{
-			if (!isParalyzed(player))
-			{
-				applyParalyze(player);
-				sendWhisperWarning(player);
-			}
-			
-			ThreadPool.schedule(() -> checkAndMaintainParalyze(player), RECHECK_INTERVAL * 1000L);
+			// Délai expiré → paralysie
+			sendExpiredWarning(player);
+			applyParalyze(player);
+			_paralyzedPlayers.add(player.getObjectId());
+			scheduleRecheck(player);
 		}
 	}
 	
-	private void sendWhisperWarning(Player player)
+	/**
+	 * Re-vérification périodique : libère le joueur dès que la fiche est liée.
+	 */
+	private void scheduleRecheck(Player player)
 	{
-		if ((player == null) || !player.isOnline())
+		ThreadPool.schedule(() ->
+		{
+			if (!isOnline(player))
+			{
+				_paralyzedPlayers.remove(player.getObjectId());
+				_lastMessageTime.remove(player.getObjectId());
+				return;
+			}
+			
+			if (hasLinkedProfile(player.getObjectId()))
+			{
+				freePlayer(player);
+				sendPacket(player, "Fiche RP validée ! Bienvenue dans le monde d'Elmoreden, " + player.getName() + ".");
+			}
+			else
+			{
+				// Réévalue : le délai a pu expirer depuis le dernier check
+				handleMissingProfile(player);
+			}
+		}, RECHECK_INTERVAL_SECONDS * 1000L);
+	}
+	
+	// =========================================================================
+	// GESTION DE LA PÉRIODE DE GRÂCE — table characters, clé charId
+	// =========================================================================
+	
+	/**
+	 * Récupère la deadline du personnage dans {@code characters.profile_deadline}. Si elle est NULL (première connexion), la crée à NOW() + {@value GRACE_PERIOD_HOURS}h.
+	 * @param charId le {@code getObjectId()} du joueur
+	 * @return {@link GraceStatus} actif ou expiré, ou {@code null} en cas d'erreur BDD
+	 */
+	private GraceStatus getOrCreateGrace(int charId)
+	{
+		try (Connection con = DatabaseFactory.getConnection();
+			// Lecture de la deadline pour CE personnage précis
+			PreparedStatement ps = con.prepareStatement("SELECT profile_deadline FROM characters WHERE charId = ?"))
+		{
+			ps.setInt(1, charId);
+			
+			try (ResultSet rs = ps.executeQuery())
+			{
+				if (!rs.next())
+				{
+					LOGGER.warning("ProfileChecker: Personnage introuvable en BDD (charId=" + charId + ").");
+					return null;
+				}
+				
+				final Timestamp deadline = rs.getTimestamp("profile_deadline");
+				
+				if (deadline == null)
+				{
+					// Première connexion sans fiche pour ce personnage : on initialise
+					return createGraceDeadline(charId);
+				}
+				
+				// Deadline existante : calcul du temps restant
+				final LocalDateTime deadlineTime = deadline.toLocalDateTime();
+				final LocalDateTime now = LocalDateTime.now();
+				
+				if (now.isBefore(deadlineTime))
+				{
+					final long hoursLeft = Duration.between(now, deadlineTime).toHours();
+					return GraceStatus.active(hoursLeft);
+				}
+				
+				return GraceStatus.expired();
+			}
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning("ProfileChecker: Erreur BDD getOrCreateGrace [charId=" + charId + "] : " + e.getMessage());
+			return null;
+		}
+	}
+	
+	/**
+	 * Crée la deadline dans {@code characters} : NOW() + {@value GRACE_PERIOD_HOURS}h.
+	 * @param charId le {@code getObjectId()} du joueur
+	 * @return {@link GraceStatus} actif avec {@value GRACE_PERIOD_HOURS}h restantes
+	 */
+	private GraceStatus createGraceDeadline(int charId)
+	{
+		try (Connection con = DatabaseFactory.getConnection();
+			// Mise à jour sur CE personnage précis
+			PreparedStatement ps = con.prepareStatement("UPDATE characters SET profile_deadline = DATE_ADD(NOW(), INTERVAL ? HOUR) WHERE charId = ?"))
+		{
+			ps.setInt(1, GRACE_PERIOD_HOURS);
+			ps.setInt(2, charId);
+			ps.executeUpdate();
+			
+			LOGGER.info("ProfileChecker: Période de grâce de " + GRACE_PERIOD_HOURS + "h créée pour charId=" + charId + ".");
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning("ProfileChecker: Erreur création deadline [charId=" + charId + "] : " + e.getMessage());
+		}
+		
+		// On retourne "actif" même si l'UPDATE a échoué, pour ne pas bloquer le joueur
+		return GraceStatus.active(GRACE_PERIOD_HOURS);
+	}
+	
+	// =========================================================================
+	// MESSAGES WHISPER
+	// =========================================================================
+	
+	/** Whisper pendant la période de grâce (sans paralysie). */
+	private void sendGraceWarning(Player player, long hoursLeft)
+	{
+		if (!isOnline(player) || !canSendMessage(player))
 		{
 			return;
 		}
 		
-		player.sendPacket(new CreatureSay(null, ChatType.WHISPER, "STAFF", "Vous devez créer votre fiche personnage RP ! Rendez-vous sur : www.elmoreden.fr"));
-		
+		final String temps = (hoursLeft > 0) ? hoursLeft + " heure(s)" : "moins d'une heure";
+		sendPacket(player, "Bienvenue, " + player.getName() + " ! Il vous reste " + temps + " pour créer votre fiche de personnage sur : " + SITE_URL);
+		sendPacket(player, "Rendez-vous dans Mon Compte > Mes fiches RP, puis liez la fiche à votre personnage. Sans cela, vous serez immobilisé.");
 	}
+	
+	/** Whisper quand le délai est expiré (avec paralysie). */
+	private void sendExpiredWarning(Player player)
+	{
+		if (!isOnline(player) || !canSendMessage(player))
+		{
+			return;
+		}
+		
+		sendPacket(player, "Votre délai de création de fiche RP est écoulé. Vous êtes immobilisé.");
+		sendPacket(player, "Créez et liez votre fiche sur " + SITE_URL + " (Mon Compte > Mes fiches RP) pour retrouver l'accès complet.");
+	}
+	
+	/** Envoie un whisper STAFF au joueur. */
+	private void sendPacket(Player player, String message)
+	{
+		player.sendPacket(new CreatureSay(null, ChatType.WHISPER, WHISPER_SENDER, message));
+	}
+	
+	// =========================================================================
+	// PARALYSIE
+	// =========================================================================
 	
 	private void applyParalyze(Player player)
 	{
-		if ((player == null) || !player.isOnline())
+		if (!isOnline(player))
 		{
 			return;
 		}
-		
 		try
 		{
-			Skill skill = SkillData.getInstance().getSkill(PARALYZE_SKILL_ID, PARALYZE_SKILL_LEVEL);
+			final Skill skill = SkillData.getInstance().getSkill(PARALYZE_SKILL_ID, PARALYZE_SKILL_LEVEL);
 			if (skill != null)
 			{
 				skill.applyEffects(player, player);
 			}
 			else
 			{
-				LOGGER.warning("ProfileEnforcer: PARALYZE skill introuvable (id=" + PARALYZE_SKILL_ID + ")");
-				player.sendMessage("Erreur serveur : effet immobilisation indisponible. Contacte un admin.");
+				LOGGER.warning("ProfileChecker: Skill de paralysie introuvable (id=" + PARALYZE_SKILL_ID + ", lv=" + PARALYZE_SKILL_LEVEL + ").");
 			}
 		}
 		catch (Exception e)
 		{
-			LOGGER.warning("ProfileEnforcer: Exception lors de l'application de PARALYZE à " + player.getName() + " : " + e);
+			LOGGER.warning("ProfileChecker: Erreur applyParalyze [" + player.getName() + "] : " + e.getMessage());
 		}
 	}
 	
-	private void removeParalyze(Player player)
+	private void freePlayer(Player player)
 	{
-		if ((player == null) || !player.isOnline())
+		if (!isOnline(player))
 		{
+			_paralyzedPlayers.remove(player.getObjectId());
 			return;
 		}
-		
 		try
 		{
-			// Parcourir tous les buffs et retirer ceux avec AbnormalType.PARALYZE
 			player.getEffectList().getEffects().stream().filter(buff -> (buff != null) && (buff.getSkill() != null) && (buff.getSkill().getAbnormalType() == AbnormalType.PARALYZE)).forEach(buff -> player.stopSkillEffects(SkillFinishType.REMOVED, buff.getSkill().getId()));
 		}
 		catch (Exception e)
 		{
-			LOGGER.warning("ProfileEnforcer: Exception lors du retrait de PARALYZE pour " + player.getName() + " : " + e);
+			LOGGER.warning("ProfileChecker: Erreur freePlayer [" + player.getName() + "] : " + e.getMessage());
 		}
+		_paralyzedPlayers.remove(player.getObjectId());
+		_lastMessageTime.remove(player.getObjectId());
 	}
 	
-	private boolean isParalyzed(Player player)
-	{
-		if (player == null)
-		{
-			return false;
-		}
-		
-		try
-		{
-			for (BuffInfo buff : player.getEffectList().getEffects())
-			{
-				if ((buff != null) && (buff.getSkill() != null) && (buff.getSkill().getAbnormalType() == AbnormalType.PARALYZE))
-				{
-					return true;
-				}
-			}
-		}
-		catch (Exception e)
-		{
-			return false;
-		}
-		
-		return false;
-	}
+	// =========================================================================
+	// UTILITAIRES BDD
+	// =========================================================================
 	
+	/**
+	 * Vérifie si une fiche est liée à ce charId dans {@code character_profiles}.
+	 */
 	private boolean hasLinkedProfile(int charObjId)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement ps = con.prepareStatement("SELECT 1 FROM character_profiles WHERE char_obj_id=? LIMIT 1"))
+			PreparedStatement ps = con.prepareStatement("SELECT 1 FROM character_profiles WHERE char_obj_id = ? LIMIT 1"))
 		{
 			ps.setInt(1, charObjId);
 			try (ResultSet rs = ps.executeQuery())
@@ -197,10 +399,42 @@ public class ProfileChecker extends AbstractNpcAI
 		}
 		catch (Exception e)
 		{
-			LOGGER.warning("ProfileEnforcer: Erreur DB pour charObjId=" + charObjId + " : " + e);
+			LOGGER.warning("ProfileChecker: Erreur DB hasLinkedProfile [charId=" + charObjId + "] : " + e.getMessage());
+		}
+		return false;
+	}
+	
+	private boolean isOnline(Player player)
+	{
+		return (player != null) && player.isOnline();
+	}
+	
+	// =========================================================================
+	// CLASSE INTERNE : statut du délai de grâce
+	// =========================================================================
+	
+	private static class GraceStatus
+	{
+		/** Vrai si le délai est encore actif. */
+		final boolean isActive;
+		/** Heures restantes (0 si expiré). */
+		final long hoursLeft;
+		
+		private GraceStatus(boolean isActive, long hoursLeft)
+		{
+			this.isActive = isActive;
+			this.hoursLeft = hoursLeft;
 		}
 		
-		return false;
+		static GraceStatus active(long hoursLeft)
+		{
+			return new GraceStatus(true, hoursLeft);
+		}
+		
+		static GraceStatus expired()
+		{
+			return new GraceStatus(false, 0);
+		}
 	}
 	
 	public static void main(String[] args)

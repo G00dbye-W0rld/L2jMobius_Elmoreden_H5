@@ -32,5 +32,6 @@
 		<npc id="30954" x="118600" y="16724" z="5984" heading="42000" respawnDelay="60" /> <!-- Dimensional Vortex 3 -->
 		<npc id="31646" x="120112" y="30912" z="-3616" heading="49000" respawnDelay="60" /> <!-- Tablet of Vision -->
 		<npc id="31862" x="112624" y="14032" z="10080" heading="0" respawnDelay="60" /> <!-- Angelic Vortex -->
+		<npc id="900033" x="104340" y="1214" z="-3352" heading="4169" respawnDelay="60" /> <!-- Berserkr - Brute -->
 	</spawn>
 </list>
