@@ -1,0 +1,8 @@
+# HexID d'authentification auprès du Login Server
+# CE FICHIER EST GÉNÉRÉ AUTOMATIQUEMENT par le Login Server lors de la première connexion
+# Ne pas créer manuellement — laisser le serveur le générer, puis le sauvegarder en lieu sûr
+# REMPLACER par votre vrai hexid.txt (obtenu depuis votre Login Server)
+#
+# Format attendu :
+# HexID=VOTRE_HEXID_32_CARACTERES
+# ServerID=VOTRE_ID_SERVEUR

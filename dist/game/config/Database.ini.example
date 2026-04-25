@@ -11,10 +11,12 @@ Driver = com.mysql.cj.jdbc.Driver
 URL = jdbc:mysql://localhost/l2jmobiush5?useUnicode=true&characterEncoding=utf-8&useSSL=false&connectTimeout=10000&interactiveClient=true&sessionVariables=wait_timeout=600,interactive_timeout=600&autoReconnect=true
 
 # Database user info. Default is "root" but it's not recommended.
-Login = l2juser
+# REMPLACER par votre utilisateur MySQL dédié (ne pas utiliser root)
+Login = VOTRE_UTILISATEUR_BDD
 
 # Database user password, leave empty for no password.
-Password = shunaiman
+# REMPLACER par votre mot de passe MySQL
+Password = VOTRE_MOT_DE_PASSE_BDD
 
 # Maximum number of database connections to maintain in the pool.
 # Default: 100
@@ -28,7 +30,7 @@ TestDatabaseConnections = False
 # ---------------------------------------------------------------------------
 # Automatic Database Backup Settings
 # ---------------------------------------------------------------------------
-# Generate database backups when server restarts or shuts down. 
+# Generate database backups when server restarts or shuts down.
 BackupDatabase = False
 
 # Path to MySQL bin folder. Only necessary on Windows.

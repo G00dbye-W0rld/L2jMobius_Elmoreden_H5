@@ -1,0 +1,79 @@
+# ---------------------------------------------------------------------------------------------------------------------------------
+# Network Settings
+# Ces paramètres contrôlent le comportement réseau du serveur.
+# Les valeurs par défaut conviennent pour la plupart des configurations.
+# ---------------------------------------------------------------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# General Network Settings
+# ---------------------------------------------------------------------------------------------------------------------------------
+
+# Temps d'attente en secondes lors du shutdown pour finaliser les packets.
+# Default: 5
+ShutdownWaitTime = 5
+
+# Active le drop des packets jetables en cas de surcharge.
+# Default: True
+DropPackets = True
+
+# Seuil avant drop des packets. Augmenter si vous avez des déconnexions sous charge.
+# Default: 250
+DropPacketThreshold = 2500
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# ThreadPool Settings
+# ---------------------------------------------------------------------------------------------------------------------------------
+
+# Taille du pool de threads réseau. 0 = auto (nb de cores * 4)
+# Default: 0
+ThreadPoolSize = 0
+
+# Priorité des threads réseau (1=basse, 10=haute)
+# Default: 5
+ThreadPriority = 5
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# Buffer Pool Settings
+# ---------------------------------------------------------------------------------------------------------------------------------
+
+BufferSegmentSize = 64
+BufferPool.AutoExpandCapacity = True
+BufferPool.InitFactor = 0
+
+BufferPool.Empty.Size = 100
+BufferPool.Empty.BufferSize = 2
+
+BufferPool.Minimum.Size = 100
+BufferPool.Minimum.BufferSize = 64
+
+BufferPool.VerySmall.Size = 75
+BufferPool.VerySmall.BufferSize = 128
+
+BufferPool.Small.Size = 75
+BufferPool.Small.BufferSize = 256
+
+BufferPool.LargeSmall.Size = 75
+BufferPool.LargeSmall.BufferSize = 512
+
+BufferPool.SmallMedium.Size = 50
+BufferPool.SmallMedium.BufferSize = 1024
+
+BufferPool.Medium.Size = 50
+BufferPool.Medium.BufferSize = 2048
+
+BufferPool.LargeMedium.Size = 50
+BufferPool.LargeMedium.BufferSize = 4096
+
+BufferPool.SmallLarge.Size = 25
+BufferPool.SmallLarge.BufferSize = 8192
+
+BufferPool.Large.Size = 25
+BufferPool.Large.BufferSize = 16384
+
+BufferPool.VeryLarge.Size = 25
+BufferPool.VeryLarge.BufferSize = 24576
+
+BufferPool.Maximum.Size = 10
+BufferPool.Maximum.BufferSize = 32768
