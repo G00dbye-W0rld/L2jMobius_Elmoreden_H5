@@ -1,1 +1,14 @@
+# Fichiers sensibles - gameserver
+config/Database.ini
+config/Server.ini
+config/Network.ini
+config/hexid.txt
+
+# Fichiers sensibles - loginserver  
+login/config/Database.ini
+login/config/LoginServer.ini
+login/config/Network.ini
+login/config/hexid.txt
+
+# Déjà présent
 /bin/
