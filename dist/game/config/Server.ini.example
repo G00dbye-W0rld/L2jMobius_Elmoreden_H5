@@ -1,0 +1,130 @@
+# ---------------------------------------------------------------------------
+# Game Server Settings
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Networking
+# ---------------------------------------------------------------------------
+
+# IP du Login Server auquel ce gameserver se connecte
+# REMPLACER par l'IP de votre VPS ou 127.0.0.1 si login et game sont sur la même machine
+LoginHost = VOTRE_IP_VPS
+
+# TCP port the login server listen to for gameserver connection requests
+# Default: 9014
+LoginPort = 9014
+
+# Bind address for gameserver. Laisser 0.0.0.0 pour écouter sur toutes les interfaces.
+# Default: * (0.0.0.0)
+GameserverHostname = 0.0.0.0
+
+# Default: 7777
+GameserverPort = 7777
+
+# Packet encryption.
+# Default: True
+PacketEncryption = False
+
+
+# ---------------------------------------------------------------------------
+# Misc Server Settings
+# ---------------------------------------------------------------------------
+
+# This is the server ID that the Game Server will request.
+# Default: 1
+RequestServerID = 1
+
+# True = The Login Server will give an other ID to the server if the requested ID is already reserved.
+# Default: True
+AcceptAlternateID = True
+
+# Datapack root directory.
+# Default: .
+DatapackRoot = .
+
+# Scripts root directory.
+ScriptRoot = ./data/scripts
+
+# Define how many players are allowed to play simultaneously on your server.
+# Default: 2000
+MaximumOnlineUsers = 2000
+
+# Numbers of protocol revisions that server allows to connect.
+# Default: 267;268;271;273
+AllowedProtocolRevisions = 267;268;271;273
+
+# Displays server type next to the server name on character selection.
+# Accepted Values: Normal, Relax, Test, Broad, Restricted, Event, Free, World, New, Classic
+# Default: Free
+ServerListType = World
+
+# Displays server minimum age to the server name on character selection.
+# Accepted values: 0, 15, 18
+# Default: 0
+ServerListAge = 15
+
+# Setting for serverList
+# Default: False
+ServerListBrackets = False
+
+
+# ---------------------------------------------------------------------------
+# Thread Configuration
+# ---------------------------------------------------------------------------
+
+ScheduledThreadPoolSize = -1
+InstantThreadPoolSize = -1
+ThreadsForLoading = False
+
+
+# ---------------------------------------------------------------------------
+# Deadlock Watcher
+# ---------------------------------------------------------------------------
+
+DeadlockWatcher = True
+DeadlockCheckInterval = 20
+RestartOnDeadlock = False
+
+
+# ---------------------------------------------------------------------------
+# Player HWID settings
+# ---------------------------------------------------------------------------
+
+EnableHardwareInfo = False
+KickMissingHWID = False
+MaxPlayersPerHWID = 0
+
+
+# ---------------------------------------------------------------------------
+# Misc Player Settings
+# ---------------------------------------------------------------------------
+
+CnameTemplate = [A-Z][a-z]*
+PetNameTemplate = [A-Z][a-z]*
+ClanNameTemplate = [A-Z][a-z]*
+CharMaxNumber = 7
+
+
+# ---------------------------------------------------------------------------
+# Precautionary Server Restart
+# ---------------------------------------------------------------------------
+
+PrecautionaryRestartEnabled = False
+PrecautionaryRestartCpu = True
+PrecautionaryRestartMemory = False
+PrecautionaryRestartChecks = True
+PrecautionaryRestartPercentage = 95
+PrecautionaryRestartDelay = 60
+
+
+# ---------------------------------------------------------------------------
+# Scheduled Server Restart
+# ---------------------------------------------------------------------------
+
+ServerRestartScheduleEnabled = True
+ServerRestartScheduleMessage = False
+ServerRestartScheduleCountdown = 1200
+# Heure du restart automatique quotidien (format HH:mm)
+ServerRestartSchedule = 05:00
+# Jours de restart : 1=Dimanche ... 7=Samedi
+ServerRestartDays = 1,2,3,4,5,6,7

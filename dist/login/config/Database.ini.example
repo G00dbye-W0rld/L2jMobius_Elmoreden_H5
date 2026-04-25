@@ -1,0 +1,36 @@
+# ---------------------------------------------------------------------------
+# Database - Login Server
+# ---------------------------------------------------------------------------
+
+# Specify the JDBC driver class for your database.
+# Default: com.mysql.cj.jdbc.Driver
+Driver = com.mysql.cj.jdbc.Driver
+
+# Database URL
+URL = jdbc:mysql://localhost/l2jmobiush5?useUnicode=true&characterEncoding=utf-8&useSSL=false&connectTimeout=10000&interactiveClient=true&sessionVariables=wait_timeout=600,interactive_timeout=600&autoReconnect=true
+
+# Database user info.
+# REMPLACER par votre utilisateur MySQL dédié (ne pas utiliser root)
+Login = VOTRE_UTILISATEUR_BDD
+
+# Database user password.
+# REMPLACER par votre mot de passe MySQL
+Password = VOTRE_MOT_DE_PASSE_BDD
+
+# Maximum number of database connections.
+# Login server nécessite peu de connexions, 5 suffisent.
+# Default: 5
+MaximumDatabaseConnections = 5
+
+# Default: False
+TestDatabaseConnections = False
+
+
+# ---------------------------------------------------------------------------
+# Automatic Database Backup Settings
+# ---------------------------------------------------------------------------
+
+BackupDatabase = False
+MySqlBinLocation = C:/xampp/mysql/bin/
+BackupPath = ../backup/
+BackupDays = 30

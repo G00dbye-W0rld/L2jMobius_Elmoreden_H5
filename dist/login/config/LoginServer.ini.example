@@ -1,0 +1,79 @@
+# ---------------------------------------------------------------------------
+# Login Server Settings
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Networking
+# ---------------------------------------------------------------------------
+
+# Bind ip du LoginServer. 0.0.0.0 = écoute sur toutes les interfaces.
+# Default: 0.0.0.0
+LoginserverHostname = 0.0.0.0
+
+# Port d'écoute des clients (launcher)
+# Default: 2106
+LoginserverPort = 2106
+
+# IP sur laquelle le Login écoute les connexions des GameServers
+# REMPLACER par l'IP de votre VPS (ou 127.0.0.1 si tout est sur la même machine)
+LoginHostname = VOTRE_IP_VPS
+
+# Port d'écoute des GameServers
+# Default: 9014
+LoginPort = 9014
+
+
+# ---------------------------------------------------------------------------
+# Thread Configuration
+# ---------------------------------------------------------------------------
+
+ScheduledThreadPoolSize = 2
+InstantThreadPoolSize = 2
+
+
+# ---------------------------------------------------------------------------
+# Security
+# ---------------------------------------------------------------------------
+
+# Nombre de tentatives échouées avant ban IP
+# Default: 5
+LoginTryBeforeBan = 5
+
+# Durée du ban en secondes après LoginTryBeforeBan échecs
+# Default: 900 (15 minutes)
+LoginBlockAfterBan = 900
+
+# Autoriser tout GameServer à s'enregistrer sur les slots libres
+# Default: True
+AcceptNewGameServer = True
+
+# Protection flood
+EnableFloodProtection = True
+FastConnectionLimit = 15
+NormalConnectionTime = 700
+FastConnectionTime = 350
+MaxConnectionPerIP = 50
+
+
+# ---------------------------------------------------------------------------
+# Misc Login Settings
+# ---------------------------------------------------------------------------
+
+# Afficher la licence après le login
+# Default: True
+ShowLicence = False
+
+# Création automatique de comptes à la connexion
+# ATTENTION : mettre False en production pour contrôler les inscriptions
+# Default: True
+AutoCreateAccounts = False
+
+DatapackRoot = .
+
+
+# ---------------------------------------------------------------------------
+# Scheduled Login Restart
+# ---------------------------------------------------------------------------
+
+LoginRestartSchedule = False
+LoginRestartTime = 24
