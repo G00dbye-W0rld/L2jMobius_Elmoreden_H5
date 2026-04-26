@@ -58,7 +58,7 @@ public class OllamaLLMService
 	private static final double TEMPERATURE = 0.8;
 	
 	/** Nombre maximum de tokens générés (80 = ~2 phrases courtes). */
-	private static final int MAX_TOKENS = 80;
+	private static final int MAX_TOKENS = 250;
 	
 	/** Taille du contexte (512 tokens = 5-10 messages, économie RAM). */
 	private static final int CONTEXT_SIZE = 512;
