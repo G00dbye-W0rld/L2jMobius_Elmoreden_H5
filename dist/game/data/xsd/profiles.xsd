@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+	
+	<!-- Élément racine -->
+	<xs:element name="list">
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="profile" type="ProfileType" minOccurs="0" maxOccurs="unbounded"/>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	
+	<!-- Type Profile -->
+	<xs:complexType name="ProfileType">
+		<xs:sequence>
+			<xs:element name="n" type="xs:string"/>
+			<xs:element name="race" type="xs:string"/>
+			<xs:element name="age" type="xs:positiveInteger"/>
+			<xs:element name="talkativeness" type="xs:integer"/>
+			<xs:element name="personality" type="xs:string"/>
+			<xs:element name="background" type="xs:string"/>
+			<xs:element name="knowledge" type="KnowledgeType"/>
+		</xs:sequence>
+	</xs:complexType>
+	
+	<!-- Type Knowledge -->
+	<xs:complexType name="KnowledgeType">
+		<xs:sequence>
+			<xs:element name="info" type="InfoType" minOccurs="0" maxOccurs="unbounded"/>
+		</xs:sequence>
+	</xs:complexType>
+	
+	<!-- Type Info -->
+	<xs:complexType name="InfoType">
+		<xs:sequence>
+			<xs:element name="keywords" type="xs:string"/>
+			<xs:element name="content" type="xs:string"/>
+		</xs:sequence>
+		<xs:attribute name="id" type="xs:string" use="required"/>
+		<xs:attribute name="relationRequired" type="xs:integer" use="required"/>
+		<xs:attribute name="shareOnce" type="xs:boolean" use="required"/>
+		<xs:attribute name="relationshipGain" type="xs:integer" use="required"/>
+	</xs:complexType>
+	
+</xs:schema>

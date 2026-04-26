@@ -205,7 +205,7 @@ public class GameServer
 		Config.load(ServerMode.GAME);
 		
 		// ═══════════════════════════════════════════════════════════════════
-		// ELMOREDEN II - Système LLM Fake Players
+		// ELMOREDEN II - Système LLM Fake Players (Config + Ollama)
 		// ═══════════════════════════════════════════════════════════════════
 		printSection("Fake Players LLM System");
 		
@@ -219,9 +219,6 @@ public class GameServer
 			OllamaAutoStarter.start();
 		}
 		
-		// 3. Créer les tables SQL si nécessaire
-		FakePlayerDatabaseInstaller.install();
-		
 		// ═══════════════════════════════════════════════════════════════════
 		
 		printSection("Database");
@@ -229,6 +226,13 @@ public class GameServer
 		
 		printSection("ThreadPool");
 		ThreadPool.init();
+		
+		// ═══════════════════════════════════════════════════════════════════
+		// ELMOREDEN II - Création des tables SQL LLM (APRÈS init BDD)
+		// ═══════════════════════════════════════════════════════════════════
+		
+		// 3. Créer les tables SQL si nécessaire (nécessite DatabaseFactory initialisé)
+		FakePlayerDatabaseInstaller.install();
 		
 		// Start game time task manager early
 		GameTimeTaskManager.getInstance();
