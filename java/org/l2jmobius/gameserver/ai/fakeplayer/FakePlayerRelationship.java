@@ -40,7 +40,7 @@ public class FakePlayerRelationship
 	// =========================================================================
 	
 	/** Niveau de relation par défaut (neutre). */
-	private static final int DEFAULT_RELATIONSHIP = 50;
+	private static final int DEFAULT_RELATIONSHIP = FakePlayerLLMConfig.DEFAULT_RELATIONSHIP_LEVEL;
 	
 	/** Niveau minimum de relation. */
 	private static final int MIN_RELATIONSHIP = 0;
@@ -178,7 +178,7 @@ public class FakePlayerRelationship
 	 */
 	private int loadFromDatabase(int npcObjectId, int playerObjectId)
 	{
-		final String SQL_SELECT = "SELECT relationship_level FROM fake_player_relationships WHERE npc_object_id = ? AND player_object_id = ?";
+		final String SQL_SELECT = "SELECT relationship_level FROM " + FakePlayerLLMConfig.TABLE_RELATIONSHIPS + " WHERE npc_object_id = ? AND player_object_id = ?";
 		
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement(SQL_SELECT))
@@ -222,7 +222,7 @@ public class FakePlayerRelationship
 	 */
 	private void saveToDatabase(int npcObjectId, int playerObjectId, int level)
 	{
-		final String SQL_UPSERT = "INSERT INTO fake_player_relationships (npc_object_id, player_object_id, relationship_level, last_interaction) " + "VALUES (?, ?, ?, NOW()) " + "ON DUPLICATE KEY UPDATE relationship_level = ?, last_interaction = NOW(), interactions_count = interactions_count + 1";
+		final String SQL_UPSERT = "INSERT INTO " + FakePlayerLLMConfig.TABLE_RELATIONSHIPS + " (npc_object_id, player_object_id, relationship_level, last_interaction) " + "VALUES (?, ?, ?, NOW()) " + "ON DUPLICATE KEY UPDATE relationship_level = ?, last_interaction = NOW(), interactions_count = interactions_count + 1";
 		
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement(SQL_UPSERT))
@@ -257,7 +257,7 @@ public class FakePlayerRelationship
 	 */
 	private void deleteFromDatabase(int npcObjectId, int playerObjectId)
 	{
-		final String SQL_DELETE = "DELETE FROM fake_player_relationships WHERE npc_object_id = ? AND player_object_id = ?";
+		final String SQL_DELETE = "DELETE FROM " + FakePlayerLLMConfig.TABLE_RELATIONSHIPS + " WHERE npc_object_id = ? AND player_object_id = ?";
 		
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement(SQL_DELETE))

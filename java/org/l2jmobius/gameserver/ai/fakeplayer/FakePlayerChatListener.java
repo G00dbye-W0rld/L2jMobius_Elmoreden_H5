@@ -39,11 +39,8 @@ public class FakePlayerChatListener
 	// CONFIGURATION
 	// =========================================================================
 	
-	/** Rayon de détection du chat (en unités L2). */
-	private static final int CHAT_RADIUS = 1200;
-	
-	/** Cooldown entre deux réponses d'un même FPC (ms). */
-	private static final long COOLDOWN_MS = 4000L;
+	private static final int CHAT_RADIUS = FakePlayerLLMConfig.CHAT_LISTEN_RADIUS;
+	private static final long COOLDOWN_MS = FakePlayerLLMConfig.REPLY_COOLDOWN_MS;
 	
 	/** Timeout pour l'appel Ollama (ms). */
 	private static final long OLLAMA_TIMEOUT_MS = 5000L;

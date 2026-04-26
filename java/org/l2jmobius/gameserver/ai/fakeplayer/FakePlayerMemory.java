@@ -32,11 +32,8 @@ public class FakePlayerMemory
 	// CONFIGURATION
 	// =========================================================================
 	
-	/** Nombre maximum de messages conservés par conversation. */
-	private static final int MAX_MESSAGES = 10;
-	
-	/** Timeout d'inactivité (10 minutes = 600 000 ms). */
-	private static final long TIMEOUT_MS = 600_000L;
+	private static final int MAX_MESSAGES = FakePlayerLLMConfig.MEMORY_MAX_MESSAGES;
+	private static final long TIMEOUT_MS = FakePlayerLLMConfig.MEMORY_TIMEOUT_MINUTES * 60_000L;
 	
 	/** Intervalle de nettoyage automatique (2 minutes). */
 	private static final long CLEANUP_INTERVAL_MS = 120_000L;

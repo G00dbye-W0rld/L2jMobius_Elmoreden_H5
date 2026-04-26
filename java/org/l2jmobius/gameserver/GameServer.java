@@ -38,6 +38,9 @@ import org.l2jmobius.commons.network.ConnectionManager;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.commons.util.DeadlockWatcher;
+import org.l2jmobius.gameserver.ai.fakeplayer.FakePlayerDatabaseInstaller;
+import org.l2jmobius.gameserver.ai.fakeplayer.FakePlayerLLMConfig;
+import org.l2jmobius.gameserver.ai.fakeplayer.OllamaAutoStarter;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.data.AugmentationData;
 import org.l2jmobius.gameserver.data.BotReportTable;
@@ -200,6 +203,26 @@ public class GameServer
 		
 		// Initialize config
 		Config.load(ServerMode.GAME);
+		
+		// ═══════════════════════════════════════════════════════════════════
+		// ELMOREDEN II - Système LLM Fake Players
+		// ═══════════════════════════════════════════════════════════════════
+		printSection("Fake Players LLM System");
+		
+		// 1. Charger la configuration LLM
+		LOGGER.info("Chargement de la configuration Fake Players LLM...");
+		FakePlayerLLMConfig.load();
+		
+		// 2. Démarrer Ollama si nécessaire
+		if (FakePlayerLLMConfig.AUTO_START_OLLAMA)
+		{
+			OllamaAutoStarter.start();
+		}
+		
+		// 3. Créer les tables SQL si nécessaire
+		FakePlayerDatabaseInstaller.install();
+		
+		// ═══════════════════════════════════════════════════════════════════
 		
 		printSection("Database");
 		DatabaseFactory.init();

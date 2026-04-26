@@ -34,6 +34,7 @@ import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.commons.util.Rnd;
 import org.l2jmobius.gameserver.ai.fakeplayer.FakePlayerChatListener;
+import org.l2jmobius.gameserver.ai.fakeplayer.FakePlayerLLMConfig;
 import org.l2jmobius.gameserver.data.SpawnTable;
 import org.l2jmobius.gameserver.data.holders.FakePlayerChatHolder;
 import org.l2jmobius.gameserver.data.xml.FakePlayerData;
@@ -48,7 +49,7 @@ import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
  * @author Mobius
- * @patch Elmoreden II — Intégration LLM intelligent avec fallback XML
+ * @patch Elmoreden II — Système hybride LLM/XML
  */
 public class FakePlayerChatManager implements IXmlReader
 {
@@ -56,28 +57,13 @@ public class FakePlayerChatManager implements IXmlReader
 	
 	private static final List<FakePlayerChatHolder> MESSAGES = new ArrayList<>();
 	
-	// ═════════════════════════════════════════════════════════════
-	// CONFIGURATION LLM
-	// ═════════════════════════════════════════════════════════════
-	
-	/** Activer le système LLM (true) ou utiliser uniquement XML (false). */
-	private static final boolean USE_LLM_SYSTEM = true;
-	
-	/** Si LLM échoue, utiliser le fallback XML. */
-	private static final boolean FALLBACK_TO_XML = true;
-	
-	// ═════════════════════════════════════════════════════════════
-	// CONFIGURATION COMPORTEMENT (conservée)
-	// ═════════════════════════════════════════════════════════════
-	
+	// Délais de réponse vanilla (si LLM désactivé)
 	private static final int MIN_DELAY = 800;
 	private static final int MAX_DELAY = 2500;
 	private static final int REPLY_DELAY_NAMED_MIN = 600;
 	private static final int REPLY_DELAY_NAMED_MAX = 1400;
-	private static final int CHAT_LISTEN_RADIUS = 1200;
-	private static final int REPLY_CHANCE_PERCENT = 75;
-	private static final long REPLY_COOLDOWN_MS = 4000;
 	
+	// objectId -> timestamp dernière réponse
 	private final Map<Integer, Long> _lastReplyTime = new ConcurrentHashMap<>();
 	
 	// ═════════════════════════════════════════════════════════════
@@ -131,7 +117,7 @@ public class FakePlayerChatManager implements IXmlReader
 		// ────────────────────────────────────────────────────────
 		// MODE LLM : Déléguer au système intelligent
 		// ────────────────────────────────────────────────────────
-		if (USE_LLM_SYSTEM)
+		if (FakePlayerLLMConfig.USE_LLM_SYSTEM)
 		{
 			FakePlayerChatListener.getInstance().onPlayerSpeak(player, text);
 			return;
@@ -144,7 +130,7 @@ public class FakePlayerChatManager implements IXmlReader
 		
 		// Collecter les FPC talkables dans le rayon
 		final List<Npc> nearbyFpc = new ArrayList<>();
-		World.getInstance().forEachVisibleObjectInRange(player, Npc.class, CHAT_LISTEN_RADIUS, npc ->
+		World.getInstance().forEachVisibleObjectInRange(player, Npc.class, FakePlayerLLMConfig.CHAT_LISTEN_RADIUS, npc ->
 		{
 			if (npc.isFakePlayer() && npc.getTemplate().isTalkable())
 			{
@@ -174,7 +160,7 @@ public class FakePlayerChatManager implements IXmlReader
 		if (selectedFpc == null)
 		{
 			selectedFpc = getClosestFpc(player, nearbyFpc);
-			if (Rnd.get(100) >= REPLY_CHANCE_PERCENT)
+			if (Rnd.get(100) >= FakePlayerLLMConfig.REPLY_CHANCE_PERCENT)
 			{
 				return;
 			}
@@ -183,7 +169,7 @@ public class FakePlayerChatManager implements IXmlReader
 		// Anti-spam cooldown
 		final long now = System.currentTimeMillis();
 		final Long lastReply = _lastReplyTime.get(selectedFpc.getObjectId());
-		if ((lastReply != null) && ((now - lastReply) < REPLY_COOLDOWN_MS))
+		if ((lastReply != null) && ((now - lastReply) < FakePlayerLLMConfig.REPLY_COOLDOWN_MS))
 		{
 			return;
 		}
