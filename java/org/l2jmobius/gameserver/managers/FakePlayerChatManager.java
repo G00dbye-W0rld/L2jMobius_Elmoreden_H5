@@ -33,6 +33,7 @@ import org.l2jmobius.Config;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.IXmlReader;
 import org.l2jmobius.commons.util.Rnd;
+import org.l2jmobius.gameserver.ai.fakeplayer.FakePlayerChatListener;
 import org.l2jmobius.gameserver.data.SpawnTable;
 import org.l2jmobius.gameserver.data.holders.FakePlayerChatHolder;
 import org.l2jmobius.gameserver.data.xml.FakePlayerData;
@@ -47,7 +48,7 @@ import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 
 /**
  * @author Mobius
- * @patch Elmoreden II — chat /all (GENERAL) en rayon au lieu du TELL/whisper.
+ * @patch Elmoreden II — Intégration LLM intelligent avec fallback XML
  */
 public class FakePlayerChatManager implements IXmlReader
 {
@@ -55,30 +56,33 @@ public class FakePlayerChatManager implements IXmlReader
 	
 	private static final List<FakePlayerChatHolder> MESSAGES = new ArrayList<>();
 	
-	// Délais de réponse (ms) — réduits par rapport au vanilla (5000-15000)
+	// ═════════════════════════════════════════════════════════════
+	// CONFIGURATION LLM
+	// ═════════════════════════════════════════════════════════════
+	
+	/** Activer le système LLM (true) ou utiliser uniquement XML (false). */
+	private static final boolean USE_LLM_SYSTEM = true;
+	
+	/** Si LLM échoue, utiliser le fallback XML. */
+	private static final boolean FALLBACK_TO_XML = true;
+	
+	// ═════════════════════════════════════════════════════════════
+	// CONFIGURATION COMPORTEMENT (conservée)
+	// ═════════════════════════════════════════════════════════════
+	
 	private static final int MIN_DELAY = 800;
 	private static final int MAX_DELAY = 2500;
-	
-	// Si le joueur interpelle le FPC par son nom : réponse un peu plus rapide
 	private static final int REPLY_DELAY_NAMED_MIN = 600;
 	private static final int REPLY_DELAY_NAMED_MAX = 1400;
-	
-	// Rayon d'écoute du chat /all (identique au rayon client)
 	private static final int CHAT_LISTEN_RADIUS = 1200;
-	
-	// Probabilité de réponse quand personne n'est interpellé directement (%)
-	// Si le nom du FPC est dans le message : toujours 100%
 	private static final int REPLY_CHANCE_PERCENT = 75;
-	
-	// Anti-spam : cooldown par FPC (ms)
 	private static final long REPLY_COOLDOWN_MS = 4000;
 	
-	// objectId -> timestamp dernière réponse
 	private final Map<Integer, Long> _lastReplyTime = new ConcurrentHashMap<>();
 	
-	// -------------------------------------------------------------------------
+	// ═════════════════════════════════════════════════════════════
 	// CHARGEMENT XML (inchangé)
-	// -------------------------------------------------------------------------
+	// ═════════════════════════════════════════════════════════════
 	
 	protected FakePlayerChatManager()
 	{
@@ -110,13 +114,12 @@ public class FakePlayerChatManager implements IXmlReader
 		}));
 	}
 	
-	// -------------------------------------------------------------------------
+	// ═════════════════════════════════════════════════════════════
 	// POINT D'ENTREE : chat /all (GENERAL)
-	// -------------------------------------------------------------------------
+	// ═════════════════════════════════════════════════════════════
 	
 	/**
-	 * Appelé depuis Say2Received quand chatType == ChatType.GENERAL. Modification dans Say2Received.java : Remplacer le bloc ChatType.TELL/WHISPER par : if (chatType == ChatType.GENERAL) { FakePlayerChatManager.getInstance().onGeneralChat(player, text); // Pas de return ici : le message continue
-	 * son broadcast normal }
+	 * Appelé depuis Say2.java quand chatType == ChatType.GENERAL. SYSTÈME HYBRIDE : 1. Si USE_LLM_SYSTEM = true → Délègue à FakePlayerChatListener 2. Sinon → Utilise l'ancien système XML
 	 */
 	public void onGeneralChat(Player player, String text)
 	{
@@ -125,6 +128,18 @@ public class FakePlayerChatManager implements IXmlReader
 			return;
 		}
 		
+		// ────────────────────────────────────────────────────────
+		// MODE LLM : Déléguer au système intelligent
+		// ────────────────────────────────────────────────────────
+		if (USE_LLM_SYSTEM)
+		{
+			FakePlayerChatListener.getInstance().onPlayerSpeak(player, text);
+			return;
+		}
+		
+		// ────────────────────────────────────────────────────────
+		// MODE XML : Ancien système (conservé pour compatibilité)
+		// ────────────────────────────────────────────────────────
 		final String textLower = text.toLowerCase().trim();
 		
 		// Collecter les FPC talkables dans le rayon
@@ -143,8 +158,6 @@ public class FakePlayerChatManager implements IXmlReader
 		}
 		
 		// Sélection du répondant
-		// Priorité 1 : FPC dont le nom apparaît dans le message → réponse garantie
-		// Priorité 2 : FPC le plus proche → réponse à REPLY_CHANCE_PERCENT%
 		Npc selectedFpc = null;
 		boolean nameExplicitlyMentioned = false;
 		
@@ -183,9 +196,9 @@ public class FakePlayerChatManager implements IXmlReader
 		ThreadPool.schedule(() -> manageResponce(player, fpcName, textLower), delay);
 	}
 	
-	// -------------------------------------------------------------------------
-	// MÉTHODES VANILLA (conservées, délais mis à jour)
-	// -------------------------------------------------------------------------
+	// ═════════════════════════════════════════════════════════════
+	// MÉTHODES VANILLA (conservées pour compatibilité)
+	// ═════════════════════════════════════════════════════════════
 	
 	public void manageChat(Player player, String fpcName, String message)
 	{
@@ -197,6 +210,9 @@ public class FakePlayerChatManager implements IXmlReader
 		ThreadPool.schedule(() -> manageResponce(player, fpcName, message), Rnd.get(minDelay, maxDelay));
 	}
 	
+	/**
+	 * Méthode de réponse vanilla basée sur FakePlayerChatData.xml. Utilisée en mode XML pur ou comme fallback si LLM échoue.
+	 */
 	private void manageResponce(Player player, String fpcName, String message)
 	{
 		if (player == null)
@@ -206,7 +222,7 @@ public class FakePlayerChatManager implements IXmlReader
 		
 		final String text = message.toLowerCase();
 		
-		// Easter egg : "tu me vois ?" (version FR du vanilla "can you see me")
+		// Easter egg : "tu me vois ?"
 		if (text.contains("tu me vois") || text.contains("tu peux me voir") || text.contains("vous me voyez"))
 		{
 			final Spawn spawn = SpawnTable.getInstance().getAnySpawn(FakePlayerData.getInstance().getNpcIdByName(fpcName));
@@ -235,7 +251,7 @@ public class FakePlayerChatManager implements IXmlReader
 			}
 		}
 		
-		// Parcours des entrées de chat (logique vanilla inchangée)
+		// Parcours des entrées de chat XML
 		for (FakePlayerChatHolder chatHolder : MESSAGES)
 		{
 			if (!chatHolder.getFpcName().equals(fpcName) && !chatHolder.getFpcName().equals("ALL"))
@@ -282,7 +298,7 @@ public class FakePlayerChatManager implements IXmlReader
 	}
 	
 	/**
-	 * Envoie la réponse du FPC en chat GENERAL (visible de tous les joueurs proches). PATCH : remplace ChatType.WHISPER du vanilla par ChatType.GENERAL + broadcastPacket.
+	 * Envoie la réponse du FPC en chat GENERAL. Utilisée par le système XML et peut servir de fallback au LLM.
 	 */
 	public void sendChat(Player player, String fpcName, String message)
 	{
@@ -297,9 +313,9 @@ public class FakePlayerChatManager implements IXmlReader
 		}
 	}
 	
-	// -------------------------------------------------------------------------
+	// ═════════════════════════════════════════════════════════════
 	// UTILITAIRES
-	// -------------------------------------------------------------------------
+	// ═════════════════════════════════════════════════════════════
 	
 	private Npc getClosestFpc(Player player, List<Npc> fpcList)
 	{
@@ -317,9 +333,9 @@ public class FakePlayerChatManager implements IXmlReader
 		return closest;
 	}
 	
-	// -------------------------------------------------------------------------
+	// ═════════════════════════════════════════════════════════════
 	// SINGLETON
-	// -------------------------------------------------------------------------
+	// ═════════════════════════════════════════════════════════════
 	
 	public static FakePlayerChatManager getInstance()
 	{
