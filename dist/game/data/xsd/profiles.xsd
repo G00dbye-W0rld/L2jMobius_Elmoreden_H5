@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
 	
 	<!-- Élément racine -->
 	<xs:element name="list">
 		<xs:complexType>
-			<xs:sequence>
+			<xs:sequence minOccurs="1" maxOccurs="1">
 				<xs:element name="profile" type="ProfileType" minOccurs="0" maxOccurs="unbounded"/>
 			</xs:sequence>
 		</xs:complexType>
@@ -12,34 +12,44 @@
 	
 	<!-- Type Profile -->
 	<xs:complexType name="ProfileType">
-		<xs:sequence>
-			<xs:element name="n" type="xs:string"/>
-			<xs:element name="race" type="xs:string"/>
-			<xs:element name="age" type="xs:positiveInteger"/>
-			<xs:element name="talkativeness" type="xs:integer"/>
-			<xs:element name="personality" type="xs:string"/>
-			<xs:element name="background" type="xs:string"/>
-			<xs:element name="knowledge" type="KnowledgeType"/>
+		<xs:sequence minOccurs="1" maxOccurs="1">
+			<xs:element name="race" type="xs:string" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="age" type="xs:positiveInteger" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="personality" type="xs:string" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="background" type="xs:string" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="traits" type="TraitsType" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="knowledge" type="KnowledgeType" minOccurs="1" maxOccurs="1"/>
+		</xs:sequence>
+		<xs:attribute name="name" type="xs:string" use="required"/>
+	</xs:complexType>
+	
+	<!-- Type Traits -->
+	<xs:complexType name="TraitsType">
+		<xs:sequence minOccurs="1" maxOccurs="1">
+			<xs:element name="talkativeness" type="xs:integer" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="friendliness" type="xs:integer" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="trustfulness" type="xs:integer" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="humor" type="xs:integer" minOccurs="1" maxOccurs="1"/>
 		</xs:sequence>
 	</xs:complexType>
 	
 	<!-- Type Knowledge -->
 	<xs:complexType name="KnowledgeType">
-		<xs:sequence>
+		<xs:sequence minOccurs="1" maxOccurs="1">
 			<xs:element name="info" type="InfoType" minOccurs="0" maxOccurs="unbounded"/>
 		</xs:sequence>
 	</xs:complexType>
 	
 	<!-- Type Info -->
 	<xs:complexType name="InfoType">
-		<xs:sequence>
-			<xs:element name="keywords" type="xs:string"/>
-			<xs:element name="content" type="xs:string"/>
+		<xs:sequence minOccurs="1" maxOccurs="1">
+			<xs:element name="keywords" type="xs:string" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="content" type="xs:string" minOccurs="1" maxOccurs="1"/>
+			<xs:element name="relationship_gain" type="xs:integer" minOccurs="1" maxOccurs="1"/>
 		</xs:sequence>
 		<xs:attribute name="id" type="xs:string" use="required"/>
-		<xs:attribute name="relationRequired" type="xs:integer" use="required"/>
-		<xs:attribute name="shareOnce" type="xs:boolean" use="required"/>
-		<xs:attribute name="relationshipGain" type="xs:integer" use="required"/>
+		<xs:attribute name="reveal_condition" type="xs:string" use="required"/>
+		<xs:attribute name="requires_keyword" type="xs:boolean" use="required"/>
 	</xs:complexType>
 	
 </xs:schema>

@@ -1,16 +1,11 @@
 /*
- * ELMOREDEN II — FakePlayerChatListener.java
+ * ELMOREDEN II — FakePlayerChatListener.java (VERSION CORRIGÉE)
  * 
  * Système de chat intelligent pour Fake Players avec LLM.
- * Détecte les messages /all, analyse le contexte, construit les prompts,
- * et fait répondre les FPC de manière naturelle.
+ * CORRIGÉ : Compatible avec la nouvelle signature de OllamaLLMService.
  * 
  * EMPLACEMENT :
  *   gameserver/java/org/l2jmobius/gameserver/ai/fakeplayer/FakePlayerChatListener.java
- * 
- * INTÉGRATION :
- *   À appeler depuis le handler de Say2 (ChatType.GENERAL)
- *   Voir guide d'intégration pour les détails
  */
 package org.l2jmobius.gameserver.ai.fakeplayer;
 
@@ -75,8 +70,6 @@ public class FakePlayerChatListener
 	
 	/**
 	 * Point d'entrée principal : un joueur a parlé en chat /all. Analyse les FPC proches et décide qui répond.
-	 * @param speaker le joueur qui a parlé
-	 * @param message le message (en minuscules)
 	 */
 	public void onPlayerSpeak(Player speaker, String message)
 	{
@@ -138,8 +131,6 @@ public class FakePlayerChatListener
 	
 	/**
 	 * Trouve tous les FPC talkables dans un rayon autour du joueur.
-	 * @param player le joueur
-	 * @return liste des NPCs FPC proches
 	 */
 	private List<Npc> findNearbyTalkableFPCs(Player player)
 	{
@@ -163,10 +154,7 @@ public class FakePlayerChatListener
 	// =========================================================================
 	
 	/**
-	 * Calcule la probabilité qu'un FPC réponde au message. RÈGLE : Le FPC ne répond QUE si son nom est mentionné. Si le nom est mentionné, la probabilité est calculée selon talkativeness + mots-clés.
-	 * @param profile le profil RP du FPC
-	 * @param message le message (en minuscules)
-	 * @return probabilité de réponse (0-100+)
+	 * Calcule la probabilité qu'un FPC réponde au message. RÈGLE : Le FPC ne répond QUE si son nom est mentionné.
 	 */
 	private int calculateResponseChance(FakePlayerRPProfile profile, String message)
 	{
@@ -193,9 +181,6 @@ public class FakePlayerChatListener
 	
 	/**
 	 * Compte combien de mots-clés du profil sont présents dans le message.
-	 * @param profile le profil RP
-	 * @param message le message (en minuscules)
-	 * @return nombre de mots-clés matchés
 	 */
 	private int countKeywordMatches(FakePlayerRPProfile profile, String message)
 	{
@@ -218,8 +203,6 @@ public class FakePlayerChatListener
 	
 	/**
 	 * Décide si le FPC répond selon la probabilité.
-	 * @param chance probabilité de réponse (0-100)
-	 * @return true si le FPC répond
 	 */
 	private boolean shouldRespond(int chance)
 	{
@@ -232,11 +215,7 @@ public class FakePlayerChatListener
 	// =========================================================================
 	
 	/**
-	 * Génère la réponse du FPC via le LLM et l'envoie en chat. Méthode asynchrone pour ne pas bloquer le thread principal.
-	 * @param fpc le NPC qui répond
-	 * @param player le joueur qui a parlé
-	 * @param message le message du joueur
-	 * @param profile le profil RP du FPC
+	 * Génère la réponse du FPC via le LLM et l'envoie en chat. CORRIGÉ : Utilise la nouvelle signature statique de OllamaLLMService.
 	 */
 	private void generateAndSendResponse(Npc fpc, Player player, String message, FakePlayerRPProfile profile)
 	{
@@ -251,41 +230,43 @@ public class FakePlayerChatListener
 				// 2. Récupérer le niveau de relation
 				final int relationshipLevel = FakePlayerRelationship.getInstance().getRelationshipLevel(fpc.getObjectId(), player.getObjectId());
 				
-				// 3. Trouver les informations partageables
-				final List<FakePlayerRPProfile.KnowledgeInfo> shareableInfos = findShareableInfos(fpc, player, profile, message, relationshipLevel);
+				// 3. ✅ APPEL GROQ : Méthode STATIQUE avec nouveaux paramètres
+				final String response = GroqLLMService.generateResponse(fpc.getName(), // fakePlayerName
+					profile, // profile
+					history, // memory
+					relationshipLevel, // relationship
+					message, // playerMessage
+					player // player
+				);
 				
-				// 4. Construire le prompt LLM complet
-				final String prompt = profile.buildLLMPrompt(player.getName(), message, history, relationshipLevel, shareableInfos);
-				
-				// 5. Appeler Ollama
-				final String response = OllamaLLMService.getInstance().generateResponse(prompt);
-				
-				// 6. Si réponse vide ou erreur → fallback
-				if ((response == null) || response.isEmpty() || response.startsWith("Erreur"))
+				// 4. Si réponse vide ou erreur → arrêter
+				if ((response == null) || response.isEmpty())
 				{
-					LOGGER.warning("Erreur LLM pour " + fpc.getName() + " : " + response);
-					// TODO: Fallback sur FakePlayerChatData.xml ici si implémenté
+					LOGGER.warning("Pas de réponse LLM pour " + fpc.getName());
 					return;
 				}
 				
-				// 7. Ajouter à la mémoire
+				// 5. Trouver les informations partageables
+				final List<FakePlayerRPProfile.KnowledgeInfo> shareableInfos = findShareableInfos(fpc, player, profile, message, relationshipLevel);
+				
+				// 6. Ajouter à la mémoire
 				FakePlayerMemory.getInstance().addMessage(fpc.getObjectId(), player.getObjectId(), player.getName(), message);
 				FakePlayerMemory.getInstance().addMessage(fpc.getObjectId(), player.getObjectId(), fpc.getName(), response);
 				
-				// 8. Augmenter la relation
+				// 7. Augmenter la relation
 				final int relationBonus = calculateRelationshipBonus(shareableInfos);
 				if (relationBonus > 0)
 				{
 					FakePlayerRelationship.getInstance().increaseRelationship(fpc.getObjectId(), player.getObjectId(), relationBonus);
 				}
 				
-				// 9. Marquer les infos comme partagées
+				// 8. Marquer les infos comme partagées
 				for (FakePlayerRPProfile.KnowledgeInfo info : shareableInfos)
 				{
 					FakePlayerKnowledge.getInstance().markAsShared(fpc.getObjectId(), player.getObjectId(), info.getId());
 				}
 				
-				// 10. Faire parler le NPC en chat
+				// 9. Faire parler le NPC en chat
 				broadcastNpcSay(fpc, response);
 				
 				LOGGER.fine(fpc.getName() + " a répondu : " + response);
@@ -300,12 +281,6 @@ public class FakePlayerChatListener
 	
 	/**
 	 * Trouve les informations que le FPC peut partager dans ce contexte.
-	 * @param fpc le NPC
-	 * @param player le joueur
-	 * @param profile le profil RP
-	 * @param message le message du joueur
-	 * @param relationshipLevel le niveau de relation actuel
-	 * @return liste des infos partageables
 	 */
 	private List<FakePlayerRPProfile.KnowledgeInfo> findShareableInfos(Npc fpc, Player player, FakePlayerRPProfile profile, String message, int relationshipLevel)
 	{
@@ -328,8 +303,6 @@ public class FakePlayerChatListener
 	
 	/**
 	 * Calcule le bonus de relation à accorder.
-	 * @param sharedInfos les infos partagées
-	 * @return bonus de relation
 	 */
 	private int calculateRelationshipBonus(List<FakePlayerRPProfile.KnowledgeInfo> sharedInfos)
 	{
@@ -345,8 +318,6 @@ public class FakePlayerChatListener
 	
 	/**
 	 * Fait parler le NPC en chat général.
-	 * @param npc le NPC
-	 * @param text le texte à dire
 	 */
 	private void broadcastNpcSay(Npc npc, String text)
 	{
@@ -363,8 +334,6 @@ public class FakePlayerChatListener
 	
 	/**
 	 * Vérifie si un FPC est en cooldown.
-	 * @param npcObjectId l'ObjectId du NPC
-	 * @return true si en cooldown
 	 */
 	private boolean isOnCooldown(int npcObjectId)
 	{
@@ -381,7 +350,6 @@ public class FakePlayerChatListener
 	
 	/**
 	 * Réinitialise le cooldown d'un FPC (admin/debug).
-	 * @param npcObjectId l'ObjectId du NPC
 	 */
 	public void resetCooldown(int npcObjectId)
 	{
