@@ -147,6 +147,16 @@ public class HomeBoard implements IParseBoardHandler
 				returnHtml = returnHtml.replace("%region_count%", Integer.toString(getRegionCount(player)));
 				returnHtml = returnHtml.replace("%clan_count%", Integer.toString(ClanTable.getInstance().getClanCount()));
 			}
+			else
+			{
+				// Variables d'info joueur pour le home custom
+				returnHtml = returnHtml.replace("%player_name%", player.getName());
+				returnHtml = returnHtml.replace("%player_class%", player.getTemplate().getClassId().name().replace("_", " "));
+				returnHtml = returnHtml.replace("%player_level%", Integer.toString(player.getLevel()));
+				returnHtml = returnHtml.replace("%player_clan%", player.getClan() != null ? player.getClan().getName() : "Aucun");
+				returnHtml = returnHtml.replace("%player_noble%", player.isNoble() ? "Oui" : "Non");
+				returnHtml = returnHtml.replace("%online_count%", Integer.toString(World.getInstance().getPlayers().size()));
+			}
 		}
 		else if (command.startsWith("_bbstop;"))
 		{
