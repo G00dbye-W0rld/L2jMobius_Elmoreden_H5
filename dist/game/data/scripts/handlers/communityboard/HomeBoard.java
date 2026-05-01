@@ -151,7 +151,7 @@ public class HomeBoard implements IParseBoardHandler
 			{
 				// Variables d'info joueur pour le home custom
 				returnHtml = returnHtml.replace("%player_name%", player.getName());
-				returnHtml = returnHtml.replace("%player_class%", player.getTemplate().getClassId().name().replace("_", " "));
+				returnHtml = returnHtml.replace("%player_class%", player.getClassId().name().replace("_", " "));
 				returnHtml = returnHtml.replace("%player_level%", Integer.toString(player.getLevel()));
 				returnHtml = returnHtml.replace("%player_clan%", player.getClan() != null ? player.getClan().getName() : "Aucun");
 				returnHtml = returnHtml.replace("%player_noble%", player.isNoble() ? "Oui" : "Non");
