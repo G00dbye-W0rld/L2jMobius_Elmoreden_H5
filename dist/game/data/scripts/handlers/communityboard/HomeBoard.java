@@ -39,6 +39,7 @@ import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.data.xml.BuyListData;
+import org.l2jmobius.gameserver.data.xml.ClassListData;
 import org.l2jmobius.gameserver.data.xml.ExperienceData;
 import org.l2jmobius.gameserver.data.xml.MultisellData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
@@ -151,7 +152,7 @@ public class HomeBoard implements IParseBoardHandler
 			{
 				// Variables d'info joueur pour le home custom
 				returnHtml = returnHtml.replace("%player_name%", player.getName());
-				returnHtml = returnHtml.replace("%player_class%", player.getClassId().name().replace("_", " "));
+				returnHtml = returnHtml.replace("%player_class%", ClassListData.getInstance().getClass(player.getPlayerClass()).getClassName());
 				returnHtml = returnHtml.replace("%player_level%", Integer.toString(player.getLevel()));
 				returnHtml = returnHtml.replace("%player_clan%", player.getClan() != null ? player.getClan().getName() : "Aucun");
 				returnHtml = returnHtml.replace("%player_noble%", player.isNoble() ? "Oui" : "Non");
