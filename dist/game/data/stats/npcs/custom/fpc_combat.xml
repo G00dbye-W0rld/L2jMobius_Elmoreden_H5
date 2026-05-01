@@ -446,5 +446,49 @@
             <skill id="1064" level="2"  />
         </skillList>
     </npc>
+<!-- ════════════════════════════════════════════════════════════════════
+     PIRATE DE HEINE — Contrebandier Générique
+     ════════════════════════════════════════════════════════════════════ -->
 
+<!-- 81010 · PIRATE DE HEINE · Treasure Hunter (classId=8) · Armure Légère -->
+<npc id="81010" level="68" type="Monster" name="Pirate de Heine" title="Contrebandier">
+    <race>HUMAN</race>
+    <sex>MALE</sex>
+    <stats str="76" int="42" dex="72" wit="40" con="68" men="38">
+        <vitals hp="24000" hpRegen="11.0" mp="2900" mpRegen="2.2" />
+        <attack physical="4400" magical="1200" random="30" critical="115" accuracy="200" attackSpeed="550" type="DAGGER" range="40" distance="80" width="120" />
+        <defence physical="3400" magical="2200" />
+        <attribute>
+            <defence fire="150" water="200" wind="150" earth="150" holy="150" dark="150" />
+        </attribute>
+        <speed>
+            <walk ground="80" />
+            <run ground="130" />
+        </speed>
+    </stats>
+    <status talkable="false" attackable="true" />
+    <fakePlayer classId="8" hair="0" hairColor="3" face="2"
+        equipChest="32023" equipRHand="269" equipLHand="269" equipHair="32107" />
+    <ai type="FIGHTER" clanHelpRange="600" aggroRange="400" isAggressive="true">
+        <clanList>
+            <clan>FAKE_PIRATE</clan>
+        </clanList>
+    </ai>
+    <collision>
+        <radius normal="9" />
+        <height normal="23" />
+    </collision>
+    <parameters>
+        <skill name="Skill01_ID" id="31"  level="6"  /> <!-- Bleed -->
+        <skill name="Skill02_ID" id="172" level="4"  /> <!-- Shadow Step -->
+        <skill name="Skill03_ID" id="344" level="4"  /> <!-- Deadly Blow -->
+        <skill name="Skill04_ID" id="401" level="3"  /> <!-- Dash -->
+    </parameters>
+    <skillList>
+        <skill id="31"  level="6"  />
+        <skill id="172" level="4"  />
+        <skill id="344" level="4"  />
+        <skill id="401" level="3"  />
+    </skillList>
+</npc>
 </list>

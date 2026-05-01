@@ -2,37 +2,27 @@
 <!--
     ════════════════════════════════════════════════════════════════
     ELMOREDEN II — fpcpassive_additions.xml
-    RÉVISION FINALE — IDs armures corrigés d'après armorSets.xml
+    VERSION COMPLÈTE — Tous les personnages des profils RP
+    An 226 de l'Âge des Ténèbres
     ════════════════════════════════════════════════════════════════
 
-    PROBLÈME CORRIGÉ : tous les équip IDs précédents étaient invalides.
-    ─ 6611-6615 (Brennan)  → inexistants dans les sets fournis
-    ─ 2405-2408 (civils)   → inexistants / mauvaise attribution
-      (2406 = chest Avadon Robe, PAS des stockings Blue Wolf !)
-    ─ 2369-2372 (Corvus)   → inexistants dans les sets fournis
-
-    IDs VALIDÉS contre armorSets.xml (B-grade + C-grade) :
+    LOGIQUE DES ÉQUIPEMENTS :
     ─────────────────────────────────────────────────────────────
-    B-GRADE :
-    Set 32 Blue Wolf Heavy : chest=358,  legs=2380, head=2416, gloves=5718, feet=5734
-    Set 33 Doom Heavy      : chest=2381, head=2417, gloves=5722, feet=5738
-    Set 35 Doom Light      : chest=2392, head=2417, gloves=5723, feet=5739
-    Set 36 Blue Wolf Robe  : chest=2398, legs=2403, head=2416, gloves=5720, feet=5736
-    Set 37 Doom Robe       : chest=2399, legs=2404, head=2417, gloves=5724, feet=5740
-    C-GRADE :
-    Set 13 Chain Mail      : chest=354, legs=381, head=2413
-    Set 14 Karmian Robe    : chest=439, legs=471, gloves=2454
-    Set 20 Demon Robe      : chest=441, legs=472, gloves=2459
-    Set 23 Full Plate      : chest=356, head=2414
-
-    LOGIQUE RP DES ARMURES :
-    ─────────────────────────────────────────────────────────────
-    Brennan (vétéran)   → Blue Wolf Heavy B-grade  (soldat reconverti)
-    Lysa    (marchande) → Blue Wolf Robe  B-grade  (prospère, bien habillée)
-    Aldric  (prêtre)    → Doom Robe       B-grade  (robe ecclésiastique sombre)
-    Mira    (habitante) → Karmian Robe    C-grade  (civile modeste)
-    Corvus  (éclaireur) → Doom Light      B-grade  (armure légère de scout)
-    Nelle   (réfugiée)  → Blue Wolf Robe  B-grade  (elfique, légère)
+    B-GRADE (prospères, militaires, marchands) :
+    - Blue Wolf Heavy (set 32) : chest=358, legs=2380, head=2416, gloves=5718, feet=5734
+    - Doom Heavy (set 33) : chest=2381, head=2417, gloves=5722, feet=5738
+    - Doom Light (set 35) : chest=2392, head=2417, gloves=5723, feet=5739
+    - Blue Wolf Robe (set 36) : chest=2398, legs=2403, head=2416, gloves=5720, feet=5736
+    - Doom Robe (set 37) : chest=2399, legs=2404, head=2417, gloves=5724, feet=5740
+    
+    C-GRADE (civils modestes, réfugiés) :
+    - Chain Mail (set 13) : chest=354, legs=381, head=2413
+    - Karmian Robe (set 14) : chest=439, legs=471, gloves=2454
+    - Demon Robe (set 20) : chest=441, legs=472, gloves=2459
+    - Full Plate (set 23) : chest=356, head=2414
+    
+    COSTUMES (personnages thématiques) :
+    - IDs 32001-32124 (voir suit.xml)
 
     TYPE Folk + attackable="true" + undying="false" = PNJ tuables
     → Tuer = PK flag (géré par Config.FAKE_PLAYER_KILL_KARMA côté serveur)
@@ -40,8 +30,10 @@
 -->
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
 
-
-    <!-- NPC de référence existant — conservé tel quel -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!-- RÉFÉRENCE EXISTANTE (conservée) -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+    
     <npc id="80000" level="78" type="Folk" name="Evi">
         <race>DARK_ELF</race>
         <sex>FEMALE</sex>
@@ -58,10 +50,10 @@
                 <run ground="139" />
             </speed>
         </stats>
-        <status talkable="false" undying="true" attackable="false" />
+        <status talkable="true" undying="true" attackable="false" />
         <fakePlayer classId="107" hair="1" hairColor="0" face="0"
-            equipRHand="5706" equipHead="2419" equipGloves="5774"
-            equipChest="2383" equipFeet="5786" />
+            equipRHand="6580" equipHead="6378" equipGloves="6375"
+            equipChest="6373" equipLegs="7988" equipFeet="6376" />
         <collision>
             <radius normal="7.5" />
             <height normal="24" />
@@ -70,15 +62,10 @@
 
 
     <!-- ════════════════════════════════════════════════════════════ -->
-    <!--  GIRAN                                                      -->
+    <!--  GIRAN — Cité Marchande Rongée par la Pestilence           -->
     <!-- ════════════════════════════════════════════════════════════ -->
 
-    <!--
-        80001 · BRENNAN · Ancien Légionnaire · Giran
-        Vétéran de la 3e Légion Impériale, rôde près du marché.
-        Blue Wolf Heavy (set 32) — armure de campagne B-grade.
-        Tuer = PK flag (civil armé, mais non combattant).
-    -->
+    <!-- 80001 · BRENNAN · Ancien Légionnaire · Giran -->
     <npc id="80001" level="72" type="Folk" name="Brennan" title="Ancien Légionnaire">
         <race>HUMAN</race>
         <sex>MALE</sex>
@@ -99,13 +86,10 @@
             classId="89"
             hair="0" hairColor="3" face="2"
             equipHead="2416"
-            equipChest="358"
-            equipLegs="2380"
-            equipGloves="5718"
-            equipFeet="5734"
-            equipRHand="5706"
+            equipChest="32054"
+            equipRHand="97"
             armorEnchantLevel="3"
-            weaponEnchantLevel="0"
+            weaponEnchantLevel="10"
             fakePlayerTalkable="true"
         />
         <collision>
@@ -114,12 +98,7 @@
         </collision>
     </npc>
 
-
-    <!--
-        80002 · LYSA · Marchande · Giran
-        Tient un étal au marché. Robes de qualité marchande.
-        Blue Wolf Robe (set 36) — tissu B-grade, commerçante prospère.
-    -->
+    <!-- 80002 · LYSA · Marchande · Giran -->
     <npc id="80002" level="68" type="Folk" name="Lysa" title="Marchande">
         <race>HUMAN</race>
         <sex>FEMALE</sex>
@@ -153,17 +132,78 @@
         </collision>
     </npc>
 
+    <!-- 80003 · ELARA · Médecin · Giran -->
+    <npc id="80003" level="63" type="Folk" name="Elara" title="Médecin">
+        <race>HUMAN</race>
+        <sex>FEMALE</sex>
+        <stats str="55" int="70" dex="50" wit="65" con="60" men="65">
+            <vitals hp="14000" hpRegen="8.5" mp="5000" mpRegen="5.0" />
+            <attack physical="1800" magical="2400" random="30" critical="65" accuracy="145" attackSpeed="450" type="BLUNT" range="40" distance="80" width="120" />
+            <defence physical="2300" magical="2900" />
+            <attribute>
+                <defence fire="200" water="200" wind="200" earth="200" holy="400" dark="200" />
+            </attribute>
+            <speed>
+                <walk ground="72" />
+                <run ground="115" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="16"
+            hair="3" hairColor="1" face="0"
+            equipHead="2417"
+            equipChest="32066"
+            equipHair="32067"
+            armorEnchantLevel="1"
+            weaponEnchantLevel="0"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="8" />
+            <height normal="22" />
+        </collision>
+    </npc>
+
+    <!-- 80004 · RENAUD · Chef de Gang · Giran -->
+    <npc id="80004" level="69" type="Folk" name="Renaud" title="Chef de Gang">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="75" int="48" dex="70" wit="42" con="70" men="40">
+            <vitals hp="17000" hpRegen="9.5" mp="3200" mpRegen="3.0" />
+            <attack physical="3500" magical="1300" random="30" critical="110" accuracy="185" attackSpeed="550" type="DAGGER" range="40" distance="80" width="120" />
+            <defence physical="2800" magical="2100" />
+            <attribute>
+                <defence fire="180" water="180" wind="180" earth="180" holy="180" dark="250" />
+            </attribute>
+            <speed>
+                <walk ground="82" />
+                <run ground="135" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="93"
+            hair="1" hairColor="3" face="1"
+            equipChest="32043"
+            equipRHand="288"
+            armorEnchantLevel="4"
+            weaponEnchantLevel="7"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="8.5" />
+            <height normal="23" />
+        </collision>
+    </npc>
+
 
     <!-- ════════════════════════════════════════════════════════════ -->
-    <!--  GLUDIO                                                     -->
+    <!--  GLUDIO               -->
     <!-- ════════════════════════════════════════════════════════════ -->
 
-    <!--
-        80003 · ALDRIC · Prêtre d'Einhasad · Gludio
-        Officie dans le temple dévasté. Robe ecclésiastique sombre.
-        Doom Robe (set 37) — couleur sombre appropriée à un prêtre en deuil.
-    -->
-    <npc id="80003" level="65" type="Folk" name="Aldric" title="Prêtre d'Einhasad">
+    <!-- 80005 · ALDRIC · Prêtre d'Einhasad · Gludio -->
+    <npc id="80005" level="65" type="Folk" name="Aldric" title="Prêtre d'Einhasad">
         <race>HUMAN</race>
         <sex>MALE</sex>
         <stats str="55" int="65" dex="45" wit="60" con="60" men="70">
@@ -182,11 +222,7 @@
         <fakePlayer
             classId="15"
             hair="0" hairColor="1" face="1"
-            equipHead="2417"
-            equipChest="2399"
-            equipLegs="2404"
-            equipGloves="5724"
-            equipFeet="5740"
+            equipChest="32800"
             equipRHand="2373"
             armorEnchantLevel="0"
             weaponEnchantLevel="0"
@@ -198,14 +234,8 @@
         </collision>
     </npc>
 
-
-    <!--
-        80004 · MIRA · Habitante de Gludio
-        Mère de famille, survit dans les ruines. Vêtements modestes.
-        Karmian Robe (set 14, C-grade) — robe civile, pas d'armure.
-        HP très faibles, tuer = crime évident.
-    -->
-    <npc id="80004" level="35" type="Folk" name="Mira" title="Habitante de Gludio">
+    <!-- 80006 · MIRA · Habitante de Gludio -->
+    <npc id="80006" level="35" type="Folk" name="Mira" title="Habitante de Gludio">
         <race>HUMAN</race>
         <sex>FEMALE</sex>
         <stats str="50" int="40" dex="50" wit="35" con="55" men="35">
@@ -238,16 +268,12 @@
 
 
     <!-- ════════════════════════════════════════════════════════════ -->
-    <!--  DION                                                       -->
+    <!--  DION                        -->
     <!-- ════════════════════════════════════════════════════════════ -->
 
-    <!--
-        80005 · CORVUS · Éclaireur · Dion
-        Ex-éclaireur impérial reconverti en informateur.
-        Doom Light (set 35) — armure légère de scout.
-    -->
-    <npc id="80005" level="75" type="Folk" name="Corvus" title="Éclaireur">
-        <race>HUMAN</race>
+    <!-- 80007 · CORVUS · Éclaireur · Dion -->
+    <npc id="80007" level="75" type="Folk" name="Corvus" title="Éclaireur">
+        <race>ORC</race>
         <sex>MALE</sex>
         <stats str="70" int="45" dex="75" wit="40" con="72" men="38">
             <vitals hp="17000" hpRegen="9.5" mp="3200" mpRegen="3.0" />
@@ -263,7 +289,7 @@
         </stats>
         <status talkable="true" undying="false" attackable="true" />
         <fakePlayer
-            classId="34"
+            classId="45"
             hair="1" hairColor="3" face="0"
             equipHead="2417"
             equipChest="2392"
@@ -280,13 +306,8 @@
         </collision>
     </npc>
 
-
-    <!--
-        80006 · NELLE · Réfugiée Elfique · Dion
-        Elfe de Gludin fuyant le chaos. Robes elfiques légères.
-        Blue Wolf Robe (set 36) — tissu B-grade, tenue elfique.
-    -->
-    <npc id="80006" level="70" type="Folk" name="Nelle" title="Réfugiée Elfique">
+    <!-- 80008 · NELLE · Réfugiée Elfique · Dion -->
+    <npc id="80008" level="70" type="Folk" name="Nelle" title="Réfugiée Elfique">
         <race>ELF</race>
         <sex>FEMALE</sex>
         <stats str="60" int="70" dex="65" wit="65" con="58" men="65">
@@ -316,6 +337,564 @@
         <collision>
             <radius normal="7.5" />
             <height normal="22" />
+        </collision>
+    </npc>
+
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  GODDARD                          -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+
+    <!-- 80009 · THERON · Historien · Goddard -->
+    <npc id="80009" level="66" type="Folk" name="Theron" title="Historien">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="55" int="70" dex="50" wit="65" con="58" men="60">
+            <vitals hp="13000" hpRegen="8.5" mp="4800" mpRegen="4.5" />
+            <attack physical="1200" magical="2200" random="30" critical="70" accuracy="150" attackSpeed="450" type="BLUNT" range="40" distance="80" width="120" />
+            <defence physical="2000" magical="2600" />
+            <attribute>
+                <defence fire="200" water="200" wind="200" earth="200" holy="250" dark="200" />
+            </attribute>
+            <speed>
+                <walk ground="74" />
+                <run ground="118" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="12"
+            hair="1" hairColor="2" face="1"
+            equipChest="32052"
+            equipRHand="310"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="8" />
+            <height normal="23" />
+        </collision>
+    </npc>
+
+    <!-- 80010 · KAELEN · Maître Forgeron · Goddard -->
+    <npc id="80010" level="74" type="Folk" name="Kaelen" title="Maître Forgeron">
+        <race>DWARF</race>
+        <sex>MALE</sex>
+        <stats str="90" int="35" dex="60" wit="40" con="85" men="35">
+            <vitals hp="22000" hpRegen="12.0" mp="2800" mpRegen="2.5" />
+            <attack physical="4500" magical="900" random="30" critical="100" accuracy="175" attackSpeed="490" type="BLUNT" range="40" distance="80" width="120" />
+            <defence physical="3600" magical="1900" />
+            <attribute>
+                <defence fire="250" water="180" wind="180" earth="250" holy="180" dark="180" />
+            </attribute>
+            <speed>
+                <walk ground="65" />
+                <run ground="105" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="57"
+            hair="0" hairColor="3" face="2"
+            equipHead="2414"
+            equipChest="356"
+            equipGloves="5722"
+            equipFeet="5738"
+            equipRHand="268"
+            armorEnchantLevel="5"
+            weaponEnchantLevel="3"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="7" />
+            <height normal="19" />
+        </collision>
+    </npc>
+
+    <!-- 80011 · SARIEL · Herboriste et Alchimiste · Goddard -->
+    <npc id="80011" level="67" type="Folk" name="Sariel" title="Herboriste">
+        <race>ELF</race>
+        <sex>FEMALE</sex>
+        <stats str="58" int="72" dex="63" wit="68" con="60" men="70">
+            <vitals hp="13500" hpRegen="8.8" mp="5200" mpRegen="5.3" />
+            <attack physical="1500" magical="2600" random="30" critical="75" accuracy="160" attackSpeed="500" type="BLUNT" range="40" distance="80" width="120" />
+            <defence physical="2100" magical="3100" />
+            <attribute>
+                <defence fire="200" water="300" wind="300" earth="250" holy="300" dark="200" />
+            </attribute>
+            <speed>
+                <walk ground="80" />
+                <run ground="132" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="27"
+            hair="3" hairColor="1" face="0"
+            equipChest="32048"
+            equipRHand="310"
+            armorEnchantLevel="2"
+            weaponEnchantLevel="0"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="7.5" />
+            <height normal="22" />
+        </collision>
+    </npc>
+
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  HUNTER VILLAGE              -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+
+    <!-- 80012 · VARAK · Chasseur et Guide Orc · Hunter Village -->
+    <npc id="80012" level="71" type="Folk" name="Varak" title="Chasseur et Guide">
+        <race>ORC</race>
+        <sex>MALE</sex>
+        <stats str="85" int="35" dex="68" wit="38" con="80" men="36">
+            <vitals hp="19000" hpRegen="11.0" mp="3000" mpRegen="2.8" />
+            <attack physical="3800" magical="1000" random="30" critical="105" accuracy="185" attackSpeed="520" type="FIST" range="40" distance="80" width="120" />
+            <defence physical="3200" magical="1950" />
+            <attribute>
+                <defence fire="200" water="180" wind="180" earth="250" holy="180" dark="200" />
+            </attribute>
+            <speed>
+                <walk ground="75" />
+                <run ground="125" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="48"
+            hair="0" hairColor="0" face="1"
+            equipChest="32070"
+            equipRHand="268"
+            armorEnchantLevel="3"
+            weaponEnchantLevel="7"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="9" />
+            <height normal="26" />
+        </collision>
+    </npc>
+
+    <!-- 80013 · MYRRA · Chamane et Guérisseuse · Hunter Village -->
+    <npc id="80013" level="64" type="Folk" name="Myrra" title="Chamane">
+        <race>HUMAN</race>
+        <sex>FEMALE</sex>
+        <stats str="52" int="68" dex="48" wit="70" con="58" men="72">
+            <vitals hp="12500" hpRegen="8.2" mp="5400" mpRegen="5.8" />
+            <attack physical="1600" magical="2500" random="30" critical="65" accuracy="145" attackSpeed="460" type="BLUNT" range="40" distance="80" width="120" />
+            <defence physical="2000" magical="3000" />
+            <attribute>
+                <defence fire="200" water="250" wind="250" earth="250" holy="350" dark="200" />
+            </attribute>
+            <speed>
+                <walk ground="72" />
+                <run ground="115" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="17"
+            hair="4" hairColor="2" face="0"
+            equipChest="441"
+            equipLegs="472"
+            equipGloves="2459"
+            equipRHand="2373"
+            armorEnchantLevel="0"
+            weaponEnchantLevel="0"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="8" />
+            <height normal="22" />
+        </collision>
+    </npc>
+
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  OREN                      -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+
+    <!-- 80014 · KOVAN · Capitaine de la Milice · Oren -->
+    <npc id="80014" level="76" type="Folk" name="Kovan" title="Capitaine de la Milice">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="90" int="40" dex="60" wit="42" con="85" men="38">
+            <vitals hp="21000" hpRegen="11.5" mp="3400" mpRegen="3.0" />
+            <attack physical="4800" magical="1200" random="30" critical="110" accuracy="190" attackSpeed="540" type="SWORD" range="40" distance="80" width="120" />
+            <defence physical="3700" magical="2300" />
+            <attribute>
+                <defence fire="220" water="200" wind="200" earth="220" holy="200" dark="200" />
+            </attribute>
+            <speed>
+                <walk ground="78" />
+                <run ground="125" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="90"
+            hair="0" hairColor="3" face="2"
+            equipChest="32082"
+            equipRHand="79"
+            equipLHand="2498"
+            armorEnchantLevel="6"
+            weaponEnchantLevel="4"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="9" />
+            <height normal="24" />
+        </collision>
+    </npc>
+
+    <!-- 80015 · LIORA · Réfugiée · Oren -->
+    <npc id="80015" level="38" type="Folk" name="Liora" title="Réfugiée">
+        <race>HUMAN</race>
+        <sex>FEMALE</sex>
+        <stats str="48" int="42" dex="52" wit="38" con="55" men="40">
+            <vitals hp="6500" hpRegen="6.2" mp="2200" mpRegen="2.3" />
+            <attack physical="600" magical="900" random="30" critical="52" accuracy="125" attackSpeed="410" type="FIST" range="40" distance="80" width="120" />
+            <defence physical="900" magical="1600" />
+            <attribute>
+                <defence fire="110" water="110" wind="110" earth="110" holy="150" dark="110" />
+            </attribute>
+            <speed>
+                <walk ground="76" />
+                <run ground="128" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="10"
+            hair="2" hairColor="1" face="0"
+            equipChest="439"
+            equipLegs="471"
+            equipGloves="2454"
+            armorEnchantLevel="0"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="7.5" />
+            <height normal="21" />
+        </collision>
+    </npc>
+
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  ADEN   -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+
+    <!-- 80016 · DAMIAN · Grand Inquisiteur · Aden -->
+    <npc id="80016" level="77" type="Folk" name="Damian" title="Grand Inquisiteur">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="70" int="75" dex="55" wit="75" con="72" men="78">
+            <vitals hp="18000" hpRegen="10.2" mp="6200" mpRegen="6.5" />
+            <attack physical="2800" magical="3200" random="30" critical="85" accuracy="175" attackSpeed="510" type="BLUNT" range="40" distance="80" width="120" />
+            <defence physical="2600" magical="3500" />
+            <attribute>
+                <defence fire="250" water="250" wind="250" earth="250" holy="450" dark="150" />
+            </attribute>
+            <speed>
+                <walk ground="76" />
+                <run ground="122" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="97"
+            hair="0" hairColor="0" face="2"
+            equipChest="32086"
+            equipRHand="6608"
+            armorEnchantLevel="7"
+            weaponEnchantLevel="5"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="8.5" />
+            <height normal="24" />
+        </collision>
+    </npc>
+
+    <!-- 80017 · LUCIEN · Prêtre Clandestin · Aden -->
+    <npc id="80017" level="68" type="Folk" name="Lucien" title="Prêtre Clandestin">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="56" int="68" dex="50" wit="70" con="62" men="72">
+            <vitals hp="14200" hpRegen="8.5" mp="5300" mpRegen="5.6" />
+            <attack physical="1900" magical="2400" random="30" critical="68" accuracy="150" attackSpeed="465" type="BLUNT" range="40" distance="80" width="120" />
+            <defence physical="2200" magical="2900" />
+            <attribute>
+                <defence fire="200" water="200" wind="200" earth="200" holy="400" dark="200" />
+            </attribute>
+            <speed>
+                <walk ground="73" />
+                <run ground="116" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="15"
+            hair="1" hairColor="2" face="1"
+            equipChest="32116"
+            armorEnchantLevel="0"
+            weaponEnchantLevel="0"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="8" />
+            <height normal="23" />
+        </collision>
+    </npc>
+
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  RUNE                  -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+
+    <!-- 80018 · THALION · Ancien Mage de la Tour d'Ivoire · Rune -->
+    <npc id="80018" level="73" type="Folk" name="Thalion" title="Érudit">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="58" int="78" dex="52" wit="75" con="65" men="80">
+            <vitals hp="15000" hpRegen="9.0" mp="6000" mpRegen="6.8" />
+            <attack physical="2000" magical="3400" random="30" critical="80" accuracy="165" attackSpeed="490" type="BLUNT" range="40" distance="80" width="120" />
+            <defence physical="2300" magical="3600" />
+            <attribute>
+                <defence fire="300" water="250" wind="250" earth="250" holy="250" dark="250" />
+            </attribute>
+            <speed>
+                <walk ground="75" />
+                <run ground="120" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="94"
+            hair="2" hairColor="1" face="1"
+            equipChest="32800"
+            equipRHand="214"
+            armorEnchantLevel="5"
+            weaponEnchantLevel="15"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="8" />
+            <height normal="23" />
+        </collision>
+    </npc>
+
+    <!-- 80019 · SYLARA · voleuse · Rune -->
+    <npc id="80019" level="70" type="Folk" name="Sylara" title="Voleuse">
+        <race>HUMAN</race>
+        <sex>FEMALE</sex>
+        <stats str="55" int="75" dex="58" wit="78" con="60" men="80">
+            <vitals hp="13500" hpRegen="8.5" mp="6500" mpRegen="7.0" />
+            <attack physical="1600" magical="3000" random="30" critical="72" accuracy="160" attackSpeed="480" type="BLUNT" range="40" distance="80" width="120" />
+            <defence physical="2100" magical="3500" />
+            <attribute>
+                <defence fire="280" water="280" wind="280" earth="280" holy="300" dark="250" />
+            </attribute>
+            <speed>
+                <walk ground="78" />
+                <run ground="128" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="103"
+            hair="3" hairColor="0" face="0"
+            equipChest="32120"
+            armorEnchantLevel="4"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="7.5" />
+            <height normal="22" />
+        </collision>
+    </npc>
+
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  HEINE              -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+
+    <!-- 80020 · ALDREK · Capitaine Pirate · Heine -->
+    <npc id="80020" level="74" type="Folk" name="Aldrek" title="Capitaine Pirate">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="82" int="45" dex="72" wit="48" con="78" men="42">
+            <vitals hp="19500" hpRegen="10.8" mp="3300" mpRegen="3.2" />
+            <attack physical="4200" magical="1300" random="30" critical="115" accuracy="195" attackSpeed="560" type="SWORD" range="40" distance="80" width="120" />
+            <defence physical="3100" magical="2200" />
+            <attribute>
+                <defence fire="200" water="280" wind="220" earth="180" holy="180" dark="220" />
+            </attribute>
+            <speed>
+                <walk ground="80" />
+                <run ground="133" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="88"
+            hair="1" hairColor="3" face="2"
+            equipChest="32023"
+            armorEnchantLevel="5"
+            equipRHand="79"
+            weaponEnchantLevel="3"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="9" />
+            <height normal="23" />
+        </collision>
+    </npc>
+
+    <!-- 80021 · NIRA · Esclave (Noble Elfe Déchue) · Heine -->
+    <npc id="80021" level="62" type="Folk" name="Nira" title="Esclave">
+        <race>ELF</race>
+        <sex>FEMALE</sex>
+        <stats str="55" int="65" dex="68" wit="62" con="58" men="60">
+            <vitals hp="11800" hpRegen="8.0" mp="4800" mpRegen="4.8" />
+            <attack physical="1400" magical="2300" random="30" critical="70" accuracy="155" attackSpeed="490" type="FIST" range="40" distance="80" width="120" />
+            <defence physical="1900" magical="2700" />
+            <attribute>
+                <defence fire="200" water="250" wind="280" earth="200" holy="250" dark="200" />
+            </attribute>
+            <speed>
+                <walk ground="81" />
+                <run ground="133" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="25"
+            hair="4" hairColor="1" face="0"
+            equipChest="32004"
+            armorEnchantLevel="0"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="7.5" />
+            <height normal="22" />
+        </collision>
+    </npc>
+
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  SCHUTTGART                          -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+
+    <!-- 80022 · GREGOR · Ancien Prisonnier · Schuttgart -->
+    <npc id="80022" level="58" type="Folk" name="Gregor" title="Ancien Prisonnier">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="72" int="35" dex="55" wit="38" con="70" men="35">
+            <vitals hp="15000" hpRegen="9.0" mp="2500" mpRegen="2.3" />
+            <attack physical="2800" magical="900" random="30" critical="85" accuracy="160" attackSpeed="480" type="BLUNT" range="40" distance="80" width="120" />
+            <defence physical="2400" magical="1800" />
+            <attribute>
+                <defence fire="180" water="180" wind="180" earth="220" holy="180" dark="200" />
+            </attribute>
+            <speed>
+                <walk ground="70" />
+                <run ground="112" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="0"
+            hair="0" hairColor="2" face="2"
+            equipChest="354"
+            equipLegs="381"
+            equipHead="2413"
+            armorEnchantLevel="0"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="8.5" />
+            <height normal="23" />
+        </collision>
+    </npc>
+
+    <!-- 80023 · GORLAK · Directeur de Prison · Schuttgart -->
+    <npc id="80023" level="70" type="Folk" name="Gorlak" title="Directeur de Prison">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="80" int="42" dex="58" wit="45" con="78" men="40">
+            <vitals hp="18500" hpRegen="10.5" mp="3200" mpRegen="3.0" />
+            <attack physical="3900" magical="1150" random="30" critical="100" accuracy="180" attackSpeed="510" type="SWORD" range="40" distance="80" width="120" />
+            <defence physical="3300" magical="2100" />
+            <attribute>
+                <defence fire="200" water="200" wind="200" earth="230" holy="180" dark="220" />
+            </attribute>
+            <speed>
+                <walk ground="74" />
+                <run ground="118" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="89"
+            hair="0" hairColor="3" face="1"
+            equipHead="2417"
+            equipChest="2381"
+            equipGloves="5722"
+            equipFeet="5738"
+            equipRHand="79"
+            equipLHand="2498"
+            armorEnchantLevel="4"
+            weaponEnchantLevel="2"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="9" />
+            <height normal="24" />
+        </collision>
+    </npc>
+
+
+    <!-- ════════════════════════════════════════════════════════════ -->
+    <!--  PERSONNAGES ITINÉRANTS (sans ville fixe)                  -->
+    <!-- ════════════════════════════════════════════════════════════ -->
+
+    <!-- 80024 · GARETH · Ancien Cultiste Repenti · Errant -->
+    <npc id="80024" level="64" type="Folk" name="Gareth" title="Repenti">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="65" int="58" dex="62" wit="55" con="68" men="60">
+            <vitals hp="14500" hpRegen="8.8" mp="4200" mpRegen="4.5" />
+            <attack physical="2400" magical="2000" random="30" critical="78" accuracy="165" attackSpeed="490" type="DAGGER" range="40" distance="80" width="120" />
+            <defence physical="2300" magical="2400" />
+            <attribute>
+                <defence fire="200" water="200" wind="200" earth="200" holy="180" dark="280" />
+            </attribute>
+            <speed>
+                <walk ground="75" />
+                <run ground="122" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="false" attackable="true" />
+        <fakePlayer
+            classId="7"
+            hair="1" hairColor="3" face="1"
+            equipChest="2392"
+            equipHead="2417"
+            equipGloves="5723"
+            equipFeet="5739"
+            equipRHand="248"
+            armorEnchantLevel="2"
+            weaponEnchantLevel="1"
+            fakePlayerTalkable="true"
+        />
+        <collision>
+            <radius normal="8" />
+            <height normal="23" />
         </collision>
     </npc>
 

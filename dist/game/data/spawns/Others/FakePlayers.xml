@@ -1,12 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list enabled="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/spawns.xsd">
 	<spawn name="FakePlayers">
-		<npc id="80000" x="83485"  y="147998" z="-3407" heading="23509" respawnDelay="60" /> <!-- Evi     — Giran  -->
-		<npc id="80001" x="82461"  y="149552" z="-3464" heading="16384" respawnDelay="60" /> <!-- Brennan — Giran  -->
-		<npc id="80002" x="82651"  y="146714" z="-3466" heading="32768" respawnDelay="60" /> <!-- Lysa    — Giran  -->
-		<npc id="80003" x="-12808" y="122763" z="-3112" heading="49152" respawnDelay="60" /> <!-- Aldric  — Gludio -->
-		<npc id="80004" x="-14850" y="123432" z="-3104" heading="0"     respawnDelay="60" /> <!-- Mira    — Gludio -->
-		<npc id="80005" x="18117"  y="146019" z="-3096" heading="32768" respawnDelay="60" /> <!-- Corvus  — Dion ⚠ corriger Routes.xml : spawnX="181170" → "18117" -->
-		<npc id="80006" x="18357"  y="145114" z="-3072" heading="16384" respawnDelay="60" /> <!-- Nelle   — Dion   -->
+		<npc id="80000" x="84288" y="147337" z="-3400" heading="16384" respawnDelay="60" /> <!-- Evi — Giran -->
+		<npc id="80001" x="82356" y="148608" z="-3448" heading="32768" respawnDelay="60" /> <!-- Brennan — Giran -->
+		<npc id="80002" x="81444" y="147290" z="-3464" heading="16384" respawnDelay="60" /> <!-- Lysa — Giran -->
+		<npc id="80003" x="82235" y="148287" z="-3448" heading="49152" respawnDelay="60" /> <!-- Elara — Giran -->
+		<npc id="80004" x="79720" y="148592" z="-3592" heading="0" respawnDelay="60" /> <!-- Renaud — Giran -->
+		<npc id="80005" x="-12525" y="122309" z="-2984" heading="32768" respawnDelay="60" /> <!-- Aldric — Gludio -->
+		<npc id="80006" x="-14850" y="123432" z="-3104" heading="0" respawnDelay="60" /> <!-- Mira — Gludio -->
+		<npc id="80007" x="18117" y="146019" z="-3096" heading="32768" respawnDelay="60" /> <!-- Corvus — Dion -->
+		<npc id="80008" x="18357" y="145114" z="-3072" heading="16384" respawnDelay="60" /> <!-- Nelle — Dion -->
+		<npc id="80009" x="146722" y="-46381" z="-2700" heading="0" respawnDelay="60" /> <!-- Theron — Goddard -->
+		<npc id="80010" x="149265" y="-56423" z="-2776" heading="16384" respawnDelay="60" /> <!-- Kaelen — Goddard -->
+		<npc id="80011" x="147957" y="-55275" z="-2728" heading="32768" respawnDelay="60" /> <!-- Sariel — Goddard -->
+		<npc id="80012" x="115845" y="75869" z="-2720" heading="49152" respawnDelay="60" /> <!-- Varak — Hunter Village -->
+		<npc id="80013" x="117641" y="76215" z="-2688" heading="0" respawnDelay="60" /> <!-- Myrra — Hunter Village -->
+		<npc id="80014" x="82752" y="53568" z="-1488" heading="16384" respawnDelay="60" /> <!-- Kovan — Oren -->
+		<npc id="80015" x="82866" y="53186" z="-1488" heading="0" respawnDelay="60" /> <!-- Liora — Oren -->
+		<npc id="80016" x="147560" y="25614" z="-2008" heading="32768" respawnDelay="60" /> <!-- Damian — Aden -->
+		<npc id="80017" x="146220" y="24354" z="-2008" heading="49152" respawnDelay="60" /> <!-- Lucien — Aden -->
+		<npc id="80018" x="42295" y="-48097" z="-800" heading="0" respawnDelay="60" /> <!-- Thalion — Rune -->
+		<npc id="80019" x="43899" y="-47736" z="-792" heading="16384" respawnDelay="60" /> <!-- Sylara — Rune -->
+		<npc id="80020" x="111214" y="219120" z="-3536" heading="0" respawnDelay="60" /> <!-- Aldrek — Heine -->
+		<npc id="80021" x="111173" y="220192" z="-3664" heading="32768" respawnDelay="60" /> <!-- Nira — Heine -->
+		<npc id="80022" x="88155" y="-143002" z="-1336" heading="16384" respawnDelay="60" /> <!-- Gregor — Schuttgart -->
+		<npc id="80023" x="87359" y="-144332" z="-1288" heading="49152" respawnDelay="60" /> <!-- Gorlak — Schuttgart -->
+		<npc id="80024" x="-83139" y="150708" z="-3120" heading="0" respawnDelay="60" /> <!-- Gareth — Gludin -->
 	</spawn>
 </list>
