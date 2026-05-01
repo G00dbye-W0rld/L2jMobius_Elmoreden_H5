@@ -12,5 +12,6 @@
 		</attributes>
 	</classpathentry>
 	<classpathentry kind="lib" path="dist/libs/trove-6.0.0.jar"/>
+	<classpathentry kind="lib" path="dist/libs/json-20231013.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

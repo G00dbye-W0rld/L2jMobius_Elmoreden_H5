@@ -38,6 +38,8 @@ import org.l2jmobius.commons.network.ConnectionManager;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.commons.util.ConfigReader;
 import org.l2jmobius.commons.util.DeadlockWatcher;
+import org.l2jmobius.gameserver.ai.fakeplayer.FakePlayerDatabaseInstaller;
+import org.l2jmobius.gameserver.ai.fakeplayer.FakePlayerLLMConfig;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.data.AugmentationData;
 import org.l2jmobius.gameserver.data.BotReportTable;
@@ -201,11 +203,29 @@ public class GameServer
 		// Initialize config
 		Config.load(ServerMode.GAME);
 		
+		// ═══════════════════════════════════════════════════════════════════
+		// ELMOREDEN II - Système LLM Fake Players (Config)
+		// ═══════════════════════════════════════════════════════════════════
+		printSection("Fake Players LLM System");
+		
+		// 1. Charger la configuration LLM
+		LOGGER.info("Chargement de la configuration Fake Players LLM...");
+		FakePlayerLLMConfig.load();
+		
+		// ═══════════════════════════════════════════════════════════════════
+		
 		printSection("Database");
 		DatabaseFactory.init();
 		
 		printSection("ThreadPool");
 		ThreadPool.init();
+		
+		// ═══════════════════════════════════════════════════════════════════
+		// ELMOREDEN II - Création des tables SQL LLM (APRÈS init BDD)
+		// ═══════════════════════════════════════════════════════════════════
+		
+		// 3. Créer les tables SQL si nécessaire (nécessite DatabaseFactory initialisé)
+		FakePlayerDatabaseInstaller.install();
 		
 		// Start game time task manager early
 		GameTimeTaskManager.getInstance();

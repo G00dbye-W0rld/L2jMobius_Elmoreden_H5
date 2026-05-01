@@ -9,229 +9,487 @@
 <!-- npcStringId = to use String IDs from client NpcString-e.dat -->
 <!-- string = to use any custom text, example: string="Hello World" -->
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="xsd/Routes.xsd">
- <!-- ========================================================== -->
-    <!-- GIRAN — Brennan (id 80001)                                 -->
-    <!-- Patrouille entre les entrepôts, le marché et la place centrale -->
-    <!-- repeatStyle="cycle" : boucle continue                      -->
-    <!-- ========================================================== -->
-    <route name="FPC_Giran_Brennan" repeat="true" repeatStyle="cycle">
-        <target id="80001" spawnX="82461" spawnY="149552" spawnZ="-3464" />
-
-        <!-- Entrepôt Nord -->
-        <point X="83049" Y="148476" Z="-3464" delay="20" run="false" />
-        <!-- Marche vers le marché central -->
-        <point X="82754" Y="147877" Z="-3464" delay="10" run="false" />
-        <point X="82200" Y="147100" Z="-3464" delay="5" run="false" />
-        <!-- Place centrale — il s'arrête, regarde autour de lui -->
-        <point X="82676" Y="147955" Z="-3464" delay="15" run="false" />
-        <!-- Vers le Dimensional Merchant -->
-        <point X="82160" Y="147574" Z="-3464" delay="25" run="false" />
-        <!-- Retour vers l'entrepôt Sud -->
-        <point X="81953" Y="147675" Z="-3464" delay="10" run="false" />
-        <!-- Pause devant l'entrepôt — il surveille les alentours -->
-        <point X="82281" Y="148387" Z="-3464" delay="40" run="false" />
-        <!-- Petit tour vers la guilde des marchands -->
-        <point X="82241" Y="148550" Z="-3464" delay="20" run="false" />
-        <point X="82183" Y="149653" Z="-3464" delay="10" run="false" />
-        <!-- Retour au point de départ -->
-        <point X="82720" Y="149326" Z="-3464" delay="10" run="false" />
-        <point X="82461" Y="149552" Z="-3464" delay="30" run="false" />
-    </route>
-
-
-    <!-- ========================================================== -->
-    <!-- GIRAN — Lysa (id 80002)                                    -->
-    <!-- Patrouille entre le marché, le Dimensional Merchant        -->
-    <!-- et le quartier des boutiques. Elle court parfois.          -->
-    <!-- repeatStyle="cycle" : boucle continue                      -->
-    <!-- ========================================================== -->
-    <route name="FPC_Giran_Lysa" repeat="true" repeatStyle="cycle">
-        <target id="80002" spawnX="82651" spawnY="146714" spawnZ="-3466" />
-
-        <!-- Dimensional Merchant — elle consulte les prix -->
-        <point X="82651" Y="146714" Z="-3466" delay="30" run="false" />
-        <!-- Marche vers le marché -->
-        <point X="82200" Y="146900" Z="-3469" delay="0" run="false" />
-        <point X="81800" Y="147000" Z="-3469" delay="0" run="false" />
-        <!-- Place du marché — elle s'arrête pour commercer -->
-        <point X="81600" Y="147200" Z="-3469" delay="45" run="false" />
-        <!-- Vers le Gatekeeper (informations sur les déplacements) -->
-        <point X="82200" Y="147500" Z="-3469" delay="0" run="false" />
-        <point X="82853" Y="148022" Z="-3470" delay="0" run="false" />
-        <!-- Pause au Gatekeeper -->
-        <point X="83200" Y="147800" Z="-3407" delay="20" run="false" />
-        <!-- Retour en courant — elle est pressée -->
-        <point X="82800" Y="147400" Z="-3469" delay="0" run="true" />
-        <point X="82651" Y="146714" Z="-3466" delay="0" run="true" />
-        <!-- Pause à son étal -->
-        <point X="82500" Y="146600" Z="-3466" delay="60" run="false" />
-        <!-- Vers l'entrepôt pour réapprovisionner -->
-        <point X="82900" Y="146500" Z="-3465" delay="0" run="false" />
-        <point X="83192" Y="146680" Z="-3464" delay="15" run="false" />
-        <!-- Retour au Dimensional Merchant -->
-        <point X="82900" Y="146600" Z="-3465" delay="0" run="false" />
-        <point X="82651" Y="146714" Z="-3466" delay="0" run="false" />
-    </route>
-
-
-    <!-- ========================================================== -->
-    <!-- GLUDIO — Aldric (id 80003)                                 -->
-    <!-- Patrouille autour du temple et de la place principale.     -->
-    <!-- Il marche lentement, s'arrête souvent pour prier.          -->
-    <!-- repeatStyle="cycle"                                        -->
-    <!--                                                            -->
-    <!-- ⚠ COORDONNÉES À AJUSTER en jeu avec //loc                 -->
-    <!-- Ces valeurs sont des approximations pour Gludio center     -->
-    <!-- ========================================================== -->
-    <route name="FPC_Gludio_Aldric" repeat="true" repeatStyle="cycle">
-        <target id="80003" spawnX="-12808" spawnY="122763" spawnZ="-3112" />
-
-        <!-- Escalier) -->
-        <point X="-13242" Y="122666" Z="-3048" delay="10" run="false" />
-        <!-- Temple -->
-        <point X="-13224" Y="122327" Z="-2984" delay="10" run="false" />
-        <!-- Place centrale — il bénit les passants (pause) -->
-        <point X="-14063" Y="122210" Z="-2984" delay="30" run="false" />
-        <!-- Vers le quartier des habitations -->
-        <point X="-14327" Y="122784" Z="-3112" delay="20" run="false" />
-        <!-- Retour vers le temple, côté ouest -->
-        <point X="-13900" Y="123766" Z="-3112" delay="15" run="false" />
-        <point X="-12334" Y="123609" Z="-3096" delay="10" run="false" />
-        <!-- Côté est du temple -->
-        <point X="-12199" Y="122685" Z="-3096" delay="5" run="false" />
-        <point X="-12808" Y="122763" Z="-3112" delay="25" run="false" />
-    </route>
-
-
-    <!-- ========================================================== -->
-    <!-- GLUDIO — Mira (id 80004)                                   -->
-    <!-- Petite route quotidienne : marché, puits, maison.          -->
-    <!-- Elle court parfois (quand elle est pressée).               -->
-    <!-- repeatStyle="cycle"                                        -->
-    <!--                                                            -->
-    <!-- ⚠ COORDONNÉES À AJUSTER en jeu avec //loc                 -->
-    <!-- ========================================================== -->
-    <route name="FPC_Gludio_Mira" repeat="true" repeatStyle="cycle">
-        <target id="80004" spawnX="-14850" spawnY="123432" spawnZ="-3104" />
-
-        <!-- WeaponShop) -->
-        <point X="-14744" Y="123474" Z="-3112" delay="40" run="false" />
-        <!-- Vers le marché -->
-        <point X="-14071" Y="124853" Z="-3120" delay="10" run="false" />
-        <!-- Marché — elle fait ses achats (longue pause) -->
-        <point X="-13304" Y="124952" Z="-3112" delay="50" run="false" />
-        <!-- Vers le puits -->
-        <point X="-13178" Y="124606" Z="-3120" delay="5" run="false" />
-        <!-- Au puits — elle remplit ses seaux (pause) -->
-        <point X="-13646" Y="123645" Z="-3112" delay="25" run="false" />
-        <!-- Retour chez elle, chargée (marche lentement) -->
-        <point X="-14726" Y="124024" Z="-3112" delay="5" run="false" />
-        <point X="-15255" Y="123657" Z="-3112" delay="3" run="false" />
-        <!-- Elle entend du bruit — s'arrête, regarde -->
-        <point X="-15162" Y="123368" Z="-3104" delay="25" run="false" />
-        <!-- Rentre vite -->
-        <point X="-14850" Y="123432" Z="-3104" delay="0" run="true" />
-
-    </route>
-
-
-    <!-- ========================================================== -->
-    <!-- DION — Corvus (id 80005)                                   -->
-    <!-- Grande route : il sort de la ville, explore les environs,  -->
-    <!-- revient faire son rapport. Il court souvent.               -->
-    <!-- repeatStyle="cycle"                                        -->
-    <!--                                                            -->
-    <!-- ⚠ COORDONNÉES À AJUSTER en jeu avec //loc                 -->
-    <!-- Dion centre : X≈17000-19000  Y≈143000-147000  Z≈-3000     -->
-    <!-- ========================================================== -->
-    <route name="FPC_Dion_Corvus" repeat="true" repeatStyle="cycle">
-        <target id="80005" spawnX="18117" spawnY="146019" spawnZ="-3096" />
-
-        <!-- Guilde des aventuriers — rapport du matin (pause) -->
-        <point X="16234" Y="144184" Z="-3976" delay="40" run="false" />
-        <!-- Sort de la ville vers le nord -->
-        <point X="14980" Y="144646" Z="-3136" delay="10" run="true" />
-        <point X="16067" Y="147277" Z="-3216" delay="0" run="true" />
-        <!-- Point d'observation au nord — il scrute l'horizon -->
-        <point X="17320" Y="147863" Z="-3184" delay="30" run="false" />
-        <!-- Contourne vers l'est -->
-        <point X="17872" Y="146145" Z="-3096" delay="0" run="true" />
-        <point X="19252" Y="144666" Z="-3096" delay="20" run="true" />
-        <!-- Point d'observation est (plaines de Dion) -->
-        <point X="18947" Y="142508" Z="-3048" delay="25" run="false" />
-        <!-- Retour vers la ville, en courant (rapport urgent parfois) -->
-        <point X="16910" Y="144365" Z="-3000" delay="5" run="true" />
-        <point X="16636" Y="144075" Z="-2960" delay="5" run="true" />
-        <point X="16830" Y="144603" Z="-3000" delay="0" run="false" />
-        <!-- Retour à la guilde — rédige son rapport (pause) -->
-        <point X="17529" Y="145310" Z="-3056" delay="60" run="false" />
-        <!-- Courte patrouille intérieure de la ville -->
-        <point X="18828" Y="145585" Z="-3112" delay="20" run="false" />
-        <point X="18117" Y="146019" Z="-3096" delay="20" run="false" />
-
-    </route>
-
-
-    <!-- ========================================================== -->
-    <!-- DION — Nelle (id 80006)                                    -->
-    <!-- Déambule lentement. Elle cherche un endroit calme, s'arrête -->
-    <!-- souvent pour contempler les ruines de l'Empire.            -->
-    <!-- repeatStyle="back" : va et vient entre deux points         -->
-    <!--                                                            -->
-    <!-- ⚠ COORDONNÉES À AJUSTER en jeu avec //loc                 -->
-    <!-- ========================================================== -->
-    <route name="FPC_Dion_Nelle" repeat="true" repeatStyle="back">
-        <target id="80006" spawnX="18357" spawnY="145114" spawnZ="-3072" />
-
-        <!-- Point de départ — un recoin calme de la ville -->
-        <point X="18357" Y="145114" Z="-3072" delay="60" run="false" />
-        <!-- Elle marche vers le bord ouest de la ville -->
-        <point X="18178" Y="145441" Z="-3088" delay="15" run="false" />
-        <!-- Vieille fontaine ou ruine — elle s'assoit et contemple -->
-        <point X="17609" Y="145491" Z="-3080" delay="5" run="false" />
-        <!-- Continue vers le nord de la ville -->
-        <point X="17607" Y="145296" Z="-3048" delay="20" run="false" />
-        <!-- Panorama sur les plaines elfiques perdues (pause méditative) -->
-        <point X="17711" Y="145042" Z="-3032" delay="120" run="false" />
-        <!-- Retour lent vers son point de départ -->
-        <point X="17510" Y="145534" Z="-3072" delay="5" run="false" />
-        <!-- Pause en chemin — elle cueille une fleur ou observe un insecte -->
-        <point X="19264" Y="145756" Z="-3080" delay="40" run="false" />
-        <point X="18357" Y="145114" Z="-3072" delay="10" run="false" />
-    </route>
 
 	<route name="FPC_Giran_Evi" repeat="true" repeatStyle="cycle">
-		<target id="80000" spawnX="83485" spawnY="147998" spawnZ="-3407" />
-		<point X="83485" Y="147998" Z="-3407" delay="10" run="true" /> <!-- Gatekeeper -->
-		<point X="82853" Y="148022" Z="-3470" delay="5" run="true" />
-		<point X="82117" Y="147642" Z="-3469" delay="5" run="true" />
-		<point X="82084" Y="147569" Z="-3469" delay="80" run="true" /> <!-- Olympiad Manager -->
-		<point X="81532" Y="147578" Z="-3469" delay="0" run="true" />
-		<point X="81593" Y="146626" Z="-3533" delay="3" run="true" />
-		<point X="81932" Y="146566" Z="-3533" delay="0" run="true" />
-		<point X="82651" Y="146714" Z="-3466" delay="20" run="true" /> <!-- Dimesional Merchant -->
-		<point X="82807" Y="146649" Z="-3465" delay="0" run="true" />
-		<point X="83192" Y="146680" Z="-3464" delay="28" run="true" /> <!-- Warehouse -->
-		<point X="83198" Y="146731" Z="-3469" delay="88" run="true" /> <!-- Warehouse 2 -->
-		<point X="81659" Y="146555" Z="-3533" delay="3" run="true" />
-		<point X="81283" Y="145519" Z="-3533" delay="0" run="true" />
-		<point X="80201" Y="145826" Z="-3524" delay="0" run="true" />
-		<point X="79968" Y="145826" Z="-3497" delay="0" run="true" />
-		<point X="79781" Y="145546" Z="-3496" delay="0" run="true" />
-		<point X="79736" Y="145518" Z="-3495" delay="0" run="true" />
-		<point X="79663" Y="145529" Z="-3496" delay="40" run="true" /> <!-- Galladucci -->
-		<point X="79661" Y="145429" Z="-3495" delay="80" run="true" /> <!-- Alexandria -->
-		<point X="79999" Y="145152" Z="-3496" delay="0" run="true" />
-		<point X="80393" Y="145136" Z="-3533" delay="0" run="true" />
-		<point X="81061" Y="145563" Z="-3533" delay="0" run="true" />
-		<point X="81563" Y="145532" Z="-3533" delay="3" run="true" />
-		<point X="81517" Y="147231" Z="-3533" delay="0" run="true" />
-		<point X="81542" Y="147570" Z="-3469" delay="0" run="true" />
-		<point X="81139" Y="148567" Z="-3469" delay="0" run="true" />
-		<point X="81413" Y="149700" Z="-3469" delay="62" run="true" /> <!-- Clan Hall Managers -->
-		<point X="82815" Y="148840" Z="-3469" delay="3" run="true" />
-		<point X="83318" Y="148422" Z="-3406" delay="0" run="true" />
+	    <target id="80000" spawnX="84288" spawnY="147337" spawnZ="-3400" />
+	    <point X="83865" Y="147341" Z="-3400" delay="15" run="true" />
+	    <point X="83876" Y="144516" Z="-3400" delay="10" run="true" />
+	    <point X="83168" Y="144532" Z="-3400" delay="2" run="true" />
+	    <point X="81822" Y="144665" Z="-3528" delay="30" run="false" />
+	    <point X="81574" Y="144743" Z="-3528" delay="75" run="false" />
+	    <point X="81550" Y="147409" Z="-3464" delay="10" run="false" />
+	    <point X="81606" Y="148568" Z="-3448" delay="40" run="false" />
+	    <point X="81362" Y="149760" Z="-3464" delay="120" run="false" />
+	    <point X="82280" Y="148691" Z="-3448" delay="15" run="false" />
+	    <point X="82864" Y="147854" Z="-3464" delay="55" run="false" />
+	    <point X="83497" Y="147883" Z="-3400" delay="3" run="false" />
 	</route>
+	<!-- ========================================================== -->
+	<!-- GIRAN — Brennan (id 80001)                                 -->
+	<!-- Ancien légionnaire patrouillant dans la ville              -->
+	<!-- Marche lente, surveille les environs                       -->
+	<!-- repeatStyle="cycle" : boucle continue                      -->
+	<!-- ========================================================== -->
+	<route name="FPC_Giran_Brennan" repeat="true" repeatStyle="cycle">
+	    <target id="80001" spawnX="82356" spawnY="148608" spawnZ="-3448" />
+	    <point X="82427" Y="148607" Z="-3448" delay="10" run="false" />
+	    <point X="82938" Y="149564" Z="-3464" delay="15" run="false" />
+	    <point X="83275" Y="149217" Z="-3400" delay="15" run="false" />
+	    <point X="83153" Y="149044" Z="-3400" delay="5" run="false" />
+	    <point X="83066" Y="148729" Z="-3400" delay="7" run="false" />
+	    <point X="83302" Y="148081" Z="-3400" delay="30" run="false" />
+	    <point X="82835" Y="147827" Z="-3448" delay="120" run="false" />
+	    <point X="82630" Y="149009" Z="-3464" delay="15" run="false" />
+	    <point X="82315" Y="149077" Z="-3464" delay="75" run="false" />
+	    
+	    <point X="82472" Y="148853" Z="-3448" delay="5" run="false" />
+	    <point X="82532" Y="148656" Z="-3448" delay="10" run="false" />
+	    <point X="82409" Y="148605" Z="-3448" delay="30" run="false" />
+	</route>
+
+
+	<!-- ========================================================== -->
+	<!-- GIRAN — Lysa (id 80002)                                    -->
+	<!-- Marchande dynamique : alterne marche et course             -->
+	<!-- Pauses longues aux points de commerce                      -->
+	<!-- repeatStyle="cycle" : boucle continue                      -->
+	<!-- ========================================================== -->
+	<route name="FPC_Giran_Lysa" repeat="true" repeatStyle="cycle">
+	    <target id="80002" spawnX="81444" spawnY="147290" spawnZ="-3464" />
+	    <point X="81605" Y="147679" Z="-3464" delay="50" run="false" />
+	    <point X="82390" Y="147513" Z="-3464" delay="5" run="true" />
+
+	    <point X="82449" Y="146295" Z="-3456" delay="110" run="false" />
+	    <point X="82438" Y="147433" Z="-3448" delay="15" run="false" />
+	    <point X="80745" Y="148585" Z="-3464" delay="15" run="true"  />
+	    <point X="79787" Y="148650" Z="-3528" delay="120" run="false" />
+	    <point X="79858" Y="149937" Z="-3528" delay="7" run="false" />
+	    <point X="80585" Y="150324" Z="-3528" delay="100" run="false" />
+	    <point X="81499" Y="150308" Z="-3528" delay="5" run="false" />
+	    <point X="81538" Y="149896" Z="-3464" delay="5" run="true" />
+	    <point X="81597" Y="148617" Z="-3448" delay="40" run="false" />
+	</route>
+
+
+	<!-- ========================================================== -->
+	<!-- GIRAN — Elara (id 80003)                                   -->
+	<!-- Médecin dévouée soignant les malades de la Pestilence      -->
+	<!-- Tournée médicale dans les bas-fonds                        -->
+	<!-- repeatStyle="cycle" : boucle continue                      -->
+	<!-- ========================================================== -->
+	<route name="FPC_Giran_Elara" repeat="true" repeatStyle="cycle">
+	    <target id="80003" spawnX="82235" spawnY="148287" spawnZ="-3448" />
+	    <point X="82445" Y="148428" Z="-3448" delay="60" run="false" />
+	    <point X="83199" Y="148832" Z="-3400" delay="5" run="false" />
+	    <point X="83288" Y="148361" Z="-3400" delay="120" run="false" />
+	    <point X="83291" Y="148067" Z="-3400" delay="5" run="false" />
+	    <point X="83565" Y="148389" Z="-3400" delay="110" run="false" />
+	    <point X="82383" Y="148609" Z="-3448" delay="7" run="false" />
+	    <point X="81721" Y="147785" Z="-3464" delay="100" run="false" />
+	</route>
+
+
+	<!-- ========================================================== -->
+	<!-- GIRAN — Renaud (id 80004)                                  -->
+	<!-- Chef de gang patrouillant son territoire                   -->
+	<!-- Allers-retours dans les bas-fonds (surveillance)           -->
+	<!-- repeatStyle="back" : va jusqu'au bout puis revient         -->
+	<!-- ========================================================== -->
+	<route name="FPC_Giran_Renaud" repeat="true" repeatStyle="back">
+	    <target id="80004" spawnX="79720" spawnY="148592" spawnZ="-3592" />
+	    <point X="79769" Y="148575" Z="-3528" delay="70" run="false" />
+	    <point X="79793" Y="147420" Z="-3528" delay="5" run="false" />
+	    <point X="80176" Y="147173" Z="-3528" delay="90" run="false" />
+	    <point X="81313" Y="147113" Z="-3528" delay="5" run="false" />
+	    <point X="81557" Y="146887" Z="-3528" delay="50" run="false" />
+	    <point X="81394" Y="145552" Z="-3528" delay="5" run="true" />
+	    <point X="81424" Y="144449" Z="-3528" delay="100" run="false" />
+	    <point X="80551" Y="144466" Z="-3528" delay="6" run="false" />
+	    <point X="81808" Y="144534" Z="-3528" delay="120" run="false" />
+	    <point X="83397" Y="144561" Z="-3400" delay="5" run="false" />
+	    <point X="83875" Y="144631" Z="-3400" delay="5" run="false" />
+	    <point X="83818" Y="147080" Z="-3400" delay="45" run="false" />
+	</route>
+
+
+	<!-- ========================================================== -->
+	<!-- GLUDIO — Aldric (id 80005)                                 -->
+	<!-- Prêtre d'Einhasad méditant dans le temple dévasté          -->
+	<!-- Marche lente, pauses longues pour prier                    -->
+	<!-- repeatStyle="cycle" : boucle continue                      -->
+	<!-- ========================================================== -->
+	<route name="FPC_Gludio_Aldric" repeat="true" repeatStyle="cycle">
+	    <target id="80005" spawnX="-12525" spawnY="122309" spawnZ="-2984" />
+	    <point X="-13074" Y="122159" Z="-2984" delay="6" run="false" />
+	    <point X="-13098" Y="121959" Z="-2960" delay="5" run="false" />
+	    <point X="-12986" Y="121831" Z="-2968" delay="120" run="false" />
+	    <point X="-13657" Y="121731" Z="-2968" delay="110" run="false" />
+	    <point X="-14153" Y="121710" Z="-2984" delay="5" run="false" />
+	    <point X="-14153" Y="122182" Z="-2984" delay="5" run="false" />
+	    <point X="-14331" Y="122796" Z="-3112" delay="0" run="false" />
+	    <point X="-13954" Y="123424" Z="-3112" delay="0" run="false" />
+	    <point X="-12322" Y="123617" Z="-3096" delay="0" run="false" />
+	    <point X="-12353" Y="122827" Z="-3096" delay="5" run="false" />
+	    <point X="-13295" Y="122628" Z="-3048" delay="10" run="false" />
+	    <point X="-13298" Y="122412" Z="-2984" delay="5" run="false" />
+	    <point X="-12895" Y="122387" Z="-2984" delay="0" run="false" />
+	</route>
+
+
+	<!-- ========================================================== -->
+	<!-- GLUDIO — Mira (id 80006)                                   -->
+	<!-- Petite route quotidienne : marché, puits, maison.          -->
+	<!-- Elle court parfois (quand elle est pressée).               -->
+	<!-- repeatStyle="cycle"                                        -->
+	<!-- ========================================================== -->
+	<route name="FPC_Gludio_Mira" repeat="true" repeatStyle="cycle">
+	    <target id="80006" spawnX="-14850" spawnY="123432" spawnZ="-3104" />
+	    <point X="-14744" Y="123474" Z="-3112" delay="40" run="false" />
+	    <point X="-14071" Y="124853" Z="-3120" delay="10" run="false" />
+	    <point X="-13304" Y="124952" Z="-3112" delay="50" run="false" />
+	    <point X="-13178" Y="124606" Z="-3120" delay="5" run="false" />
+	    <point X="-13646" Y="123645" Z="-3112" delay="25" run="false" />
+	    <point X="-14726" Y="124024" Z="-3112" delay="5" run="false" />
+	    <point X="-15255" Y="123657" Z="-3112" delay="3" run="false" />
+	    <point X="-15162" Y="123368" Z="-3104" delay="85" run="false" />
+	    <point X="-14850" Y="123432" Z="-3104" delay="0" run="true" />
+	</route>
+	<!-- ========================================================== -->
+	<!-- DION — Corvus (id 80007)                                   -->
+	<!-- Grande route : il sort de la ville, explore les environs,  -->
+	<!-- revient faire son rapport. Il court souvent.               -->
+	<!-- repeatStyle="cycle"                                        -->
+	<!-- ========================================================== -->
+	<route name="FPC_Dion_Corvus" repeat="true" repeatStyle="cycle">
+	    <target id="80007" spawnX="18117" spawnY="146019" spawnZ="-3096" />
+	    <point X="18500" Y="146500" Z="-3100" delay="3" run="true" />
+	    <point X="19200" Y="147000" Z="-3100" delay="0" run="true" />
+	    <point X="19800" Y="147500" Z="-3050" delay="90" run="false"/>
+	    <point X="20000" Y="146800" Z="-3000" delay="15" run="true" />
+	    <point X="20500" Y="146200" Z="-3000" delay="60" run="false" />
+	    <point X="20800" Y="145500" Z="-2950" delay="120" run="false" />
+	    <point X="20200" Y="145000" Z="-3000" delay="25" run="true" />
+	    <point X="19500" Y="144800" Z="-3050" delay="40" run="false" />
+	    <point X="18800" Y="144500" Z="-3080" delay="0" run="false" />
+	    <point X="18300" Y="144800" Z="-3090" delay="35" run="false" />
+	    <point X="18000" Y="145300" Z="-3095" delay="45" run="false" />
+	    <point X="18117" Y="146019" Z="-3096" delay="70" run="false" />
+	</route>
+	<!-- ========================================================== -->
+	<!-- DION — Nelle (id 80008)                                    -->
+	<!-- Réfugiée elfique mélancolique                              -->
+	<!-- Déambule lentement, s'arrête souvent pour contempler       -->
+	<!-- Sa plus longue pause est à la taverne                      -->
+	<!-- repeatStyle="back" : va et vient méditatif                 -->
+	<!-- ========================================================== -->
+	<route name="FPC_Dion_Nelle" repeat="true" repeatStyle="back">
+	    <target id="80008" spawnX="18357" spawnY="145114" spawnZ="-3072" />
+	    <point X="18357" Y="145114" Z="-3072" delay="70" run="false" />
+	    <point X="18178" Y="145441" Z="-3088" delay="45" run="false" />
+	    <point X="17609" Y="145491" Z="-3080" delay="85" run="false" />
+	    <point X="17607" Y="145296" Z="-3048" delay="5" run="false" />
+	    <point X="17711" Y="145042" Z="-3032" delay="95" run="false" />
+	    <point X="17510" Y="145534" Z="-3072" delay="40" run="false" />
+	    <point X="19264" Y="145756" Z="-3080" delay="120" run="false" />
+	    <point X="18357" Y="145114" Z="-3072" delay="6" run="false" />
+	</route>
+	
+	<!-- ========================================================== -->
+	<!-- GODDARD — Theron (id 80009)                                -->
+	<!-- Historien obsédé par Baium et la malédiction               -->
+	<!-- Patrouille entre archives, bibliothèque et lieux d'étude   -->
+	<!-- repeatStyle="cycle" : boucle continue                      -->
+	<!-- ========================================================== -->
+	<route name="FPC_Goddard_Theron" repeat="true" repeatStyle="cycle">
+	    <target id="80009" spawnX="146722" spawnY="-46381" spawnZ="-2700" />
+	    <point X="146772" Y="-55738" Z="-2776" delay="5" run="false" />
+	    <point X="147191" Y="-56337" Z="-2776" delay="7" run="false" />
+	    <point X="147454" Y="-56190" Z="-2776" delay="85" run="false" />
+	    <point X="147828" Y="-55374" Z="-2728" delay="120" run="false" />
+	    <point X="147819" Y="-55194" Z="-2728" delay="9" run="false" />
+	    <point X="147615" Y="-55167" Z="-2728" delay="8" run="false" />
+	    <point X="147757" Y="-55343" Z="-2728" delay="6" run="false" />
+	    <point X="147865" Y="-56024" Z="-2768" delay="5" run="true" />
+	    <point X="148194" Y="-56333" Z="-2776" delay="9" run="false" />
+	    <point X="147252" Y="-56282" Z="-2776" delay="60" run="false" />
+	    <point X="146793" Y="-55700" Z="-2776" delay="7" run="false" />
+	</route>
+	
+	<!-- ========================================================== -->
+	<!-- GODDARD — Kaelen (id 80010)                                -->
+	<!-- Maître forgeron nain — La Forge des Souvenirs              -->
+	<!-- Patrouille entre forge, marché, entrepôts                  -->
+	<!-- Marche lente (nain), pauses aux points de travail          -->
+	<!-- repeatStyle="cycle" : boucle continue                      -->
+	<!-- ========================================================== -->
+	<route name="FPC_Goddard_Kaelen" repeat="true" repeatStyle="cycle">
+	    <target id="80010" spawnX="149265" spawnY="-56423" spawnZ="-2776" />
+	    <point X="149083" Y="-56159" Z="-2776" delay="6" run="false" />
+	    <point X="148770" Y="-55713" Z="-2776" delay="5" run="false" />
+	    <point X="148226" Y="-55962" Z="-2776" delay="9" run="false" />
+	    <point X="147771" Y="-56298" Z="-2776" delay="110" run="false" />
+	    <point X="147429" Y="-56524" Z="-2776" delay="75" run="false" />
+	    <point X="147686" Y="-57267" Z="-2776" delay="0" run="false" />
+	    <point X="147722" Y="-58271" Z="-2976" delay="0" run="false" />
+	    <point X="149447" Y="-57886" Z="-2976" delay="5" run="false" />
+	    <point X="150004" Y="-56968" Z="-2976" delay="5" run="false" />
+	    <point X="149344" Y="-56476" Z="-2776" delay="0" run="false" />
+	</route>
+	<!-- ========================================================== -->
+	<!-- GODDARD — Sariel (id 80011)                                -->
+	<!-- Herboriste elfe exilée                                     -->
+	<!-- Allers-retours Place ↔ Temple                              -->
+	<!-- repeatStyle="back" : va-et-vient méditatif                 -->
+	<!-- ========================================================== -->
+	<route name="FPC_Goddard_Sariel" repeat="true" repeatStyle="back">
+	    <target id="80011" spawnX="147957" spawnY="-55275" spawnZ="-2728" />
+	    <point X="147957" Y="-55275" Z="-2728" delay="0" run="false" />
+	    <point X="147699" Y="-55148" Z="-2728" delay="0" run="false" />
+	    <point X="147704" Y="-54121" Z="-2728" delay="90" run="false" />
+	    <point X="147702" Y="-52830" Z="-2728" delay="120" run="false" />
+	    <point X="147733" Y="-55545" Z="-2728" delay="0" run="false" />
+	</route>
+	
+	<!-- ========================================================== -->
+	<!-- HUNTER VILLAGE — Varak (id 80012)                          -->
+	<!-- Chasseur et guide orc exilé                                -->
+	<!-- Patrouille de reconnaissance autour du village             -->
+	<!-- repeatStyle="back" : aller-retour sur sa route             -->
+	<!-- ========================================================== -->
+	<route name="FPC_Hunter_Varak" repeat="true" repeatStyle="back">
+	    <target id="80012" spawnX="115845" spawnY="75869" spawnZ="-2720" />
+	    <point X="116732" Y="75527" Z="-2720" delay="5" run="false" />
+	    <point X="117364" Y="76093" Z="-2720" delay="0" run="false" />
+	    <point X="116979" Y="76600" Z="-2720" delay="110" run="false" />
+	    <point X="116917" Y="76853" Z="-2712" delay="0" run="false" />
+	    <point X="116329" Y="77427" Z="-2704" delay="5" run="false" />
+	    <point X="115978" Y="77672" Z="-2688" delay="1" run="false" />
+	    <point X="114697" Y="77975" Z="-2688" delay="8" run="false" />
+	    <point X="116532" Y="77152" Z="-2720" delay="10" run="false" />
+	    <point X="116420" Y="76757" Z="-2728" delay="10" run="false" />
+	    <point X="116087" Y="76869" Z="-2664" delay="0" run="true" />
+	    <point X="115677" Y="76413" Z="-2664" delay="75" run="false" />
+	    <point X="115612" Y="75912" Z="-2592" delay="0" run="false" />
+	    <point X="115969" Y="75365" Z="-2592" delay="100" run="false" />
+	</route>
+	
+	<!-- ========================================================== -->
+	<!-- HUNTER VILLAGE — Myrra (id 80013)                          -->
+	<!-- Chamane et guérisseuse mystique                            -->
+	<!-- Se déplace aléatoirement entre points spirituels           -->
+	<!-- repeatStyle="random" : mouvements imprévisibles            -->
+	<!-- ========================================================== -->
+	<route name="FPC_Hunter_Myrra" repeat="true" repeatStyle="random">
+	    <target id="80013" spawnX="117641" spawnY="76215" spawnZ="-2688" />
+	    <point X="117641" Y="76215" Z="-2688" delay="0" run="false" />
+	    <point X="117209" Y="76517" Z="-2704" delay="5" run="false" />
+	    <point X="116676" Y="77077" Z="-2712" delay="120" run="false" />
+	    <point X="116880" Y="76589" Z="-2720" delay="5" run="false" />
+	    <point X="117039" Y="76222" Z="-2728" delay="5" run="false" />
+	</route>
+	
+	<!-- ========================================================== -->
+	<!-- OREN — Kovan (id 80014)                                    -->
+	<!-- Capitaine de la milice — inspection des défenses           -->
+	<!-- Tour complet de la ville, donne des ordres                 -->
+	<!-- repeatStyle="cycle" : boucle continue                      -->
+	<!-- ========================================================== -->
+	<route name="FPC_Oren_Kovan" repeat="true" repeatStyle="cycle">
+	    <target id="80014" spawnX="82752" spawnY="53568" spawnZ="-1488" />
+	    <point X="82033" Y="53508" Z="-1488" delay="5" run="false" />
+	    <point X="81524" Y="53452" Z="-1488" delay="0" run="false" />
+	    <point X="81024" Y="53677" Z="-1552" delay="5" run="false" />
+	    <point X="80457" Y="54294" Z="-1552" delay="110" run="false" />
+	    <point X="80494" Y="55830" Z="-1552" delay="10" run="false" />
+	    <point X="81404" Y="55742" Z="-1520" delay="7" run="false" />
+	    <point X="82321" Y="55247" Z="-1520" delay="8" run="true" />
+	    <point X="82373" Y="53925" Z="-1488" delay="0" run="false" />
+	    <point X="82750" Y="53581" Z="-1488" delay="5" run="false" />
+	</route>
+	
+	<!-- ========================================================== -->
+	<!-- OREN — Liora (id 80015)                                    -->
+	<!-- Jeune réfugiée traumatisée                                 -->
+	<!-- Erre sans but précis dans la zone des réfugiés             -->
+	<!-- repeatStyle="random" : mouvements imprévisibles            -->
+	<!-- ========================================================== -->
+	<route name="FPC_Oren_Liora" repeat="true" repeatStyle="random">
+	    <target id="80015" spawnX="82866" spawnY="53186" spawnZ="-1488" />
+	    <point X="82866" Y="53186" Z="-1488" delay="5" run="false" />
+	    <point X="82524" Y="53331" Z="-1488" delay="0" run="false" />
+	    <point X="82237" Y="53753" Z="-1488" delay="5" run="false" />
+	    <point X="82573" Y="53830" Z="-1488" delay="110" run="false" />
+	    <point X="83113" Y="53631" Z="-1448" delay="5" run="false" />
+	    <point X="82971" Y="53488" Z="-1488" delay="2" run="false" />
+	    <point X="82672" Y="53465" Z="-1488" delay="3" run="false" />
+	</route>
+	
+	<!-- ========================================================== -->
+	<!-- ADEN — Damian (id 80016)                                   -->
+	<!-- Grand Inquisiteur d'Einhasad — Purges contre l'hérésie     -->
+	<!-- Tour de la ville pour traquer les cultistes                -->
+	<!-- repeatStyle="cycle" : boucle continue de surveillance      -->
+	<!-- ========================================================== -->
+	<route name="FPC_Aden_Damian" repeat="true" repeatStyle="cycle">
+	    <target id="80016" spawnX="147560" spawnY="25614" spawnZ="-2008" />
+	    <point X="147564" Y="25792" Z="-2008" delay="10" run="false" />
+	    <point X="147495" Y="25954" Z="-2008" delay="20" run="false" />
+	    <point X="147435" Y="26877" Z="-2200" delay="15" run="false" />
+	    <point X="147452" Y="27337" Z="-2200" delay="120" run="false" />
+	    <point X="147855" Y="27349" Z="-2200" delay="10" run="false" />
+	    <point X="146764" Y="27372" Z="-2200" delay="100" run="false" />
+	    <point X="147141" Y="27071" Z="-2200" delay="5" run="false" />
+	    <point X="147492" Y="26700" Z="-2200" delay="5" run="false" />
+	    <point X="147378" Y="26052" Z="-2016" delay="5" run="false" />
+	    <point X="147249" Y="25855" Z="-2008" delay="0" run="false" />
+	    <point X="146955" Y="25849" Z="-2008" delay="10" run="false" />
+	    <point X="147520" Y="25538" Z="-2000" delay="20" run="false" />
+	</route>
+	
+	<!-- ========================================================== -->
+	<!-- ADEN — Lucien (id 80017)                                   -->
+	<!-- Prêtre clandestin aidant les persécutés de l'Inquisition   -->
+	<!-- Déplacements discrets en allers-retours                    -->
+	<!-- repeatStyle="back" : va-et-vient prudent                   -->
+	<!-- ========================================================== -->
+	<route name="FPC_Aden_Lucien" repeat="true" repeatStyle="back">
+	    <target id="80017" spawnX="146220" spawnY="24354" spawnZ="-2008" />
+	    <point X="146220" Y="24354" Z="-2008" delay="0" run="false" />
+	    <point X="146564" Y="24544" Z="-2008" delay="0" run="false" />
+	    <point X="146627" Y="24917" Z="-2008" delay="5" run="false" />
+	    <point X="146497" Y="25116" Z="-2008" delay="10" run="false" />
+	    <point X="146471" Y="25306" Z="-2008" delay="0" run="true" />
+	    <point X="146490" Y="25488" Z="-2008" delay="10" run="false" />
+	    <point X="146622" Y="25646" Z="-2008" delay="120" run="false" />
+	    <point X="146741" Y="25657" Z="-2008" delay="8" run="false" />
+	</route>
+	
+		<!-- ========================================================== -->
+	<!-- RUNE — Thalion (id 80018)                                  -->
+	<!-- Ancien mage de la Tour d'Ivoire, exilé à Rune              -->
+	<!-- Circuit d'étude : labo, bibliothèque, archives, artefacts  -->
+	<!-- repeatStyle="cycle" : boucle de recherche continue         -->
+	<!-- ========================================================== -->
+	<route name="FPC_Rune_Thalion" repeat="true" repeatStyle="cycle">
+	    <target id="80018" spawnX="42295" spawnY="-48097" spawnZ="-800" />
+	    <point X="42616" Y="-48219" Z="-792" delay="60" run="false" />
+	    <point X="42961" Y="-48313" Z="-792" delay="10" run="false" />
+	    <point X="43717" Y="-47735" Z="-792" delay="10" run="false" />
+	    <point X="44279" Y="-47686" Z="-792" delay="10" run="false" />
+	    <point X="44656" Y="-47660" Z="-792" delay="5" run="false" />
+	    <point X="44562" Y="-48334" Z="-792" delay="85" run="false" />
+	    <point X="44092" Y="-48230" Z="-792" delay="0" run="false" />
+	    <point X="42535" Y="-48240" Z="-792" delay="0" run="false" />
+	</route>
+	
+	<!-- ========================================================== -->
+	<!-- RUNE — Sylara (id 80019)                                   -->
+	<!-- Passeuse énigmatique                                       -->
+	<!-- Apparaît aléatoirement aux points de téléportation         -->
+	<!-- repeatStyle="random" : mouvements imprévisibles            -->
+	<!-- ========================================================== -->
+	<route name="FPC_Rune_Sylara" repeat="true" repeatStyle="random">
+	    <target id="80019" spawnX="43899" spawnY="-47736" spawnZ="-792" />
+	    <point X="43899" Y="-47736" Z="-792" delay="5" run="false" />
+	    <point X="44420" Y="-47849" Z="-792" delay="5" run="false" />
+	    <point X="44332" Y="-48285" Z="-792" delay="0" run="false" />
+	    <point X="43921" Y="-48318" Z="-792" delay="1" run="false" />
+	    <point X="43463" Y="-48117" Z="-792" delay="9" run="false" />
+	    <point X="43292" Y="-47846" Z="-792" delay="105" run="false" />
+	</route>
+	
+	<!-- ========================================================== -->
+	<!-- HEINE — Aldrek (id 80020)                                  -->
+	<!-- Capitaine pirate contrôlant le port                        -->
+	<!-- Tour d'inspection du port et des navires                   -->
+	<!-- repeatStyle="cycle" : boucle continue                      -->
+	<!-- ========================================================== -->
+	<route name="FPC_Heine_Aldrek" repeat="true" repeatStyle="cycle">
+	    <target id="80020" spawnX="111214" spawnY="219120" spawnZ="-3536" />
+	    <point X="110734" Y="219098" Z="-3536" delay="8" run="false" />
+	    <point X="112040" Y="219148" Z="-3536" delay="5" run="true" />
+	    <point X="111098" Y="219105" Z="-3536" delay="120" run="false" />
+	    <point X="111602" Y="219644" Z="-3664" delay="10" run="false" />
+	    <point X="111641" Y="219872" Z="-3664" delay="9" run="false" />
+	    <point X="111435" Y="219126" Z="-3536" delay="0" run="false" />
+	    <point X="111207" Y="219070" Z="-3536" delay="0" run="false" />
+	</route>
+	
+		<!-- ========================================================== -->
+	<!-- HEINE — Nira (id 80021)                                    -->
+	<!-- Ancienne noble elfe déchue, réduite en esclavage           -->
+	<!-- Erre sur la place et les quais, attend les clients         -->
+	<!-- repeatStyle="cycle" : circuit de survie                    -->
+	<!-- ========================================================== -->
+	<route name="FPC_Heine_Nira" repeat="true" repeatStyle="cycle">
+	    <target id="80021" spawnX="111173" spawnY="220192" spawnZ="-3664" />
+	    <point X="111173" Y="220192" Z="-3664" delay="5" run="false" />
+	    <point X="111258" Y="220367" Z="-3664" delay="5" run="false" />
+	    <point X="111610" Y="220160" Z="-3664" delay="10" run="false" />
+	    <point X="111643" Y="220148" Z="-3672" delay="100" run="false" />
+	    <point X="111827" Y="219659" Z="-3672" delay="0" run="false" />
+	    <point X="111579" Y="219629" Z="-3656" delay="5" run="false" />
+	    <point X="111656" Y="219240" Z="-3656" delay="8" run="false" />
+	    <point X="111221" Y="219220" Z="-3536" delay="0" run="false" />
+	    <point X="111175" Y="219814" Z="-3664" delay="5" run="false" />
+	    <point X="111220" Y="219995" Z="-3664" delay="5" run="false" />
+	</route>
+	
+	<!-- ========================================================== -->
+	<!-- SCHUTTGART — Gregor (id 80022)                             -->
+	<!-- Ancien prisonnier libéré, travaille dans les mines         -->
+	<!-- Circuit épuisant autour de la zone minière                 -->
+	<!-- repeatStyle="cycle" : boucle de labeur                     -->
+	<!-- ========================================================== -->
+	<route name="FPC_Schuttgart_Gregor" repeat="true" repeatStyle="cycle">
+	    <target id="80022" spawnX="88155" spawnY="-143002" spawnZ="-1336" />
+	    <point X="88155" Y="-143002" Z="-1336" delay="5" run="false" />
+	    <point X="87291" Y="-142657" Z="-1336" delay="0" run="false" />
+	    <point X="87498" Y="-142416" Z="-1336" delay="120" run="false" />
+	    <point X="87220" Y="-142531" Z="-1336" delay="5" run="false" />
+	    <point X="87168" Y="-143252" Z="-1288" delay="10" run="false" />
+	    <point X="87079" Y="-143398" Z="-1288" delay="10" run="false" />
+	    <point X="87507" Y="-143403" Z="-1288" delay="5" run="false" />
+	    <point X="87722" Y="-142667" Z="-1336" delay="7" run="false" />
+	</route>
+	
+	<!-- ========================================================== -->
+	<!-- SCHUTTGART — Gorlak (id 80023)                             -->
+	<!-- Directeur de prison corrompu mais efficace                 -->
+	<!-- Tour d'inspection de la prison                             -->
+	<!-- repeatStyle="cycle" : boucle de surveillance               -->
+	<!-- ========================================================== -->
+	<route name="FPC_Schuttgart_Gorlak" repeat="true" repeatStyle="cycle">
+	    <target id="80023" spawnX="87359" spawnY="-144332" spawnZ="-1288" />
+	    <point X="87359" Y="-144332" Z="-1288" delay="5" run="false" />
+	    <point X="87346" Y="-143167" Z="-1288" delay="5" run="false" />
+	    <point X="87167" Y="-142582" Z="-1336" delay="9" run="false" />
+	    <point X="87506" Y="-142618" Z="-1336" delay="120" run="false" />
+	    <point X="87572" Y="-143156" Z="-1288" delay="8" run="false" />
+	    <point X="87394" Y="-143640" Z="-1288" delay="10" run="false" />
+	    <point X="87374" Y="-144346" Z="-1288" delay="8" run="false" />
+	</route>
+	
+	<!-- ========================================================== -->
+	<!-- GLUDIN — Gareth (id 80024)                                 -->
+	<!-- Ancien cultiste de Gran Kain, fuyant son passé             -->
+	<!-- Erre hanté par la culpabilité                              -->
+	<!-- repeatStyle="back" : allers-retours tourmentés             -->
+	<!-- ========================================================== -->
+	<route name="FPC_Gludin_Gareth" repeat="true" repeatStyle="back">
+	    <target id="80024" spawnX="-83139" spawnY="150708" spawnZ="-3120" />
+	    <point X="-83139" Y="150708" Z="-3120" delay="100" run="false" />
+	    <point X="-82553" Y="150467" Z="-3120" delay="5" run="false" />
+	    <point X="-81735" Y="150262" Z="-3120" delay="110" run="false" />
+	    <point X="-81521" Y="150657" Z="-3120" delay="5" run="false" />
+	    <point X="-81362" Y="151683" Z="-3120" delay="0" run="false" />
+	    <point X="-81976" Y="151334" Z="-3120" delay="0" run="false" />
+	    <point X="-81305" Y="149876" Z="-3120" delay="0" run="false" />
+	    <point X="-81221" Y="150150" Z="-3120" delay="5" run="false" />
+	    <point X="-81052" Y="150300" Z="-3040" delay="0" run="false" />
+	    <point X="-83018" Y="150783" Z="-3120" delay="5" run="false" />
+	</route>
+	
 	<!-- Hellbound Town routes for Patrols -->
 	<route name="castletownguard01" repeat="true" repeatStyle="random">
 		<target id="22360" spawnX="14840" spawnY="251949" spawnZ="-2009" /> <!-- Town Patrolman -->
@@ -1542,20 +1800,28 @@
 		<point X="-14566" Y="121247" Z="-2984" delay="0" run="false" />
 		<point X="-13667" Y="121247" Z="-2984" delay="0" run="false" />
 	</route>
-	<!-- Prophet (Sinister) - Giran -->
-	<route name="prophet_giran" repeat="true" repeatStyle="cycle">
-		<target id="4310" spawnX="84858" spawnY="147764" spawnZ="-3400" />
-		<point X="84858" Y="147764" Z="-3400" delay="30" run="false" />
-		<point X="83623" Y="147705" Z="-3400" delay="0" run="false" />
-		<point X="83626" Y="149551" Z="-3400" delay="10" run="false" />
-		<point X="83839" Y="149549" Z="-3400" delay="0" run="false" />
-		<point X="83626" Y="149551" Z="-3400" delay="10" run="false" />
-		<point X="83623" Y="147705" Z="-3400" delay="0" run="false" />
-		<point X="84858" Y="147764" Z="-3400" delay="30" run="false" />
-		<point X="83679" Y="147701" Z="-3400" delay="6" run="false" />
-		<point X="83510" Y="148636" Z="-3400" delay="0" run="false" />
-		<point X="83679" Y="147701" Z="-3400" delay="6" run="false" />
-	</route>
+<!-- Prophet (Sinister) - Giran (Route simplifiée aller/retour) -->
+<route name="prophet_giran" repeat="true" repeatStyle="cycle">
+    
+    <!-- Spawn -->
+    <target id="4310" spawnX="84858" spawnY="147764" spawnZ="-3400" />
+    
+    <!-- Point de départ -->
+    <point X="84858" Y="147764" Z="-3400" delay="20" run="false" />
+    
+    <!-- Aller -->
+    <point X="84980" Y="148617" Z="-3480" delay="10" run="false" />
+    <point X="83310" Y="148633" Z="-3400" delay="10" run="false" />
+    <point X="83325" Y="149210" Z="-3400" delay="20" run="false" />
+    
+    <!-- Retour -->
+    <point X="83310" Y="148633" Z="-3400" delay="10" run="false" />
+    <point X="84980" Y="148617" Z="-3480" delay="10" run="false" />
+    
+    <!-- Retour spawn -->
+    <point X="84858" Y="147764" Z="-3400" delay="30" run="false" />
+    
+</route>
 	<!-- Prophet (Sinister) - Aden -->
 	<route name="prophet_aden" repeat="true" repeatStyle="cycle">
 		<target id="4311" spawnX="146363" spawnY="24145" spawnZ="-2008" />
