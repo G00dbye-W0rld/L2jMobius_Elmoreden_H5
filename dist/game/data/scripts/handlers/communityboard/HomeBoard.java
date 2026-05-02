@@ -157,6 +157,7 @@ public class HomeBoard implements IParseBoardHandler
 				returnHtml = returnHtml.replace("%player_clan%", player.getClan() != null ? player.getClan().getName() : "Aucun");
 				returnHtml = returnHtml.replace("%player_noble%", player.isNoble() ? "Oui" : "Non");
 				returnHtml = returnHtml.replace("%online_count%", Integer.toString(World.getInstance().getPlayers().size()));
+				returnHtml = returnHtml.replace("%player_desc%", getCharacterAppearance(player));
 			}
 		}
 		else if (command.startsWith("_bbstop;"))
@@ -490,5 +491,30 @@ public class HomeBoard implements IParseBoardHandler
 	private static int getRegionCount(Player player)
 	{
 		return 0; // TODO: Implement.
+	}
+
+	private static String getCharacterAppearance(Player player)
+	{
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement("SELECT appearance FROM character_profiles WHERE char_obj_id = ?"))
+		{
+			ps.setInt(1, player.getObjectId());
+			try (ResultSet rs = ps.executeQuery())
+			{
+				if (rs.next())
+				{
+					final String appearance = rs.getString("appearance");
+					if ((appearance != null) && !appearance.trim().isEmpty())
+					{
+						return appearance.trim();
+					}
+				}
+			}
+		}
+		catch (Exception e)
+		{
+			// Table absente ou joueur sans fiche : retour silencieux
+		}
+		return "Aucune description.";
 	}
 }
