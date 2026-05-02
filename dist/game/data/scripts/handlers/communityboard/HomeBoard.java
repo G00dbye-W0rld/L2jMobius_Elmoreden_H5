@@ -506,7 +506,23 @@ public class HomeBoard implements IParseBoardHandler
 					final String appearance = rs.getString("appearance");
 					if ((appearance != null) && !appearance.trim().isEmpty())
 					{
-						return appearance.trim();
+						// Truncate to prevent left-panel overflow (max ~3 lines at 218px width)
+						String text = appearance.trim();
+						boolean truncated = false;
+						if (text.length() > 90)
+						{
+							text = text.substring(0, 90);
+							// Don't cut in the middle of a word
+							final int lastSpace = text.lastIndexOf(' ');
+							if (lastSpace > 60)
+							{
+								text = text.substring(0, lastSpace);
+							}
+							truncated = true;
+						}
+						// Newlines → L2J line break
+						text = text.replace("\r\n", "<br1>").replace("\r", "<br1>").replace("\n", "<br1>");
+						return truncated ? text + "..." : text;
 					}
 				}
 			}
