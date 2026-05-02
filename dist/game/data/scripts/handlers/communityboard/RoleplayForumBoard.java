@@ -24,7 +24,6 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.logging.Logger;
 
-import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.communitybbs.BB.Forum;
 import org.l2jmobius.gameserver.communitybbs.BB.Post;
 import org.l2jmobius.gameserver.communitybbs.BB.Topic;
@@ -46,7 +45,6 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 
 	private static final String FORUM_NAME = "ElmoredenRP";
 	private static final int TOPICS_PER_PAGE = 10;
-	private static final String NAV_PATH = "data/html/CommunityBoard/Custom/navigation.html";
 
 	/** ID du forum RP, résolu au premier accès. */
 	private static volatile int _forumId = -1;
@@ -106,7 +104,6 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 	@Override
 	public boolean parseCommunityBoardCommand(String command, Player player)
 	{
-		final String navigation = HtmCache.getInstance().getHtm(player, NAV_PATH);
 		String returnHtml;
 
 		if (command.equals("_bbsrpforum"))
@@ -141,7 +138,6 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 
 		if (returnHtml != null)
 		{
-			returnHtml = returnHtml.replace("%navigation%", navigation != null ? navigation : "");
 			CommunityBoardHandler.separateAndSend(returnHtml, player);
 		}
 		return true;
@@ -172,10 +168,7 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 			}
 		}
 
-		final String navigation = HtmCache.getInstance().getHtm(player, NAV_PATH);
-		String returnHtml = buildTopicList(player, 1);
-		returnHtml = returnHtml.replace("%navigation%", navigation != null ? navigation : "");
-		CommunityBoardHandler.separateAndSend(returnHtml, player);
+		CommunityBoardHandler.separateAndSend(buildTopicList(player, 1), player);
 		return true;
 	}
 
@@ -245,26 +238,29 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 		final int forumId = getForumId();
 		final Forum forum = (forumId >= 0) ? ForumsBBSManager.getInstance().getForumByID(forumId) : null;
 
-		final StringBuilder sb = new StringBuilder(5000);
-		sb.append(buildPageHeader());
+		final StringBuilder sb = new StringBuilder(6000);
+		sb.append(buildPageHeader(false));
 
-		// Titre de section + bouton création
-		sb.append("<table width=755><tr>");
-		sb.append("<td width=510 align=left><img src=\"l2ui_ch3.herotower_deco\" width=16 height=16>&nbsp;<font color=\"f8ab3a\">FORUM ROLEPLAY</font>&nbsp;<font color=\"9A8B75\">- Chroniques d'Elmoreden</font></td>");
-		sb.append("<td width=245 align=right><button value=\"Nouveau recit\" action=\"bypass _bbsrpforum;new\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=115 height=23/></td>");
+		// Titre de section
+		sb.append("<table width=680><tr>");
+		sb.append("<td width=32 align=center><img src=\"L2UI_EPIC.RevengeWnd_PledgeIcon\" width=32 height=32></td>");
+		sb.append("<td align=left><font color=f8ab3a>FORUM ROLEPLAY</font>&nbsp;<font color=9A8B75>- Chroniques d'Elmoreden</font></td>");
+		sb.append("<td align=right><button value=\"Nouveau recit\" action=\"bypass _bbsrpforum;new\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=110 height=23/></td>");
 		sb.append("</tr></table>");
+		sb.append("<br1>");
+		sb.append("<table width=680><tr><td><img src=\"L2UI.SquareGray\" width=680 height=1></td></tr></table>");
 		sb.append("<br1>");
 
 		// En-têtes colonnes
-		sb.append("<table width=755 bgcolor=1a1a1a><tr>");
-		sb.append("<td width=430 align=center height=22><font color=9A8B75>TITRE</font></td>");
-		sb.append("<td width=175 align=center><font color=9A8B75>AUTEUR</font></td>");
-		sb.append("<td width=150 align=center><font color=9A8B75>DATE</font></td>");
+		sb.append("<table width=680 bgcolor=1a1a1a><tr>");
+		sb.append("<td width=390 align=center height=22><font color=9A8B75>TITRE</font></td>");
+		sb.append("<td width=155 align=center><font color=9A8B75>AUTEUR</font></td>");
+		sb.append("<td width=135 align=center><font color=9A8B75>DATE</font></td>");
 		sb.append("</tr></table>");
 
 		if (forum == null)
 		{
-			sb.append("<table width=755><tr><td align=center height=30><font color=9A8B75>Forum indisponible.</font></td></tr></table>");
+			sb.append("<table width=680><tr><td align=center height=30><font color=9A8B75>Forum indisponible.</font></td></tr></table>");
 		}
 		else
 		{
@@ -289,29 +285,29 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 					continue;
 				}
 				final String bg = (shown % 2 == 0) ? "131313" : "1c1c1c";
-				sb.append("<table width=755 bgcolor=").append(bg).append("><tr>");
-				sb.append("<td width=430 align=left height=22><font color=CDB38B>&nbsp;&nbsp;<a action=\"bypass _bbsrpforum;read;").append(t.getID()).append("\">").append(escHtml(t.getName())).append("</a></font></td>");
-				sb.append("<td width=175 align=center><font color=9A8B75>").append(t.getOwnerName()).append("</font></td>");
-				sb.append("<td width=150 align=center><font color=9A8B75>").append(sdf.format(new Date(t.getDate()))).append("</font></td>");
+				sb.append("<table width=680 bgcolor=").append(bg).append("><tr>");
+				sb.append("<td width=390 align=left height=22><font color=CDB38B>&nbsp;&nbsp;<a action=\"bypass _bbsrpforum;read;").append(t.getID()).append("\">").append(escHtml(t.getName())).append("</a></font></td>");
+				sb.append("<td width=155 align=center><font color=9A8B75>").append(t.getOwnerName()).append("</font></td>");
+				sb.append("<td width=135 align=center><font color=9A8B75>").append(sdf.format(new Date(t.getDate()))).append("</font></td>");
 				sb.append("</tr></table>");
 				shown++;
 			}
 
 			if (shown == 0)
 			{
-				sb.append("<table width=755><tr><td align=center height=50><font color=9A8B75>Aucun recit pour l'instant. Soyez le premier a ecrire !</font></td></tr></table>");
+				sb.append("<table width=680><tr><td align=center height=50><font color=9A8B75>Aucun recit pour l'instant. Soyez le premier a ecrire !</font></td></tr></table>");
 			}
 
 			// Lignes vides pour maintenir la hauteur de la fenêtre
 			for (int i = shown; i < TOPICS_PER_PAGE; i++)
 			{
 				final String bg = (i % 2 == 0) ? "131313" : "1c1c1c";
-				sb.append("<table width=755 bgcolor=").append(bg).append("><tr><td height=22></td></tr></table>");
+				sb.append("<table width=680 bgcolor=").append(bg).append("><tr><td height=22></td></tr></table>");
 			}
 
 			// Pagination
 			final int totalPages = Math.max(1, (total + TOPICS_PER_PAGE - 1) / TOPICS_PER_PAGE);
-			sb.append("<table width=755><tr><td align=center height=24>");
+			sb.append("<table width=680><tr><td align=center height=24>");
 			if (page > 1)
 			{
 				sb.append("<button action=\"bypass _bbsrpforum;list;").append(page - 1).append("\" back=\"l2ui_ch3.prev1_down\" fore=\"l2ui_ch3.prev1\" width=16 height=16/>&nbsp;");
@@ -347,12 +343,13 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 		final int forumId = getForumId();
 		final Forum forum = (forumId >= 0) ? ForumsBBSManager.getInstance().getForumByID(forumId) : null;
 
+		// Page scrollable pour lire des textes longs
 		final StringBuilder sb = new StringBuilder(6000);
-		sb.append(buildPageHeader());
+		sb.append(buildPageHeader(true));
 
 		if (forum == null)
 		{
-			sb.append("<table width=755><tr><td align=center><font color=9A8B75>Forum indisponible.</font></td></tr></table>");
+			sb.append("<table width=680><tr><td align=center><font color=9A8B75>Forum indisponible.</font></td></tr></table>");
 			sb.append(buildPageFooter());
 			return sb.toString();
 		}
@@ -362,8 +359,8 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 
 		if (t == null)
 		{
-			sb.append("<table width=755><tr><td align=center height=40><font color=9A8B75>Recit introuvable.</font></td></tr></table>");
-			sb.append("<table width=755><tr><td align=left><button value=\"Retour\" action=\"bypass _bbsrpforum\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=80 height=23/></td></tr></table>");
+			sb.append("<table width=680><tr><td align=center height=40><font color=9A8B75>Recit introuvable.</font></td></tr></table>");
+			sb.append("<table width=680><tr><td align=left><button value=\"Retour\" action=\"bypass _bbsrpforum\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=80 height=23/></td></tr></table>");
 			sb.append(buildPageFooter());
 			return sb.toString();
 		}
@@ -372,34 +369,45 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 		final String content = (p != null && p.getCPost(0) != null) ? p.getCPost(0).getPostText() : "(contenu vide)";
 		final SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm");
 
-		// En-tête du récit (carte titlebasebarmini)
-		sb.append("<table width=755 height=48 background=\"l2ui_ct1_cn.titlebasebarmini\"><tr><td width=755 align=center valign=top><br1>");
-		sb.append("<table width=735><tr>");
-		sb.append("<td width=22><img src=\"l2ui_ch3.herotower_deco\" width=16 height=16></td>");
+		// Titre du récit
+		sb.append("<table width=680><tr>");
+		sb.append("<td width=32 align=center><img src=\"L2UI_EPIC.RevengeWnd_PledgeIcon\" width=32 height=32></td>");
 		sb.append("<td align=left><font color=f8ab3a>").append(escHtml(t.getName())).append("</font></td>");
-		sb.append("<td align=right><font color=9A8B75>par <font color=CDB38B>").append(t.getOwnerName()).append("</font> | ").append(sdf.format(new Date(t.getDate()))).append("</font></td>");
 		sb.append("</tr></table>");
-		sb.append("</td></tr></table>");
+		sb.append("<br1>");
+		sb.append("<table width=680><tr><td><img src=\"L2UI.SquareGray\" width=680 height=1></td></tr></table>");
 		sb.append("<br1>");
 
+		// Méta-infos
+		sb.append("<table width=680><tr>");
+		sb.append("<td align=left><font color=9A8B75>par&nbsp;<font color=CDB38B>").append(escHtml(t.getOwnerName())).append("</font></font></td>");
+		sb.append("<td align=right><font color=9A8B75>").append(sdf.format(new Date(t.getDate()))).append("</font></td>");
+		sb.append("</tr></table>");
+		sb.append("<br1>");
+		sb.append("<table width=680><tr><td><img src=\"L2UI.SquareGray\" width=680 height=1></td></tr></table>");
+		sb.append("<br>");
+
 		// Corps du texte RP
-		sb.append("<table width=755 bgcolor=131313><tr>");
+		sb.append("<table width=680 bgcolor=131313><tr>");
 		sb.append("<td width=20></td>");
-		sb.append("<td width=715 align=left valign=top height=310>");
+		sb.append("<td width=640 align=left valign=top>");
 		sb.append("<br><font color=CDB38B>").append(content).append("</font><br>");
 		sb.append("</td>");
 		sb.append("<td width=20></td>");
 		sb.append("</tr></table>");
+		sb.append("<br>");
+		sb.append("<table width=680><tr><td><img src=\"L2UI.SquareGray\" width=680 height=1></td></tr></table>");
 		sb.append("<br1>");
 
 		// Boutons d'action
-		sb.append("<table width=755><tr>");
+		sb.append("<table width=680><tr>");
 		sb.append("<td align=left><button value=\"Retour\" action=\"bypass _bbsrpforum\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=80 height=23/></td>");
 		if (player.isGM() || player.getName().equals(t.getOwnerName()))
 		{
 			sb.append("<td align=right><button value=\"Supprimer\" action=\"bypass _bbsrpforum;del;").append(t.getID()).append("\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=80 height=23/></td>");
 		}
 		sb.append("</tr></table>");
+		sb.append("<br>");
 
 		sb.append(buildPageFooter());
 		return sb.toString();
@@ -412,26 +420,33 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 	private String buildNewTopicForm()
 	{
 		final StringBuilder sb = new StringBuilder(2500);
-		sb.append(buildPageHeader());
+		sb.append(buildPageHeader(false));
 
-		sb.append("<table width=755><tr><td align=left><img src=\"l2ui_ch3.herotower_deco\" width=16 height=16>&nbsp;<font color=\"f8ab3a\">NOUVEAU RECIT</font></td></tr></table>");
+		// Titre de section
+		sb.append("<table width=680><tr>");
+		sb.append("<td width=32 align=center><img src=\"L2UI_EPIC.RevengeWnd_PledgeIcon\" width=32 height=32></td>");
+		sb.append("<td align=left><font color=f8ab3a>NOUVEAU RECIT</font>&nbsp;<font color=9A8B75>- Partagez votre histoire</font></td>");
+		sb.append("</tr></table>");
 		sb.append("<br1>");
+		sb.append("<table width=680><tr><td><img src=\"L2UI.SquareGray\" width=680 height=1></td></tr></table>");
+		sb.append("<br>");
 
-		sb.append("<table width=755 bgcolor=131313><tr><td align=center valign=top>");
-		sb.append("<table width=725>");
+		// Formulaire
+		sb.append("<table width=680 bgcolor=131313><tr><td align=center valign=top>");
+		sb.append("<table width=650>");
 		sb.append("<tr><td height=12></td></tr>");
 		// Champ titre
 		sb.append("<tr>");
 		sb.append("<td width=80 align=right><font color=9A8B75>Titre :</font></td>");
 		sb.append("<td width=10></td>");
-		sb.append("<td width=625><edit var=\"Title\" width=620 height=13></td>");
+		sb.append("<td width=560><edit var=\"Title\" width=555 height=13></td>");
 		sb.append("</tr>");
 		sb.append("<tr><td height=8></td></tr>");
 		// Champ contenu
 		sb.append("<tr>");
 		sb.append("<td width=80 align=right valign=top><font color=9A8B75>Recit :</font></td>");
 		sb.append("<td width=10></td>");
-		sb.append("<td width=625><MultiEdit var=\"Content\" width=620 height=270></td>");
+		sb.append("<td width=560><MultiEdit var=\"Content\" width=555 height=260></td>");
 		sb.append("</tr>");
 		sb.append("<tr><td height=10></td></tr>");
 		// Boutons
@@ -448,31 +463,63 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 	}
 
 	// -------------------------------------------------------------------------
-	// Helpers HTML
+	// Helpers HTML – structure EPIC commune
 	// -------------------------------------------------------------------------
 
-	/** Barre de navigation commune à toutes les pages du forum. */
-	private static String buildPageHeader()
+	private static final String NAV_BAR =
+		"<table width=755 height=60 background=\"L2UI_EPIC.EventFestivalWnd_BgPattern\">" +
+		"<tr><td align=center valign=top><br1>" +
+		"<table width=740 height=58><tr>" +
+		"<td width=30 align=center><img src=\"L2UI_EPIC.ClanIcon\" width=57 height=57></td>" +
+		"<td width=108 align=center valign=middle><button value=\"Accueil\" action=\"bypass _bbshome\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=95 height=23/></td>" +
+		"<td width=108 align=center valign=middle><button value=\"Buffer\" action=\"bypass _bbstop;buffer/main.html\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=95 height=23/></td>" +
+		"<td width=108 align=center valign=middle><button value=\"Forum RP\" action=\"bypass _bbsrpforum\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=95 height=23/></td>" +
+		"<td width=108 align=center valign=middle><button value=\"Online\" action=\"bypass _bbsonline\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=95 height=23/></td>" +
+		"<td width=108 align=center valign=middle><button value=\"Compendium\" action=\"bypass _bbstop;compendium/main.html\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=95 height=23/></td>" +
+		"<td width=108 align=center valign=middle><button value=\"Rumeurs\" action=\"bypass _bbsrumors\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=95 height=23/></td>" +
+		"</tr></table>" +
+		"</td></tr></table>" +
+		"<br1>";
+
+	/**
+	 * @param scrollable false = fenêtre fixe (noscrollbar, hauteurs figées) ; true = contenu scrollable (vue lecture)
+	 */
+	private static String buildPageHeader(boolean scrollable)
 	{
+		if (scrollable)
+		{
+			return "<html><title>Community Board</title><body>" +
+				"<br>" +
+				"<table width=773><tr><td>" +
+				"<table width=773 background=\"L2UI_EPIC.CollectionSystemMainBG\">" +
+				"<tr><td valign=top align=center>" +
+				NAV_BAR +
+				"<table width=737 background=\"L2UI_EPIC.WorldSiegeWnd_Bg\">" +
+				"<tr><td align=center valign=top>" +
+				"<table width=721 cellspacing=0 cellpadding=0 background=\"L2UI_EPIC.EventFestivalWnd_BgPattern\">" +
+				"<tr><td align=center valign=top>" +
+				"<br>";
+		}
 		return "<html noscrollbar><title>Community Board</title><body>" +
-			"<table width=770><tr><td>" +
-			"<table width=770 height=515 background=\"L2UI_CT1.Windows_DF_TooltipBG\"><tr><td valign=top align=center>" +
-			"<table width=755 height=50 background=\"l2ui_ct1_cn.titlebasebarmini\"><tr><td width=755 align=center valign=top><br1>" +
-			"<table width=740><tr>" +
-			"<td width=30 align=center><img src=\"L2UI_CT1_CN.HeadDisplay.VIP_Icon_Crown\" width=16 height=16></td>" +
-			"<td width=108 align=center><button value=\"Accueil\" action=\"bypass _bbshome\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=95 height=23/></td>" +
-			"<td width=108 align=center><button value=\"Buffer\" action=\"bypass _bbstop;buffer/main.html\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=95 height=23/></td>" +
-			"<td width=108 align=center><button value=\"Forum RP\" action=\"bypass _bbsrpforum\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=95 height=23/></td>" +
-			"<td width=108 align=center><button value=\"Online\" action=\"bypass _bbsonline\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=95 height=23/></td>" +
-			"<td width=108 align=center><button value=\"Compendium\" action=\"bypass _bbstop;compendium/main.html\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=95 height=23/></td>" +
-			"<td width=108 align=center><button value=\"Rumeurs\" action=\"bypass _bbsrumors\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=95 height=23/></td>" +
-			"</tr></table>" +
-			"</td></tr></table><br1>";
+			"<br>" +
+			"<table width=773><tr><td>" +
+			"<table width=773 height=496 background=\"L2UI_EPIC.CollectionSystemMainBG\">" +
+			"<tr><td valign=top align=center>" +
+			NAV_BAR +
+			"<table width=737 height=410 background=\"L2UI_EPIC.WorldSiegeWnd_Bg\">" +
+			"<tr><td align=center valign=top>" +
+			"<table width=721 height=404 cellspacing=0 cellpadding=0 background=\"L2UI_EPIC.EventFestivalWnd_BgPattern\">" +
+			"<tr><td align=center valign=top>" +
+			"<br>";
 	}
 
 	private static String buildPageFooter()
 	{
-		return "</td></tr></table></td></tr></table></body></html>";
+		return "</td></tr></table>" +
+			"</td></tr></table>" +
+			"</td></tr></table>" +
+			"</td></tr></table>" +
+			"</body></html>";
 	}
 
 	/** Échappe les caractères HTML dangereux dans les données utilisateur. */
