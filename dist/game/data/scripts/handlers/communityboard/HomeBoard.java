@@ -39,6 +39,7 @@ import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.data.xml.BuyListData;
+import org.l2jmobius.gameserver.data.xml.ClassListData;
 import org.l2jmobius.gameserver.data.xml.ExperienceData;
 import org.l2jmobius.gameserver.data.xml.MultisellData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
@@ -151,11 +152,12 @@ public class HomeBoard implements IParseBoardHandler
 			{
 				// Variables d'info joueur pour le home custom
 				returnHtml = returnHtml.replace("%player_name%", player.getName());
-				returnHtml = returnHtml.replace("%player_class%", player.getTemplate().getClassId().name().replace("_", " "));
+				returnHtml = returnHtml.replace("%player_class%", ClassListData.getInstance().getClass(player.getPlayerClass()).getClassName());
 				returnHtml = returnHtml.replace("%player_level%", Integer.toString(player.getLevel()));
 				returnHtml = returnHtml.replace("%player_clan%", player.getClan() != null ? player.getClan().getName() : "Aucun");
 				returnHtml = returnHtml.replace("%player_noble%", player.isNoble() ? "Oui" : "Non");
 				returnHtml = returnHtml.replace("%online_count%", Integer.toString(World.getInstance().getPlayers().size()));
+				returnHtml = returnHtml.replace("%player_desc%", getCharacterAppearance(player));
 			}
 		}
 		else if (command.startsWith("_bbstop;"))
@@ -489,5 +491,30 @@ public class HomeBoard implements IParseBoardHandler
 	private static int getRegionCount(Player player)
 	{
 		return 0; // TODO: Implement.
+	}
+
+	private static String getCharacterAppearance(Player player)
+	{
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement("SELECT appearance FROM character_profiles WHERE char_obj_id = ?"))
+		{
+			ps.setInt(1, player.getObjectId());
+			try (ResultSet rs = ps.executeQuery())
+			{
+				if (rs.next())
+				{
+					final String appearance = rs.getString("appearance");
+					if ((appearance != null) && !appearance.trim().isEmpty())
+					{
+						return appearance.trim();
+					}
+				}
+			}
+		}
+		catch (Exception e)
+		{
+			// Table absente ou joueur sans fiche : retour silencieux
+		}
+		return "Aucune description.";
 	}
 }

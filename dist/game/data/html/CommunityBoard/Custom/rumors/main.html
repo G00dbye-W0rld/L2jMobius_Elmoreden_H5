@@ -1,73 +1,65 @@
-<html>
+<html noscrollbar>
+<title>Community Board</title>
 <body>
-<table width=700>
-<tr>
-<td height=10></td>
-</tr>
-</table>
-<table width=20>
-<tr>
-<td>
-%navigation%
-</td>
-<td>
-<center>
-<!-- Fenêtre principale -->
-<table border=0 cellpadding=0 cellspacing=0 width=555 height=455 background="L2UI_CT1.Windows_DF_TooltipBG">
-<tr>
-<td height=25></td>
-</tr>
-<tr>
-<td align="center"><font name="hs12" color="CDB67F">Rumeur</font></td>
-</tr>
-<tr>
-<td>
-<center><img src="L2UI.SquareGray" width=200 height=1></center>
-</td>
-</tr>
-<tr>
-<td height=30></td>
-</tr>
-<tr>
-<td align="center">
-<multiedit var="qbox" width=460 height=75>
-</td>
-</tr>
-<tr>
-<td align="center">
-<br><button value="Envoyer" action="bypass _bbsrumors_add $qbox" width=90 height=30 back="sek.cbui94" fore="sek.cbui92">
-</td>
-</tr>
-<tr>
-<td height=55></td>
-</tr>
-<tr>
-<td align="center" height=292>
 <br>
-<table border=0 cellpadding=0 cellspacing=0 width=500>
-<tr>
-<td height=10></td>
-</tr>
-%rumors%
+<table width=773><tr><td>
+<table width=773 height=496 background="L2UI_EPIC.CollectionSystemMainBG">
+<tr><td valign=top align=center>
+
+<!-- Navigation -->
+<table width=755 height=60 background="L2UI_EPIC.EventFestivalWnd_BgPattern">
+<tr><td align=center valign=top><br1>
+<table width=740 height=58><tr>
+<td width=30 align=center><img src="L2UI_EPIC.ClanIcon" width=57 height=57></td>
+<td width=108 align=center valign=middle><button value="Accueil" action="bypass _bbshome" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+<td width=108 align=center valign=middle><button value="Buffer" action="bypass _bbstop;buffer/main.html" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+<td width=108 align=center valign=middle><button value="Forum RP" action="bypass _bbsrpforum" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+<td width=108 align=center valign=middle><button value="Online" action="bypass _bbsonline" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+<td width=108 align=center valign=middle><button value="Compendium" action="bypass _bbstop;compendium/main.html" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+<td width=108 align=center valign=middle><button value="Rumeurs" action="bypass _bbsrumors" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+</tr></table>
+</td></tr>
 </table>
-</td>
-</tr>
+<br1>
+
+<!-- Cadre principal -->
+<table width=737 height=410 background="L2UI_EPIC.WorldSiegeWnd_Bg">
+<tr><td align=center valign=top>
+<table width=721 height=404 cellspacing=0 cellpadding=0 background="L2UI_EPIC.EventFestivalWnd_BgPattern">
+<tr><td align=center valign=top>
+
+  <br>
+  <!-- Titre -->
+  <table width=680><tr>
+  <td width=32 align=center><img src="L2UI_EPIC.RevengeWnd_HelpcallIcon" width=32 height=32></td>
+  <td align=left><font color=f8ab3a>RUMEURS</font>&nbsp;<font color=9A8B75>- Nouvelles du royaume</font></td>
+  </tr></table>
+  <br1>
+  <table width=680><tr><td><img src="L2UI.SquareGray" width=680 height=1></td></tr></table>
+  <br>
+
+  <!-- Zone de saisie -->
+  <table width=680><tr>
+  <td width=470 align=center><multiedit var="qbox" width=460 height=50></td>
+  <td align=center><button value="Envoyer" action="bypass _bbsrumors_add $qbox" width=90 height=30 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></td>
+  </tr></table>
+  <br>
+  <table width=680><tr><td><img src="L2UI.SquareGray" width=680 height=1></td></tr></table>
+  <br1>
+
+  <!-- Liste des rumeurs -->
+  <table border=0 cellpadding=0 cellspacing=0 width=680>
+  <tr><td height=5></td></tr>
+  %rumors%
+  </table>
+
+</td></tr>
+</table>
+</td></tr>
 </table>
 
-<!-- Espacement -->
-<table border=0 cellpadding=0 cellspacing=0 width=555>
-<tr><td height=10></td></tr>
+</td></tr>
 </table>
-
-<!-- Footer -->
-<table border=0 cellpadding=0 cellspacing=0 width=555 background="L2UI_CT1.Windows_DF_TooltipBG">
-<tr><td height=17></td></tr>
-<tr><td align=center><font color=696969>LINEAGE II - COMMUNITY BOARD</font></td></tr>
-<tr><td height=15></td></tr>
-</table>
-</center>
-</td>
-</tr>
-</table>
+</td></tr></table>
 </body>
 </html>
