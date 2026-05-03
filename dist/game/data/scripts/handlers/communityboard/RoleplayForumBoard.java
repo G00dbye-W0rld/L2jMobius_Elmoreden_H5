@@ -262,58 +262,66 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 		ensureTable();
 		LOGGER.info("RoleplayForumBoard: post bypass recu – payload_len=" + payload.length() + " debut=[" + payload.substring(0, Math.min(80, payload.length())) + "]");
 
-		// Extraction section (jusqu'au 1er ;)
-		final int i1 = payload.indexOf(';');
-		if (i1 < 0)
+		// Format attendu : "<section>;<tag> <contenu>"
+		// Le client substitue $rp_content (separe par espace) avec le texte du multiedit.
+		// Premiere ligne du contenu = titre, reste = corps du recit.
+
+		// Trouver la 1re espace (separateur entre "section;tag" et le contenu substitue)
+		final int spaceIdx = payload.indexOf(' ');
+		if (spaceIdx < 0)
 		{
-			player.sendMessage("[Forum RP] Erreur de format (section manquante).");
+			player.sendMessage("[Forum RP] Erreur : le champ de saisie n'a pas ete lu. Reessayez.");
+			LOGGER.warning("RoleplayForumBoard: pas d'espace dans le payload – substitution $var echouee ? payload=[" + payload + "]");
 			return "univers";
 		}
-		final String section = payload.substring(0, i1);
 
-		// Extraction tag (jusqu'au 2e ;)
-		final int i2 = payload.indexOf(';', i1 + 1);
-		if (i2 < 0)
-		{
-			player.sendMessage("[Forum RP] Erreur de format (tag manquant).");
-			return section;
-		}
-		final String rawTag = payload.substring(i1 + 1, i2);
+		// section;tag
+		final String sectionTag = payload.substring(0, spaceIdx);
+		final int semiIdx = sectionTag.indexOf(';');
+		final String section = (semiIdx >= 0) ? sectionTag.substring(0, semiIdx) : sectionTag;
+		final String rawTag = (semiIdx >= 0) ? sectionTag.substring(semiIdx + 1) : "";
 		final String tag = ("_".equals(rawTag) || rawTag.isEmpty()) ? "" : rawTag;
 
-		// Extraction titre (jusqu'au 3e ;)
-		final int i3 = payload.indexOf(';', i2 + 1);
+		// Contenu brut (premiere ligne = titre, reste = corps)
+		final String combined = payload.substring(spaceIdx + 1);
+
+		// Garde : $rp_content non substitue
+		if (combined.trim().startsWith("$"))
+		{
+			player.sendMessage("[Forum RP] Erreur : les champs n'ont pas ete lus. Reessayez.");
+			LOGGER.warning("RoleplayForumBoard: substitution $var echouee – combined=[" + combined + "]");
+			return section;
+		}
+
+		// Separation titre / corps sur la 1re ligne
+		final int nlIdx = combined.indexOf('\n');
 		final String title;
 		final String content;
-		if (i3 < 0)
+		if (nlIdx >= 0)
 		{
-			// Pas de separateur contenu : tout le reste = titre, contenu vide
-			title = payload.substring(i2 + 1).trim();
-			content = "";
+			title = combined.substring(0, nlIdx).trim();
+			content = combined.substring(nlIdx + 1).trim();
 		}
 		else
 		{
-			title = payload.substring(i2 + 1, i3).trim();
-			// Contenu = tout ce qui suit le 3e ; (y compris d'eventuels ; dans le texte)
-			content = payload.substring(i3 + 1).trim();
+			// Pas de retour ligne : tout est considere comme titre, corps vide
+			title = combined.trim();
+			content = "";
 		}
 
-		// Garde : substitution client echouee ($var envoye litteralement)
-		if (title.startsWith("$") || content.startsWith("$"))
+		if (title.isEmpty())
 		{
-			player.sendMessage("[Forum RP] Erreur : les champs n'ont pas ete lus. Reessayez.");
-			LOGGER.warning("RoleplayForumBoard: substitution $var echouee – title=[" + title + "] content_start=[" + content.substring(0, Math.min(20, content.length())) + "]");
+			player.sendMessage("[Forum RP] La premiere ligne (titre) est obligatoire.");
 			return section;
 		}
-
-		if (title.isEmpty() || content.isEmpty())
+		if (content.isEmpty())
 		{
-			player.sendMessage("[Forum RP] Le titre et le contenu sont obligatoires.");
+			player.sendMessage("[Forum RP] Le corps du recit est obligatoire (a partir de la 2e ligne).");
 			return section;
 		}
 		if (title.length() > 128)
 		{
-			player.sendMessage("[Forum RP] Titre trop long (max 128 caracteres).");
+			player.sendMessage("[Forum RP] Titre trop long (max 128 caracteres, 1re ligne).");
 			return section;
 		}
 
@@ -951,24 +959,29 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 		sb.append("<table width=680><tr><td><img src=\"L2UI.SquareGray\" width=680 height=1></td></tr></table>");
 		sb.append("<br>");
 
-		// Formulaire – bypass + $var (seul mecanisme de substitution du client H5)
-		// Format bypass : _bbsrpforum;post;<section>;<tag>;<$rp_title>;<$rp_content>
+		// Formulaire – UN SEUL champ multiedit.
+		// Le client H5 substitue $var uniquement si precede d'une ESPACE dans l'action bypass.
+		// Format bypass : _bbsrpforum;post;<section>;<tag> $rp_content
+		// (espace entre <tag> et $rp_content = cle de la substitution)
+		// Premiere ligne tapee = titre, reste = corps du recit.
 		final String tagArg = actualTag.isEmpty() ? "_" : actualTag;
-		final String bypassAction = "bypass _bbsrpforum;post;" + section + ";" + tagArg + ";$rp_title;$rp_content";
+		final String bypassAction = "bypass _bbsrpforum;post;" + section + ";" + tagArg + " $rp_content";
+
+		// Instruction
+		sb.append("<table width=680><tr><td align=center>");
+		sb.append("<font color=9A8B75>Ligne 1 :</font>&nbsp;<font color=CDB38B>Titre du recit</font>");
+		sb.append("&nbsp;&nbsp;<font color=9A8B75>|</font>&nbsp;&nbsp;");
+		sb.append("<font color=9A8B75>Lignes suivantes :</font>&nbsp;<font color=CDB38B>Corps du texte</font>");
+		sb.append("</td></tr></table>");
+		sb.append("<br1>");
 
 		sb.append("<table width=680 bgcolor=131313><tr><td align=center valign=top>");
 		sb.append("<table width=650>");
 		sb.append("<tr><td height=8></td></tr>");
 		sb.append("<tr>");
-		sb.append("<td width=80 align=right><font color=9A8B75>Titre :</font></td>");
-		sb.append("<td width=10></td>");
-		sb.append("<td><edit var=\"rp_title\" width=540 height=13></td>");
-		sb.append("</tr>");
-		sb.append("<tr><td height=6></td></tr>");
-		sb.append("<tr>");
 		sb.append("<td width=80 align=right valign=top><font color=9A8B75>Recit :</font></td>");
 		sb.append("<td width=10></td>");
-		sb.append("<td><multiedit var=\"rp_content\" width=540 height=200></td>");
+		sb.append("<td><multiedit var=\"rp_content\" width=540 height=220></td>");
 		sb.append("</tr>");
 		sb.append("<tr><td height=8></td></tr>");
 		sb.append("<tr><td></td><td></td><td align=left>");
