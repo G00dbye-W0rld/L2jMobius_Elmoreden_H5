@@ -911,12 +911,8 @@
 		<npc id="78015" x="43626" y="-48508" z="-792" heading="39673" respawnDelay="60" /> <!-- Marchand - Rune -->
 		<npc id="85311" x="44228" y="-48315" z="-792" heading="33028" respawnDelay="60" /> <!-- Marin - Rune -->
 		<npc id="78016" x="44189" y="-48322" z="-792" heading="2201" respawnDelay="60" /> <!-- Habitante - Rune -->
-		<npc id="900030" x="43223" y="-47388" z="-792" heading="55111" respawnDelay="60" /> <!-- Mercenaire - Brute -->
 		<npc id="900030" x="45936" y="-47986" z="-792" heading="28799" respawnDelay="60" /> <!-- Mercenaire - Brute -->
 		<npc id="900030" x="45687" y="-49365" z="-792" heading="43263" respawnDelay="60" /> <!-- Mercenaire - Brute -->
-		<npc id="900030" x="44901" y="-50050" z="-792" heading="42135" respawnDelay="60" /> <!-- Mercenaire - Brute -->
-		<npc id="900030" x="44055" y="-50261" z="-792" heading="34153" respawnDelay="60" /> <!-- Mercenaire - Brute -->
-		<npc id="900030" x="43444" y="-50848" z="-792" heading="40848" respawnDelay="60" /> <!-- Mercenaire - Brute -->
 		<npc id="85426" x="43096" y="-48474" z="-792" heading="17830" respawnDelay="60" /> <!-- Alliée du Creux - Khor Varan -->
 	</spawn>
 </list>

@@ -5,29 +5,15 @@
 		<npc id="4327" x="80932" y="142538" z="-3532" heading="32219" /> <!-- Worshipper -->
 		<npc id="4328" x="80843" y="142395" z="-3531" heading="42017" /> <!-- Altar Guard -->
 		<npc id="4328" x="80848" y="142674" z="-3530" heading="26153" /> <!-- Altar Guard -->
-		<npc id="30081" x="80518" y="147922" z="-3506" heading="32768" respawnDelay="60" /> <!-- Helvetia -->
-		<npc id="30082" x="80518" y="147873" z="-3506" heading="32768" respawnDelay="60" /> <!-- Denkus -->
 		<npc id="30083" x="80329" y="145482" z="-3533" heading="0" respawnDelay="60" /> <!-- Pochi -->
 		<npc id="30084" x="79747" y="146492" z="-3518" heading="16384" respawnDelay="60" /> <!-- Graham -->
 		<npc id="30085" x="79801" y="146493" z="-3518" heading="16384" respawnDelay="60" /> <!-- Stanford -->
 		<npc id="30086" x="80752" y="146400" z="-3533" heading="16384" respawnDelay="60" /> <!-- Taurin -->
 		<npc id="30087" x="79711" y="150788" z="-3520" heading="49152" respawnDelay="60" /> <!-- Peta -->
 		<npc id="30088" x="79654" y="150788" z="-3520" heading="49152" respawnDelay="60" /> <!-- Radia -->
-		<npc id="30090" x="80511" y="149183" z="-3508" heading="32768" respawnDelay="60" /> <!-- Sandra -->
-		<npc id="30091" x="80510" y="149250" z="-3508" heading="32768" respawnDelay="60" /> <!-- Ellie -->
 		<npc id="30092" x="79248" y="149552" z="-3531" heading="0" respawnDelay="60" /> <!-- Collob -->
-		<npc id="30093" x="83305" y="150521" z="-3514" heading="32768" respawnDelay="60" /> <!-- Groot -->
-		<npc id="30094" x="83317" y="150821" z="-3514" heading="32768" respawnDelay="60" /> <!-- Gentler -->
-		<npc id="30095" x="82405" y="149905" z="-3520" heading="16384" respawnDelay="60" /> <!-- Randolf -->
 		<npc id="30097" x="79599" y="145522" z="-3494" heading="0" respawnDelay="60" /> <!-- Galladucci -->
 		<npc id="30098" x="79599" y="145457" z="-3494" heading="0" respawnDelay="60" /> <!-- Alexandria -->
-		<npc id="30103" x="83264" y="146602" z="-3464" heading="32768" respawnDelay="60" /> <!-- Valkon -->
-		<npc id="30104" x="83263" y="146736" z="-3464" heading="32768" respawnDelay="60" /> <!-- Parman -->
-		<npc id="30105" x="85505" y="146208" z="-3399" heading="16384" respawnDelay="60" /> <!-- Genwitter -->
-		<npc id="30106" x="85234" y="146634" z="-3399" heading="0" respawnDelay="60" /> <!-- Dufner -->
-		<npc id="30107" x="85502" y="146752" z="-3399" heading="49152" respawnDelay="60" /> <!-- Goldian -->
-		<npc id="30108" x="85055" y="146560" z="-3399" heading="32768" respawnDelay="60" /> <!-- Macken -->
-		<npc id="30109" x="85655" y="146471" z="-3399" heading="32768" respawnDelay="60" /> <!-- Hannavalt -->
 		<npc id="30110" x="85289" y="153341" z="-3494" heading="57344" respawnDelay="60" /> <!-- Iker -->
 		<npc id="30111" x="86359" y="152970" z="-3494" heading="24576" respawnDelay="60" /> <!-- Dieter -->
 		<npc id="30112" x="86362" y="153337" z="-3494" heading="40960" respawnDelay="60" /> <!-- Maurius -->
@@ -56,47 +42,29 @@
 		<npc id="30476" x="78928" y="149041" z="-3596" heading="0" respawnDelay="60" /> <!-- Kaira -->
 		<npc id="30477" x="77029" y="148447" z="-3599" heading="32768" respawnDelay="60" /> <!-- Sir Ortho Lancer -->
 		<npc id="30478" x="90501" y="147180" z="-3530" heading="0" respawnDelay="60" /> <!-- Reikin -->
-		<npc id="30511" x="83263" y="146667" z="-3464" heading="32768" respawnDelay="60" /> <!-- Gesto -->
 		<npc id="30513" x="80420" y="144499" z="-3536" heading="0" respawnDelay="60" /> <!-- Penatus -->
 		<npc id="30514" x="80464" y="144368" z="-3533" heading="0" respawnDelay="60" /> <!-- Vokian -->
 		<npc id="30515" x="80464" y="144592" z="-3529" heading="0" respawnDelay="60" /> <!-- Manakia -->
 		<npc id="30614" x="87509" y="149655" z="-3402" heading="0" respawnDelay="60" /> <!-- Metheus -->
 		<npc id="30624" x="79253" y="147049" z="-3529" heading="0" respawnDelay="60" /> <!-- Ascalon -->
 		<npc id="30645" x="84274" y="143740" z="-3403" heading="32768" respawnDelay="60" /> <!-- Martien -->
-		<npc id="30753" x="81296" y="149728" z="-3469" heading="49152" respawnDelay="60" /> <!-- Gabrielle -->
-		<npc id="30756" x="84521" y="146372" z="-3404" heading="16384" respawnDelay="60" /> <!-- Sir Kristof Rodemai -->
-		<npc id="30767" x="81424" y="149728" z="-3472" heading="49000" respawnDelay="60" /> <!-- Auctioneer -->
 		<npc id="30829" x="81100" y="145840" z="-3531" heading="32768" respawnDelay="60" /> <!-- Cooper -->
-		<npc id="30990" x="83331" y="147905" z="-3400" heading="16700" respawnDelay="5" /> <!-- Lottery Ticket Seller -->
-		<npc id="31031" x="82272" y="147072" z="-3514" heading="16384" respawnDelay="5" /> <!-- Broadcasting Tower -->
-		<npc id="31049" x="83264" y="150176" z="-3520" heading="24576" respawnDelay="60" /> <!-- Pepper -->
-		<npc id="31081" x="83369" y="149273" z="-3400" heading="32500" respawnDelay="60" /> <!-- Priest of Dawn -->
 		<npc id="31088" x="81623" y="148606" z="-3464" heading="32500" respawnDelay="60" /> <!-- Dusk Priestess -->
-		<npc id="31092" x="81360" y="150016" z="-3528" heading="16000" respawnDelay="60" /> <!-- Black Marketeer of Mammon -->
 		<npc id="31205" x="81100" y="145840" z="-3531" heading="50491" respawnDelay="5" /> <!-- Katz -->
 		<npc id="31435" x="77652" y="148328" z="-3600" heading="48000" respawnDelay="60" /> <!-- Daeger -->
 		<npc id="31442" x="77446" y="148302" z="-3600" heading="58000" respawnDelay="60" /> <!-- Kiki -->
-		<npc id="31572" x="80512" y="147712" z="-3502" heading="32000" respawnDelay="60" /> <!-- O'Fulle -->
-		<npc id="31688" x="82053" y="147526" z="-3464" heading="16500" respawnDelay="60" /> <!-- Grand Olympiad Manager -->
-		<npc id="31690" x="82118" y="147524" z="-3464" heading="16500" respawnDelay="60" /> <!-- Monument of Heroes -->
 		<npc id="31804" x="88384" y="147176" z="-3408" heading="33000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31805" x="82840" y="147796" z="-3472" heading="16500" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31806" x="83680" y="143616" z="-3408" heading="16500" respawnDelay="60" /> <!-- Adventure Guildsman -->
-		<npc id="31807" x="82768" y="146320" z="-3536" heading="33000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31808" x="77424" y="148432" z="-3600" heading="16500" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="31809" x="81636" y="152645" z="-3528" heading="49000" respawnDelay="60" /> <!-- Adventure Guildsman -->
 		<npc id="32252" x="73339" y="133935" z="-3528" heading="20960" respawnDelay="60" /> <!-- Caravaner Gort -->
-		<npc id="32320" x="81069" y="149398" z="-3464" heading="58312" respawnDelay="60" /> <!-- Item Broker -->
-		<npc id="32478" x="82672" y="146752" z="-3464" heading="33000" respawnDelay="60" /> <!-- Dimensional Merchant -->
 		<npc id="32487" x="72540" y="148050" z="-3312" heading="0" respawnDelay="60" /> <!-- Mark -->
-		<npc id="32498" x="85104" y="147616" z="-3400" heading="53248" respawnDelay="60" /> <!-- Devil's Isle Survivor -->
 		<npc id="32641" x="86792" y="162422" z="-3568" heading="7560" respawnDelay="60" /> <!-- Dr. Helvetica -->
 		<npc id="32642" x="86816" y="162256" z="-3568" heading="49152" respawnDelay="60" /> <!-- Broken Golem Control Device -->
 		<npc id="32646" x="86641" y="162261" z="-3584" heading="8072" respawnDelay="60" /> <!-- Katensa -->
 		<npc id="32877" x="77467" y="148270" z="-3592" heading="64668" respawnDelay="60" /> <!-- Plani -->
 		<npc id="35187" x="79296" y="148128" z="-3536" heading="53248" respawnDelay="60" /> <!-- Manor Manager -->
-		<npc id="35187" x="80544" y="152288" z="-3536" heading="24576" respawnDelay="60" /> <!-- Manor Manager -->
-		<npc id="35187" x="81936" y="149584" z="-3472" heading="36864" respawnDelay="60" /> <!-- Manor Manager -->
 		<npc id="35451" x="78652" y="148280" z="-3580" heading="48000" respawnDelay="60" /> <!-- Emma -->
 		<npc id="35452" x="78448" y="148400" z="-3600" heading="16000" respawnDelay="60" /> <!-- Theobolt -->
 		<npc id="35453" x="81876" y="145392" z="-3520" heading="0" respawnDelay="60" /> <!-- Adrienne -->
@@ -110,12 +78,8 @@
 		<npc id="85205" x="82220" y="148608" z="-3464" heading="0" respawnDelay="60" /> <!-- Marchand -->
 		<npc id="85208" x="83263" y="148858" z="-3400" heading="53988" respawnDelay="60" /> <!-- Pestiféré -->
 		<npc id="85208" x="82200" y="148310" z="-3464" heading="56175" respawnDelay="60" /> <!-- Pestiféré -->
-		<npc id="85208" x="81320" y="146852" z="-3528" heading="1963" respawnDelay="60" /> <!-- Pestiféré -->
 		<npc id="85208" x="81122" y="145629" z="-3528" heading="41603" respawnDelay="60" /> <!-- Pestiféré -->
 		<npc id="85208" x="82394" y="146954" z="-3528" heading="24575" respawnDelay="60" /> <!-- Pestiféré -->
-		<npc id="85208" x="83720" y="148074" z="-3400" heading="24333" respawnDelay="60" /> <!-- Pestiféré -->
-		<npc id="85104" x="83492" y="147807" z="-3400" heading="44789" respawnDelay="60" /> <!-- Déserteur Mendiant -->
-		<npc id="32632" x="83754" y="148111" z="-3392" heading="24912" respawnDelay="60" /> <!-- Gracian Survivor -->
 		<npc id="85100" x="82502" y="149536" z="-3464" heading="46638" respawnDelay="60" /> <!-- FergusGM - Le Bon Plan -->
 		<npc id="35062" x="82215" y="148483" z="-3464" heading="771" respawnDelay="60" /> <!-- Headquarters -->
 		<npc id="35062" x="82216" y="148731" z="-3464" heading="2134" respawnDelay="60" /> <!-- Headquarters -->
@@ -123,23 +87,17 @@
 		<npc id="35423" x="82529" y="149627" z="-3464" heading="41311" respawnDelay="60" /> <!-- Red Flag -->
 		<npc id="85208" x="82512" y="147682" z="-3464" heading="21220" respawnDelay="60" /> <!-- Pestiféré -->
 		<npc id="85208" x="82624" y="149580" z="-3464" heading="54566" respawnDelay="60" /> <!-- Pestiféré -->
-		<npc id="85208" x="81880" y="149617" z="-3464" heading="36842" respawnDelay="60" /> <!-- Pestiféré -->
-		<npc id="85104" x="80758" y="148474" z="-3464" heading="61898" respawnDelay="60" /> <!-- Déserteur Mendiant -->
-		<npc id="32076" x="82682" y="147652" z="-3464" heading="11368" respawnDelay="60" /> <!-- Box -->
 		<npc id="32076" x="82152" y="148760" z="-3464" heading="41611" respawnDelay="60" /> <!-- Box -->
 		<npc id="32076" x="82186" y="148758" z="-3464" heading="64923" respawnDelay="60" /> <!-- Box -->
 		<npc id="32076" x="82179" y="148794" z="-3464" heading="19210" respawnDelay="60" /> <!-- Box -->
 		<npc id="32076" x="82425" y="149660" z="-3464" heading="41172" respawnDelay="60" /> <!-- Box -->
 		<npc id="32076" x="82450" y="149686" z="-3464" heading="38679" respawnDelay="60" /> <!-- Box -->
 		<npc id="32076" x="82421" y="149688" z="-3464" heading="60367" respawnDelay="60" /> <!-- Box -->
-		<npc id="85104" x="82169" y="149726" z="-3464" heading="49151" respawnDelay="60" /> <!-- Déserteur Mendiant -->
 		<npc id="85206" x="82169" y="148278" z="-3464" heading="55191" respawnDelay="60" /> <!-- Milo - Pestiféré -->
-		<npc id="901010" x="82178" y="147550" z="-3464" heading="17216" respawnDelay="60" /> <!-- Neros - Gardien des Chroniques -->
 		<npc id="900033" x="68893" y="155717" z="-3648" heading="6394" respawnDelay="60" /> <!-- Berserkr - Brute -->
 		<npc id="85213" x="81916" y="147675" z="-3464" heading="1429" respawnDelay="60" /> <!-- Vieillard - Peuple -->
 		<npc id="85214" x="82171" y="148244" z="-3464" heading="25566" respawnDelay="60" /> <!-- Enfant - Peuple -->
 		<npc id="85217" x="82301" y="148548" z="-3464" heading="23663" respawnDelay="60" /> <!-- Citadin - Peuple -->
-		<npc id="35422" x="83066" y="149661" z="-3464" heading="39714" respawnDelay="60" /> <!-- Flag of Winner -->
 		<npc id="900009" x="82955" y="149591" z="-3464" heading="38636" respawnDelay="60" /> <!-- Elandra - Grimoire des Illusions -->
 		<npc id="900033" x="74682" y="151887" z="-3388" heading="56224" respawnDelay="60" /> <!-- Berserkr - Brute -->
 		<npc id="900031" x="76678" y="144457" z="-3641" heading="47865" respawnDelay="60" /> <!-- Imperial - Deserteur -->
@@ -149,18 +107,66 @@
 		<npc id="900032" x="80583" y="142293" z="-3528" heading="49064" respawnDelay="60" /> <!-- Cultiste - Kainiste -->
 		<npc id="85220" x="77640" y="148040" z="-3592" heading="48433" respawnDelay="60" /> <!-- Forge - RP SHOP -->
 		<npc id="30512" x="77689" y="148172" z="-3592" heading="30049" respawnDelay="60" /> <!-- Kusto - Head Blacksmith -->
-		<npc id="85208" x="81602" y="147533" z="-3464" heading="50385" respawnDelay="60" /> <!-- Pestiféré -->
 		<npc id="85222" x="84170" y="149191" z="-3400" heading="51398" respawnDelay="60" /> <!-- Cristal -->
-		<npc id="30080" x="83393" y="147921" z="-3400" heading="12779" respawnDelay="60" /> <!-- Clarissa - Gatekeeper -->
 		<npc id="78011" x="81717" y="147750" z="-3464" heading="40179" respawnDelay="60" /> <!-- Medecin - Pestilence -->
-		<npc id="78011" x="82366" y="148553" z="-3464" heading="6524" respawnDelay="60" /> <!-- Medecin - Pestilence -->
 		<npc id="78011" x="83308" y="148332" z="-3400" heading="6524" respawnDelay="60" /> <!-- Medecin - Pestilence -->
 		<npc id="77018" x="88947" y="155913" z="-3721" heading="24461" respawnDelay="60" /> <!-- Coffre au trésor - N°18 -->
-		<npc id="78011" x="83324" y="147990" z="-3400" heading="59567" respawnDelay="60" /> <!-- Medecin - Pestilence -->
 		<npc id="85217" x="83347" y="148047" z="-3400" heading="29322" respawnDelay="60" /> <!-- Citadin - Peuple -->
 		<npc id="85213" x="82382" y="148430" z="-3464" heading="5414" respawnDelay="60" /> <!-- Vieillard - Peuple -->
-		<npc id="85426" x="83668" y="148390" z="-3400" heading="33807" respawnDelay="60" /> <!-- Alliée du Creux - Khor Varan -->
 		<npc id="85217" x="82344" y="148675" z="-3464" heading="39773" respawnDelay="60" /> <!-- Citadin - Peuple -->
 		<npc id="85212" x="82361" y="148659" z="-3464" heading="31233" respawnDelay="60" /> <!-- Citadin - Peuple -->
+		<npc id="85104" x="83878" y="147822" z="-3428" heading="36736" respawnDelay="60" /> <!-- Déserteur Mendiant -->
+		<npc id="30990" x="83955" y="147605" z="-3431" heading="30133" respawnDelay="10" /> <!-- Lottery Ticket Seller -->
+		<npc id="78011" x="83288" y="148035" z="-3427" heading="61813" respawnDelay="60" /> <!-- Medecin - Pestilence -->
+		<npc id="85426" x="83583" y="147916" z="-3392" heading="34360" respawnDelay="60" /> <!-- Alliée du Creux - Khor Varan -->
+		<npc id="30080" x="83748" y="147593" z="-3404" heading="36449" respawnDelay="60" /> <!-- Celina - Gatekeeper -->
+		<npc id="32478" x="82643" y="146937" z="-3490" heading="17019" respawnDelay="60" /> <!-- Dimensional Merchant - Life Energy -->
+		<npc id="31031" x="82285" y="146897" z="-3490" heading="13481" respawnDelay="10" /> <!-- Broadcasting Tower -->
+		<npc id="30511" x="82453" y="146213" z="-3487" heading="15771" respawnDelay="60" /> <!-- Gesto - Warehouse Chief -->
+		<npc id="30095" x="82200" y="150290" z="-3559" heading="17736" respawnDelay="60" /> <!-- Randolf - Warehouse Keeper -->
+		<npc id="30093" x="83297" y="150678" z="-3538" heading="34248" respawnDelay="60" /> <!-- Groot - Dye Merchant -->
+		<npc id="30094" x="83309" y="150981" z="-3540" heading="32767" respawnDelay="60" /> <!-- Gentler - Wizard-use Equipment Merchant -->
+		<npc id="31049" x="83310" y="150378" z="-3541" heading="33316" respawnDelay="60" /> <!-- Pepper - Symbol Maker -->
+		<npc id="35187" x="80721" y="152441" z="-3559" heading="21779" respawnDelay="60" /> <!-- Manor Manager - Giran -->
+		<npc id="31092" x="81344" y="150192" z="-3559" heading="10314" respawnDelay="60" /> <!-- Black Marketeer of Mammon -->
+		<npc id="30090" x="80407" y="149194" z="-3536" heading="31613" respawnDelay="60" /> <!-- Sandra - Accessory Merchant -->
+		<npc id="30091" x="80406" y="149254" z="-3536" heading="34490" respawnDelay="60" /> <!-- Ellie - Accessory Merchant -->
+		<npc id="31572" x="80380" y="147663" z="-3534" heading="32767" respawnDelay="60" /> <!-- O'Fulle - Fishing Guild Member -->
+		<npc id="30081" x="80400" y="147885" z="-3534" heading="28693" respawnDelay="60" /> <!-- Helvetia - Grocer -->
+		<npc id="30082" x="80408" y="147839" z="-3534" heading="30741" respawnDelay="60" /> <!-- Denkus - Accessory Merchant -->
+		<npc id="30103" x="82783" y="146506" z="-3487" heading="46374" respawnDelay="60" /> <!-- Valkon - Warehouse Keeper -->
+		<npc id="30104" x="82272" y="146529" z="-3487" heading="58289" respawnDelay="60" /> <!-- Parman - Warehouse Keeper -->
+		<npc id="32076" x="82715" y="147489" z="-3495" heading="20876" respawnDelay="60" /> <!-- Box -->
+		<npc id="31807" x="82762" y="147512" z="-3495" heading="11547" respawnDelay="60" /> <!-- Adventure Guildsman -->
+		<npc id="85208" x="81667" y="147498" z="-3495" heading="15887" respawnDelay="60" /> <!-- Pestiféré -->
+		<npc id="85208" x="81286" y="147047" z="-3559" heading="63205" respawnDelay="60" /> <!-- Pestiféré -->
+		<npc id="32498" x="84678" y="147469" z="-3431" heading="45921" respawnDelay="60" /> <!-- Devil's Isle Survivor -->
+		<npc id="32632" x="83558" y="148270" z="-3427" heading="35502" respawnDelay="60" /> <!-- Gracian Survivor -->
+		<npc id="85208" x="83633" y="148421" z="-3427" heading="22972" respawnDelay="60" /> <!-- Pestiféré -->
+		<npc id="35422" x="83114" y="149717" z="-3495" heading="39189" respawnDelay="60" /> <!-- Flag of Winner -->
+		<npc id="85104" x="80901" y="149661" z="-3495" heading="54517" respawnDelay="60" /> <!-- Déserteur Mendiant -->
+		<npc id="30753" x="81283" y="149817" z="-3495" heading="40959" respawnDelay="60" /> <!-- Gabrielle -->
+		<npc id="30767" x="81345" y="149814" z="-3495" heading="48717" respawnDelay="60" /> <!-- Auctioneer -->
+		<npc id="32320" x="82021" y="149728" z="-3495" heading="48351" respawnDelay="60" /> <!-- Item Broker - Adventure Guildsman -->
+		<npc id="35187" x="81752" y="149766" z="-3495" heading="43807" respawnDelay="60" /> <!-- Manor Manager - Giran -->
+		<npc id="85208" x="81638" y="149870" z="-3495" heading="44315" respawnDelay="60" /> <!-- Pestiféré -->
+		<npc id="32783" x="82418" y="148518" z="-3490" heading="45897" respawnDelay="0" /> <!-- Priest of Blessing -->
+		<npc id="31690" x="84058" y="147182" z="-3431" heading="27051" respawnDelay="60" /> <!-- Monument of Heroes -->
+		<npc id="78011" x="82439" y="148450" z="-3494" heading="20501" respawnDelay="60" /> <!-- Medecin - Pestilence -->
+		<npc id="85104" x="81368" y="147559" z="-3495" heading="6133" respawnDelay="60" /> <!-- Déserteur Mendiant -->
+		<npc id="31688" x="83989" y="147240" z="-3431" heading="22295" respawnDelay="60" /> <!-- Grand Olympiad Manager -->
+		<npc id="901010" x="81904" y="148329" z="-3489" heading="48206" respawnDelay="60" /> <!-- Neros - Gardien des Chroniques -->
+		<npc id="31081" x="83590" y="149363" z="-3344" heading="40959" respawnDelay="60" /> <!-- Priest of Dawn -->
+		<npc id="30109" x="84886" y="146600" z="-3307" heading="25521" respawnDelay="60" /> <!-- Hannavalt - Grand Master -->
+		<npc id="31691" x="84722" y="146803" z="-3431" heading="23630" respawnDelay="60" /> <!-- Training Dummy -->
+		<npc id="31691" x="84594" y="146683" z="-3431" heading="24575" respawnDelay="60" /> <!-- Training Dummy -->
+		<npc id="31691" x="84851" y="146910" z="-3431" heading="26209" respawnDelay="60" /> <!-- Training Dummy -->
+		<npc id="30108" x="84824" y="146989" z="-3431" heading="54660" respawnDelay="60" /> <!-- Macken - Master -->
+		<npc id="30105" x="84466" y="146783" z="-3431" heading="55863" respawnDelay="60" /> <!-- Genwitter - Master -->
+		<npc id="30106" x="84796" y="146605" z="-3431" heading="23775" respawnDelay="60" /> <!-- Dufner - Master -->
+		<npc id="30107" x="84903" y="146709" z="-3431" heading="24189" respawnDelay="60" /> <!-- Goldian - Master -->
+		<npc id="35755" x="84694" y="146826" z="-3431" heading="58480" respawnDelay="60" /> <!-- Mercenary Captain -->
+		<npc id="30756" x="84397" y="147183" z="-3431" heading="58794" respawnDelay="60" /> <!-- Sir Kristof Rodemai -->
+		<npc id="13159" x="84552" y="146879" z="-3431" heading="55621" respawnDelay="60" /> <!-- Mercenary -->
 	</spawn>
 </list>
