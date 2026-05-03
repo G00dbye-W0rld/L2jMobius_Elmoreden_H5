@@ -157,7 +157,7 @@ public class HomeBoard implements IParseBoardHandler
 				returnHtml = returnHtml.replace("%player_clan%", player.getClan() != null ? player.getClan().getName() : "Aucun");
 				returnHtml = returnHtml.replace("%player_noble%", player.isNoble() ? "Oui" : "Non");
 				returnHtml = returnHtml.replace("%online_count%", Integer.toString(World.getInstance().getPlayers().size()));
-				returnHtml = returnHtml.replace("%player_desc%", getCharacterAppearance(player));
+				// %player_desc% removed – description panel hidden from home page
 			}
 		}
 		else if (command.startsWith("_bbstop;"))
