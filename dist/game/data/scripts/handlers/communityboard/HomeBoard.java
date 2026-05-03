@@ -39,6 +39,7 @@ import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.cache.HtmCache;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.data.xml.BuyListData;
+import org.l2jmobius.gameserver.data.xml.ClassListData;
 import org.l2jmobius.gameserver.data.xml.ExperienceData;
 import org.l2jmobius.gameserver.data.xml.MultisellData;
 import org.l2jmobius.gameserver.data.xml.SkillData;
@@ -146,6 +147,17 @@ public class HomeBoard implements IParseBoardHandler
 				returnHtml = returnHtml.replace("%fav_count%", Integer.toString(getFavoriteCount(player)));
 				returnHtml = returnHtml.replace("%region_count%", Integer.toString(getRegionCount(player)));
 				returnHtml = returnHtml.replace("%clan_count%", Integer.toString(ClanTable.getInstance().getClanCount()));
+			}
+			else
+			{
+				// Variables d'info joueur pour le home custom
+				returnHtml = returnHtml.replace("%player_name%", player.getName());
+				returnHtml = returnHtml.replace("%player_class%", ClassListData.getInstance().getClass(player.getPlayerClass()).getClassName());
+				returnHtml = returnHtml.replace("%player_level%", Integer.toString(player.getLevel()));
+				returnHtml = returnHtml.replace("%player_clan%", player.getClan() != null ? player.getClan().getName() : "Aucun");
+				returnHtml = returnHtml.replace("%player_noble%", player.isNoble() ? "Oui" : "Non");
+				returnHtml = returnHtml.replace("%online_count%", Integer.toString(World.getInstance().getPlayers().size()));
+				// %player_desc% removed – description panel hidden from home page
 			}
 		}
 		else if (command.startsWith("_bbstop;"))
@@ -479,5 +491,46 @@ public class HomeBoard implements IParseBoardHandler
 	private static int getRegionCount(Player player)
 	{
 		return 0; // TODO: Implement.
+	}
+
+	private static String getCharacterAppearance(Player player)
+	{
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement("SELECT appearance FROM character_profiles WHERE char_obj_id = ?"))
+		{
+			ps.setInt(1, player.getObjectId());
+			try (ResultSet rs = ps.executeQuery())
+			{
+				if (rs.next())
+				{
+					final String appearance = rs.getString("appearance");
+					if ((appearance != null) && !appearance.trim().isEmpty())
+					{
+						// Truncate to prevent left-panel overflow (max ~3 lines at 218px width)
+						String text = appearance.trim();
+						boolean truncated = false;
+						if (text.length() > 90)
+						{
+							text = text.substring(0, 90);
+							// Don't cut in the middle of a word
+							final int lastSpace = text.lastIndexOf(' ');
+							if (lastSpace > 60)
+							{
+								text = text.substring(0, lastSpace);
+							}
+							truncated = true;
+						}
+						// Newlines → L2J line break
+						text = text.replace("\r\n", "<br1>").replace("\r", "<br1>").replace("\n", "<br1>");
+						return truncated ? text + "..." : text;
+					}
+				}
+			}
+		}
+		catch (Exception e)
+		{
+			// Table absente ou joueur sans fiche : retour silencieux
+		}
+		return "Aucune description.";
 	}
 }

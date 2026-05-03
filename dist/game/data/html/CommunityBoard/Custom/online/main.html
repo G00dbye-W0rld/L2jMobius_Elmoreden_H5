@@ -1,123 +1,85 @@
-
 <html>
+<title>Community Board</title>
 <body>
-<table width=700>
-<tr>
-<td height=10></td>
-</tr>
+<br>
+<table width=773><tr><td>
+<table width=773 height=500 background="L2UI_EPIC.CollectionSystemMainBG">
+<tr><td valign=top align=center>
+
+<!-- Navigation -->
+<table width=755 height=60 background="L2UI_EPIC.EventFestivalWnd_BgPattern">
+<tr><td align=center valign=top><br1>
+<table width=740 height=58><tr>
+<td width=30 align=center><img src="L2UI_EPIC.ClanIcon" width=57 height=57></td>
+<td width=108 align=center valign=middle><button value="Accueil" action="bypass _bbshome" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+<td width=108 align=center valign=middle><button value="Buffer" action="bypass _bbstop;buffer/main.html" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+<td width=108 align=center valign=middle><button value="Forum RP" action="bypass _bbsrpforum" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+<td width=108 align=center valign=middle><button value="Online" action="bypass _bbsonline" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+<td width=108 align=center valign=middle><button value="Compendium" action="bypass _bbstop;compendium/main.html" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+<td width=108 align=center valign=middle><button value="Rumeurs" action="bypass _bbsrumors" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+</tr></table>
+</td></tr>
 </table>
-<table width=20>
-<tr>
-<td>
-%navigation%
-</td>
-<td>
-<center>
-<table border=0 cellpadding=0 cellspacing=0 width=555 height=455 background="L2UI_CT1.Windows_DF_TooltipBG">
-	<tr>
-									<td height=25></td>
-								</tr>
-								<tr>
-									<td height=25 align="center"><font name="hs12" color="CDB67F">Online</font></td>
-								</tr>
-								<tr>
-									<td>
-										<center><img src="L2UI.SquareGray" width=200 height=1></center>
-									</td>
-								</tr>
-								<tr>
-									<td height=30></td>
-								</tr>
-<tr>
-<td align="center">
-<font color="FFD700">JOUEURS EN LIGNE</font>
-</td>
-</tr>
-<tr>
-<td height=15></td>
-</tr>
-<tr>
-<td align="center">
-<font color="FFD700">Online : %online_count%</font>
-</td>
-</tr>
-<tr>
-<td height=25></td>
-</tr>
-<tr>
-<td height=292>
-<table border=0 cellpadding=0 cellspacing=0 width=555>
-<tr>
-<td height=10></td>
-</tr>
-<tr>
-<td align="center">
-<font color="FFFFFF"><button value="En ligne :" width=134 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></font>
-</td>
-</tr>
-<tr>
-<td height=5></td>
-</tr>
-<tr>
-<td align="center">
-<table border=0 cellpadding=5 cellspacing=5 width=480>
-%online%
+<br1>
+
+<!-- Cadre principal -->
+<table width=737 background="L2UI_EPIC.WorldSiegeWnd_Bg">
+<tr><td align=center valign=top>
+<table width=721 cellspacing=0 cellpadding=0 background="L2UI_EPIC.EventFestivalWnd_BgPattern">
+<tr><td align=center valign=top>
+
+  <br>
+  <!-- Titre + compteur -->
+  <table width=680><tr>
+  <td width=32 align=center><img src="L2UI_EPIC.WorldServer_Deco" width=32 height=32></td>
+  <td align=left><font color=f8ab3a>JOUEURS EN LIGNE</font>&nbsp;<font color=9A8B75>- %online_count% aventuriers actifs</font></td>
+  </tr></table>
+  <br1>
+  <table width=680><tr><td><img src="L2UI.SquareGray" width=680 height=1></td></tr></table>
+  <br>
+
+  <!-- En ligne -->
+  <table width=680><tr><td align=center>
+    <font color=f8ab3a>En ligne</font>
+  </td></tr></table>
+  <br1>
+  <table border=0 cellpadding=4 cellspacing=4 width=680>
+    %online%
+  </table>
+  <br1>
+  <table width=680><tr><td><img src="L2UI.SquareGray" width=680 height=1></td></tr></table>
+  <br>
+
+  <!-- Hors ligne (boutique) -->
+  <table width=680><tr><td align=center>
+    <font color=9A8B75>Hors ligne (boutique)</font>
+  </td></tr></table>
+  <br1>
+  <table border=0 cellpadding=4 cellspacing=4 width=680>
+    %onlineOffline%
+  </table>
+  <br1>
+  <table width=680><tr><td><img src="L2UI.SquareGray" width=680 height=1></td></tr></table>
+  <br>
+
+  <!-- GMs -->
+  <table width=680><tr><td align=center>
+    <font color=9A8B75>Equipe de jeu</font>
+  </td></tr></table>
+  <br1>
+  <table border=0 cellpadding=4 cellspacing=4 width=680>
+    %onlineGM%
+  </table>
+  <br>
+
+</td></tr>
 </table>
-</td>
-</tr>
-<tr>
-<td height=10></td>
-</tr>
-<tr>
-<td align="center">
-<font color="FFFFFF"><button value="Hors ligne :" width=134 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></font>
-</td>
-</tr>
-<tr>
-<td height=5></td>
-</tr>
-<tr>
-<td align="center">
-<table border=0 cellpadding=5 cellspacing=5 width=480>
-%onlineOffline%
+</td></tr>
 </table>
-</td>
-</tr>
-<tr>
-<td height=10></td>
-</tr>
-<tr>
-<td align="center">
-<font color="FFFFFF"><button value="GM" width=134 height=21 back="L2UI_CT1.Button_DF_Down" fore="L2UI_CT1.Button_DF"></font>
-</td>
-</tr>
-<tr>
-<td height=5></td>
-</tr>
-<tr>
-<td align="center">
-<table border=0 cellpadding=5 cellspacing=5 width=480>
-%onlineGM%
+<br>
+
+</td></tr>
 </table>
-</td>
-</tr>
-</table>
-</td>
-</tr>
-</table>
-<table border=0 cellpadding=0 cellspacing=0 width=500>
-<tr>
-<td height=10></td>
-</tr>
-</table>
-<table border=0 cellpadding=0 cellspacing=0 width=555 background="L2UI_CT1.Windows_DF_TooltipBG">
-<tr>
-<td height=50 align=center><font color=696969><br>LINEAGE II - COMMUNITY BOARD</font></td>
-</tr>
-</table>
-</center>
-</td>
-</tr>
-</table>
+</td></tr></table>
 </body>
 </html>

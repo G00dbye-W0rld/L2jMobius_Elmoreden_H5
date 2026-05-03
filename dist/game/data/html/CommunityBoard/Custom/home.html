@@ -1,51 +1,253 @@
-<html noscrollbar>
-	<body>
-		<table width=700>
-			<tr>
-				<td height=10></td>
-			</tr>
-		</table>
-		<table width=20>
-			<tr>
-				<td>
-					%navigation%
-				</td>
-				<td>
-					<center>
-						<table border=0 cellpadding=0 cellspacing=0 width=555 height=455 background="L2UI_CT1.Windows_DF_TooltipBG">
-							<tr>
-								<td align="center">
-									<img src="L2Font-e.mini_logo-e" width=300>
-								</td>
-							</tr>
-							<tr>
-								<td align="center" height=240>
-									<font name="hs12" color="CDB67F">Bienvenue sur Elmoreden II - RP Strict</font>
-								</td>
-							</tr>
-							<table align=center border="0">
-														
-						</table>
-						
-						<table border=0 cellpadding=0 cellspacing=0 width=555>
-							<tr>
-								<td height=10></td>
-							</tr>
-						</table>
-						<table border=0 cellpadding=0 cellspacing=0 width=555 background="L2UI_CT1.Windows_DF_TooltipBG">
-							<tr>
-								<td height=17></td>
-							</tr>
-							<tr>
-								<td align=center><font color=696969>LINEAGE II - COMMUNITY BOARD</font></td>
-							</tr>
-							<tr>
-								<td height=15></td>
-							</tr>
-						</table>
-					</center>
-				</td>
-			</tr>
-		</table>
-	</body>
+<html>
+<title>Community Board</title>
+<body>
+<br>
+<table width=773>
+<tr><td>
+<table width=773 height=510 background="L2UI_EPIC.CollectionSystemMainBG">
+<tr><td valign=top align=center>
+
+<!-- Barre de navigation -->
+<table width=755 height=60 background="L2UI_EPIC.EventFestivalWnd_BgPattern">
+<tr><td width=755 align=center valign=top><br1>
+<table width=740 height=58><tr>
+<td width=30 align=center><img src="L2UI_EPIC.ClanIcon" width=57 height=57></td>
+<td width=108 align=center valign=middle><button value="Accueil" action="bypass _bbshome" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+<td width=108 align=center valign=middle><button value="Buffer" action="bypass _bbstop;buffer/main.html" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+<td width=108 align=center valign=middle><button value="Forum RP" action="bypass _bbsrpforum" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+<td width=108 align=center valign=middle><button value="Online" action="bypass _bbsonline" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+<td width=108 align=center valign=middle><button value="Compendium" action="bypass _bbstop;compendium/main.html" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+<td width=108 align=center valign=middle><button value="Rumeurs" action="bypass _bbsrumors" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=95 height=23/></td>
+</tr></table>
+</td></tr>
+</table>
+<!-- /Barre de navigation -->
+
+<br1>
+
+<!-- Contenu principal : 2 colonnes -->
+<table width=755>
+<tr>
+
+<!-- Colonne gauche : fiche joueur -->
+<td width=248 valign=top>
+<table width=244 height=200 background="L2UI_EPIC.WorldSiegeWnd_Bg">
+<tr><td width=244 align=center valign=top>
+  <table width=228 height=190 cellspacing=0 cellpadding=0 background="L2UI_EPIC.EventFestivalWnd_BgPattern">
+  <tr><td align=center valign=top>
+    <br>
+    <!-- Titre décoratif -->
+    <table width=210 height=60 cellspacing=0 cellpadding=0 background="L2UI_EPIC.InfoFightCategory_Bg">
+    <tr><td align=center valign=top>
+      <br1>
+      <table width=208 height=58 cellspacing=0 cellpadding=0 background="L2UI_EPIC.InfoFightImg">
+      <tr><td align=center valign=middle><br></td></tr>
+      </table>
+      <br1>
+    </td></tr>
+    </table>
+    <br1>
+    <!-- Infos de base -->
+    <table width=218 cellpadding=2>
+    <tr>
+      <td width=108 align=right><font color=9A8B75>Personnage :</font></td>
+      <td align=left><font color=CDB38B>%player_name%</font></td>
+    </tr>
+    <tr>
+      <td width=108 align=right><font color=9A8B75>Classe :</font></td>
+      <td align=left><font color=CDB38B>%player_class%</font></td>
+    </tr>
+    <tr>
+      <td width=108 align=right><font color=9A8B75>Niveau :</font></td>
+      <td align=left><font color=CDB38B>%player_level%</font></td>
+    </tr>
+    <tr>
+      <td width=108 align=right><font color=9A8B75>Clan :</font></td>
+      <td align=left><font color=CDB38B>%player_clan%</font></td>
+    </tr>
+    <tr>
+      <td width=108 align=right><font color=9A8B75>Noblesse :</font></td>
+      <td align=left><font color=CDB38B>%player_noble%</font></td>
+    </tr>
+    </table>
+    <br>
+  </td></tr>
+  </table>
+</td></tr>
+</table>
+
+<!-- Colonne gauche : Commande pratique -->
+
+<table width=244 height=200 background="L2UI_EPIC.WorldSiegeWnd_Bg">
+<tr><td width=244 align=center valign=top>
+  <table width=228 height=190 cellspacing=0 cellpadding=0 background="L2UI_EPIC.EventFestivalWnd_BgPattern">
+  <tr><td align=center valign=top>
+    <br>
+    <br1>
+    <!-- Infos de base -->
+    <table width=218 cellpadding=2>
+    <tr>
+      <td width=108 align=left><font color=9A8B75>Dés :</font></td>
+      <td align=left><font color=CDB38B>.rpdice</font></td>
+    </tr>
+    <tr>
+      <td width=108 align=left><font color=9A8B75>Changer de titre :</font></td>
+      <td align=left><font color=CDB38B>.titre</font></td>
+    </tr>
+    <tr>
+      <td width=108 align=left><font color=9A8B75>Description du joueur :</font></td>
+      <td align=left><font color=CDB38B>.desc et .setdesc</font></td>
+    </tr>
+    <tr>
+      <td width=108 align=left><font color=9A8B75>Monter un camp :</font></td>
+      <td align=left><font color=CDB38B>.camp et .campattaque</font></td>
+    </tr>
+    <tr>
+      <td width=108 align=left><font color=9A8B75>Autopotion :</font></td>
+      <td align=left><font color=CDB38B>.apon et .apoff</font></td>
+    </tr>
+    </table>
+    <br>
+  </td></tr>
+  </table>
+</td></tr>
+</table>
+</td>
+<!-- /Colonne gauche -->
+
+<!-- Colonne droite : services -->
+<td width=507 valign=top align=center>
+
+<!-- Titre serveur -->
+<table width=500><tr><td align=center height=40>
+<font color=f8ab3a name="hs12">ELMOREDEN II</font>
+</td></tr></table>
+
+<!-- Carte Joueurs en ligne -->
+<table width=490 height=76 background="L2UI_EPIC.WorldSiegeWnd_Bg">
+<tr><td width=490 align=center valign=top>
+  <br1>
+  <table width=474 height=68 cellspacing=0 cellpadding=0 background="L2UI_EPIC.EventFestivalWnd_BgPattern">
+  <tr><td align=center valign=top><br1>
+    <table width=464><tr>
+    <td width=98 align=center><img src="L2UI_EPIC.WorldServer_Deco" width=98 height=98></td>
+    <td align=left><font color=f8ab3a>JOUEURS EN LIGNE</font><br1><font color=9A8B75>%online_count% aventuriers actifs</font></td>
+    <td align=right><button value="Voir" action="bypass _bbsonline" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=65 height=23/></td>
+    </tr></table>
+  </td></tr>
+  </table>
+  <br1>
+</td></tr>
+</table>
+
+<br>
+
+<!-- Cartes Buffer + Forum RP -->
+<table width=490><tr>
+<td valign=top>
+<table width=237 height=56 background="L2UI_EPIC.WorldSiegeWnd_Bg">
+<tr><td width=237 align=center valign=top>
+  <br1>
+  <table width=221 height=50 cellspacing=0 cellpadding=0 background="L2UI_EPIC.EventFestivalWnd_BgPattern">
+  <tr><td align=center valign=top><br1>
+    <table width=211><tr>
+    <td width=34 align=center><img src="L2UI_EPIC.dye_wit_00_small" width=32 height=32></td>
+    <td align=left><font color=ffdbb8>BUFFEUR</font><br1><font color=9A8B75>Services de buffs</font></td>
+    <td align=right><button value="Ouvrir" action="bypass _bbstop;buffer/main.html" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=55 height=23/></td>
+    </tr></table>
+  </td></tr>
+  </table>
+  <br1>
+</td></tr>
+</table>
+</td>
+<td width=10></td>
+<td valign=top>
+<table width=243 height=56 background="L2UI_EPIC.WorldSiegeWnd_Bg">
+<tr><td width=243 align=center valign=top>
+  <br1>
+  <table width=227 height=50 cellspacing=0 cellpadding=0 background="L2UI_EPIC.EventFestivalWnd_BgPattern">
+  <tr><td align=center valign=top><br1>
+    <table width=217><tr>
+    <td width=34 align=center><img src="L2UI_EPIC.PrivateShopFindWnd_ReceiptIcon" width=32 height=32></td>
+    <td align=left><font color=ffdbb8>FORUM RP</font><br1><font color=9A8B75>Vos recits</font></td>
+    <td align=right><button value="Ouvrir" action="bypass _bbsrpforum" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=55 height=23/></td>
+    </tr></table>
+  </td></tr>
+  </table>
+  <br1>
+</td></tr>
+</table>
+</td>
+</tr></table>
+
+<br>
+
+<!-- Carte Drop Search -->
+<table width=490 height=56 background="L2UI_EPIC.WorldSiegeWnd_Bg">
+<tr><td width=490 align=center valign=top>
+  <br1>
+  <table width=474 height=50 cellspacing=0 cellpadding=0 background="L2UI_EPIC.EventFestivalWnd_BgPattern">
+  <tr><td align=center valign=top><br1>
+    <table width=464><tr>
+    <td width=40 align=center><img src="L2UI_EPIC.SuppressKeysmallIcon" width=32 height=32></td>
+    <td align=left><font color=ffdbb8>RECHERCHE DE DROP</font><br1><font color=9A8B75>Trouvez vos items</font></td>
+    <td align=right><button value="Chercher" action="bypass _bbstop;dropsearch/main.html" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=65 height=23/></td>
+    </tr></table>
+  </td></tr>
+  </table>
+  <br1>
+</td></tr>
+</table>
+
+<br>
+
+<!-- Carte Rumeurs -->
+<table width=490 height=56 background="L2UI_EPIC.WorldSiegeWnd_Bg">
+<tr><td width=490 align=center valign=top>
+  <br1>
+  <table width=474 height=50 cellspacing=0 cellpadding=0 background="L2UI_EPIC.EventFestivalWnd_BgPattern">
+  <tr><td align=center valign=top><br1>
+    <table width=464><tr>
+    <td width=40 align=center><img src="L2UI_EPIC.RevengeWnd_HelpcallIcon" width=32 height=32></td>
+    <td align=left><font color=ffdbb8>RUMEURS</font><br1><font color=9A8B75>Nouvelles du royaume</font></td>
+    <td align=right><button value="Lire" action="bypass _bbsrumors" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=65 height=23/></td>
+    </tr></table>
+  </td></tr>
+  </table>
+  <br1>
+</td></tr>
+</table>
+
+<br>
+
+<!-- Carte Compendium -->
+<table width=490 height=56 background="L2UI_EPIC.WorldSiegeWnd_Bg">
+<tr><td width=490 align=center valign=top>
+  <br1>
+  <table width=474 height=50 cellspacing=0 cellpadding=0 background="L2UI_EPIC.EventFestivalWnd_BgPattern">
+  <tr><td align=center valign=top><br1>
+    <table width=464><tr>
+    <td width=40 align=center><img src="L2UI_EPIC.RevengeWnd_PledgeIcon" width=32 height=32></td>
+    <td align=left><font color=ffdbb8>COMPENDIUM</font><br1><font color=9A8B75>L'histoire d'Elmoreden</font></td>
+    <td align=right><button value="Lire" action="bypass _bbstop;compendium/main.html" back="l2ui_ct1.Button_DF_Msn_down" fore="l2ui_ct1.Button_DF_Msn" width=65 height=23/></td>
+    </tr></table>
+  </td></tr>
+  </table>
+  <br1>
+</td></tr>
+</table>
+
+</td>
+<!-- /Colonne droite -->
+
+</tr>
+</table>
+<!-- /Contenu principal -->
+
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
 </html>
