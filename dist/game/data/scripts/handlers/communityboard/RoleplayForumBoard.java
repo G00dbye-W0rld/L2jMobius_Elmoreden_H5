@@ -192,6 +192,12 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 		{
 			html = buildPostView(player, parseInt(command.substring("_bbsrpforum;read;".length()), -1));
 		}
+		else if (command.startsWith("_bbsrpforum;post;"))
+		{
+			// bypass _bbsrpforum;post;<section>;<tag>;<$rp_title>;<$rp_content>
+			final String backSection = handlePostBypass(player, command.substring("_bbsrpforum;post;".length()));
+			html = buildSectionList(player, backSection, 1, null);
+		}
 		else if (command.startsWith("_bbsrpforum;new"))
 		{
 			final String suffix = command.substring("_bbsrpforum;new".length());
@@ -234,37 +240,85 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 	}
 
 	// -------------------------------------------------------------------------
-	// Write : Write RoleplayForum crea <section> rp_title rp_content <tag>
+	// Write stub – non utilisé (le client H5 ne substitue $var que dans bypass)
 	// -------------------------------------------------------------------------
 
 	@Override
 	public boolean writeCommunityBoardCommand(Player player, String arg1, String arg2, String arg3, String arg4, String arg5)
 	{
-		ensureTable();
-		LOGGER.info("RoleplayForumBoard: write – arg1=[" + arg1 + "] section=[" + arg2 + "] title_len=" + (arg3 != null ? arg3.length() : -1) + " content_len=" + (arg4 != null ? arg4.length() : -1) + " tag=[" + arg5 + "]");
-		String backSection = "univers";
-		if ("crea".equals(arg1))
-		{
-			final String section = ((arg2 != null) && !arg2.trim().isEmpty()) ? arg2.trim() : "univers";
-			final String tag = ((arg5 != null) && !arg5.trim().isEmpty() && !"_".equals(arg5.trim())) ? arg5.trim() : "";
-			final String title = (arg3 != null) ? arg3.trim() : "";
-			final String content = (arg4 != null) ? arg4.trim() : "";
-			backSection = section;
-			if (title.isEmpty() || content.isEmpty())
-			{
-				player.sendMessage("[Forum RP] Le titre et le contenu sont obligatoires.");
-			}
-			else if (title.length() > 128)
-			{
-				player.sendMessage("[Forum RP] Le titre ne peut depasser 128 caracteres.");
-			}
-			else
-			{
-				createPost(player, section, tag, title, content);
-			}
-		}
-		CommunityBoardHandler.separateAndSend(buildSectionList(player, backSection, 1, null), player);
+		// Le client L2J H5 substitue $varname uniquement dans les actions bypass.
+		// La creation de posts passe par _bbsrpforum;post; (bypass + $var).
+		CommunityBoardHandler.separateAndSend(buildMainIndex(player), player);
 		return true;
+	}
+
+	// -------------------------------------------------------------------------
+	// Traitement du post via bypass : payload = <section>;<tag>;<titre>;<contenu>
+	// Les valeurs de $rp_title et $rp_content sont substituees par le client.
+	// -------------------------------------------------------------------------
+
+	private static String handlePostBypass(Player player, String payload)
+	{
+		ensureTable();
+		LOGGER.info("RoleplayForumBoard: post bypass recu – payload_len=" + payload.length() + " debut=[" + payload.substring(0, Math.min(80, payload.length())) + "]");
+
+		// Extraction section (jusqu'au 1er ;)
+		final int i1 = payload.indexOf(';');
+		if (i1 < 0)
+		{
+			player.sendMessage("[Forum RP] Erreur de format (section manquante).");
+			return "univers";
+		}
+		final String section = payload.substring(0, i1);
+
+		// Extraction tag (jusqu'au 2e ;)
+		final int i2 = payload.indexOf(';', i1 + 1);
+		if (i2 < 0)
+		{
+			player.sendMessage("[Forum RP] Erreur de format (tag manquant).");
+			return section;
+		}
+		final String rawTag = payload.substring(i1 + 1, i2);
+		final String tag = ("_".equals(rawTag) || rawTag.isEmpty()) ? "" : rawTag;
+
+		// Extraction titre (jusqu'au 3e ;)
+		final int i3 = payload.indexOf(';', i2 + 1);
+		final String title;
+		final String content;
+		if (i3 < 0)
+		{
+			// Pas de separateur contenu : tout le reste = titre, contenu vide
+			title = payload.substring(i2 + 1).trim();
+			content = "";
+		}
+		else
+		{
+			title = payload.substring(i2 + 1, i3).trim();
+			// Contenu = tout ce qui suit le 3e ; (y compris d'eventuels ; dans le texte)
+			content = payload.substring(i3 + 1).trim();
+		}
+
+		// Garde : substitution client echouee ($var envoye litteralement)
+		if (title.startsWith("$") || content.startsWith("$"))
+		{
+			player.sendMessage("[Forum RP] Erreur : les champs n'ont pas ete lus. Reessayez.");
+			LOGGER.warning("RoleplayForumBoard: substitution $var echouee – title=[" + title + "] content_start=[" + content.substring(0, Math.min(20, content.length())) + "]");
+			return section;
+		}
+
+		if (title.isEmpty() || content.isEmpty())
+		{
+			player.sendMessage("[Forum RP] Le titre et le contenu sont obligatoires.");
+			return section;
+		}
+		if (title.length() > 128)
+		{
+			player.sendMessage("[Forum RP] Titre trop long (max 128 caracteres).");
+			return section;
+		}
+
+		createPost(player, section, tag, title, content);
+		return section;
 	}
 
 	// -------------------------------------------------------------------------
@@ -897,7 +951,11 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 		sb.append("<table width=680><tr><td><img src=\"L2UI.SquareGray\" width=680 height=1></td></tr></table>");
 		sb.append("<br>");
 
-		// Formulaire – vars en minuscules obligatoirement
+		// Formulaire – bypass + $var (seul mecanisme de substitution du client H5)
+		// Format bypass : _bbsrpforum;post;<section>;<tag>;<$rp_title>;<$rp_content>
+		final String tagArg = actualTag.isEmpty() ? "_" : actualTag;
+		final String bypassAction = "bypass _bbsrpforum;post;" + section + ";" + tagArg + ";$rp_title;$rp_content";
+
 		sb.append("<table width=680 bgcolor=131313><tr><td align=center valign=top>");
 		sb.append("<table width=650>");
 		sb.append("<tr><td height=8></td></tr>");
@@ -910,13 +968,11 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 		sb.append("<tr>");
 		sb.append("<td width=80 align=right valign=top><font color=9A8B75>Recit :</font></td>");
 		sb.append("<td width=10></td>");
-		sb.append("<td><MultiEdit var=\"rp_content\" width=540 height=200></td>");
+		sb.append("<td><multiedit var=\"rp_content\" width=540 height=200></td>");
 		sb.append("</tr>");
 		sb.append("<tr><td height=8></td></tr>");
 		sb.append("<tr><td></td><td></td><td align=left>");
-		// Write RoleplayForum crea <section> rp_title rp_content <tag>
-		final String tagArg = actualTag.isEmpty() ? "_" : actualTag;
-		sb.append("<button value=\"Publier\" action=\"Write RoleplayForum crea ").append(section).append(" rp_title rp_content ").append(tagArg).append("\"");
+		sb.append("<button value=\"Publier\" action=\"").append(bypassAction).append("\"");
 		sb.append(" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=80 height=23/>");
 		sb.append("&nbsp;&nbsp;");
 		sb.append("<button value=\"Annuler\" action=\"bypass _bbsrpforum;section;").append(section).append("\" back=\"l2ui_ct1.Button_DF_Msn_down\" fore=\"l2ui_ct1.Button_DF_Msn\" width=80 height=23/>");
