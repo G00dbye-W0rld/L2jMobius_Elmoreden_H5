@@ -522,17 +522,22 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 		sb.append("<font color=9A8B75>").append(sec[4]).append("</font>");
 		sb.append("</td></tr></table>");
 
-		// Tags
+		// Tags (max 4 affiches dans la carte d'index)
 		if (tags.length > 0)
 		{
 			sb.append("<br1>");
-			for (int t = 0; t < tags.length; t++)
+			final int maxTags = Math.min(tags.length, 4);
+			for (int t = 0; t < maxTags; t++)
 			{
 				if (t > 0)
 				{
 					sb.append(" ");
 				}
 				sb.append("<font color=6a5530>[").append(tags[t][1]).append("]</font>");
+			}
+			if (tags.length > 4)
+			{
+				sb.append(" <font color=696969>+").append(tags.length - 4).append("</font>");
 			}
 		}
 
@@ -568,7 +573,7 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 		final String[][] tags = (secIdx >= 0) ? SECTION_TAGS[secIdx] : new String[0][];
 
 		final StringBuilder sb = new StringBuilder(7000);
-		sb.append(buildPageHeader(false));
+		sb.append(buildPageHeader(true));
 
 		// Titre section
 		sb.append("<table width=680><tr>");
@@ -656,11 +661,11 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 							sb.append("<font color=").append(sec[2]).append("><small>").append(tagLabel).append("</small></font>");
 						}
 						sb.append("</td>");
-						sb.append("<td width=290 align=left><font color=CDB38B>&nbsp;<a action=\"bypass _bbsrpforum;read;").append(id).append("\">").append(escHtml(title)).append("</a></font></td>");
+						sb.append("<td width=290 align=left><font color=CDB38B>&nbsp;<a action=\"bypass _bbsrpforum;read;").append(id).append("\">").append(escHtml(truncate(title, 40))).append("</a></font></td>");
 					}
 					else
 					{
-						sb.append("<td width=390 align=left height=22><font color=CDB38B>&nbsp;<a action=\"bypass _bbsrpforum;read;").append(id).append("\">").append(escHtml(title)).append("</a></font></td>");
+						sb.append("<td width=390 align=left height=22><font color=CDB38B>&nbsp;<a action=\"bypass _bbsrpforum;read;").append(id).append("\">").append(escHtml(truncate(title, 55))).append("</a></font></td>");
 					}
 					sb.append("<td width=155 align=center><font color=9A8B75>").append(escHtml(name)).append("</font></td>");
 					sb.append("<td width=135 align=center><font color=9A8B75>").append(sdf.format(new Date(postedAt)));
@@ -682,10 +687,6 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 		if (shown == 0)
 		{
 			sb.append("<table width=680><tr><td align=center height=50><font color=9A8B75>Aucun recit pour l'instant. Soyez le premier !</font></td></tr></table>");
-		}
-		for (int i = shown; i < POSTS_PER_PAGE; i++)
-		{
-			sb.append("<table width=680 bgcolor=").append(((i % 2) == 0) ? "131313" : "1c1c1c").append("><tr><td height=22></td></tr></table>");
 		}
 
 		// Pagination
@@ -791,7 +792,7 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 				sb.append("<br>");
 
 				// Contenu
-				final String rendered = renderEmojis(escHtml(content).replace("\r\n", "<br1>").replace("\r", "<br1>").replace("\n", "<br1>"));
+				final String rendered = renderContent(content);
 				sb.append("<table width=680 bgcolor=131313><tr>");
 				sb.append("<td width=20></td>");
 				sb.append("<td width=640 align=left valign=top><br><font color=CDB38B>").append(rendered).append("</font><br></td>");
@@ -994,10 +995,25 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 		sb.append("</table></td></tr></table>");
 		sb.append("<br1>");
 
-		// Guide emojis
+		// Guide de mise en forme
 		sb.append("<table width=680><tr><td><img src=\"L2UI.SquareGray\" width=680 height=1></td></tr></table>");
 		sb.append("<br1>");
-		sb.append("<table width=680><tr><td align=center><font color=9A8B75>Emojis : tapez :nom: dans votre texte</font></td></tr></table>");
+		sb.append("<table width=680><tr><td align=left><font color=9A8B75>&nbsp;Mise en forme du texte :</font></td></tr></table>");
+		sb.append("<br1>");
+		sb.append("<table width=680 bgcolor=131313><tr>");
+		sb.append("<td width=12></td>");
+		sb.append("<td align=left valign=top>");
+		sb.append("<font color=696969>&gt; texte</font>&nbsp;<font color=9A8B75>→ Bloc de citation indenté&nbsp;&nbsp;&nbsp;</font>");
+		sb.append("<font color=696969>---</font>&nbsp;<font color=9A8B75>→ Separateur horizontal&nbsp;&nbsp;&nbsp;</font>");
+		sb.append("<font color=696969>:nom:</font>&nbsp;<font color=9A8B75>→ Emoji (ex&nbsp;: :star: :sword: :dragon:)</font>");
+		sb.append("</td>");
+		sb.append("<td width=12></td></tr></table>");
+		sb.append("<br1>");
+
+		// Palette emojis
+		sb.append("<table width=680><tr><td><img src=\"L2UI.SquareGray\" width=680 height=1></td></tr></table>");
+		sb.append("<br1>");
+		sb.append("<table width=680><tr><td align=center><font color=9A8B75>Emojis disponibles :</font></td></tr></table>");
 		sb.append("<br1>");
 		final String[] row1 = { "star", "sword", "crown", "moon", "skull", "scroll01", "heart_01", "dragon", "wolf", "potion" };
 		final String[] row2 = { "magic_circle", "clover", "cross", "diamond", "shield", "spade", "sun", "thumb", "trumpet", "friend" };
@@ -1116,6 +1132,58 @@ public class RoleplayForumBoard implements IWriteBoardHandler
 			text = text.replace(":" + name + ":", "<img src=\"L2UI_EPIC.emoji_" + name + "\" width=16 height=16>");
 		}
 		return text;
+	}
+
+	/**
+	 * Rendu enrichi du contenu d'un recit :
+	 * - Ligne "---" seule → separateur horizontal
+	 * - Ligne commencant par "> " → bloc de citation indenté
+	 * - Sinon → texte normal avec emojis
+	 */
+	private static String renderContent(String rawText)
+	{
+		if (rawText == null)
+		{
+			return "";
+		}
+		final String[] lines = rawText.replace("\r\n", "\n").replace("\r", "\n").split("\n", -1);
+		final StringBuilder sb = new StringBuilder(rawText.length() * 2);
+		for (int i = 0; i < lines.length; i++)
+		{
+			if (i > 0)
+			{
+				sb.append("<br1>");
+			}
+			final String line = lines[i];
+			final String trimmed = line.trim();
+			if (trimmed.equals("---"))
+			{
+				sb.append("<img src=\"L2UI.SquareGray\" width=600 height=1>");
+			}
+			else if (trimmed.startsWith("> "))
+			{
+				final String quoted = renderEmojis(escHtml(trimmed.substring(2)));
+				sb.append("<table width=580 bgcolor=1e1e1e cellpadding=0 cellspacing=0><tr>");
+				sb.append("<td width=4 bgcolor=5a4020></td>");
+				sb.append("<td width=6></td>");
+				sb.append("<td><font color=9A8B75>").append(quoted).append("</font></td>");
+				sb.append("<td width=4></td></tr></table>");
+			}
+			else
+			{
+				sb.append(renderEmojis(escHtml(line)));
+			}
+		}
+		return sb.toString();
+	}
+
+	private static String truncate(String s, int max)
+	{
+		if (s == null)
+		{
+			return "";
+		}
+		return (s.length() > max) ? (s.substring(0, max) + "…") : s;
 	}
 
 	private static String escHtml(String text)
