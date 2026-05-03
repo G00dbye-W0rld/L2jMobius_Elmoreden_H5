@@ -191,7 +191,6 @@ import handlers.communityboard.HomepageBoard;
 import handlers.communityboard.MailBoard;
 import handlers.communityboard.MemoBoard;
 import handlers.communityboard.RegionBoard;
-import handlers.communityboard.RoleplayForumBoard;
 import handlers.communityboard.Rumors;
 import handlers.itemhandlers.BeastSoulShot;
 import handlers.itemhandlers.BeastSpiritShot;
@@ -488,7 +487,6 @@ public class MasterHandler
 			MailBoard.class,
 			MemoBoard.class,
 			RegionBoard.class,
-			RoleplayForumBoard.class,
 			Rumors.class,
 		},
 		{
