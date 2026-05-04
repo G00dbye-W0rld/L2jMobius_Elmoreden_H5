@@ -68,6 +68,7 @@ import org.l2jmobius.gameserver.model.actor.instance.Warehouse;
 import org.l2jmobius.gameserver.model.actor.stat.NpcStat;
 import org.l2jmobius.gameserver.model.actor.status.NpcStatus;
 import org.l2jmobius.gameserver.model.actor.templates.NpcTemplate;
+import org.l2jmobius.gameserver.model.companions.CompanionHolder;
 import org.l2jmobius.gameserver.model.events.EventDispatcher;
 import org.l2jmobius.gameserver.model.events.EventType;
 import org.l2jmobius.gameserver.model.events.holders.actor.npc.OnNpcCanBeSeen;
@@ -100,6 +101,7 @@ import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.AbstractNpcInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
+import org.l2jmobius.gameserver.network.serverpackets.DynamicFakePlayerInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ExChangeNpcState;
 import org.l2jmobius.gameserver.network.serverpackets.ExPrivateStoreSetWholeMsg;
 import org.l2jmobius.gameserver.network.serverpackets.FakePlayerInfo;
@@ -154,6 +156,8 @@ public class Npc extends Creature
 	private boolean _isTalkable = getTemplate().isTalkable();
 	private final boolean _isQuestMonster = getTemplate().isQuestMonster();
 	private final boolean _isFakePlayer = getTemplate().isFakePlayer();
+	/** Données d'apparence dynamique pour les compagnons personnels (null pour les FPC normaux). */
+	private volatile CompanionHolder _companionHolder = null;
 	
 	private int _currentLHandId; // normally this shouldn't change from the template, but there exist exceptions
 	private int _currentRHandId; // normally this shouldn't change from the template, but there exist exceptions
@@ -408,7 +412,14 @@ public class Npc extends Creature
 			
 			if (_isFakePlayer)
 			{
-				player.sendPacket(new FakePlayerInfo(this));
+				if (_companionHolder != null)
+				{
+					player.sendPacket(new DynamicFakePlayerInfo(this, _companionHolder));
+				}
+				else
+				{
+					player.sendPacket(new FakePlayerInfo(this));
+				}
 			}
 			else if (getRunSpeed() == 0)
 			{
@@ -1494,7 +1505,14 @@ public class Npc extends Creature
 		{
 			if (_isFakePlayer)
 			{
-				player.sendPacket(new FakePlayerInfo(this));
+				if (_companionHolder != null)
+				{
+					player.sendPacket(new DynamicFakePlayerInfo(this, _companionHolder));
+				}
+				else
+				{
+					player.sendPacket(new FakePlayerInfo(this));
+				}
 				
 				// Private store message support.
 				final FakePlayerHolder fakePlayerInfo = getTemplate().getFakePlayerInfo();
@@ -1984,6 +2002,23 @@ public class Npc extends Creature
 	public boolean isFakePlayer()
 	{
 		return _isFakePlayer;
+	}
+	
+	/**
+	 * Associe des données d'apparence dynamiques à ce NPC (compagnon personnel).
+	 * @param holder données du compagnon, ou null pour utiliser le template statique
+	 */
+	public void setCompanionHolder(CompanionHolder holder)
+	{
+		_companionHolder = holder;
+	}
+	
+	/**
+	 * Retourne les données dynamiques du compagnon, ou null si NPC normal.
+	 */
+	public CompanionHolder getCompanionHolder()
+	{
+		return _companionHolder;
 	}
 	
 	/**

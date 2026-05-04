@@ -148,6 +148,7 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.Attack;
 import org.l2jmobius.gameserver.network.serverpackets.ChangeMoveType;
 import org.l2jmobius.gameserver.network.serverpackets.ChangeWaitType;
+import org.l2jmobius.gameserver.network.serverpackets.DynamicFakePlayerInfo;
 import org.l2jmobius.gameserver.network.serverpackets.ExRotation;
 import org.l2jmobius.gameserver.network.serverpackets.FakePlayerInfo;
 import org.l2jmobius.gameserver.network.serverpackets.FlyToLocation;
@@ -3092,7 +3093,15 @@ public abstract class Creature extends WorldObject
 				
 				if (isFakePlayer())
 				{
-					player.sendPacket(new FakePlayerInfo(asNpc()));
+					final Npc _fpcNpc = asNpc();
+					if (_fpcNpc.getCompanionHolder() != null)
+					{
+						player.sendPacket(new DynamicFakePlayerInfo(_fpcNpc, _fpcNpc.getCompanionHolder()));
+					}
+					else
+					{
+						player.sendPacket(new FakePlayerInfo(_fpcNpc));
+					}
 				}
 				else if (_stat.getRunSpeed() == 0)
 				{
@@ -3953,7 +3962,15 @@ public abstract class Creature extends WorldObject
 						
 						if (isFakePlayer())
 						{
-							player.sendPacket(new FakePlayerInfo(asNpc()));
+							final Npc _bcNpc = asNpc();
+							if (_bcNpc.getCompanionHolder() != null)
+							{
+								player.sendPacket(new DynamicFakePlayerInfo(_bcNpc, _bcNpc.getCompanionHolder()));
+							}
+							else
+							{
+								player.sendPacket(new FakePlayerInfo(_bcNpc));
+							}
 						}
 						else if (_stat.getRunSpeed() == 0)
 						{
