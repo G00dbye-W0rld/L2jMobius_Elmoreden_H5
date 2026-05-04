@@ -58,7 +58,7 @@ public class RecruiterAI extends AbstractNpcAI
 		}
 		else if (event.equals("Close"))
 		{
-			player.sendPacket(new org.l2jmobius.gameserver.network.serverpackets.ActionFailed());
+			player.sendPacket(org.l2jmobius.gameserver.network.serverpackets.ActionFailed.STATIC_PACKET);
 		}
 
 		return null;
