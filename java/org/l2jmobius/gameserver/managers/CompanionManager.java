@@ -7,7 +7,6 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ScheduledFuture;
-import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 import java.util.logging.Logger;
 
@@ -170,7 +169,7 @@ public class CompanionManager
 			registerLLMProfile(npc, holder, player);
 
 			// Démarre la tâche de suivi
-			final ScheduledFuture<?> task = ThreadPool.scheduleAtFixedRate(new FollowTask(player, npc, playerObjId), 500, 500, TimeUnit.MILLISECONDS);
+			final ScheduledFuture<?> task = ThreadPool.scheduleAtFixedRate(new FollowTask(player, npc, playerObjId), 500, 500);
 			_followTasks.put(playerObjId, task);
 		}
 		catch (Exception e)
