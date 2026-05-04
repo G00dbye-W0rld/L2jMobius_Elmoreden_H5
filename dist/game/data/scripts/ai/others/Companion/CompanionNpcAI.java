@@ -203,8 +203,7 @@ public class CompanionNpcAI extends AbstractNpcAI
 		sb.append("<font color=\"LEVEL\">Histoire du compagnon</font><br>");
 		sb.append("<img src=\"L2UI.SquareWhite\" width=260 height=1><br><br>");
 		
-		sb.append("<multiedit var=\"bg_text\" width=260 height=80></multiedit><br>");
-		sb.append(sanitize(current));
+		sb.append("<multiedit var=\"bg_text\" width=260 height=80>" + sanitize(current) + "</multiedit>");
 		
 		sb.append("<font color=\"808080\">Max " + MAX_BG_LENGTH + " caractères</font><br><br>");
 		
@@ -250,8 +249,7 @@ public class CompanionNpcAI extends AbstractNpcAI
 		sb.append("<font color=\"LEVEL\">Renommer</font><br>");
 		sb.append("<img src=\"L2UI.SquareWhite\" width=260 height=1><br><br>");
 		
-		sb.append("<multiedit var=\"new_name\" width=180 height=20></multiedit><br>");
-		sb.append(sanitize(npc.getName()));
+		sb.append("<multiedit var=\"bg_text\" width=200 height=20>" + sanitize(npc.getName()) + "</multiedit>");
 		
 		sb.append("<font color=\"808080\">" + MIN_NAME_LENGTH + "-" + MAX_NAME_LENGTH + " caractères</font><br><br>");
 		
