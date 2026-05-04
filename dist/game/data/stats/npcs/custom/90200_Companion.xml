@@ -52,7 +52,8 @@
                 <run ground="139" />
             </speed>
         </stats>
-        <status talkable="true" undying="true" attackable="false" />
+        <!-- undying="false" : le compagnon peut mourir (mort permanente gérée par CompanionManager) -->
+        <status talkable="true" undying="false" attackable="false" />
         <!-- fakePlayer sans classId/equipements fixes : DynamicFakePlayerInfo prend le relais -->
         <fakePlayer classId="0" hair="0" hairColor="0" face="0" fakePlayerTalkable="true" />
         <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />

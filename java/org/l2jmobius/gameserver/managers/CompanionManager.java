@@ -12,11 +12,14 @@ import org.l2jmobius.gameserver.data.xml.FakePlayerProfileData;
 import org.l2jmobius.gameserver.data.xml.NpcData;
 import org.l2jmobius.gameserver.model.Location;
 import org.l2jmobius.gameserver.model.Spawn;
+import org.l2jmobius.gameserver.model.actor.Creature;
 import org.l2jmobius.gameserver.model.actor.Npc;
 import org.l2jmobius.gameserver.model.actor.Player;
 import org.l2jmobius.gameserver.model.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.model.companions.CompanionHolder;
 import org.l2jmobius.gameserver.network.enums.ChatType;
+import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
+import org.l2jmobius.gameserver.util.Util;
 
 public class CompanionManager
 {
@@ -27,6 +30,8 @@ public class CompanionManager
 	private final Map<Integer, Npc> _activeCompanions = new ConcurrentHashMap<>();
 	private final Map<Integer, ScheduledFuture<?>> _followTasks = new ConcurrentHashMap<>();
 	private final Map<Integer, CompanionHolder> _holderCache = new ConcurrentHashMap<>();
+	/** playerObjId → cible d'attaque courante */
+	private final Map<Integer, Creature> _attackTargets = new ConcurrentHashMap<>();
 	
 	// =========================================================
 	
@@ -90,8 +95,11 @@ public class CompanionManager
 		}
 		
 		npc.setName(holder.getCompanionName());
-		npc.setInvul(true);
+		// Pas d'invulnérabilité : le compagnon peut mourir (mort permanente)
 		npc.setRunning();
+		// Sync HP/MP sur celles du maître au moment du spawn
+		npc.getStatus().setCurrentHp(Math.min(player.getMaxHp(), npc.getMaxHp()));
+		npc.getStatus().setCurrentMp(Math.min(player.getMaxMp(), npc.getMaxMp()));
 		npc.broadcastInfo();
 		
 		_activeCompanions.put(id, npc);
@@ -107,17 +115,19 @@ public class CompanionManager
 	public void despawnCompanion(Player player)
 	{
 		final int id = player.getObjectId();
-		
+
 		final ScheduledFuture<?> task = _followTasks.remove(id);
 		if (task != null)
 		{
 			task.cancel(true);
 		}
-		
+
+		_attackTargets.remove(id);
+
 		final Npc npc = _activeCompanions.remove(id);
 		if (npc != null)
 		{
-			FakePlayerProfileData.getInstance().unregisterDynamicProfile(npc.getName());
+			FakePlayerProfileData.getInstance().unregisterDynamicProfile("__companion_" + npc.getObjectId());
 			_holderCache.remove(id);
 
 			if (npc.getSpawn() != null)
@@ -141,22 +151,38 @@ public class CompanionManager
 		switch (cmd)
 		{
 			case "attaque" -> handleAttack(player, npc);
-			case "reste" -> npc.getAI().setIntention(Intention.IDLE);
-			case "suit" -> {
+			case "reste", "stop" ->
+			{
+				_attackTargets.remove(player.getObjectId());
+				npc.getAI().setIntention(Intention.IDLE);
+				player.sendMessage("Votre compagnon s'immobilise.");
 			}
-			
+			case "suit" ->
+			{
+				_attackTargets.remove(player.getObjectId());
+			}
 			case "salut", "menace", "insulte", "seduire", "pardon" -> handleRP(player, npc, cmd);
-		
-			default -> player.sendMessage("Commande inconnue.");
+			default -> player.sendMessage("Commandes : attaque, reste, suit, salut, menace, insulte, seduire, pardon.");
 		}
 	}
-	
+
 	private void handleAttack(Player player, Npc npc)
 	{
-		if (player.getTarget() != null)
+		if (!(player.getTarget() instanceof Creature))
 		{
-			npc.getAI().setIntention(Intention.ATTACK, player.getTarget());
+			player.sendMessage("Ciblez un ennemi.");
+			return;
 		}
+		final Creature target = (Creature) player.getTarget();
+		if (target.isDead())
+		{
+			player.sendMessage("La cible est déjà morte.");
+			return;
+		}
+		_attackTargets.put(player.getObjectId(), target);
+		npc.setRunning();
+		npc.getAI().setIntention(Intention.ATTACK, target);
+		player.sendMessage("Votre compagnon attaque " + target.getName() + ".");
 	}
 	
 	// =========================================================
@@ -165,30 +191,41 @@ public class CompanionManager
 	
 	private void handleRP(Player player, Npc npc, String type)
 	{
-		Player target = (player.getTarget() instanceof Player) ? (Player) player.getTarget() : null;
-		
-		String targetName = (target != null) ? target.getName() : "personne";
-		
-		String response = buildSimpleRP(player, type, targetName);
-		
-		npc.broadcastSay(ChatType.NPC_GENERAL, response);
-	}
-	
-	private String buildSimpleRP(Player player, String type, String target)
-	{
-		CompanionHolder h = getHolder(player.getObjectId());
-		
-		String bg = ((h != null) && (h.getBackground() != null)) ? h.getBackground() : "inconnu";
-		
-		return switch (type)
+		final Creature target = (player.getTarget() instanceof Creature) ? (Creature) player.getTarget() : null;
+		final String targetName = (target != null) ? target.getName() : "quelqu’un";
+
+		// Orienter le compagnon vers la cible
+		if (target != null)
 		{
-			case "salut" -> "Je salue " + target + ".";
-			case "menace" -> "Je te mets en garde, " + target + ".";
-			case "insulte" -> "Tu n’es rien à mes yeux, " + target + ".";
-			case "seduire" -> "Approche… " + target;
-			case "pardon" -> "Je demande pardon.";
+			npc.setHeading(Util.calculateHeadingFrom(npc.getX(), npc.getY(), target.getX(), target.getY()));
+		}
+
+		// Emote social
+		final int socialId = switch (type)
+		{
+			case "salut" -> 3;    // bow / greeting
+			case "menace" -> 6;   // angry
+			case "insulte" -> 6;
+			case "seduire" -> 7;  // victory / cheer
+			case "pardon" -> 3;
+			default -> 0;
+		};
+		if (socialId > 0)
+		{
+			npc.broadcastPacket(new SocialAction(npc.getObjectId(), socialId));
+		}
+
+		// Message RP (court, sans LLM)
+		final String msg = switch (type)
+		{
+			case "salut" -> "*s’incline vers " + targetName + "*";
+			case "menace" -> "*fixe " + targetName + " d’un regard glacial*";
+			case "insulte" -> "*crache aux pieds de " + targetName + "*";
+			case "seduire" -> "*approche " + targetName + " avec un sourire*";
+			case "pardon" -> "*s’agenouille devant " + targetName + "*";
 			default -> "…";
 		};
+		npc.broadcastSay(ChatType.NPC_GENERAL, msg);
 	}
 	
 	// =========================================================
@@ -218,16 +255,42 @@ public class CompanionManager
 
 			if (npc.isDead())
 			{
-				// Mort permanente : message RP + suppression DB
 				onCompanionDeath(player, npc);
 				return;
 			}
 
-			double dist = npc.calculateDistance2D(player);
-			
+			// Gestion de la cible d'attaque
+			final Creature attackTarget = _attackTargets.get(id);
+			if (attackTarget != null)
+			{
+				if (attackTarget.isDead() || !attackTarget.isSpawned())
+				{
+					// Cible morte : retour au suivi
+					_attackTargets.remove(id);
+					npc.getAI().setIntention(Intention.IDLE);
+					player.sendMessage("La cible est éliminée.");
+				}
+				else
+				{
+					// Poursuivre et attaquer
+					final double distTarget = npc.calculateDistance2D(attackTarget);
+					if (distTarget > 80)
+					{
+						npc.setRunning();
+						npc.getAI().setIntention(Intention.MOVE_TO, new Location(attackTarget.getX(), attackTarget.getY(), attackTarget.getZ()));
+					}
+					else
+					{
+						npc.getAI().setIntention(Intention.ATTACK, attackTarget);
+					}
+				}
+				return; // Pas de suivi du joueur pendant l'attaque
+			}
+
+			// Suivi du joueur
+			final double dist = npc.calculateDistance2D(player);
 			if (dist > 200)
 			{
-				// 🔥 MOVEMENT STATE (H5 SAFE)
 				if (player.isRunning())
 				{
 					npc.setRunning();
@@ -236,7 +299,6 @@ public class CompanionManager
 				{
 					npc.setWalking();
 				}
-				
 				npc.getAI().setIntention(Intention.MOVE_TO, new Location(player.getX(), player.getY(), player.getZ()));
 			}
 		}, 500, 500));
@@ -259,8 +321,9 @@ public class CompanionManager
 
 		final CompanionHolder holder = _holderCache.remove(id);
 		_activeCompanions.remove(id);
+		_attackTargets.remove(id);
 
-		FakePlayerProfileData.getInstance().unregisterDynamicProfile(npc.getName());
+		FakePlayerProfileData.getInstance().unregisterDynamicProfile("__companion_" + npc.getObjectId());
 		CompanionHolder.deleteFromDb(id);
 
 		final String name = (holder != null) ? holder.getCompanionName() : "Votre compagnon";
@@ -305,7 +368,7 @@ public class CompanionManager
 		final Player player = org.l2jmobius.gameserver.model.World.getInstance().getPlayer(playerObjId);
 		if (player != null)
 		{
-			FakePlayerProfileData.getInstance().unregisterDynamicProfile(npc.getName());
+			FakePlayerProfileData.getInstance().unregisterDynamicProfile("__companion_" + npc.getObjectId());
 			registerLLMProfile(player, npc, holder);
 		}
 	}
@@ -320,8 +383,8 @@ public class CompanionManager
 	private void registerLLMProfile(Player player, Npc npc, CompanionHolder holder)
 	{
 		var profile = new org.l2jmobius.gameserver.ai.fakeplayer.FakePlayerRPProfile(holder.getCompanionName(), "Humain", "Compagnon", holder.getBackground(), 25, "Elmoreden", holder.getBackground(), "Loyal envers " + player.getName(), "Servir", "Maître : " + player.getName(), "RP médiéval", 50, 50, 50, 50, new ArrayList<>());
-		// Clé = nom du compagnon, identique à ce que FakePlayerChatListener utilise pour lookup
-		FakePlayerProfileData.getInstance().registerDynamicProfile(npc.getName(), profile);
+		// Clé unique par instance NPC — FakePlayerChatListener utilisera la même clé
+		FakePlayerProfileData.getInstance().registerDynamicProfile("__companion_" + npc.getObjectId(), profile);
 	}
 
 	// =========================================================================

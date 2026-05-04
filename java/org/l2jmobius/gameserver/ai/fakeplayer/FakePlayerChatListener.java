@@ -77,7 +77,13 @@ public class FakePlayerChatListener
 		{
 			return;
 		}
-		
+
+		// Ignorer les commandes vocales — évite que le LLM réponde à ".esclave salut"
+		if (message.startsWith("."))
+		{
+			return;
+		}
+
 		// Convertir en minuscules pour analyse
 		final String lowerMessage = message.toLowerCase();
 		
@@ -99,14 +105,23 @@ public class FakePlayerChatListener
 			}
 			
 			// Charger le profil RP
-			final FakePlayerRPProfile profile = FakePlayerProfileData.getInstance().getProfile(fpc.getName());
+			// Les compagnons personnels ont une clé unique par instance (objectId) pour éviter les réponses croisées
+			final String profileKey = (fpc.getCompanionHolder() != null)
+				? "__companion_" + fpc.getObjectId()
+				: fpc.getName();
+			final FakePlayerRPProfile profile = FakePlayerProfileData.getInstance().getProfile(profileKey);
 			if (profile == null)
 			{
 				continue; // Pas de profil = pas de réponse LLM
 			}
-			
+
+			// Pour les compagnons, utiliser le vrai nom du compagnon pour la détection dans le message
+			final String nameToCheck = (fpc.getCompanionHolder() != null)
+				? fpc.getCompanionHolder().getCompanionName().toLowerCase()
+				: profile.getName().toLowerCase();
+
 			// Calculer la probabilité de réponse
-			final int responseChance = calculateResponseChance(profile, lowerMessage);
+			final int responseChance = calculateResponseChance(profile, lowerMessage, nameToCheck);
 			
 			// Lancer le dé
 			if (!shouldRespond(responseChance))
@@ -122,6 +137,7 @@ public class FakePlayerChatListener
 			
 			// Générer et envoyer la réponse (asynchrone)
 			generateAndSendResponse(fpc, speaker, lowerMessage, profile);
+
 		}
 	}
 	
@@ -156,10 +172,10 @@ public class FakePlayerChatListener
 	/**
 	 * Calcule la probabilité qu'un FPC réponde au message. RÈGLE : Le FPC ne répond QUE si son nom est mentionné.
 	 */
-	private int calculateResponseChance(FakePlayerRPProfile profile, String message)
+	private int calculateResponseChance(FakePlayerRPProfile profile, String message, String nameToCheck)
 	{
 		// RÈGLE : Le nom DOIT être mentionné
-		if (!message.contains(profile.getName().toLowerCase()))
+		if (!message.contains(nameToCheck))
 		{
 			return 0; // Pas de réponse si le nom n'est pas mentionné
 		}
