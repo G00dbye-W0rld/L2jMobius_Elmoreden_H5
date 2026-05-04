@@ -302,7 +302,7 @@
         />
         <collision>
             <radius normal="8" />
-            <height normal="23" />
+            <height normal="27" />
         </collision>
     </npc>
 
