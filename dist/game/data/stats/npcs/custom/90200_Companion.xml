@@ -40,7 +40,7 @@
     <!-- L'apparence réelle est gérée par       -->
     <!-- DynamicFakePlayerInfo + CompanionHolder -->
     <!-- ====================================== -->
-    <npc id="90201" level="78" type="Folk" name="Compagnon" usingServerSideName="true" title="" usingServerSideTitle="true">
+    <npc id="90201" level="78" type="Guard" name="Compagnon" usingServerSideName="true" title="" usingServerSideTitle="true">
         <race>HUMAN</race>
         <sex>MALE</sex>
         <stats str="103" int="40" dex="53" wit="37" con="84" men="39">
