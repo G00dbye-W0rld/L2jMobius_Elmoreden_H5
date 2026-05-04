@@ -138,6 +138,23 @@ public class CompanionHolder
 	}
 
 	/**
+	 * Supprime le compagnon de la DB (mort permanente).
+	 */
+	public static void deleteFromDb(int playerObjId)
+	{
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement(DELETE_SQL))
+		{
+			ps.setInt(1, playerObjId);
+			ps.executeUpdate();
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning("CompanionHolder: Erreur suppression playerObjId=" + playerObjId + " : " + e.getMessage());
+		}
+	}
+
+	/**
 	 * Sauvegarde l'état courant en DB (UPDATE).
 	 */
 	public void saveToDb()
@@ -167,23 +184,6 @@ public class CompanionHolder
 		catch (Exception e)
 		{
 			LOGGER.warning("CompanionHolder: Erreur sauvegarde playerObjId=" + _playerObjId + " : " + e.getMessage());
-		}
-	}
-
-	/**
-	 * Supprime définitivement le compagnon de la DB (mort permanente).
-	 */
-	public static void deleteFromDb(int playerObjId)
-	{
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement ps = con.prepareStatement(DELETE_SQL))
-		{
-			ps.setInt(1, playerObjId);
-			ps.executeUpdate();
-		}
-		catch (Exception e)
-		{
-			LOGGER.warning("CompanionHolder: Erreur suppression playerObjId=" + playerObjId + " : " + e.getMessage());
 		}
 	}
 
