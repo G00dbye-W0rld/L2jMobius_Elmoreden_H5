@@ -147,12 +147,19 @@ public class CompanionManager
 			spawn.setHeading(player.getHeading());
 			spawn.setAmount(1);
 			spawn.setRespawnDelay(0);
+			spawn.stopRespawn();
 
 			final Npc npc = spawn.doSpawn(false);
 			if (npc == null)
 			{
 				LOGGER.warning("CompanionManager: doSpawn() a retourné null !");
 				return;
+			}
+
+			// Désactiver le respawn au niveau du spawn et du NPC
+			if (npc.getSpawn() != null)
+			{
+				npc.getSpawn().stopRespawn();
 			}
 
 			npc.setName(holder.getCompanionName());
@@ -200,7 +207,7 @@ public class CompanionManager
 		final Npc npc = _activeCompanions.remove(playerObjId);
 		if (npc != null)
 		{
-			FakePlayerProfileData.getInstance().unregisterDynamicProfile(npc.getName());
+			FakePlayerProfileData.getInstance().unregisterDynamicProfile("__companion_" + npc.getObjectId());
 			if (npc.isSpawned() && !npc.isDead())
 			{
 				npc.deleteMe();
@@ -241,7 +248,7 @@ public class CompanionManager
 		final Player player = World.getInstance().getPlayer(playerObjId);
 		if (player != null)
 		{
-			FakePlayerProfileData.getInstance().unregisterDynamicProfile(npc.getName());
+			FakePlayerProfileData.getInstance().unregisterDynamicProfile("__companion_" + npc.getObjectId());
 			registerLLMProfile(npc, holder, player);
 		}
 	}
@@ -354,7 +361,7 @@ public class CompanionManager
 		final CompanionHolder holder = _holderCache.remove(id);
 		_activeCompanions.remove(id);
 
-		FakePlayerProfileData.getInstance().unregisterDynamicProfile(npc.getName());
+		FakePlayerProfileData.getInstance().unregisterDynamicProfile("__companion_" + npc.getObjectId());
 		CompanionHolder.deleteFromDb(id);
 
 		final String name = (holder != null) ? holder.getCompanionName() : "Votre compagnon";
@@ -402,7 +409,7 @@ public class CompanionManager
 			new ArrayList<>()
 		);
 
-		FakePlayerProfileData.getInstance().registerDynamicProfile(npc.getName(), profile);
+		FakePlayerProfileData.getInstance().registerDynamicProfile("__companion_" + npc.getObjectId(), profile);
 	}
 
 	private String loadOwnerDescription(int playerObjId)
@@ -495,36 +502,26 @@ public class CompanionManager
 						_npc.getAI().setIntention(Intention.IDLE);
 						_player.sendMessage("La cible est éliminée.");
 					}
-					else
+					else if (_npc.calculateDistance2D(attackTarget) > 1500)
 					{
-						final double distTarget = _npc.calculateDistance2D(attackTarget);
-						if (distTarget > 80)
-						{
-							_npc.setRunning();
-							_npc.getAI().setIntention(Intention.MOVE_TO, new Location(attackTarget.getX(), attackTarget.getY(), attackTarget.getZ()));
-						}
-						else
-						{
-							_npc.getAI().setIntention(Intention.ATTACK, attackTarget);
-						}
+						// Cible trop loin : l'AI a perdu la cible, on la relance
+						_npc.setRunning();
+						_npc.getAI().setIntention(Intention.ATTACK, attackTarget);
 					}
+					// Sinon : le GuardAI gère l'attaque et la poursuite tout seul — ne pas interrompre
 					return;
 				}
 
-				// Suivi du joueur
-				final double dist = _npc.calculateDistance2D(_player);
-				if (dist > 200)
+				// Suivi du joueur — FOLLOW permanent pour empêcher le GuardAI de retourner au spawn
+				if (_player.isRunning())
 				{
-					if (_player.isRunning())
-					{
-						_npc.setRunning();
-					}
-					else
-					{
-						_npc.setWalking();
-					}
-					_npc.getAI().setIntention(Intention.MOVE_TO, new Location(_player.getX(), _player.getY(), _player.getZ()));
+					_npc.setRunning();
 				}
+				else
+				{
+					_npc.setWalking();
+				}
+				_npc.getAI().setIntention(Intention.FOLLOW, _player);
 			}
 			catch (Exception e)
 			{
