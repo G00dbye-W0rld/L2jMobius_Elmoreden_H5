@@ -18,6 +18,7 @@ public class CompanionHolder
 	private static final String LOAD_SQL = "SELECT * FROM companion_data WHERE player_obj_id = ?";
 	private static final String INSERT_SQL = "INSERT INTO companion_data (player_obj_id, class_id, hair, hair_color, face, sex, race, equip_rhand, equip_lhand, equip_chest, equip_legs, equip_feet, equip_gloves, equip_head, companion_name, background, active) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
 	private static final String UPDATE_SQL = "UPDATE companion_data SET class_id=?, hair=?, hair_color=?, face=?, sex=?, race=?, equip_rhand=?, equip_lhand=?, equip_chest=?, equip_legs=?, equip_feet=?, equip_gloves=?, equip_head=?, companion_name=?, background=?, active=? WHERE player_obj_id=?";
+	private static final String DELETE_SQL = "DELETE FROM companion_data WHERE player_obj_id = ?";
 
 	private final int _playerObjId;
 	private int _classId;
@@ -166,6 +167,23 @@ public class CompanionHolder
 		catch (Exception e)
 		{
 			LOGGER.warning("CompanionHolder: Erreur sauvegarde playerObjId=" + _playerObjId + " : " + e.getMessage());
+		}
+	}
+
+	/**
+	 * Supprime définitivement le compagnon de la DB (mort permanente).
+	 */
+	public static void deleteFromDb(int playerObjId)
+	{
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement(DELETE_SQL))
+		{
+			ps.setInt(1, playerObjId);
+			ps.executeUpdate();
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning("CompanionHolder: Erreur suppression playerObjId=" + playerObjId + " : " + e.getMessage());
 		}
 	}
 
