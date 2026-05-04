@@ -66,7 +66,7 @@ public class CompanionManager
 		{
 			spawn = new Spawn(template);
 		}
-		catch (ClassNotFoundException e)
+		catch (ClassNotFoundException | NoSuchMethodException e)
 		{
 			LOGGER.warning("CompanionManager: Spawn creation failed: " + e.getMessage());
 			return;
@@ -272,6 +272,42 @@ public class CompanionManager
 	public boolean hasCompanion(int playerObjId)
 	{
 		return getHolder(playerObjId) != null;
+	}
+
+	/**
+	 * Met à jour l'apparence et re-broadcaste le packet (appelé par CompanionNpcAI).
+	 */
+	public void updateAppearance(int playerObjId, CompanionHolder newHolder)
+	{
+		_holderCache.put(playerObjId, newHolder);
+		newHolder.saveToDb();
+
+		final Npc npc = _activeCompanions.get(playerObjId);
+		if (npc != null)
+		{
+			npc.setCompanionHolder(newHolder);
+			npc.broadcastInfo();
+		}
+	}
+
+	/**
+	 * Re-crée le profil LLM après changement de nom ou background (appelé par CompanionNpcAI).
+	 */
+	public void refreshLLMProfile(int playerObjId)
+	{
+		final Npc npc = _activeCompanions.get(playerObjId);
+		final CompanionHolder holder = _holderCache.get(playerObjId);
+		if ((npc == null) || (holder == null))
+		{
+			return;
+		}
+
+		final Player player = org.l2jmobius.gameserver.model.World.getInstance().getPlayer(playerObjId);
+		if (player != null)
+		{
+			FakePlayerProfileData.getInstance().unregisterDynamicProfile(npc.getName());
+			registerLLMProfile(player, npc, holder);
+		}
 	}
 
 	public Map<Integer, Npc> getActiveCompanionsMap()
