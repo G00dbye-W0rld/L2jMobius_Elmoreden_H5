@@ -12,7 +12,7 @@
     <!-- ============================== -->
     <!-- RECRUTEUR DE COMPAGNONS        -->
     <!-- ============================== -->
-    <npc id="90200" level="70" type="Folk" name="Recruteur de Compagnons" usingServerSideName="true" title="Service de Liaisons" usingServerSideTitle="true">
+    <npc id="90200" displayId="32298" level="70" type="Folk" name="Recruteur de Compagnons" usingServerSideName="true" title="Service de Liaisons" usingServerSideTitle="true">
         <race>HUMAN</race>
         <sex>MALE</sex>
         <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -30,9 +30,9 @@
         </skillList>
         <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
         <collision>
-            <radius normal="10" />
-            <height normal="24" />
-        </collision>
+			<radius normal="33" />
+			<height normal="58.5" />
+		</collision>
     </npc>
 
     <!-- ====================================== -->

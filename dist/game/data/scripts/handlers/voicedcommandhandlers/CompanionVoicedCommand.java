@@ -2,11 +2,11 @@ package handlers.voicedcommandhandlers;
 
 import org.l2jmobius.gameserver.handler.IVoicedCommandHandler;
 import org.l2jmobius.gameserver.managers.CompanionManager;
+import org.l2jmobius.gameserver.model.actor.Npc;
 import org.l2jmobius.gameserver.model.actor.Player;
 
 /**
- * Commande vocale .esclave pour invoquer/révoquer son compagnon personnel.
- * @author Elmoreden II Staff
+ * Commande vocale .esclave
  */
 public class CompanionVoicedCommand implements IVoicedCommandHandler
 {
@@ -14,7 +14,7 @@ public class CompanionVoicedCommand implements IVoicedCommandHandler
 	{
 		"esclave"
 	};
-
+	
 	@Override
 	public boolean useVoicedCommand(String command, Player player, String params)
 	{
@@ -22,35 +22,26 @@ public class CompanionVoicedCommand implements IVoicedCommandHandler
 		{
 			return false;
 		}
-
-		if (player.isInOlympiadMode())
+		
+		final CompanionManager cm = CompanionManager.getInstance();
+		final Npc npc = cm.getActiveCompanion(player.getObjectId());
+		
+		if (npc == null)
 		{
-			player.sendMessage("Vous ne pouvez pas invoquer votre esclave durant l'Olympiade.");
+			player.sendMessage("Votre compagnon n'est pas invoqué.");
 			return false;
 		}
-
-		final int playerObjId = player.getObjectId();
-
-		if (!CompanionManager.getInstance().hasCompanion(playerObjId))
+		
+		if ((params == null) || params.isEmpty())
 		{
-			player.sendMessage("Vous n'avez pas de contrat. Rendez-vous chez le Recruteur à Giran.");
-			return false;
+			player.sendMessage("Commandes: attaque, reste, suit, salut, menace, insulte, seduire, pardon");
+			return true;
 		}
-
-		if (CompanionManager.getInstance().getActiveCompanion(playerObjId) != null)
-		{
-			CompanionManager.getInstance().despawnCompanion(player);
-			player.sendMessage("Votre esclave se retire.");
-		}
-		else
-		{
-			CompanionManager.getInstance().spawnCompanion(player);
-			player.sendMessage("Votre esclave répond à l'appel.");
-		}
-
+		
+		cm.handleCommand(player, npc, params.toLowerCase());
 		return true;
 	}
-
+	
 	@Override
 	public String[] getVoicedCommandList()
 	{
