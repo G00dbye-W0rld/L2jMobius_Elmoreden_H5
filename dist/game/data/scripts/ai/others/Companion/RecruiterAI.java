@@ -56,7 +56,11 @@ public class RecruiterAI extends AbstractNpcAI
 				processRecruitment(npc, player, race, sex, classId);
 			}
 		}
-		
+		else if (event.equals("Close"))
+		{
+			player.sendPacket(new org.l2jmobius.gameserver.network.serverpackets.ActionFailed());
+		}
+
 		return null;
 	}
 	

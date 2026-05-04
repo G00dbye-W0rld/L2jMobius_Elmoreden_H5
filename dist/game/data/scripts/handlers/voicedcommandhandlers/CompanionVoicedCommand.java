@@ -22,22 +22,46 @@ public class CompanionVoicedCommand implements IVoicedCommandHandler
 		{
 			return false;
 		}
-		
-		final CompanionManager cm = CompanionManager.getInstance();
-		final Npc npc = cm.getActiveCompanion(player.getObjectId());
-		
-		if (npc == null)
+
+		if (player.isInOlympiadMode())
 		{
-			player.sendMessage("Votre compagnon n'est pas invoqué.");
+			player.sendMessage("Vous ne pouvez pas utiliser cette commande durant l'Olympiade.");
 			return false;
 		}
-		
+
+		final CompanionManager cm = CompanionManager.getInstance();
+		final int id = player.getObjectId();
+
+		// Sans paramètre : toggle spawn / despawn
 		if ((params == null) || params.isEmpty())
 		{
-			player.sendMessage("Commandes: attaque, reste, suit, salut, menace, insulte, seduire, pardon");
+			if (!cm.hasCompanion(id))
+			{
+				player.sendMessage("Vous n'avez pas de contrat. Rendez-vous chez le Recruteur à Giran.");
+				return false;
+			}
+
+			if (cm.getActiveCompanion(id) != null)
+			{
+				cm.despawnCompanion(player);
+				player.sendMessage("Votre esclave se retire.");
+			}
+			else
+			{
+				cm.spawnCompanion(player);
+				player.sendMessage("Votre esclave répond à l'appel.");
+			}
 			return true;
 		}
-		
+
+		// Avec paramètre : commande vers le compagnon actif
+		final Npc npc = cm.getActiveCompanion(id);
+		if (npc == null)
+		{
+			player.sendMessage("Votre compagnon n'est pas invoqué. Tapez .esclave pour l'appeler.");
+			return false;
+		}
+
 		cm.handleCommand(player, npc, params.toLowerCase());
 		return true;
 	}
