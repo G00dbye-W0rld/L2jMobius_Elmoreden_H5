@@ -64,7 +64,7 @@ public class DynamicFakePlayerInfo extends ServerPacket
 		buffer.writeInt(_z);
 		buffer.writeInt(0); // vehicleId
 		buffer.writeInt(_objId);
-		buffer.writeString(_npc.getName());
+		buffer.writeString(_holder.getCompanionName()); // nom réel du compagnon (Npc.getName() retourne toujours le template)
 		buffer.writeInt(_holder.getRace());
 		buffer.writeInt(_holder.getSex()); // 0=Male, 1=Female
 		buffer.writeInt(_holder.getClassId());

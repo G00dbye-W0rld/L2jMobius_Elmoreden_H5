@@ -247,7 +247,11 @@ public class FakePlayerChatListener
 				final int relationshipLevel = FakePlayerRelationship.getInstance().getRelationshipLevel(fpc.getObjectId(), player.getObjectId());
 				
 				// 3. ✅ APPEL GROQ : Méthode STATIQUE avec nouveaux paramètres
-				final String response = GroqLLMService.generateResponse(fpc.getName(), // fakePlayerName
+				// Utiliser le vrai nom du compagnon (Npc.getName() retourne toujours "Compagnon")
+				final String fpcName = (fpc.getCompanionHolder() != null)
+					? fpc.getCompanionHolder().getCompanionName()
+					: fpc.getName();
+				final String response = GroqLLMService.generateResponse(fpcName, // fakePlayerName
 					profile, // profile
 					history, // memory
 					relationshipLevel, // relationship
@@ -265,9 +269,9 @@ public class FakePlayerChatListener
 				// 5. Trouver les informations partageables
 				final List<FakePlayerRPProfile.KnowledgeInfo> shareableInfos = findShareableInfos(fpc, player, profile, message, relationshipLevel);
 				
-				// 6. Ajouter à la mémoire
+				// 6. Ajouter à la mémoire (vrai nom du compagnon, pas "Compagnon")
 				FakePlayerMemory.getInstance().addMessage(fpc.getObjectId(), player.getObjectId(), player.getName(), message);
-				FakePlayerMemory.getInstance().addMessage(fpc.getObjectId(), player.getObjectId(), fpc.getName(), response);
+				FakePlayerMemory.getInstance().addMessage(fpc.getObjectId(), player.getObjectId(), fpcName, response);
 				
 				// 7. Augmenter la relation
 				final int relationBonus = calculateRelationshipBonus(shareableInfos);
@@ -285,7 +289,7 @@ public class FakePlayerChatListener
 				// 9. Faire parler le NPC en chat
 				broadcastNpcSay(fpc, response);
 				
-				LOGGER.fine(fpc.getName() + " a répondu : " + response);
+				LOGGER.fine(fpcName + " a répondu : " + response);
 			}
 			catch (Exception e)
 			{
@@ -334,14 +338,14 @@ public class FakePlayerChatListener
 	
 	/**
 	 * Fait parler le NPC en chat général.
+	 * Utilise le vrai nom du compagnon (Npc.getName() retourne toujours le template "Compagnon").
 	 */
 	private void broadcastNpcSay(Npc npc, String text)
 	{
-		// Créer le packet de chat
-		final CreatureSay cs = new CreatureSay(npc, ChatType.GENERAL, npc.getName(), text);
-		
-		// Broadcaster aux joueurs proches
-		npc.broadcastPacket(cs);
+		final String senderName = (npc.getCompanionHolder() != null)
+			? npc.getCompanionHolder().getCompanionName()
+			: npc.getName();
+		npc.broadcastPacket(new CreatureSay(npc, ChatType.GENERAL, senderName, text));
 	}
 	
 	// =========================================================================

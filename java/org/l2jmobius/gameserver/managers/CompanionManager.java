@@ -31,6 +31,7 @@ import org.l2jmobius.gameserver.model.events.EventType;
 import org.l2jmobius.gameserver.model.events.holders.actor.player.OnPlayerLogout;
 import org.l2jmobius.gameserver.model.events.listeners.ConsumerEventListener;
 import org.l2jmobius.gameserver.network.enums.ChatType;
+import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
@@ -339,7 +340,13 @@ public class CompanionManager
 			case "pardon" -> "*s'agenouille devant " + targetName + "*";
 			default -> "...";
 		};
-		npc.broadcastSay(ChatType.NPC_GENERAL, msg);
+		// CreatureSay (type GENERAL) au lieu de NpcSay (NPC_GENERAL) :
+		// NpcSay affiche "none" car le client cherche le nom dans sa table NPC locale.
+		// CreatureSay envoie le nom directement dans le packet → affiché correctement.
+		final String companionName = (npc.getCompanionHolder() != null)
+			? npc.getCompanionHolder().getCompanionName()
+			: npc.getName();
+		npc.broadcastPacket(new CreatureSay(npc, ChatType.GENERAL, companionName, msg));
 	}
 
 	// =========================================================================
@@ -513,10 +520,25 @@ public class CompanionManager
 					else if (_npc.calculateDistance2D(attackTarget) > 1500)
 					{
 						// Cible trop loin : l'AI a perdu la cible, on la relance
+						if (_npc instanceof Attackable)
+						{
+							((Attackable) _npc).addDamageHate(attackTarget, 0, 100);
+						}
 						_npc.setRunning();
 						_npc.getAI().setIntention(Intention.ATTACK, attackTarget);
 					}
-					// Sinon : le GuardAI gère l'attaque et la poursuite tout seul — ne pas interrompre
+					else if (_npc.getAI().getIntention() != Intention.ATTACK)
+					{
+						// Guard.addDamage() → startFollow() peut switcher l'AI de ATTACK vers FOLLOW
+						// quand la cible contre-attaque. On re-déclenche l'ATTACK dans ce cas.
+						if (_npc instanceof Attackable)
+						{
+							((Attackable) _npc).addDamageHate(attackTarget, 0, 100);
+						}
+						_npc.setRunning();
+						_npc.getAI().setIntention(Intention.ATTACK, attackTarget);
+					}
+					// Sinon : l'AI est déjà en ATTACK, on la laisse gérer
 					return;
 				}
 
