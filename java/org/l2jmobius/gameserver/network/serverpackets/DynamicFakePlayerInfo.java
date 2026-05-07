@@ -1,6 +1,7 @@
 package org.l2jmobius.gameserver.network.serverpackets;
 
 import org.l2jmobius.commons.network.WritableBuffer;
+import org.l2jmobius.gameserver.managers.CompanionManager;
 import org.l2jmobius.gameserver.model.actor.Npc;
 import org.l2jmobius.gameserver.model.companions.CompanionHolder;
 import org.l2jmobius.gameserver.model.zone.ZoneId;
@@ -110,11 +111,11 @@ public class DynamicFakePlayerInfo extends ServerPacket
 		buffer.writeDouble(_moveMultiplier);
 		buffer.writeDouble(_attackSpeedMultiplier);
 		buffer.writeDouble(_npc.getCollisionRadius());
-		buffer.writeDouble(_npc.getCollisionHeight());
+		buffer.writeDouble(CompanionManager.getCollisionHeightForRace(_holder.getRace(), _holder.getSex()));
 		buffer.writeInt(_holder.getHair());
 		buffer.writeInt(_holder.getHairColor());
 		buffer.writeInt(_holder.getFace());
-		buffer.writeString(""); // titre vide (sans clan)
+		buffer.writeString(_npc.getTitle()); // titre = nom du propriétaire
 		buffer.writeInt(0); // clanId
 		buffer.writeInt(0); // crestId
 		buffer.writeInt(0); // allyId

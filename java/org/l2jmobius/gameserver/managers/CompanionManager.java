@@ -1,5 +1,6 @@
 package org.l2jmobius.gameserver.managers;
 
+import java.lang.reflect.Constructor;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -13,11 +14,13 @@ import java.util.logging.Logger;
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.ai.Intention;
+import org.l2jmobius.gameserver.ai.fakeplayer.FakePlayerRPProfile;
 import org.l2jmobius.gameserver.data.xml.FakePlayerProfileData;
 import org.l2jmobius.gameserver.data.xml.NpcData;
 import org.l2jmobius.gameserver.model.Location;
 import org.l2jmobius.gameserver.model.Spawn;
 import org.l2jmobius.gameserver.model.World;
+import org.l2jmobius.gameserver.model.actor.Attackable;
 import org.l2jmobius.gameserver.model.actor.Creature;
 import org.l2jmobius.gameserver.model.actor.Npc;
 import org.l2jmobius.gameserver.model.actor.Player;
@@ -28,9 +31,7 @@ import org.l2jmobius.gameserver.model.events.EventType;
 import org.l2jmobius.gameserver.model.events.holders.actor.player.OnPlayerLogout;
 import org.l2jmobius.gameserver.model.events.listeners.ConsumerEventListener;
 import org.l2jmobius.gameserver.network.enums.ChatType;
-import org.l2jmobius.gameserver.network.serverpackets.DynamicFakePlayerInfo;
 import org.l2jmobius.gameserver.network.serverpackets.SocialAction;
-import org.l2jmobius.gameserver.ai.fakeplayer.FakePlayerRPProfile;
 import org.l2jmobius.gameserver.util.LocationUtil;
 
 /**
@@ -142,32 +143,23 @@ public class CompanionManager
 				return;
 			}
 
-			final Spawn spawn = new Spawn(template);
-			spawn.setXYZ(player.getX() + 50, player.getY(), player.getZ());
-			spawn.setHeading(player.getHeading());
-			spawn.setAmount(1);
-			spawn.setRespawnDelay(0);
-			spawn.stopRespawn();
+			// Créer le NPC via réflexion (même mécanisme que Spawn.doSpawn) SANS appeler doSpawn,
+			// pour pouvoir définir nom/titre/holder AVANT le premier broadcastInfo du spawnMe().
+			final Constructor<? extends Npc> ctor = Class.forName("org.l2jmobius.gameserver.model.actor.instance." + template.getType())
+				.asSubclass(Npc.class)
+				.getConstructor(NpcTemplate.class);
+			final Npc npc = ctor.newInstance(template);
 
-			final Npc npc = spawn.doSpawn(false);
-			if (npc == null)
-			{
-				LOGGER.warning("CompanionManager: doSpawn() a retourné null !");
-				return;
-			}
-
-			// Désactiver le respawn au niveau du spawn et du NPC
-			if (npc.getSpawn() != null)
-			{
-				npc.getSpawn().stopRespawn();
-			}
-
+			// Définir toutes les propriétés AVANT spawnMe (avant le premier broadcast)
 			npc.setName(holder.getCompanionName());
+			npc.setTitle(player.getName());
 			npc.setTalkable(true);
 			npc.setCompanionHolder(holder);
+			npc.setCollisionHeight(getCollisionHeightForRace(holder.getRace(), holder.getSex()));
+			npc.setHeading(player.getHeading());
 
-			// Envoie DynamicFakePlayerInfo aux joueurs proches
-			broadcastDynamicInfo(npc, holder);
+			// Spawn dans le monde — le premier broadcastInfo verra déjà le bon nom
+			npc.spawnMe(player.getX() + 50, player.getY(), player.getZ());
 
 			_activeCompanions.put(playerObjId, npc);
 			_holderCache.put(playerObjId, holder);
@@ -229,7 +221,8 @@ public class CompanionManager
 		if (npc != null)
 		{
 			npc.setCompanionHolder(newHolder);
-			broadcastDynamicInfo(npc, newHolder);
+			npc.setCollisionHeight(getCollisionHeightForRace(newHolder.getRace(), newHolder.getSex()));
+			npc.broadcastInfo();
 		}
 	}
 
@@ -303,6 +296,12 @@ public class CompanionManager
 			return;
 		}
 		_attackTargets.put(player.getObjectId(), target);
+		// Ajouter la cible à la liste de haine — requis par AttackableAI.thinkAttack()
+		// qui utilise getMostHated() et ignore sinon l'intention ATTACK
+		if (npc instanceof Attackable)
+		{
+			((Attackable) npc).addDamageHate(target, 0, 1000);
+		}
 		npc.setRunning();
 		npc.getAI().setIntention(Intention.ATTACK, target);
 		player.sendMessage("Votre compagnon attaque " + target.getName() + ".");
@@ -372,12 +371,21 @@ public class CompanionManager
 	// Helpers internes
 	// =========================================================================
 
-	private void broadcastDynamicInfo(Npc npc, CompanionHolder holder)
+	/**
+	 * Hauteur de collision standard par race et sexe (valeurs L2J vanilla).
+	 * Utilisé à la fois au spawn et dans DynamicFakePlayerInfo.
+	 */
+	public static double getCollisionHeightForRace(int race, int sex)
 	{
-		final DynamicFakePlayerInfo packet = new DynamicFakePlayerInfo(npc, holder);
-		for (Player p : World.getInstance().getVisibleObjectsInRange(npc, Player.class, 2000))
+		// sex : 0=Masculin, 1=Féminin
+		switch (race)
 		{
-			p.sendPacket(packet);
+			case 0: return sex == 0 ? 23.0 : 21.0; // Humain
+			case 1: return sex == 0 ? 22.0 : 20.5; // Elfe
+			case 2: return sex == 0 ? 23.0 : 21.0; // Elfe Noir
+			case 3: return sex == 0 ? 28.0 : 25.0; // Orc
+			case 4: return sex == 0 ? 19.0 : 18.0; // Nain
+			default: return 23.0;
 		}
 	}
 

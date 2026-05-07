@@ -58,7 +58,7 @@
         <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
         <collision>
             <radius normal="9" />
-            <height normal="27" />
+            <height normal="23" />
         </collision>
     </npc>
 
