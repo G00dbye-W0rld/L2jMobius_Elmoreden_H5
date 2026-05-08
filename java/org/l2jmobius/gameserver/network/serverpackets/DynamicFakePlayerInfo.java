@@ -78,7 +78,7 @@ public class DynamicFakePlayerInfo extends ServerPacket
 		buffer.writeInt(_holder.getEquipFeet());
 		buffer.writeInt(0); // cloak
 		buffer.writeInt(_holder.getEquipRHand()); // dual hand
-		buffer.writeInt(0); // hair accessory 1
+		buffer.writeInt(_holder.getEquipHair()); // hair accessory 1
 		buffer.writeInt(0); // hair accessory 2
 		buffer.writeInt(0); // Inventory.PAPERDOLL_RBRACELET
 		buffer.writeInt(0); // Inventory.PAPERDOLL_LBRACELET
