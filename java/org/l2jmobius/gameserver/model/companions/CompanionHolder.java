@@ -16,8 +16,8 @@ public class CompanionHolder
 	private static final Logger LOGGER = Logger.getLogger(CompanionHolder.class.getName());
 
 	private static final String LOAD_SQL = "SELECT * FROM companion_data WHERE player_obj_id = ?";
-	private static final String INSERT_SQL = "INSERT INTO companion_data (player_obj_id, class_id, hair, hair_color, face, sex, race, equip_rhand, equip_lhand, equip_chest, equip_legs, equip_feet, equip_gloves, equip_head, companion_name, background, active) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,0)";
-	private static final String UPDATE_SQL = "UPDATE companion_data SET class_id=?, hair=?, hair_color=?, face=?, sex=?, race=?, equip_rhand=?, equip_lhand=?, equip_chest=?, equip_legs=?, equip_feet=?, equip_gloves=?, equip_head=?, companion_name=?, background=?, active=0 WHERE player_obj_id=?";
+	private static final String INSERT_SQL = "INSERT INTO companion_data (player_obj_id, class_id, hair, hair_color, face, sex, race, equip_rhand, equip_lhand, equip_chest, equip_legs, equip_feet, equip_gloves, equip_head, companion_name, background, active, equip_hair) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,0,?)";
+	private static final String UPDATE_SQL = "UPDATE companion_data SET class_id=?, hair=?, hair_color=?, face=?, sex=?, race=?, equip_rhand=?, equip_lhand=?, equip_chest=?, equip_legs=?, equip_feet=?, equip_gloves=?, equip_head=?, companion_name=?, background=?, active=0, equip_hair=? WHERE player_obj_id=?";
 	private static final String DELETE_SQL = "DELETE FROM companion_data WHERE player_obj_id = ?";
 
 	private final int _playerObjId;
@@ -36,6 +36,7 @@ public class CompanionHolder
 	private int _equipHead;
 	private String _companionName;
 	private String _background;
+	private int _equipHair;
 
 	private CompanionHolder(int playerObjId)
 	{
@@ -72,6 +73,7 @@ public class CompanionHolder
 					holder._equipHead = rs.getInt("equip_head");
 					holder._companionName = rs.getString("companion_name");
 					holder._background = rs.getString("background");
+					holder._equipHair = rs.getInt("equip_hair");
 					return holder;
 				}
 			}
@@ -104,6 +106,7 @@ public class CompanionHolder
 		holder._equipHead = 0;
 		holder._companionName = name;
 		holder._background = "";
+		holder._equipHair = 0;
 
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement(INSERT_SQL))
@@ -124,7 +127,8 @@ public class CompanionHolder
 			ps.setInt(14, 0);
 			ps.setString(15, name);
 			ps.setString(16, "");
-			// active est hardcodé à 0 dans la requête SQL (colonne conservée en DB mais jamais utilisée)
+			// active=0 hardcodé, equip_hair param 17
+			ps.setInt(17, 0);
 			ps.executeUpdate();
 		}
 		catch (Exception e)
@@ -174,8 +178,9 @@ public class CompanionHolder
 			ps.setInt(13, _equipHead);
 			ps.setString(14, _companionName);
 			ps.setString(15, _background);
-			// active=0 est hardcodé dans la requête SQL
-			ps.setInt(16, _playerObjId);
+			// active=0 hardcodé, equip_hair param 16
+			ps.setInt(16, _equipHair);
+			ps.setInt(17, _playerObjId);
 			ps.executeUpdate();
 		}
 		catch (Exception e)
@@ -196,6 +201,11 @@ public class CompanionHolder
 	public void setBackground(String bg)
 	{
 		_background = bg;
+	}
+
+	public void setEquipHair(int hair)
+	{
+		_equipHair = hair;
 	}
 
 	public void setEquipment(int rhand, int lhand, int chest, int legs, int feet, int gloves, int head)
@@ -293,5 +303,10 @@ public class CompanionHolder
 	public String getBackground()
 	{
 		return _background;
+	}
+
+	public int getEquipHair()
+	{
+		return _equipHair;
 	}
 }

@@ -16,5 +16,6 @@ CREATE TABLE IF NOT EXISTS `companion_data` (
   `companion_name`  VARCHAR(35)   NOT NULL DEFAULT 'Esclave',
   `background`      VARCHAR(300)  NOT NULL DEFAULT '',
   `active`          TINYINT       NOT NULL DEFAULT 0,
+  `equip_hair`      INT           NOT NULL DEFAULT 0,
   PRIMARY KEY (`player_obj_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
