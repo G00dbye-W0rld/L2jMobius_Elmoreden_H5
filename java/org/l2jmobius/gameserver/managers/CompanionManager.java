@@ -1,6 +1,5 @@
 package org.l2jmobius.gameserver.managers;
 
-import java.lang.reflect.Constructor;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -17,13 +16,12 @@ import org.l2jmobius.gameserver.ai.Intention;
 import org.l2jmobius.gameserver.ai.fakeplayer.FakePlayerRPProfile;
 import org.l2jmobius.gameserver.data.xml.FakePlayerProfileData;
 import org.l2jmobius.gameserver.data.xml.NpcData;
-import org.l2jmobius.gameserver.model.Location;
-import org.l2jmobius.gameserver.model.Spawn;
 import org.l2jmobius.gameserver.model.World;
 import org.l2jmobius.gameserver.model.actor.Attackable;
 import org.l2jmobius.gameserver.model.actor.Creature;
 import org.l2jmobius.gameserver.model.actor.Npc;
 import org.l2jmobius.gameserver.model.actor.Player;
+import org.l2jmobius.gameserver.model.actor.instance.CompanionGuard;
 import org.l2jmobius.gameserver.model.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.model.companions.CompanionHolder;
 import org.l2jmobius.gameserver.model.events.Containers;
@@ -144,12 +142,9 @@ public class CompanionManager
 				return;
 			}
 
-			// Créer le NPC via réflexion (même mécanisme que Spawn.doSpawn) SANS appeler doSpawn,
-			// pour pouvoir définir nom/titre/holder AVANT le premier broadcastInfo du spawnMe().
-			final Constructor<? extends Npc> ctor = Class.forName("org.l2jmobius.gameserver.model.actor.instance." + template.getType())
-				.asSubclass(Npc.class)
-				.getConstructor(NpcTemplate.class);
-			final Npc npc = ctor.newInstance(template);
+			// Créer directement un CompanionGuard (stat copiées sur le joueur) SANS passer
+			// par Spawn.doSpawn(), pour définir nom/titre/holder AVANT le premier broadcastInfo.
+			final CompanionGuard npc = new CompanionGuard(template, player);
 
 			// Définir toutes les propriétés AVANT spawnMe (avant le premier broadcast)
 			npc.setName(holder.getCompanionName());
@@ -161,6 +156,11 @@ public class CompanionManager
 
 			// Spawn dans le monde — le premier broadcastInfo verra déjà le bon nom
 			npc.spawnMe(player.getX() + 50, player.getY(), player.getZ());
+
+			// Fix HP : CreatureStatus._currentHp = 0 par défaut (non initialisé par spawnMe).
+			// Sans cela le compagnon meurt au premier point de dégât reçu.
+			npc.setCurrentHp(npc.getMaxHp());
+			npc.setCurrentMp(npc.getMaxMp());
 
 			_activeCompanions.put(playerObjId, npc);
 			_holderCache.put(playerObjId, holder);
@@ -542,16 +542,25 @@ public class CompanionManager
 					return;
 				}
 
-				// Suivi du joueur — FOLLOW permanent pour empêcher le GuardAI de retourner au spawn
-				if (_player.isRunning())
+				// Suivi du joueur — téléport si trop loin (téléportation du joueur, etc.)
+				final double distToPlayer = _npc.calculateDistance2D(_player);
+				if (distToPlayer > 2500)
 				{
-					_npc.setRunning();
+					_npc.teleToLocation(_player.getX(), _player.getY(), _player.getZ());
 				}
 				else
 				{
-					_npc.setWalking();
+					// FOLLOW permanent pour empêcher le GuardAI de retourner au spawn
+					if (_player.isRunning())
+					{
+						_npc.setRunning();
+					}
+					else
+					{
+						_npc.setWalking();
+					}
+					_npc.getAI().setIntention(Intention.FOLLOW, _player);
 				}
-				_npc.getAI().setIntention(Intention.FOLLOW, _player);
 			}
 			catch (Exception e)
 			{
