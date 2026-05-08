@@ -562,7 +562,7 @@ public class CompanionManager
 					// ou si le compagnon s'est trop eloigne du joueur.
 					// Un appel inconditionnel toutes les 500ms interrompt et redemarre
 					// le mouvement NPC a chaque tick -> desync animation tete/corps.
-					final boolean needsFollow = (_npc.getAI().getIntention() != Intention.FOLLOW) || (distToPlayer > 300);
+					final boolean needsFollow = (_npc.getAI().getIntention() != Intention.FOLLOW);
 					if (needsFollow)
 					{
 						if (_player.isRunning())
