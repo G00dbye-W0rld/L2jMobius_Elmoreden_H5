@@ -30,7 +30,7 @@ public class CompanionNpcStat extends NpcStat
 	@Override
 	public byte getLevel()
 	{
-		return _owner.getLevel();
+		return (byte) _owner.getLevel();
 	}
 
 	// =========================================================================
