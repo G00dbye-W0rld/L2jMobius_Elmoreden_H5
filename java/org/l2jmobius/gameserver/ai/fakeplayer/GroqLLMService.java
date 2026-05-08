@@ -27,6 +27,8 @@ import java.util.logging.Logger;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import org.l2jmobius.gameserver.ai.Intention;
+import org.l2jmobius.gameserver.model.actor.Npc;
 import org.l2jmobius.gameserver.model.actor.Player;
 
 /**
@@ -48,19 +50,21 @@ public class GroqLLMService
 	
 	/**
 	 * Génère une réponse IA pour un fake player.
+	 * @param npc le NPC qui parle (peut être null pour les FPC non-compagnons) — utilisé pour injecter
+	 *            le contexte de jeu temps réel (HP maître, état combat, intention AI) dans le prompt
 	 */
-	public static String generateResponse(String fakePlayerName, FakePlayerRPProfile profile, List<String> memory, int relationship, String playerMessage, Player player)
+	public static String generateResponse(String fakePlayerName, FakePlayerRPProfile profile, List<String> memory, int relationship, String playerMessage, Player player, Npc npc)
 	{
 		try
 		{
 			// Construction du prompt système PERSONNALISÉ
 			final String systemPrompt = buildPersonalizedSystemPrompt(profile, relationship);
-			
+
 			// Construction du contexte conversationnel
 			final String conversationContext = buildConversationContext(memory);
-			
-			// Prompt utilisateur avec EXEMPLES de réponses attendues
-			final String userPrompt = buildUserPromptWithExamples(profile, player.getName(), playerMessage, relationship, conversationContext);
+
+			// Prompt utilisateur avec contexte de jeu temps réel
+			final String userPrompt = buildUserPromptWithExamples(profile, player.getName(), playerMessage, relationship, conversationContext, player, npc);
 			
 			// Appel à l'API Groq
 			final String response = callGroqAPI(systemPrompt, userPrompt);
@@ -346,17 +350,59 @@ public class GroqLLMService
 	}
 	
 	/**
-	 * Construit le prompt utilisateur.
+	 * Construit le prompt utilisateur avec le contexte de jeu temps réel.
+	 * @param player joueur interlocuteur — utilisé pour HP%, état combat
+	 * @param npc    compagnon NPC — utilisé pour l'intention AI (peut être null)
 	 */
-	private static String buildUserPromptWithExamples(FakePlayerRPProfile profile, String playerName, String playerMessage, int relationship, String conversationContext)
+	private static String buildUserPromptWithExamples(FakePlayerRPProfile profile, String playerName, String playerMessage, int relationship, String conversationContext, Player player, Npc npc)
 	{
 		final StringBuilder sb = new StringBuilder();
-		
+
+		// Contexte de jeu temps réel (uniquement pour les compagnons — npc != null)
+		if ((npc != null) && (npc.getCompanionHolder() != null))
+		{
+			sb.append("═══ SITUATION ACTUELLE ═══\n");
+
+			// HP du maître
+			final int hpPercent = (int) ((player.getCurrentHp() * 100.0) / Math.max(1, player.getMaxHp()));
+			if (hpPercent < 30)
+			{
+				sb.append("⚠ Ton maître est GRAVEMENT BLESSÉ (" + hpPercent + "% HP) — tu es inquiet(e) et pressé(e).\n");
+			}
+			else if (hpPercent < 70)
+			{
+				sb.append("Ton maître est légèrement blessé (" + hpPercent + "% HP).\n");
+			}
+			else
+			{
+				sb.append("Ton maître est en bonne santé.\n");
+			}
+
+			// État de combat
+			if (player.isInCombat())
+			{
+				sb.append("Vous êtes EN COMBAT — tes réponses sont brèves et tendues.\n");
+			}
+
+			// Intention de l'AI du compagnon
+			final Intention intention = npc.getAI().getIntention();
+			if (intention == Intention.ATTACK)
+			{
+				sb.append("Tu es en train de combattre une cible — concentré(e) sur le combat.\n");
+			}
+			else if (intention == Intention.FOLLOW)
+			{
+				sb.append("Tu suis fidèlement ton maître.\n");
+			}
+
+			sb.append("\n");
+		}
+
 		if (!conversationContext.isEmpty())
 		{
 			sb.append(conversationContext).append("\n\n");
 		}
-		
+
 		sb.append(String.format("Message de %s : \"%s\"\n\n", playerName, playerMessage));
 		
 		sb.append("RAPPEL : UNE SEULE PHRASE, 10-20 mots MAX.\n");

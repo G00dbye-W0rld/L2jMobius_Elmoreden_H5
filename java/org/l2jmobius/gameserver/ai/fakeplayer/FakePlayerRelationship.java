@@ -158,6 +158,18 @@ public class FakePlayerRelationship
 	}
 	
 	/**
+	 * Supprime toutes les relations d'un NPC (mort permanente du compagnon).
+	 * Nettoie le cache RAM et la BDD pour éviter les fuites mémoire.
+	 * @param npcObjectId l'ObjectId du NPC supprimé
+	 */
+	public void clearNpcRelationships(int npcObjectId)
+	{
+		final String prefix = npcObjectId + "_";
+		_relationshipCache.keySet().removeIf(k -> k.startsWith(prefix));
+		deleteNpcFromDatabaseAsync(npcObjectId);
+	}
+
+	/**
 	 * Vide tout le cache (utile pour rechargement config).
 	 */
 	public void clearCache()
@@ -248,6 +260,35 @@ public class FakePlayerRelationship
 	private void deleteFromDatabaseAsync(int npcObjectId, int playerObjectId)
 	{
 		org.l2jmobius.commons.threads.ThreadPool.execute(() -> deleteFromDatabase(npcObjectId, playerObjectId));
+	}
+
+	/**
+	 * Supprime toutes les relations d'un NPC de la BDD (asynchrone).
+	 * @param npcObjectId l'ObjectId du NPC
+	 */
+	private void deleteNpcFromDatabaseAsync(int npcObjectId)
+	{
+		org.l2jmobius.commons.threads.ThreadPool.execute(() -> deleteNpcFromDatabase(npcObjectId));
+	}
+
+	/**
+	 * Supprime toutes les relations d'un NPC de la BDD (synchrone).
+	 * @param npcObjectId l'ObjectId du NPC
+	 */
+	private void deleteNpcFromDatabase(int npcObjectId)
+	{
+		final String SQL_DELETE_NPC = "DELETE FROM " + FakePlayerLLMConfig.TABLE_RELATIONSHIPS + " WHERE npc_object_id = ?";
+
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement(SQL_DELETE_NPC))
+		{
+			ps.setInt(1, npcObjectId);
+			ps.executeUpdate();
+		}
+		catch (SQLException e)
+		{
+			LOGGER.log(Level.SEVERE, "Erreur lors de la suppression des relations NPC en BDD", e);
+		}
 	}
 	
 	/**

@@ -281,6 +281,7 @@ import handlers.voicedcommandhandlers.Banking;
 import handlers.voicedcommandhandlers.CampVoicedCommand;
 import handlers.voicedcommandhandlers.ChangePassword;
 import handlers.voicedcommandhandlers.ChatAdmin;
+import handlers.voicedcommandhandlers.CompanionVoicedCommand;
 import handlers.voicedcommandhandlers.Description;
 import handlers.voicedcommandhandlers.Lang;
 import handlers.voicedcommandhandlers.Offline;
@@ -565,7 +566,8 @@ public class MasterHandler
 			Title.class,
 			Description.class,
 			RPDice.class,
-			CampVoicedCommand.class
+			CampVoicedCommand.class,
+			CompanionVoicedCommand.class
 		},
 		{
 			// Target Handlers

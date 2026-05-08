@@ -77,7 +77,13 @@ public class FakePlayerChatListener
 		{
 			return;
 		}
-		
+
+		// Ignorer les commandes vocales — évite que le LLM réponde à ".esclave salut"
+		if (message.startsWith("."))
+		{
+			return;
+		}
+
 		// Convertir en minuscules pour analyse
 		final String lowerMessage = message.toLowerCase();
 		
@@ -99,14 +105,23 @@ public class FakePlayerChatListener
 			}
 			
 			// Charger le profil RP
-			final FakePlayerRPProfile profile = FakePlayerProfileData.getInstance().getProfile(fpc.getName());
+			// Les compagnons personnels ont une clé unique par instance (objectId) pour éviter les réponses croisées
+			final String profileKey = (fpc.getCompanionHolder() != null)
+				? "__companion_" + fpc.getObjectId()
+				: fpc.getName();
+			final FakePlayerRPProfile profile = FakePlayerProfileData.getInstance().getProfile(profileKey);
 			if (profile == null)
 			{
 				continue; // Pas de profil = pas de réponse LLM
 			}
-			
+
+			// Pour les compagnons, utiliser le vrai nom du compagnon pour la détection dans le message
+			final String nameToCheck = (fpc.getCompanionHolder() != null)
+				? fpc.getCompanionHolder().getCompanionName().toLowerCase()
+				: profile.getName().toLowerCase();
+
 			// Calculer la probabilité de réponse
-			final int responseChance = calculateResponseChance(profile, lowerMessage);
+			final int responseChance = calculateResponseChance(profile, lowerMessage, nameToCheck);
 			
 			// Lancer le dé
 			if (!shouldRespond(responseChance))
@@ -122,6 +137,7 @@ public class FakePlayerChatListener
 			
 			// Générer et envoyer la réponse (asynchrone)
 			generateAndSendResponse(fpc, speaker, lowerMessage, profile);
+
 		}
 	}
 	
@@ -156,10 +172,10 @@ public class FakePlayerChatListener
 	/**
 	 * Calcule la probabilité qu'un FPC réponde au message. RÈGLE : Le FPC ne répond QUE si son nom est mentionné.
 	 */
-	private int calculateResponseChance(FakePlayerRPProfile profile, String message)
+	private int calculateResponseChance(FakePlayerRPProfile profile, String message, String nameToCheck)
 	{
 		// RÈGLE : Le nom DOIT être mentionné
-		if (!message.contains(profile.getName().toLowerCase()))
+		if (!message.contains(nameToCheck))
 		{
 			return 0; // Pas de réponse si le nom n'est pas mentionné
 		}
@@ -224,34 +240,58 @@ public class FakePlayerChatListener
 		{
 			try
 			{
-				// 1. Récupérer l'historique de conversation
+				// Pour les compagnons : charger la mémoire persistante depuis la DB si c'est
+				// la première interaction de cette session (après un restart serveur).
+				// isLoaded() garantit qu'on ne requête la DB qu'une seule fois par paire par session.
+				if ((fpc.getCompanionHolder() != null) && !CompanionPersistentMemory.getInstance().isLoaded(fpc.getObjectId(), player.getObjectId()))
+				{
+					final int ownerObjId = fpc.getCompanionHolder().getPlayerObjId();
+					CompanionPersistentMemory.getInstance().loadIntoMemory(fpc.getObjectId(), ownerObjId, player.getObjectId());
+				}
+
+				// 1. Récupérer l'historique de conversation (inclut l'historique DB rechargé si compagnon)
 				final List<String> history = FakePlayerMemory.getInstance().getHistory(fpc.getObjectId(), player.getObjectId());
-				
+
 				// 2. Récupérer le niveau de relation
 				final int relationshipLevel = FakePlayerRelationship.getInstance().getRelationshipLevel(fpc.getObjectId(), player.getObjectId());
-				
-				// 3. ✅ APPEL GROQ : Méthode STATIQUE avec nouveaux paramètres
-				final String response = GroqLLMService.generateResponse(fpc.getName(), // fakePlayerName
-					profile, // profile
-					history, // memory
-					relationshipLevel, // relationship
-					message, // playerMessage
-					player // player
+
+				// Utiliser le vrai nom du compagnon (Npc.getName() retourne toujours "Compagnon")
+				final String fpcName = (fpc.getCompanionHolder() != null)
+					? fpc.getCompanionHolder().getCompanionName()
+					: fpc.getName();
+
+				// 3. APPEL GROQ — le NPC est passé pour injecter le contexte temps réel (HP, combat, intention)
+				final String response = GroqLLMService.generateResponse(
+					fpcName,          // nom du personnage
+					profile,          // profil RP
+					history,          // mémoire immédiate
+					relationshipLevel,// niveau de relation
+					message,          // message du joueur
+					player,           // joueur (HP%, combat)
+					fpc               // NPC (intention AI) — null pour FPC génériques
 				);
-				
+
 				// 4. Si réponse vide ou erreur → arrêter
 				if ((response == null) || response.isEmpty())
 				{
 					LOGGER.warning("Pas de réponse LLM pour " + fpc.getName());
 					return;
 				}
-				
+
 				// 5. Trouver les informations partageables
 				final List<FakePlayerRPProfile.KnowledgeInfo> shareableInfos = findShareableInfos(fpc, player, profile, message, relationshipLevel);
-				
-				// 6. Ajouter à la mémoire
+
+				// 6. Ajouter à la mémoire RAM
 				FakePlayerMemory.getInstance().addMessage(fpc.getObjectId(), player.getObjectId(), player.getName(), message);
-				FakePlayerMemory.getInstance().addMessage(fpc.getObjectId(), player.getObjectId(), fpc.getName(), response);
+				FakePlayerMemory.getInstance().addMessage(fpc.getObjectId(), player.getObjectId(), fpcName, response);
+
+				// Pour les compagnons : persister les deux messages en DB pour survivre aux restarts
+				if (fpc.getCompanionHolder() != null)
+				{
+					final int ownerObjId = fpc.getCompanionHolder().getPlayerObjId();
+					CompanionPersistentMemory.getInstance().saveMessageAsync(ownerObjId, player.getObjectId(), player.getName(), message);
+					CompanionPersistentMemory.getInstance().saveMessageAsync(ownerObjId, player.getObjectId(), fpcName, response);
+				}
 				
 				// 7. Augmenter la relation
 				final int relationBonus = calculateRelationshipBonus(shareableInfos);
@@ -269,7 +309,7 @@ public class FakePlayerChatListener
 				// 9. Faire parler le NPC en chat
 				broadcastNpcSay(fpc, response);
 				
-				LOGGER.fine(fpc.getName() + " a répondu : " + response);
+				LOGGER.fine(fpcName + " a répondu : " + response);
 			}
 			catch (Exception e)
 			{
@@ -318,14 +358,14 @@ public class FakePlayerChatListener
 	
 	/**
 	 * Fait parler le NPC en chat général.
+	 * Utilise le vrai nom du compagnon (Npc.getName() retourne toujours le template "Compagnon").
 	 */
 	private void broadcastNpcSay(Npc npc, String text)
 	{
-		// Créer le packet de chat
-		final CreatureSay cs = new CreatureSay(npc, ChatType.GENERAL, npc.getName(), text);
-		
-		// Broadcaster aux joueurs proches
-		npc.broadcastPacket(cs);
+		final String senderName = (npc.getCompanionHolder() != null)
+			? npc.getCompanionHolder().getCompanionName()
+			: npc.getName();
+		npc.broadcastPacket(new CreatureSay(npc, ChatType.GENERAL, senderName, text));
 	}
 	
 	// =========================================================================

@@ -40,6 +40,8 @@ public class FakePlayerProfileData implements IXmlReader
 	
 	/** Map des profils chargés (nom → profil). Thread-safe. */
 	private final Map<String, FakePlayerRPProfile> _profiles = new ConcurrentHashMap<>();
+	/** Map des profils dynamiques (compagnons, etc.) — vérifiée en priorité. */
+	private final Map<String, FakePlayerRPProfile> _dynamicProfiles = new ConcurrentHashMap<>();
 	
 	/**
 	 * Constructeur privé (singleton).
@@ -322,13 +324,30 @@ public class FakePlayerProfileData implements IXmlReader
 	}
 	
 	/**
-	 * Retourne le profil d'un Fake Player par son nom.
+	 * Enregistre un profil dynamique (compagnon personnel). Écrase tout profil existant de même nom.
+	 */
+	public void registerDynamicProfile(String name, FakePlayerRPProfile profile)
+	{
+		_dynamicProfiles.put(name, profile);
+	}
+	
+	/**
+	 * Supprime un profil dynamique.
+	 */
+	public void unregisterDynamicProfile(String name)
+	{
+		_dynamicProfiles.remove(name);
+	}
+	
+	/**
+	 * Retourne le profil d'un Fake Player par son nom. Les profils dynamiques (compagnons) ont priorité sur les profils XML statiques.
 	 * @param name le nom du FPC (ex: "Brennan")
 	 * @return le profil, ou null si introuvable
 	 */
 	public FakePlayerRPProfile getProfile(String name)
 	{
-		return _profiles.get(name);
+		final FakePlayerRPProfile dynamic = _dynamicProfiles.get(name);
+		return dynamic != null ? dynamic : _profiles.get(name);
 	}
 	
 	/**

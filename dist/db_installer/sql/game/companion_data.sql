@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS `companion_data` (
+  `player_obj_id`   INT           NOT NULL,
+  `class_id`        INT           NOT NULL DEFAULT 0,
+  `hair`            INT           NOT NULL DEFAULT 0,
+  `hair_color`      INT           NOT NULL DEFAULT 0,
+  `face`            INT           NOT NULL DEFAULT 0,
+  `sex`             TINYINT       NOT NULL DEFAULT 0,
+  `race`            TINYINT       NOT NULL DEFAULT 0,
+  `equip_rhand`     INT           NOT NULL DEFAULT 0,
+  `equip_lhand`     INT           NOT NULL DEFAULT 0,
+  `equip_chest`     INT           NOT NULL DEFAULT 0,
+  `equip_legs`      INT           NOT NULL DEFAULT 0,
+  `equip_feet`      INT           NOT NULL DEFAULT 0,
+  `equip_gloves`    INT           NOT NULL DEFAULT 0,
+  `equip_head`      INT           NOT NULL DEFAULT 0,
+  `companion_name`  VARCHAR(35)   NOT NULL DEFAULT 'Esclave',
+  `background`      VARCHAR(300)  NOT NULL DEFAULT '',
+  `active`          TINYINT       NOT NULL DEFAULT 0,
+  PRIMARY KEY (`player_obj_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
