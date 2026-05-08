@@ -240,38 +240,58 @@ public class FakePlayerChatListener
 		{
 			try
 			{
-				// 1. Récupérer l'historique de conversation
+				// Pour les compagnons : charger la mémoire persistante depuis la DB si c'est
+				// la première interaction de cette session (après un restart serveur).
+				// isLoaded() garantit qu'on ne requête la DB qu'une seule fois par paire par session.
+				if ((fpc.getCompanionHolder() != null) && !CompanionPersistentMemory.getInstance().isLoaded(fpc.getObjectId(), player.getObjectId()))
+				{
+					final int ownerObjId = fpc.getCompanionHolder().getPlayerObjId();
+					CompanionPersistentMemory.getInstance().loadIntoMemory(fpc.getObjectId(), ownerObjId, player.getObjectId());
+				}
+
+				// 1. Récupérer l'historique de conversation (inclut l'historique DB rechargé si compagnon)
 				final List<String> history = FakePlayerMemory.getInstance().getHistory(fpc.getObjectId(), player.getObjectId());
-				
+
 				// 2. Récupérer le niveau de relation
 				final int relationshipLevel = FakePlayerRelationship.getInstance().getRelationshipLevel(fpc.getObjectId(), player.getObjectId());
-				
-				// 3. ✅ APPEL GROQ : Méthode STATIQUE avec nouveaux paramètres
+
 				// Utiliser le vrai nom du compagnon (Npc.getName() retourne toujours "Compagnon")
 				final String fpcName = (fpc.getCompanionHolder() != null)
 					? fpc.getCompanionHolder().getCompanionName()
 					: fpc.getName();
-				final String response = GroqLLMService.generateResponse(fpcName, // fakePlayerName
-					profile, // profile
-					history, // memory
-					relationshipLevel, // relationship
-					message, // playerMessage
-					player // player
+
+				// 3. APPEL GROQ — le NPC est passé pour injecter le contexte temps réel (HP, combat, intention)
+				final String response = GroqLLMService.generateResponse(
+					fpcName,          // nom du personnage
+					profile,          // profil RP
+					history,          // mémoire immédiate
+					relationshipLevel,// niveau de relation
+					message,          // message du joueur
+					player,           // joueur (HP%, combat)
+					fpc               // NPC (intention AI) — null pour FPC génériques
 				);
-				
+
 				// 4. Si réponse vide ou erreur → arrêter
 				if ((response == null) || response.isEmpty())
 				{
 					LOGGER.warning("Pas de réponse LLM pour " + fpc.getName());
 					return;
 				}
-				
+
 				// 5. Trouver les informations partageables
 				final List<FakePlayerRPProfile.KnowledgeInfo> shareableInfos = findShareableInfos(fpc, player, profile, message, relationshipLevel);
-				
-				// 6. Ajouter à la mémoire (vrai nom du compagnon, pas "Compagnon")
+
+				// 6. Ajouter à la mémoire RAM
 				FakePlayerMemory.getInstance().addMessage(fpc.getObjectId(), player.getObjectId(), player.getName(), message);
 				FakePlayerMemory.getInstance().addMessage(fpc.getObjectId(), player.getObjectId(), fpcName, response);
+
+				// Pour les compagnons : persister les deux messages en DB pour survivre aux restarts
+				if (fpc.getCompanionHolder() != null)
+				{
+					final int ownerObjId = fpc.getCompanionHolder().getPlayerObjId();
+					CompanionPersistentMemory.getInstance().saveMessageAsync(ownerObjId, player.getObjectId(), player.getName(), message);
+					CompanionPersistentMemory.getInstance().saveMessageAsync(ownerObjId, player.getObjectId(), fpcName, response);
+				}
 				
 				// 7. Augmenter la relation
 				final int relationBonus = calculateRelationshipBonus(shareableInfos);

@@ -13,6 +13,7 @@ import java.util.logging.Logger;
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.ai.Intention;
+import org.l2jmobius.gameserver.ai.fakeplayer.CompanionPersistentMemory;
 import org.l2jmobius.gameserver.ai.fakeplayer.FakePlayerMemory;
 import org.l2jmobius.gameserver.ai.fakeplayer.FakePlayerRelationship;
 import org.l2jmobius.gameserver.ai.fakeplayer.FakePlayerRPProfile;
@@ -379,10 +380,11 @@ public class CompanionManager
 		FakePlayerProfileData.getInstance().unregisterDynamicProfile("__companion_" + npc.getObjectId());
 		CompanionHolder.deleteFromDb(id);
 
-		// Nettoyage mémoire LLM : évite les fuites si le joueur recréée un compagnon plus tard
-		// (le nouvel objectId sera différent, mais on purge l'ancien pour ne pas garder des entrées orphelines)
+		// Nettoyage mémoire LLM — RAM et DB
 		FakePlayerMemory.getInstance().clearNpcConversations(npc.getObjectId());
 		FakePlayerRelationship.getInstance().clearNpcRelationships(npc.getObjectId());
+		// Purger la mémoire persistante : le compagnon est mort définitivement, ses souvenirs aussi
+		CompanionPersistentMemory.getInstance().clearOwnerHistory(id);
 
 		final String name = (holder != null) ? holder.getCompanionName() : "Votre compagnon";
 		player.sendMessage("[Compagnon] " + name + " est mort(e) au combat. Son âme s'est dissipée pour toujours.");
