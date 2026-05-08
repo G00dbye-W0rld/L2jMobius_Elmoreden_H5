@@ -558,16 +558,34 @@ public class CompanionManager
 				}
 				else
 				{
-					// FOLLOW permanent pour empêcher le GuardAI de retourner au spawn
-					if (_player.isRunning())
+					// N'appeler setIntention(FOLLOW) que si l'AI a quitte l'etat FOLLOW
+					// ou si le compagnon s'est trop eloigne du joueur.
+					// Un appel inconditionnel toutes les 500ms interrompt et redemarre
+					// le mouvement NPC a chaque tick -> desync animation tete/corps.
+					final boolean needsFollow = (_npc.getAI().getIntention() != Intention.FOLLOW);
+					if (needsFollow)
 					{
-						_npc.setRunning();
+						if (_player.isRunning())
+						{
+							_npc.setRunning();
+						}
+						else
+						{
+							_npc.setWalking();
+						}
+						_npc.getAI().setIntention(Intention.FOLLOW, _player);
 					}
-					else
+					else if (_player.isRunning() != _npc.isRunning())
 					{
-						_npc.setWalking();
+						if (_player.isRunning())
+						{
+							_npc.setRunning();
+						}
+						else
+						{
+							_npc.setWalking();
+						}
 					}
-					_npc.getAI().setIntention(Intention.FOLLOW, _player);
 				}
 			}
 			catch (Exception e)
