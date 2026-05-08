@@ -13,6 +13,8 @@ import java.util.logging.Logger;
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.ai.Intention;
+import org.l2jmobius.gameserver.ai.fakeplayer.FakePlayerMemory;
+import org.l2jmobius.gameserver.ai.fakeplayer.FakePlayerRelationship;
 import org.l2jmobius.gameserver.ai.fakeplayer.FakePlayerRPProfile;
 import org.l2jmobius.gameserver.data.xml.FakePlayerProfileData;
 import org.l2jmobius.gameserver.data.xml.NpcData;
@@ -278,8 +280,15 @@ public class CompanionManager
 				_attackTargets.remove(player.getObjectId());
 				player.sendMessage("Votre compagnon vous suit.");
 			}
+			case "rapelle" ->
+			{
+				_attackTargets.remove(player.getObjectId());
+				npc.getAI().setIntention(Intention.IDLE);
+				npc.teleToLocation(player.getX(), player.getY(), player.getZ());
+				player.sendMessage("Votre compagnon vous a rejoint.");
+			}
 			case "salut", "menace", "insulte", "seduire", "pardon" -> handleRP(player, npc, cmd);
-			default -> player.sendMessage("Commandes : attaque, reste, suit, salut, menace, insulte, seduire, pardon.");
+			default -> player.sendMessage("Commandes : attaque, reste, suit, rapelle, salut, menace, insulte, seduire, pardon.");
 		}
 	}
 
@@ -369,6 +378,11 @@ public class CompanionManager
 
 		FakePlayerProfileData.getInstance().unregisterDynamicProfile("__companion_" + npc.getObjectId());
 		CompanionHolder.deleteFromDb(id);
+
+		// Nettoyage mémoire LLM : évite les fuites si le joueur recréée un compagnon plus tard
+		// (le nouvel objectId sera différent, mais on purge l'ancien pour ne pas garder des entrées orphelines)
+		FakePlayerMemory.getInstance().clearNpcConversations(npc.getObjectId());
+		FakePlayerRelationship.getInstance().clearNpcRelationships(npc.getObjectId());
 
 		final String name = (holder != null) ? holder.getCompanionName() : "Votre compagnon";
 		player.sendMessage("[Compagnon] " + name + " est mort(e) au combat. Son âme s'est dissipée pour toujours.");
