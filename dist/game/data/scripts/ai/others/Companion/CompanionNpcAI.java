@@ -63,7 +63,7 @@ public class CompanionNpcAI extends AbstractNpcAI
 			0
 		},
 		{
-			32086,
+			32800,
 			0,
 			0,
 			0,
@@ -119,7 +119,7 @@ public class CompanionNpcAI extends AbstractNpcAI
 			0
 		},
 		{
-			32124,
+			32094,
 			0,
 			0,
 			0,

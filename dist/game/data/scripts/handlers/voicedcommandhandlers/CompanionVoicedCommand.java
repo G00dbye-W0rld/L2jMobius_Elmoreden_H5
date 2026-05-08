@@ -22,25 +22,25 @@ public class CompanionVoicedCommand implements IVoicedCommandHandler
 		{
 			return false;
 		}
-
+		
 		if (player.isInOlympiadMode())
 		{
 			player.sendMessage("Vous ne pouvez pas utiliser cette commande durant l'Olympiade.");
 			return false;
 		}
-
+		
 		final CompanionManager cm = CompanionManager.getInstance();
 		final int id = player.getObjectId();
-
+		
 		// Sans paramètre : toggle spawn / despawn
 		if ((params == null) || params.isEmpty())
 		{
 			if (!cm.hasCompanion(id))
 			{
-				player.sendMessage("Vous n'avez pas de contrat. Rendez-vous chez le Recruteur à Giran.");
+				player.sendMessage("Vous n'avez pas de contrat. Rendez-vous aux Lanternes Rouges chez Markarios.");
 				return false;
 			}
-
+			
 			if (cm.getActiveCompanion(id) != null)
 			{
 				cm.despawnCompanion(player);
@@ -53,7 +53,7 @@ public class CompanionVoicedCommand implements IVoicedCommandHandler
 			}
 			return true;
 		}
-
+		
 		// Avec paramètre : commande vers le compagnon actif
 		final Npc npc = cm.getActiveCompanion(id);
 		if (npc == null)
@@ -61,7 +61,7 @@ public class CompanionVoicedCommand implements IVoicedCommandHandler
 			player.sendMessage("Votre compagnon n'est pas invoqué. Tapez .esclave pour l'appeler.");
 			return false;
 		}
-
+		
 		cm.handleCommand(player, npc, params.toLowerCase());
 		return true;
 	}
