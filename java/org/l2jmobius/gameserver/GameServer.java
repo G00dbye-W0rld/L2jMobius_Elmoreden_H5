@@ -134,6 +134,7 @@ import org.l2jmobius.gameserver.managers.PremiumManager;
 import org.l2jmobius.gameserver.managers.PunishmentManager;
 import org.l2jmobius.gameserver.managers.QuestManager;
 import org.l2jmobius.gameserver.managers.RaidBossPointsManager;
+import org.l2jmobius.gameserver.managers.MerchantGuildManager;
 import org.l2jmobius.gameserver.managers.RaidBossSpawnManager;
 import org.l2jmobius.gameserver.managers.SellBuffsManager;
 import org.l2jmobius.gameserver.managers.ServerRestartManager;
@@ -382,6 +383,7 @@ public class GameServer
 		DayNightSpawnManager.getInstance().trim().notifyChangeMode();
 		DimensionalRiftManager.getInstance();
 		RaidBossSpawnManager.getInstance();
+		MerchantGuildManager.getInstance();
 		
 		printSection("Siege");
 		SiegeManager.getInstance().getSieges();
