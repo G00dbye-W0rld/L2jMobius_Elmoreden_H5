@@ -43,6 +43,7 @@ import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
 import org.l2jmobius.gameserver.network.serverpackets.ExBuySellList;
 import org.l2jmobius.gameserver.managers.MerchantGuildManager;
 import org.l2jmobius.gameserver.model.actor.Npc;
+import org.l2jmobius.gameserver.model.merchantguild.MerchantLicense;
 import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
 
 public class RequestBuyItem extends ClientPacket
@@ -272,16 +273,19 @@ public class RequestBuyItem extends ClientPacket
 		{
 			((Merchant) merchant).getCastle().addToTreasury((long) (subTotal * castleTaxRate));
 		}
-		// Merchant Guild : prelevement de marge si NPC sous licence
-		if ((merchant instanceof Npc) && MerchantGuildManager.getInstance().isLicensedNpc(((Npc) merchant).getObjectId()))
+		// Merchant Guild : prelevement de marge si le NPC vendeur est une boutique sous licence
+		if (merchant instanceof Npc)
 		{
-			final Npc licensedNpc = (Npc) merchant;
-			for (ItemHolder i : _items)
+			final MerchantLicense mgLicense = MerchantGuildManager.getInstance().getActiveLicenseForNpcId(((Npc) merchant).getId());
+			if (mgLicense != null)
 			{
-				final Product product = buyList.getProductByItemId(i.getId());
-				if (product != null)
+				for (ItemHolder i : _items)
 				{
-					MerchantGuildManager.getInstance().onLicensedNpcBuy(licensedNpc, player, i.getId(), i.getCount(), product.getPrice());
+					final Product product = buyList.getProductByItemId(i.getId());
+					if (product != null)
+					{
+						MerchantGuildManager.getInstance().onLicensedNpcBuy(mgLicense, player, i.getId(), i.getCount(), product.getPrice());
+					}
 				}
 			}
 		}

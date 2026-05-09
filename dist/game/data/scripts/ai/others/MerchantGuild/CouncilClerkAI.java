@@ -6,6 +6,7 @@ import java.util.Locale;
 import java.util.Map;
 
 import org.l2jmobius.gameserver.data.sql.CharInfoTable;
+import org.l2jmobius.gameserver.model.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.managers.MerchantGuildManager;
 import org.l2jmobius.gameserver.model.World;
 import org.l2jmobius.gameserver.model.actor.Npc;
@@ -1023,7 +1024,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 			final Player memberPlayer = World.getInstance().getPlayer(m.getPlayerObjId());
 			if (memberPlayer != null)
 			{
-				memberPlayer.addAdena("GuildDistribution", amount, null, true);
+				memberPlayer.addAdena(ItemProcessType.REWARD, amount, null, true);
 				memberPlayer.sendMessage("[Guilde] Vous avez reçu " + formatAdena(amount) + " Adenas du trésor de la guilde.");
 				distributed++;
 			}

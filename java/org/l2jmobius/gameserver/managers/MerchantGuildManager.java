@@ -846,6 +846,43 @@ public class MerchantGuildManager
 	}
 
 	/**
+	 * Retourne la licence active pour un NPC de boutique identifié par son template ID.
+	 * Utilisé pour intercepter les achats sur les NPC d'origine (ex. 30003 = épicerie Giran).
+	 * @param npcTemplateId l'ID de template du NPC vendeur
+	 * @return la MerchantLicense active, ou null si aucune licence active ne couvre ce NPC
+	 */
+	public MerchantLicense getActiveLicenseForNpcId(int npcTemplateId)
+	{
+		// Recherche la clé boutique correspondant à ce template NPC
+		String matchedShopKey = null;
+		for (Map.Entry<String, int[]> entry : LICENSABLE_SHOPS.entrySet())
+		{
+			if (entry.getValue()[0] == npcTemplateId)
+			{
+				matchedShopKey = entry.getKey();
+				break;
+			}
+		}
+		if (matchedShopKey == null)
+		{
+			return null;
+		}
+
+		// Recherche la licence active pour cette boutique
+		for (MerchantGuild guild : _guildsById.values())
+		{
+			for (MerchantLicense license : guild.getLicenses())
+			{
+				if (license.getShopKey().equals(matchedShopKey) && !license.isExpired())
+				{
+					return license;
+				}
+			}
+		}
+		return null;
+	}
+
+	/**
 	 * Retourne le taux de marge applicable selon l'ID du NPC de boutique.
 	 * @param npcId l'identifiant du NPC de référence de la boutique
 	 * @return taux de marge (ex. 0.01 = 1%)
@@ -1101,9 +1138,41 @@ public class MerchantGuildManager
 	}
 
 	/**
+	 * Variante directe appelée depuis le handler d'achat avec la licence déjà résolue.
+	 * Utilisée quand l'achat se fait sur le NPC d'origine (template ID matching).
+	 * @param license la licence marchande active
+	 * @param buyer le joueur acheteur
+	 * @param itemId identifiant de l'item acheté
+	 * @param count quantité achetée
+	 * @param pricePerItem prix unitaire en adena
+	 */
+	public void onLicensedNpcBuy(MerchantLicense license, Player buyer, int itemId, long count, long pricePerItem)
+	{
+		if (license.isExpired())
+		{
+			return;
+		}
+
+		final MerchantGuild ownerGuild = _guildsById.get(license.getGuildId());
+		if (ownerGuild == null)
+		{
+			return;
+		}
+
+		final long totalPrice = pricePerItem * count;
+		final long margin = (long) (totalPrice * license.getMarginRate());
+		if (margin > 0)
+		{
+			ownerGuild.addToTreasury(margin);
+			ownerGuild.recordTransaction(totalPrice);
+			license.addAdenaGenerated(margin);
+		}
+	}
+
+	/**
 	 * Appelée depuis le handler d'achat lorsqu'un joueur achète à un NPC sous licence.
 	 * Calcule la marge, crédite le trésor de la guilde et enregistre la transaction.
-	 * @param npc le NPC marchand licencié
+	 * @param npc le NPC marchand licencié (template 90210, script value = license ID)
 	 * @param buyer le joueur acheteur
 	 * @param itemId identifiant de l'item acheté
 	 * @param count quantité achetée
@@ -1437,7 +1506,7 @@ public class MerchantGuildManager
 		final long oneHourMs = 60L * 60 * 1000;
 		final long fifteenDaysMs = 15L * 24 * 60 * 60 * 1000;
 
-		// Tâche horaire : tick des licences et sauvegarde des trésors
+		// Tâche horaire : tick des licences, traitement des enchères et sauvegarde des trésors
 		_hourlyTask = ThreadPool.scheduleAtFixedRate(() ->
 		{
 			try
@@ -1446,6 +1515,7 @@ public class MerchantGuildManager
 				{
 					guild.tickLicenseCount();
 				}
+				processLicenseAuctions();
 				saveAllTreasuries();
 			}
 			catch (Exception e)
