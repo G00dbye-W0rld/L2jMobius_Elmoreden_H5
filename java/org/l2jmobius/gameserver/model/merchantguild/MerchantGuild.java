@@ -6,9 +6,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public class MerchantGuild
 {
-	// Seuils de niveau (adenas trait
-é
-s)
+	// Seuils de niveau (adenas traités)
 	public static final long[] LEVEL_THRESHOLDS =
 	{
 		0L,           // niveau 1
@@ -133,9 +131,7 @@ s)
 	{
 		_totalAdenaProcessed += amount;
 		_cycleAdenaProcessed += amount;
-		// Mise 
-à
- jour niveau
+		// Mise à jour niveau
 		for (int i = LEVEL_THRESHOLDS.length - 1; i >= 0; i--)
 		{
 			if (_totalAdenaProcessed >= LEVEL_THRESHOLDS[i])
