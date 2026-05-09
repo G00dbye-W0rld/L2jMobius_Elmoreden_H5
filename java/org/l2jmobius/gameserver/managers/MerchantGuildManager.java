@@ -1109,7 +1109,7 @@ public class MerchantGuildManager
 	 * @param count quantité achetée
 	 * @param pricePerItem prix unitaire en adena
 	 */
-	public void onLicensedNpcBuy(Npc npc, Player buyer, int itemId, int count, long pricePerItem)
+	public void onLicensedNpcBuy(Npc npc, Player buyer, int itemId, long count, long pricePerItem)
 	{
 		// Retrouve la licence via la script value du NPC
 		final int licenseId = npc.getScriptValue();
