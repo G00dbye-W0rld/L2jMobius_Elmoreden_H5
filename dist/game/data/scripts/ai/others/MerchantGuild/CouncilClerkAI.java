@@ -67,6 +67,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 			case "licenses":           showLicensesPage(npc, player);        break;
 			case "auctions":           showAuctionsPage(npc, player);        break;
 			case "ranking":            showRankingPage(npc, player);         break;
+			case "rules":              showRulesPage(npc, player);           break;
 			case "invitation":         showInvitationPage(npc, player);      break;
 			case "accept_invite":      handleAcceptInvite(npc, player);      break;
 			case "refuse_invite":      handleRefuseInvite(npc, player);      break;
@@ -157,6 +158,9 @@ public class CouncilClerkAI extends AbstractNpcAI
 		sb.append("</center>");
 		sb.append("<br>");
 		sb.append("<font color=\"808080\">Le Conseil enregistre. Le Conseil compte.<br>Le Conseil se souvient.</font>");
+		sb.append("<br>");
+		sb.append("<font color=\"FFAA00\">Dominez les boutiques de Giran pour conquerir</font><br>");
+		sb.append("<font color=\"FFAA00\">le chateau de la cite marchande !</font>");
 		sb.append("<br><br>");
 
 		sb.append("<center><table width=250>");
@@ -194,6 +198,10 @@ public class CouncilClerkAI extends AbstractNpcAI
 
 		sb.append("<tr><td align=center>");
 		sb.append("<button value=\"Classement des Guildes\" action=\"bypass -h Quest CouncilClerkAI ranking\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\">");
+		sb.append("</td></tr><tr><td height=2></td></tr>");
+
+		sb.append("<tr><td align=center>");
+		sb.append("<button value=\"Regles du systeme\" action=\"bypass -h Quest CouncilClerkAI rules\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\">");
 		sb.append("</td></tr>");
 
 		sb.append("</table></center>");
@@ -352,11 +360,11 @@ public class CouncilClerkAI extends AbstractNpcAI
 		else
 		{
 			sb.append("<table width=280>");
-			sb.append("<tr bgcolor=\"1A1A1A\">");
-			sb.append("<td width=110><font color=\"B09878\">Nom</font></td>");
-			sb.append("<td width=90><font color=\"B09878\">Rang</font></td>");
-			sb.append("<td width=60><font color=\"B09878\">Statut</font></td>");
-			sb.append("<td></td></tr>");
+			sb.append("<tr>");
+			sb.append("<td bgcolor=\"1A1A1A\" width=110><font color=\"B09878\">Nom</font></td>");
+			sb.append("<td bgcolor=\"1A1A1A\" width=90><font color=\"B09878\">Rang</font></td>");
+			sb.append("<td bgcolor=\"1A1A1A\" width=60><font color=\"B09878\">Statut</font></td>");
+			sb.append("<td bgcolor=\"1A1A1A\"></td></tr>");
 
 			for (MerchantGuildMember m : members)
 			{
@@ -584,11 +592,11 @@ public class CouncilClerkAI extends AbstractNpcAI
 		sb.append("<font color=\"808080\">Licences de 15 jours. Taxe visible sur le prix des acheteurs (5 a 50%).</font><br><br>");
 
 		sb.append("<table width=280>");
-		sb.append("<tr bgcolor=\"1A1A1A\">");
-		sb.append("<td width=130><font color=\"B09878\">Boutique</font></td>");
-		sb.append("<td width=60><font color=\"B09878\">Marge</font></td>");
-		sb.append("<td width=55><font color=\"B09878\">Etat</font></td>");
-		sb.append("<td></td></tr>");
+		sb.append("<tr>");
+		sb.append("<td bgcolor=\"1A1A1A\" width=130><font color=\"B09878\">Boutique</font></td>");
+		sb.append("<td bgcolor=\"1A1A1A\" width=60><font color=\"B09878\">Marge</font></td>");
+		sb.append("<td bgcolor=\"1A1A1A\" width=55><font color=\"B09878\">Etat</font></td>");
+		sb.append("<td bgcolor=\"1A1A1A\"></td></tr>");
 
 		int shopIdx = 0;
 		for (Map.Entry<String, Integer> entry : MerchantGuildManager.LICENSABLE_SHOPS.entrySet())
@@ -641,6 +649,50 @@ public class CouncilClerkAI extends AbstractNpcAI
 		player.sendPacket(html);
 	}
 
+	private void showRulesPage(Npc npc, Player player)
+	{
+		final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
+		final StringBuilder sb = new StringBuilder();
+
+		sb.append("<html><title>Regles - Guildes Marchandes</title><body>");
+		sb.append("<center><img src=\"L2UI_EPIC.HtmlWnd_PremiumManagerWnd_Store_IMG\" width=256 height=64><br>");
+		sb.append("<font color=\"FFAA00\">Regles du systeme de Guildes</font><br>");
+		sb.append("<table width=270><tr><td bgcolor=\"3D2B1F\" height=1></td></tr></table></center><br>");
+
+		sb.append("<font color=\"B09878\">Objectif</font><br>");
+		sb.append("<font color=\"808080\">La guilde ayant accumule le plus de Lingots</font><br>");
+		sb.append("<font color=\"808080\">en 15 jours remporte le chateau de Giran.</font><br><br>");
+
+		sb.append("<font color=\"B09878\">Fonctionnement</font><br>");
+		sb.append("<font color=\"808080\">1. Fondez une guilde marchande (chef de clan requis).</font><br>");
+		sb.append("<font color=\"808080\">2. Encherissez sur des boutiques de Giran.</font><br>");
+		sb.append("<font color=\"808080\">3. Votre taxe (5-50%) s ajoute au prix acheteur.</font><br>");
+		sb.append("<font color=\"808080\">4. Les taxes s accumulent dans votre tresor.</font><br><br>");
+
+		sb.append("<font color=\"B09878\">Monnaie : le Lingot d or (item 3470)</font><br>");
+		sb.append("<font color=\"808080\">1 Lingot = 1 000 000 Adenas.</font><br>");
+		sb.append("<font color=\"808080\">Deposez des Lingots dans le tresor (onglet Tresor).</font><br><br>");
+
+		sb.append("<font color=\"B09878\">Licences de boutiques</font><br>");
+		sb.append("<font color=\"808080\">- Duree : 15 jours renouvelables par enchere.</font><br>");
+		sb.append("<font color=\"808080\">- Enchere min. : 1 Lingot du tresor de la guilde.</font><br>");
+		sb.append("<font color=\"808080\">- Max licences selon le niveau de la guilde :</font><br>");
+		sb.append("<font color=\"808080\">  Niv.1 : 1 licence  |  Niv.2 : 3  |  Niv.3 : 5</font><br><br>");
+
+		sb.append("<font color=\"B09878\">Niveaux de guilde</font><br>");
+		sb.append("<font color=\"808080\">Niv.1 : depart   |  Niv.2 : 10M traites  |  Niv.3 : 50M</font><br>");
+		sb.append("<font color=\"808080\">Le Marchand Special (invocable) se debloque au Niv.3.</font><br><br>");
+
+		sb.append("<font color=\"B09878\">Rangs des membres</font><br>");
+		sb.append("<font color=\"808080\">Apprenti  -  Negociant (invite/promeut)  -  Consul (gere tout)</font><br><br>");
+
+		sb.append("<center><button value=\"Retour\" action=\"bypass -h Quest CouncilClerkAI main\" width=130 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></center>");
+		sb.append("</body></html>");
+
+		html.setHtml(sb.toString());
+		player.sendPacket(html);
+	}
+
 	private void showRankingPage(Npc npc, Player player)
 	{
 		final List<MerchantGuild> ranking = MerchantGuildManager.getInstance().getRanking();
@@ -661,11 +713,11 @@ public class CouncilClerkAI extends AbstractNpcAI
 		else
 		{
 			sb.append("<table width=280>");
-			sb.append("<tr bgcolor=\"1A1A1A\">");
-			sb.append("<td width=25><font color=\"B09878\">#</font></td>");
-			sb.append("<td><font color=\"B09878\">Guilde</font></td>");
-			sb.append("<td><font color=\"B09878\">Niv.</font></td>");
-			sb.append("<td><font color=\"B09878\">Score</font></td></tr>");
+			sb.append("<tr>");
+			sb.append("<td bgcolor=\"1A1A1A\" width=25><font color=\"B09878\">#</font></td>");
+			sb.append("<td bgcolor=\"1A1A1A\"><font color=\"B09878\">Guilde</font></td>");
+			sb.append("<td bgcolor=\"1A1A1A\"><font color=\"B09878\">Niv.</font></td>");
+			sb.append("<td bgcolor=\"1A1A1A\"><font color=\"B09878\">Score</font></td></tr>");
 
 			final int max = Math.min(10, ranking.size());
 			for (int i = 0; i < max; i++)
