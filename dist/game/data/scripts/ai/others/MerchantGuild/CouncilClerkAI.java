@@ -182,7 +182,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 			sb.append("</td></tr><tr><td height=2></td></tr>");
 
 			sb.append("<tr><td align=center>");
-			sb.append("<button value=\"Enchères de boutiques\" action=\"bypass -h Quest CouncilClerkAI auctions\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\">");
+			sb.append("<button value=\"Encheres de boutiques\" action=\"bypass -h Quest CouncilClerkAI auctions\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\">");
 			sb.append("</td></tr><tr><td height=2></td></tr>");
 		}
 		else if (pending == null)
@@ -224,7 +224,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 
 		// Conditions requises
 		sb.append("<table width=270 bgcolor=\"0D0D0D\">");
-		sb.append("<tr><td><font color=\"B09878\">Prérequis :</font></td></tr>");
+		sb.append("<tr><td><font color=\"B09878\">Prerequis :</font></td></tr>");
 
 		final boolean hasClan    = (player.getClan() != null);
 		final boolean isClanLeader = hasClan && player.isClanLeader();
@@ -289,7 +289,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 			sb.append(" <font color=\"606060\">(").append(pct).append("% du niv. suivant)</font>");
 		}
 		sb.append("</td></tr>");
-		sb.append("<tr><td><font color=\"B09878\">Trésor :</font></td><td><font color=\"00FF00\">").append(formatAdena(guild.getAdenaTreasury())).append(" A</font></td></tr>");
+		sb.append("<tr><td><font color=\"B09878\">Tresor :</font></td><td><font color=\"00FF00\">").append(formatAdena(guild.getAdenaTreasury())).append(" A</font></td></tr>");
 		sb.append("<tr><td><font color=\"B09878\">Licences :</font></td><td>").append(guild.getActiveLicenseCount()).append(" / ").append(guild.getMaxLicenses()).append("</td></tr>");
 		sb.append("<tr><td><font color=\"B09878\">Score cycle :</font></td><td>").append(formatAdena((long) guild.getCycleScore())).append("</td></tr>");
 		sb.append("<tr><td><font color=\"B09878\">Membres :</font></td><td>").append(guild.getMemberCount()).append("</td></tr>");
@@ -307,7 +307,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 			sb.append("<tr><td height=2></td></tr>");
 		}
 
-		sb.append("<tr><td align=center><button value=\"Trésor\" action=\"bypass -h Quest CouncilClerkAI treasury\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
+		sb.append("<tr><td align=center><button value=\"Tresor\" action=\"bypass -h Quest CouncilClerkAI treasury\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
 		sb.append("<tr><td height=2></td></tr>");
 
 		sb.append("<tr><td align=center><button value=\"Mes Licences actives\" action=\"bypass -h Quest CouncilClerkAI licenses\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
@@ -315,7 +315,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 
 		if (guild.canSpawnSpecialMerchant() && isConsul)
 		{
-			sb.append("<tr><td align=center><button value=\"Marchand Spécial\" action=\"bypass -h Quest CouncilClerkAI special_merchant\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
+			sb.append("<tr><td align=center><button value=\"Marchand Special\" action=\"bypass -h Quest CouncilClerkAI special_merchant\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
 			sb.append("<tr><td height=2></td></tr>");
 		}
 
@@ -347,7 +347,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 		final List<MerchantGuildMember> members = guild.getMembers();
 		if (members.isEmpty())
 		{
-			sb.append("<center><font color=\"808080\">Aucun membre enregistré.</font></center>");
+			sb.append("<center><font color=\"808080\">Aucun membre enregistre.</font></center>");
 		}
 		else
 		{
@@ -576,11 +576,11 @@ public class CouncilClerkAI extends AbstractNpcAI
 		final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
 		final StringBuilder sb = new StringBuilder();
 
-		sb.append("<html><title>Enchères</title><body>");
+		sb.append("<html><title>Encheres</title><body>");
 		sb.append("<center><img src=\"L2UI_EPIC.HtmlWnd_PremiumManagerWnd_Store_IMG\" width=256 height=64><br>");
-		sb.append("<font color=\"FFAA00\">Enchères de boutiques</font><br>");
+		sb.append("<font color=\"FFAA00\">Encheres de boutiques</font><br>");
 		sb.append("<table width=270><tr><td bgcolor=\"3D2B1F\" height=1></td></tr></table></center><br>");
-		sb.append("<font color=\"808080\">Enchere min. : <font color=\"FFD700\">").append(MerchantGuildManager.MIN_BID_LINGOTS).append(" Lingot</font> du tresor</font><br>");
+		sb.append("<font color=\"808080\">Enchere min. :</font> <font color=\"FFD700\">").append(MerchantGuildManager.MIN_BID_LINGOTS).append(" Lingot</font> <font color=\"808080\">du tresor</font><br>");
 		sb.append("<font color=\"808080\">Licences de 15 jours. Taxe visible sur le prix des acheteurs (5 a 50%).</font><br><br>");
 
 		sb.append("<table width=280>");
@@ -652,11 +652,11 @@ public class CouncilClerkAI extends AbstractNpcAI
 		sb.append("<center><img src=\"L2UI_EPIC.HtmlWnd_PremiumManagerWnd_Store_IMG\" width=256 height=64><br>");
 		sb.append("<font color=\"FFAA00\">Classement du cycle</font><br>");
 		sb.append("<table width=270><tr><td bgcolor=\"3D2B1F\" height=1></td></tr></table></center><br>");
-		sb.append("<font color=\"808080\">La guilde en tête à la clôture du cycle (15 jours) remporte le château de Giran.</font><br><br>");
+		sb.append("<font color=\"808080\">La guilde en tete a la cloture du cycle (15 jours) remporte le chateau de Giran.</font><br><br>");
 
 		if (ranking.isEmpty())
 		{
-			sb.append("<center><font color=\"808080\">Aucune guilde enregistrée.</font></center>");
+			sb.append("<center><font color=\"808080\">Aucune guilde enregistree.</font></center>");
 		}
 		else
 		{
@@ -708,17 +708,17 @@ public class CouncilClerkAI extends AbstractNpcAI
 		final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
 		final StringBuilder sb = new StringBuilder();
 
-		sb.append("<html><title>Invitation reçue</title><body>");
+		sb.append("<html><title>Invitation recue</title><body>");
 		sb.append("<center><img src=\"L2UI_EPIC.HtmlWnd_PremiumManagerWnd_Store_IMG\" width=256 height=64><br>");
 		sb.append("<font color=\"FFAA00\">Invitation de guilde</font><br>");
 		sb.append("<table width=270><tr><td bgcolor=\"3D2B1F\" height=1></td></tr></table></center><br>");
-		sb.append("Vous avez été invité à rejoindre :<br><br>");
+		sb.append("Vous avez ete invite a rejoindre :<br><br>");
 		sb.append("<center><font color=\"FFAA00\">").append(sanitize(guild.getName())).append("</font></center><br>");
 
 		sb.append("<table width=270 bgcolor=\"111111\">");
 		sb.append("<tr><td><font color=\"B09878\">Niveau :</font></td><td>").append(guild.getLevel()).append("</td></tr>");
 		sb.append("<tr><td><font color=\"B09878\">Membres :</font></td><td>").append(guild.getMemberCount()).append("</td></tr>");
-		sb.append("<tr><td><font color=\"B09878\">Trésor :</font></td><td>").append(formatAdena(guild.getAdenaTreasury())).append(" A</td></tr>");
+		sb.append("<tr><td><font color=\"B09878\">Tresor :</font></td><td>").append(formatAdena(guild.getAdenaTreasury())).append(" A</td></tr>");
 		sb.append("</table><br><br>");
 
 		sb.append("<center><table width=250><tr>");
@@ -738,7 +738,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 
 		if (!guild.canSpawnSpecialMerchant())
 		{
-			player.sendMessage("[Guilde] Le Marchand Spécial requiert le niveau 3.");
+			player.sendMessage("[Guilde] Le Marchand Special requiert le niveau 3.");
 			showMyGuildPage(npc, player);
 			return;
 		}
@@ -749,9 +749,9 @@ public class CouncilClerkAI extends AbstractNpcAI
 		final boolean hasPermit  = guild.hasPermit();
 		final boolean isActive   = (MerchantGuildManager.getInstance().getSpecialMerchantNpc(guild.getId()) != null);
 
-		sb.append("<html><title>Marchand Spécial</title><body>");
+		sb.append("<html><title>Marchand Special</title><body>");
 		sb.append("<center><img src=\"L2UI_EPIC.HtmlWnd_PremiumManagerWnd_Store_IMG\" width=256 height=64><br>");
-		sb.append("<font color=\"FFAA00\">Marchand Spécial</font><br>");
+		sb.append("<font color=\"FFAA00\">Marchand Special</font><br>");
 		sb.append("<table width=270><tr><td bgcolor=\"3D2B1F\" height=1></td></tr></table></center><br>");
 
 		// Statut
@@ -770,19 +770,19 @@ public class CouncilClerkAI extends AbstractNpcAI
 		sb.append("<tr><td><font color=\"B09878\">Marchand :</font></td><td>");
 		if (isActive)
 		{
-			sb.append("<font color=\"00FF00\">Déployé</font>");
+			sb.append("<font color=\"00FF00\">Deploye</font>");
 		}
 		else
 		{
-			sb.append("<font color=\"808080\">Non déployé</font>");
+			sb.append("<font color=\"808080\">Non deploye</font>");
 		}
 		sb.append("</td></tr>");
 
-		sb.append("<tr><td><font color=\"B09878\">Coût du permis :</font></td><td>").append(formatAdena(MerchantGuildManager.MERCHANT_PERMIT_COST)).append(" A du trésor</td></tr>");
-		sb.append("<tr><td><font color=\"B09878\">Trésor actuel :</font></td><td>").append(formatAdena(guild.getAdenaTreasury())).append(" A</td></tr>");
+		sb.append("<tr><td><font color=\"B09878\">Cout du permis :</font></td><td>").append(formatAdena(MerchantGuildManager.MERCHANT_PERMIT_COST)).append(" A du tresor</td></tr>");
+		sb.append("<tr><td><font color=\"B09878\">Tresor actuel :</font></td><td>").append(formatAdena(guild.getAdenaTreasury())).append(" A</td></tr>");
 		sb.append("</table><br>");
 
-		sb.append("<font color=\"808080\">Le Marchand Spécial peut être attaqué et tué par les joueurs.<br>");
+		sb.append("<font color=\"808080\">Le Marchand Special peut etre attaque et tue par les joueurs.<br>");
 		sb.append("Si tue, le permis est perdu - il faudra en acheter un nouveau.<br>");
 		sb.append("Utilisez <font color=\"FFAA00\">.marchand</font> pour l'invoquer/le retirer.</font><br><br>");
 
@@ -797,7 +797,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 			}
 			else
 			{
-				sb.append("<tr><td align=center><font color=\"808080\">Trésor insuffisant pour acheter un permis.</font></td></tr>");
+				sb.append("<tr><td align=center><font color=\"808080\">Tresor insuffisant pour acheter un permis.</font></td></tr>");
 				sb.append("<tr><td height=4></td></tr>");
 			}
 		}
@@ -1162,7 +1162,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 
 		if (!guild.canSpawnSpecialMerchant())
 		{
-			player.sendMessage("[Guilde] Niveau 3 requis pour le Marchand Spécial.");
+			player.sendMessage("[Guilde] Niveau 3 requis pour le Marchand Special.");
 			showMyGuildPage(npc, player);
 			return;
 		}
@@ -1176,12 +1176,12 @@ public class CouncilClerkAI extends AbstractNpcAI
 
 		if (!MerchantGuildManager.getInstance().buyMerchantPermit(guild.getId()))
 		{
-			player.sendMessage("[Guilde] Trésor insuffisant. Il faut " + formatAdena(MerchantGuildManager.MERCHANT_PERMIT_COST) + " Adenas.");
+			player.sendMessage("[Guilde] Tresor insuffisant. Il faut " + formatAdena(MerchantGuildManager.MERCHANT_PERMIT_COST) + " Adenas.");
 			showSpecialMerchantPage(npc, player);
 			return;
 		}
 
-		player.sendMessage("[Guilde] Permis de Marchand Spécial acheté ! Utilisez .marchand pour l'invoquer.");
+		player.sendMessage("[Guilde] Permis de Marchand Special acheté ! Utilisez .marchand pour l'invoquer.");
 		showSpecialMerchantPage(npc, player);
 	}
 
@@ -1191,7 +1191,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 		if (guild == null) return;
 
 		MerchantGuildManager.getInstance().despawnSpecialMerchant(guild.getId());
-		player.sendMessage("[Guilde] Marchand Spécial retiré. Le permis est conservé.");
+		player.sendMessage("[Guilde] Marchand Special retiré. Le permis est conservé.");
 		showSpecialMerchantPage(npc, player);
 	}
 

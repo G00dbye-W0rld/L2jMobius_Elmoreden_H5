@@ -89,11 +89,16 @@ public class MerchantGuildManager
 	{
 		// LinkedHashMap : ordre d'insertion garanti (nécessaire pour l'index dans les enchères)
 		final Map<String, Integer> shops = new LinkedHashMap<>();
-		shops.put("Epicerie de Gludio",  30001);
-		shops.put("Epicerie de Dion",    30061);
-		shops.put("Epicerie de Giran",   30003);
-		shops.put("Armurerie de Giran",  30175);
-		shops.put("Tanneur de Giran",    30176);
+		shops.put("Armes et epees de Giran - Mage",      30085);
+		shops.put("Armes et epees de Giran - Guerrier",  30084);
+		shops.put("Accessoires de Giran 1",              30082);
+		shops.put("Accessoires de Giran 2",              30091);
+		shops.put("Accessoires de Giran 3",              30090);
+		shops.put("Epicerie de Giran",                   30081);
+		shops.put("Armures de Giran - Mage",             30087);
+		shops.put("Armures de Giran - Guerrier",         30088);
+		shops.put("Equipement pour mage de Giran",       30094);
+		shops.put("Teinture de Giran",                   30093);
 		LICENSABLE_SHOPS = Collections.unmodifiableMap(shops);
 	}
 
@@ -140,6 +145,7 @@ public class MerchantGuildManager
 	protected MerchantGuildManager()
 	{
 		initDatabase();
+		purgeOrphanedLicenses();
 		loadAll();
 		startCycleTasks();
 		LOGGER.info("MerchantGuildManager: Initialisé avec " + _guildsById.size() + " guildes.");
@@ -231,6 +237,67 @@ public class MerchantGuildManager
 		catch (Exception e)
 		{
 			LOGGER.warning("MerchantGuildManager.initDatabase: " + e.getMessage());
+		}
+	}
+
+	/**
+	 * Supprime de la DB les licences et enchères dont la shop_key
+	 * n'existe plus dans LICENSABLE_SHOPS (boutiques renommées ou retirées).
+	 * Appelée au démarrage, avant loadAll().
+	 */
+	private void purgeOrphanedLicenses()
+	{
+		int purged = 0;
+		try (Connection con = DatabaseFactory.getConnection())
+		{
+			// Licences orphelines
+			try (PreparedStatement ps = con.prepareStatement("SELECT id, shop_key FROM merchant_licenses"))
+			{
+				try (ResultSet rs = ps.executeQuery())
+				{
+					while (rs.next())
+					{
+						final String key = rs.getString("shop_key");
+						if (!LICENSABLE_SHOPS.containsKey(key))
+						{
+							try (PreparedStatement del = con.prepareStatement("DELETE FROM merchant_licenses WHERE id = ?"))
+							{
+								del.setInt(1, rs.getInt("id"));
+								del.executeUpdate();
+								purged++;
+							}
+						}
+					}
+				}
+			}
+			// Enchères orphelines
+			try (PreparedStatement ps = con.prepareStatement("SELECT DISTINCT shop_key FROM merchant_license_bids"))
+			{
+				try (ResultSet rs = ps.executeQuery())
+				{
+					while (rs.next())
+					{
+						final String key = rs.getString("shop_key");
+						if (!LICENSABLE_SHOPS.containsKey(key))
+						{
+							try (PreparedStatement del = con.prepareStatement("DELETE FROM merchant_license_bids WHERE shop_key = ?"))
+							{
+								del.setString(1, key);
+								del.executeUpdate();
+								purged++;
+							}
+						}
+					}
+				}
+			}
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning("MerchantGuildManager.purgeOrphanedLicenses: " + e.getMessage());
+		}
+		if (purged > 0)
+		{
+			LOGGER.info("MerchantGuildManager: " + purged + " entree(s) orpheline(s) purgee(s) (boutiques modifiees).");
 		}
 	}
 
