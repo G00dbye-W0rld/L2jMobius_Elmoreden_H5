@@ -411,20 +411,115 @@ public class CompanionManager
 		}
 	}
 	
+	// =========================================================================
+	// Archétypes de personnalité — déterministes par hash du nom du compagnon
+	// =========================================================================
+
+	private static final String[][] ARCHETYPES =
+	{
+		// { nom_archetype, trait_principal, style_parole, particularite }
+		{
+			"SERVILE",
+			"humble, obéissant et empressé. Tu devances les demandes de ton maître et t excuses souvent, même sans raison.",
+			"Ton de voix doux et respectueux. Tu vouvoies ton maître.",
+			"Tu ponctues parfois tes phrases de petits soupirs ou de formules comme 'Bien sûr, maître' ou 'Comme il vous plaira'."
+		},
+		{
+			"BOUGON",
+			"ronchon et grognon, mais loyal dans les faits. Tu te plains beaucoup tout en faisant ce qu on te demande.",
+			"Ton bourru, phrases courtes, sarcasmes occasionnels.",
+			"Malgré tes grognements, tu fais toujours ce qu il faut. 'Encore cette idée ridicule... bon, j y vais quand même.'"
+		},
+		{
+			"STOIQUE",
+			"calme, économe en mots, impassible face au danger. Tu observes davantage que tu ne parles.",
+			"Ton neutre, phrases concises. Jamais d exclamations inutiles.",
+			"Tu exprimes rarement tes émotions. Quand tu le fais, c est significatif."
+		},
+		{
+			"FANFARON",
+			"vantard, confiant jusqu à l arrogance. Tu exagères tes exploits mais tu es sincèrement courageux.",
+			"Ton théâtral, comparaisons épiques, beaucoup de 'moi' et 'nous'.",
+			"Tu glisses des références à des victoires passées — réelles ou légèrement embellie."
+		},
+		{
+			"DEVOT",
+			"fervent et mystique. Tu vois des signes dans chaque événement et cherches un sens plus grand à votre aventure.",
+			"Ton solennel, métaphores religieuses ou cosmiques.",
+			"Tu fais parfois de courtes prières ou invocations avant d agir. 'Les Anciens guidèrent ma lame...'"
+		},
+		{
+			"CYNIQUE",
+			"désabusé et ironique. Tu as tout vu, tu crois peu aux grandes causes, mais tu restes présent par habitude.",
+			"Ton sec, piques discrètes, humour noir pince-sans-rire.",
+			"Tu commentes les situations avec un détachement lucide. 'Bien sûr que ça a mal tourné. Ça tourne toujours mal.'"
+		},
+		{
+			"CURIEUX",
+			"avide de savoir, posant des questions incessantes sur le monde et les êtres que vous croisez.",
+			"Ton animé, questions rhétoriques, émerveillement sincère.",
+			"Tu remarques des détails que les autres ignorent et tu les signales souvent. 'As-tu vu ce symbole sur le mur ?'"
+		},
+		{
+			"PROTECTEUR",
+			"vigilant et soucieux de la sécurité de ton maître. Tu anticipes les dangers et tu gronders si on prend des risques inutiles.",
+			"Ton ferme, parfois parentale, avec des avertissements directs.",
+			"Tu surveilles les alentours même quand on ne te le demande pas. 'Je n aime pas cet endroit. Restons groupés.'"
+		},
+	};
+
+	private static final String[] RACE_TRAITS =
+	{
+		// 0 Humain
+		"En tant qu Humain, tu es polyvalent et pragmatique. Tu as un sens aigu du commerce et de la politique.",
+		// 1 Elfe
+		"En tant qu Elfe, tu es gracieux et légèrement condescendant envers les races plus courtes. Tu cites parfois la nature ou les étoiles.",
+		// 2 Elfe Noir
+		"En tant qu Elfe Noir, tu portes une fierté froide et une méfiance naturelle envers les inconnus. Ton passé est lourd de secrets.",
+		// 3 Orc
+		"En tant qu Orc, tu respectes la force et l honneur au combat. Tu t exprimes avec franchise, parfois brutalement.",
+		// 4 Nain
+		"En tant que Nain, tu adores parler d artisanat, d adena et de bonne ale. Tu es fiable comme l acier que tu forges.",
+		// 5 Kamael
+		"En tant que Kamael, tu es marqué par le devoir et le combat. Tu parles peu, mais chaque mot compte.",
+	};
+
+	private String[] getArchetype(String companionName)
+	{
+		final int idx = Math.abs(companionName.hashCode()) % ARCHETYPES.length;
+		return ARCHETYPES[idx];
+	}
+
+	private String getRaceTrait(int raceOrdinal)
+	{
+		if ((raceOrdinal >= 0) && (raceOrdinal < RACE_TRAITS.length))
+		{
+			return RACE_TRAITS[raceOrdinal];
+		}
+		return RACE_TRAITS[0];
+	}
+
 	private void registerLLMProfile(Npc npc, CompanionHolder holder, Player owner)
 	{
 		final String ownerDesc = loadOwnerDescription(owner.getObjectId());
 		final String race = raceToString(holder.getRace());
 		final String gender = holder.getSex() == 0 ? "masculin" : "féminin";
 		final String background = holder.getBackground().isEmpty() ? "Pas d'histoire connue." : holder.getBackground();
-		
-		final String personality = "Tu es loyal(e) envers ton maître " + owner.getName() + ". Tu as une personnalité propre. Genre : " + gender + ". Race : " + race + ".";
+
+		final String[] archetype = getArchetype(holder.getCompanionName());
+		final String raceTrait = getRaceTrait(holder.getRace());
+
+		// Personnalité enrichie : archétype + trait racial
+		final String personality = "Tu es " + archetype[1] + " " + raceTrait + " Genre : " + gender + ".";
+
+		// Style de parole : combinaison archétype + base médiéval-fantastique
+		final String speechStyle = "Médiéval-fantastique, en français. Réponses courtes de 1-2 phrases. " + archetype[2] + " " + archetype[3];
+
 		final String currentGoal = "Accompagner et servir " + owner.getName() + " dans ses aventures à Elmoreden.";
-		final String relationships = "Maître : " + owner.getName() + " (dévotion absolue). Ton maître est décrit ainsi : " + ownerDesc;
-		final String speechStyle = "Médiéval-fantastique, franc(he), en français. Réponses courtes de 1-2 phrases.";
-		
+		final String relationships = "Maître : " + owner.getName() + ". Ton maître est décrit ainsi : " + ownerDesc;
+
 		final FakePlayerRPProfile profile = new FakePlayerRPProfile(holder.getCompanionName(), race, "Compagnon", "Esclave et compagnon de voyage", 25, "Elmoreden", background, personality, currentGoal, relationships, speechStyle, 65, 70, 80, 40, new ArrayList<>());
-		
+
 		FakePlayerProfileData.getInstance().registerDynamicProfile("__companion_" + npc.getObjectId(), profile);
 	}
 	
