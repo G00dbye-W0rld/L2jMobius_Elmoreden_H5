@@ -20,7 +20,7 @@
     <!-- .marchand (consul niveau 3+).  -->
     <!-- Attaquable — 5000 HP.          -->
     <!-- ============================== -->
-    <npc id="90210" level="60" type="Folk" name="Marchand de Guilde" usingServerSideName="true" title="" usingServerSideTitle="true">
+    <npc id="90210" displayId="30552" level="60" type="Folk" name="Marchand de Guilde" usingServerSideName="true" title="" usingServerSideTitle="true">
         <race>HUMAN</race>
         <sex>MALE</sex>
         <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -36,8 +36,8 @@
         <status talkable="true" undying="false" attackable="true" />
         <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
         <collision>
-            <radius normal="9" />
-            <height normal="25" />
+            <radius normal="7" />
+            <height normal="18" />
         </collision>
     </npc>
 
@@ -47,7 +47,7 @@
     <!-- placé en ville (spawns XML).   -->
     <!-- Interface guilde complète.     -->
     <!-- ============================== -->
-    <npc id="90212" displayId="32298" level="70" type="Folk" name="Greffier du Conseil" usingServerSideName="true" title="Guildes Marchandes" usingServerSideTitle="true">
+    <npc id="90212" displayId="30969" level="70" type="Folk" name="Greffier du Conseil" usingServerSideName="true" title="Guildes Marchandes" usingServerSideTitle="true">
         <race>HUMAN</race>
         <sex>MALE</sex>
         <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -65,8 +65,8 @@
         </skillList>
         <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
         <collision>
-            <radius normal="33" />
-            <height normal="58.5" />
+            <radius normal="13.5" />
+            <height normal="20.5" />
         </collision>
     </npc>
 

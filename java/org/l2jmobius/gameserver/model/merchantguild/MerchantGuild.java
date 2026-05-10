@@ -53,17 +53,7 @@ public class MerchantGuild
 		return MAX_LICENSES[Math.max(0, Math.min(_level - 1, MAX_LICENSES.length - 1))];
 	}
 
-	public boolean canAccessGiran()
-	{
-		return _level >= 2;
-	}
-
 	public boolean canSpawnSpecialMerchant()
-	{
-		return _level >= 3;
-	}
-
-	public boolean canBidForCastle()
 	{
 		return _level >= 3;
 	}

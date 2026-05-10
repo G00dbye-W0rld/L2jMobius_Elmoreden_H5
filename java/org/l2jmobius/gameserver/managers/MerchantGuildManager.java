@@ -137,6 +137,8 @@ public class MerchantGuildManager
 	/** Tâches planifiées du cycle. */
 	private ScheduledFuture<?> _hourlyTask = null;
 	private ScheduledFuture<?> _cycleTask = null;
+	private long _hourlyTaskStartedAt = 0;
+	private long _cycleEndAt = 0;
 
 	// =========================================================================
 	// Constructeur
@@ -231,6 +233,14 @@ public class MerchantGuildManager
 				"  `heading` INT NOT NULL DEFAULT 0," +
 				"  `active` TINYINT NOT NULL DEFAULT 0," +
 				"  PRIMARY KEY (`guild_id`)" +
+				") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
+			);
+
+			st.executeUpdate(
+				"CREATE TABLE IF NOT EXISTS `merchant_guild_settings` (" +
+				"  `key_name` VARCHAR(64) NOT NULL," +
+				"  `value_long` BIGINT NOT NULL DEFAULT 0," +
+				"  PRIMARY KEY (`key_name`)" +
 				") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
 			);
 		}
@@ -804,7 +814,16 @@ public class MerchantGuildManager
 	 */
 	public double getMarginRateForNpc(int npcId)
 	{
-		// Toutes les boutiques démarrent au palier Discret (5%) — le Consul peut changer via setLicenseTaxTier
+		for (MerchantGuild guild : _guildsById.values())
+		{
+			for (MerchantLicense lic : guild.getLicenses())
+			{
+				if ((lic.getNpcId() == npcId) && !lic.isExpired())
+				{
+					return lic.getMarginRate();
+				}
+			}
+		}
 		return TAX_TIERS[0];
 	}
 
@@ -908,6 +927,11 @@ public class MerchantGuildManager
 			if (!winnerGuild.withdrawFromTreasury(highestBid))
 			{
 				LOGGER.warning("MerchantGuildManager.processLicenseAuctions: fonds insuffisants pour " + winnerGuild.getName() + " — enchère supprimée.");
+				final Player failConsul = World.getInstance().getPlayer(winnerGuild.getConsulObjId());
+				if (failConsul != null)
+				{
+					failConsul.sendMessage("[Guilde] Enchere pour '" + shopKey + "' annulee : tresor insuffisant au moment du reglement.");
+				}
 				// Supprime l'enchère défaillante pour que le prochain tour essaie le suivant
 				try (Connection conDel = DatabaseFactory.getConnection();
 					PreparedStatement psDel = conDel.prepareStatement(
@@ -957,6 +981,29 @@ public class MerchantGuildManager
 			// Applique le titre de la guilde sur le NPC d'origine
 			setNpcTitle(npcId, winnerGuild.getName());
 
+			// Notifie les guildes perdantes
+			try (Connection conNotif = DatabaseFactory.getConnection();
+				PreparedStatement psNotif = conNotif.prepareStatement(
+					"SELECT guild_id FROM merchant_license_bids WHERE shop_key = ? AND guild_id <> ?"))
+			{
+				psNotif.setString(1, shopKey);
+				psNotif.setInt(2, winnerGuildId);
+				try (ResultSet rsNotif = psNotif.executeQuery())
+				{
+					while (rsNotif.next())
+					{
+						final MerchantGuild loser = _guildsById.get(rsNotif.getInt("guild_id"));
+						if (loser == null) continue;
+						final Player loserConsul = World.getInstance().getPlayer(loser.getConsulObjId());
+						if (loserConsul != null)
+						{
+							loserConsul.sendMessage("[Guilde] Votre enchere pour '" + shopKey + "' a ete battue par '" + winnerGuild.getName() + "'.");
+						}
+					}
+				}
+			}
+			catch (Exception ignored) {}
+
 			// Supprime les enchères pour ce shop
 			try (Connection con = DatabaseFactory.getConnection();
 				PreparedStatement ps = con.prepareStatement("DELETE FROM merchant_license_bids WHERE shop_key = ?"))
@@ -992,14 +1039,16 @@ public class MerchantGuildManager
 
 		for (MerchantGuild guild : _guildsById.values())
 		{
+			final List<MerchantLicense> expired = new ArrayList<>();
 			for (MerchantLicense lic : guild.getLicenses())
 			{
-				if (lic.isExpired())
-				{
-					expiredIds.add(lic.getId());
-					guild.removeLicense(lic.getId());
-					clearNpcTitle(lic.getNpcId());
-				}
+				if (lic.isExpired()) expired.add(lic);
+			}
+			for (MerchantLicense lic : expired)
+			{
+				expiredIds.add(lic.getId());
+				guild.removeLicense(lic.getId());
+				clearNpcTitle(lic.getNpcId());
 			}
 		}
 
@@ -1014,7 +1063,7 @@ public class MerchantGuildManager
 				ps.addBatch();
 			}
 			ps.executeBatch();
-			LOGGER.info("MerchantGuildManager.purgeExpiredLicenses: " + expiredIds.size() + " licence(s) expirée(s) supprimée(s).");
+			LOGGER.info("MerchantGuildManager.purgeExpiredLicenses: " + expiredIds.size() + " licence(s) expiree(s) supprimee(s).");
 		}
 		catch (Exception e)
 		{
@@ -1068,7 +1117,6 @@ public class MerchantGuildManager
 
 		final long adenaAmount = (long) count * GOLD_BAR_VALUE;
 		guild.addToTreasury(adenaAmount);
-		guild.recordTransaction(adenaAmount);
 		saveGuild(guild);
 		return true;
 	}
@@ -1355,18 +1403,65 @@ public class MerchantGuildManager
 	// 7. Cycle et classement (15 jours)
 	// =========================================================================
 
+	private long loadSetting(String key)
+	{
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement("SELECT value_long FROM merchant_guild_settings WHERE key_name = ?"))
+		{
+			ps.setString(1, key);
+			try (ResultSet rs = ps.executeQuery())
+			{
+				if (rs.next()) return rs.getLong(1);
+			}
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning("MerchantGuildManager.loadSetting(" + key + "): " + e.getMessage());
+		}
+		return 0;
+	}
+
+	private void saveSetting(String key, long value)
+	{
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement(
+				"INSERT INTO merchant_guild_settings (key_name, value_long) VALUES (?, ?) " +
+				"ON DUPLICATE KEY UPDATE value_long = VALUES(value_long)"))
+		{
+			ps.setString(1, key);
+			ps.setLong(2, value);
+			ps.executeUpdate();
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning("MerchantGuildManager.saveSetting(" + key + "): " + e.getMessage());
+		}
+	}
+
 	public void startCycleTasks()
 	{
 		if (_hourlyTask != null) _hourlyTask.cancel(false);
 		if (_cycleTask != null) _cycleTask.cancel(false);
 
+		final long now = System.currentTimeMillis();
 		final long oneHourMs = 60L * 60 * 1000;
 		final long fifteenDaysMs = 15L * 24 * 60 * 60 * 1000;
+
+		// --- Tache horaire ---
+		final long lastHourlyTick = loadSetting("last_hourly_tick");
+		final long timeSinceLastTick = now - lastHourlyTick;
+		final long hourlyInitialDelay = (lastHourlyTick == 0 || timeSinceLastTick >= oneHourMs)
+			? 0L
+			: oneHourMs - timeSinceLastTick;
+
+		_hourlyTaskStartedAt = now - (oneHourMs - hourlyInitialDelay);
 
 		_hourlyTask = ThreadPool.scheduleAtFixedRate(() ->
 		{
 			try
 			{
+				_hourlyTaskStartedAt = System.currentTimeMillis();
+				saveSetting("last_hourly_tick", _hourlyTaskStartedAt);
 				purgeExpiredLicenses();
 				for (MerchantGuild guild : _guildsById.values())
 				{
@@ -1379,7 +1474,35 @@ public class MerchantGuildManager
 			{
 				LOGGER.warning("MerchantGuildManager.hourlyTask: " + e.getMessage());
 			}
-		}, oneHourMs, oneHourMs);
+		}, hourlyInitialDelay, oneHourMs);
+
+		// --- Tache de cycle (15 jours) ---
+		_cycleEndAt = loadSetting("cycle_end_at");
+
+		if (_cycleEndAt == 0)
+		{
+			// Premier demarrage : initialise le cycle
+			_cycleEndAt = now + fifteenDaysMs;
+			saveSetting("cycle_end_at", _cycleEndAt);
+		}
+
+		final long cycleDelay = Math.max(0, _cycleEndAt - now);
+
+		if (cycleDelay == 0 && !_guildsById.isEmpty())
+		{
+			// Cycle expire pendant un arret serveur : cloture immediate
+			ThreadPool.schedule(() ->
+			{
+				try
+				{
+					closeCycleAndAwardCastle();
+				}
+				catch (Exception e)
+				{
+					LOGGER.warning("MerchantGuildManager.cycleTask (catch-up): " + e.getMessage());
+				}
+			}, 5000); // 5s de delai pour laisser le monde se charger
+		}
 
 		_cycleTask = ThreadPool.scheduleAtFixedRate(() ->
 		{
@@ -1391,9 +1514,9 @@ public class MerchantGuildManager
 			{
 				LOGGER.warning("MerchantGuildManager.cycleTask: " + e.getMessage());
 			}
-		}, fifteenDaysMs, fifteenDaysMs);
+		}, Math.max(cycleDelay, fifteenDaysMs), fifteenDaysMs);
 
-		// Restauration différée des titres NPC (les spawns XML sont traités après l'init du manager)
+		// Restauration differee des titres NPC
 		ThreadPool.schedule(() ->
 		{
 			for (MerchantGuild guild : _guildsById.values())
@@ -1408,7 +1531,8 @@ public class MerchantGuildManager
 			}
 		}, 60_000);
 
-		LOGGER.info("MerchantGuildManager: Tâches de cycle démarrées.");
+		LOGGER.info("MerchantGuildManager: Taches de cycle demarrees. Prochain tick: " +
+			(hourlyInitialDelay / 1000) + "s. Fin de cycle dans: " + (cycleDelay / 1000 / 3600) + "h.");
 	}
 
 	public void closeCycleAndAwardCastle()
@@ -1455,6 +1579,9 @@ public class MerchantGuildManager
 			guild.resetCycle();
 		}
 		saveAllTreasuries();
+
+		_cycleEndAt = System.currentTimeMillis() + (15L * 24 * 60 * 60 * 1000);
+		saveSetting("cycle_end_at", _cycleEndAt);
 
 		LOGGER.info("MerchantGuildManager: Cycle clôturé. Gagnant : " + winner.getName() + " (score=" + (long) winner.getCycleScore() + ").");
 	}
@@ -1521,6 +1648,83 @@ public class MerchantGuildManager
 		{
 			LOGGER.warning("MerchantGuildManager.saveAllTreasuries: " + e.getMessage());
 		}
+	}
+
+	/** Retourne l'enchère la plus haute actuellement en DB pour une boutique donnée. */
+	public long getHighestBidForShop(String shopKey)
+	{
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement(
+				"SELECT COALESCE(MAX(bid_amount), 0) FROM merchant_license_bids WHERE shop_key = ?"))
+		{
+			ps.setString(1, shopKey);
+			try (ResultSet rs = ps.executeQuery())
+			{
+				if (rs.next()) return rs.getLong(1);
+			}
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning("MerchantGuildManager.getHighestBidForShop: " + e.getMessage());
+		}
+		return 0;
+	}
+
+	/** Retourne la somme de tous les bids en attente d'une guilde. */
+	public long getTotalPendingBids(int guildId)
+	{
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement(
+				"SELECT COALESCE(SUM(bid_amount), 0) FROM merchant_license_bids WHERE guild_id = ?"))
+		{
+			ps.setInt(1, guildId);
+			try (ResultSet rs = ps.executeQuery())
+			{
+				if (rs.next()) return rs.getLong(1);
+			}
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning("MerchantGuildManager.getTotalPendingBids: " + e.getMessage());
+		}
+		return 0;
+	}
+
+	/** Retourne le montant du bid actuel d'une guilde pour une boutique spécifique. */
+	public long getGuildBidForShop(int guildId, String shopKey)
+	{
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement(
+				"SELECT bid_amount FROM merchant_license_bids WHERE guild_id = ? AND shop_key = ?"))
+		{
+			ps.setInt(1, guildId);
+			ps.setString(2, shopKey);
+			try (ResultSet rs = ps.executeQuery())
+			{
+				if (rs.next()) return rs.getLong(1);
+			}
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning("MerchantGuildManager.getGuildBidForShop: " + e.getMessage());
+		}
+		return 0;
+	}
+
+	/** Retourne le nombre de secondes avant le prochain tick horaire d'enchères. */
+	public long getSecondsUntilNextTick()
+	{
+		if (_hourlyTaskStartedAt == 0) return 3600;
+		final long elapsed = System.currentTimeMillis() - _hourlyTaskStartedAt;
+		final long oneHourMs = 60L * 60 * 1000;
+		final long remaining = oneHourMs - (elapsed % oneHourMs);
+		return remaining / 1000;
+	}
+
+	/** Retourne le timestamp de fin du cycle courant (ms). */
+	public long getCycleEndAt()
+	{
+		return _cycleEndAt;
 	}
 
 	// =========================================================================

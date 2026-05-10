@@ -297,9 +297,11 @@ public class CouncilClerkAI extends AbstractNpcAI
 			sb.append(" <font color=\"606060\">(").append(pct).append("% du niv. suivant)</font>");
 		}
 		sb.append("</td></tr>");
+		sb.append("<tr><td colspan=2><font color=\"4A4A4A\">Niv. via revenus de commerce. Depots de Lingots sans effet.</font></td></tr>");
 		sb.append("<tr><td><font color=\"B09878\">Tresor :</font></td><td><font color=\"00FF00\">").append(formatAdena(guild.getAdenaTreasury())).append(" A</font></td></tr>");
 		sb.append("<tr><td><font color=\"B09878\">Licences :</font></td><td>").append(guild.getActiveLicenseCount()).append(" / ").append(guild.getMaxLicenses()).append("</td></tr>");
-		sb.append("<tr><td><font color=\"B09878\">Score cycle :</font></td><td>").append(formatAdena((long) guild.getCycleScore())).append("</td></tr>");
+		final long cycleScoreLingots = (long) guild.getCycleScore() / MerchantGuildManager.GOLD_BAR_VALUE;
+		sb.append("<tr><td><font color=\"B09878\">Score cycle :</font></td><td><font color=\"FFD700\">").append(cycleScoreLingots).append(" L</font></td></tr>");
 		sb.append("<tr><td><font color=\"B09878\">Membres :</font></td><td>").append(guild.getMemberCount()).append("</td></tr>");
 		sb.append("<tr><td><font color=\"B09878\">Votre rang :</font></td><td>").append(self != null ? self.getRank().getName() : "-").append("</td></tr>");
 		sb.append("</table><br>");
@@ -591,11 +593,17 @@ public class CouncilClerkAI extends AbstractNpcAI
 		sb.append("<font color=\"808080\">Enchere min. :</font> <font color=\"FFD700\">").append(MerchantGuildManager.MIN_BID_LINGOTS).append(" Lingot</font> <font color=\"808080\">du tresor</font><br>");
 		sb.append("<font color=\"808080\">Licences de 15 jours. Taxe visible sur le prix des acheteurs (5 a 50%).</font><br><br>");
 
+		// Prochain tick d'encheres
+		final long secsNextTick = MerchantGuildManager.getInstance().getSecondsUntilNextTick();
+		final long minsNextTick = secsNextTick / 60;
+		final long secsRem      = secsNextTick % 60;
+		sb.append("<font color=\"606060\">Prochain traitement dans : ").append(minsNextTick).append("m ").append(secsRem).append("s</font><br><br>");
+
 		sb.append("<table width=280>");
 		sb.append("<tr>");
-		sb.append("<td bgcolor=\"1A1A1A\" width=130><font color=\"B09878\">Boutique</font></td>");
-		sb.append("<td bgcolor=\"1A1A1A\" width=60><font color=\"B09878\">Marge</font></td>");
-		sb.append("<td bgcolor=\"1A1A1A\" width=55><font color=\"B09878\">Etat</font></td>");
+		sb.append("<td bgcolor=\"1A1A1A\" width=120><font color=\"B09878\">Boutique</font></td>");
+		sb.append("<td bgcolor=\"1A1A1A\" width=40><font color=\"B09878\">Taxe</font></td>");
+		sb.append("<td bgcolor=\"1A1A1A\" width=70><font color=\"B09878\">Etat</font></td>");
 		sb.append("<td bgcolor=\"1A1A1A\"></td></tr>");
 
 		int shopIdx = 0;
@@ -603,7 +611,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 		{
 			final String shopKey = entry.getKey();
 			final int npcId      = entry.getValue();
-			boolean alreadyOwned = false;
+			MerchantLicense activeLic = null;
 			String ownerName = "";
 
 			for (MerchantGuild g : MerchantGuildManager.getInstance().getAllGuilds())
@@ -612,30 +620,55 @@ public class CouncilClerkAI extends AbstractNpcAI
 				{
 					if (lic.getShopKey().equals(shopKey) && !lic.isExpired())
 					{
-						alreadyOwned = true;
+						activeLic = lic;
 						ownerName = g.getName();
 						break;
 					}
 				}
-				if (alreadyOwned) break;
+				if (activeLic != null) break;
 			}
 
 			final double margin = MerchantGuildManager.getInstance().getMarginRateForNpc(npcId);
+			final long highestBidAdena = MerchantGuildManager.getInstance().getHighestBidForShop(shopKey);
+			final long highestBidLingots = highestBidAdena / MerchantGuildManager.GOLD_BAR_VALUE;
+			final long myBidAdena = MerchantGuildManager.getInstance().getGuildBidForShop(guild.getId(), shopKey);
+			final long myBidLingots = myBidAdena / MerchantGuildManager.GOLD_BAR_VALUE;
 
 			sb.append("<tr>");
 			sb.append("<td>").append(sanitize(shopKey)).append("</td>");
 			sb.append("<td>").append((int) (margin * 100)).append("%</td>");
 
-			if (alreadyOwned)
+			if (activeLic != null)
 			{
-				sb.append("<td><font color=\"FF8800\">Occupee</font></td>");
-				sb.append("<td><font color=\"606060\">").append(sanitize(ownerName)).append("</font></td>");
+				final long daysLeft = activeLic.getTimeRemainingMs() / (24 * 60 * 60 * 1000L);
+				final long hoursLeft = (activeLic.getTimeRemainingMs() % (24 * 60 * 60 * 1000L)) / (60 * 60 * 1000L);
+				sb.append("<td><font color=\"FF8800\">").append(sanitize(ownerName)).append("</font><br>");
+				sb.append("<font color=\"606060\">").append(daysLeft).append("j ").append(hoursLeft).append("h</font></td>");
+				sb.append("<td>");
+				if (highestBidLingots > 0)
+				{
+					sb.append("<font color=\"808080\">Bid max:</font> <font color=\"FFD700\">").append(highestBidLingots).append("L</font>");
+				}
+				if (myBidLingots > 0)
+				{
+					sb.append("<br><font color=\"606060\">Votre bid:</font> <font color=\"FFAA00\">").append(myBidLingots).append("L</font>");
+				}
+				else
+				{
+					sb.append("<br><a action=\"bypass -h Quest CouncilClerkAI bid_form ").append(shopIdx).append("\"><font color=\"808080\">[Pre-bid]</font></a>");
+				}
+				sb.append("</td>");
 			}
 			else
 			{
 				sb.append("<td><font color=\"00AA00\">Libre</font></td>");
-				// Utilise l'index numérique — évite les espaces dans le bypass (shopKey contient des espaces)
-				sb.append("<td><a action=\"bypass -h Quest CouncilClerkAI bid_form ").append(shopIdx).append("\"><font color=\"FFAA00\">[Encherir]</font></a></td>");
+				sb.append("<td>");
+				if (highestBidLingots > 0)
+				{
+					sb.append("<font color=\"808080\">Bid max:</font> <font color=\"FFD700\">").append(highestBidLingots).append("L</font><br>");
+				}
+				sb.append("<a action=\"bypass -h Quest CouncilClerkAI bid_form ").append(shopIdx).append("\"><font color=\"FFAA00\">[Encherir]</font></a>");
+				sb.append("</td>");
 			}
 			sb.append("</tr>");
 			shopIdx++;
@@ -677,10 +710,15 @@ public class CouncilClerkAI extends AbstractNpcAI
 		sb.append("<font color=\"808080\">- Duree : 15 jours renouvelables par enchere.</font><br>");
 		sb.append("<font color=\"808080\">- Enchere min. : 1 Lingot du tresor de la guilde.</font><br>");
 		sb.append("<font color=\"808080\">- Max licences selon le niveau de la guilde :</font><br>");
-		sb.append("<font color=\"808080\">  Niv.1 : 1 licence  |  Niv.2 : 3  |  Niv.3 : 5</font><br><br>");
+		sb.append("<font color=\"808080\">  Niv.1 : 2  |  Niv.2 : 5  |  Niv.3 : 10</font><br><br>");
 
 		sb.append("<font color=\"B09878\">Niveaux de guilde</font><br>");
-		sb.append("<font color=\"808080\">Niv.1 : depart   |  Niv.2 : 10M traites  |  Niv.3 : 50M</font><br>");
+		sb.append("<font color=\"808080\">Les niveaux progressent automatiquement selon les</font><br>");
+		sb.append("<font color=\"808080\">revenus de commerce cumules (taxes des boutiques</font><br>");
+		sb.append("<font color=\"808080\">licenciees + ventes du Marchand Special).</font><br>");
+		sb.append("<font color=\"606060\">Les depots de Lingots dans le tresor</font><br>");
+		sb.append("<font color=\"606060\">n ont aucun effet sur le niveau.</font><br>");
+		sb.append("<font color=\"808080\">Niv.1 : depart   |  Niv.2 : 100M  |  Niv.3 : 500M</font><br>");
 		sb.append("<font color=\"808080\">Le Marchand Special (invocable) se debloque au Niv.3.</font><br><br>");
 
 		sb.append("<font color=\"B09878\">Rangs des membres</font><br>");
@@ -715,9 +753,9 @@ public class CouncilClerkAI extends AbstractNpcAI
 			sb.append("<table width=280>");
 			sb.append("<tr>");
 			sb.append("<td bgcolor=\"1A1A1A\" width=25><font color=\"B09878\">#</font></td>");
-			sb.append("<td bgcolor=\"1A1A1A\"><font color=\"B09878\">Guilde</font></td>");
-			sb.append("<td bgcolor=\"1A1A1A\"><font color=\"B09878\">Niv.</font></td>");
-			sb.append("<td bgcolor=\"1A1A1A\"><font color=\"B09878\">Score</font></td></tr>");
+			sb.append("<td bgcolor=\"1A1A1A\" width=130><font color=\"B09878\">Guilde</font></td>");
+			sb.append("<td bgcolor=\"1A1A1A\" width=40><font color=\"B09878\">Niv.</font></td>");
+			sb.append("<td bgcolor=\"1A1A1A\" width=75><font color=\"B09878\">Score</font></td></tr>");
 
 			final int max = Math.min(10, ranking.size());
 			for (int i = 0; i < max; i++)
@@ -1122,6 +1160,17 @@ public class CouncilClerkAI extends AbstractNpcAI
 			player.sendMessage("[Guilde] Tresor insuffisant (disponible : " + available + " Lingot(s)).");
 			showBidForm(npc, player, shopIndex);
 			return;
+		}
+
+		// Avertissement sur-engagement multi-bids
+		final long existingBids = MerchantGuildManager.getInstance().getTotalPendingBids(guild.getId());
+		final long existingOnThisShop = MerchantGuildManager.getInstance().getGuildBidForShop(guild.getId(), shopKey);
+		final long totalCommitment = existingBids - existingOnThisShop + bidAmount;
+		if (totalCommitment > guild.getAdenaTreasury())
+		{
+			final long totalL = totalCommitment / MerchantGuildManager.GOLD_BAR_VALUE;
+			final long treasuryL = guild.getAdenaTreasury() / MerchantGuildManager.GOLD_BAR_VALUE;
+			player.sendMessage("[Guilde] Attention : vos bids cumules (" + totalL + " L) depassent votre tresor (" + treasuryL + " L). Les bids en surplus seront annules si plusieurs shops se liberent en meme temps.");
 		}
 
 		MerchantGuildManager.getInstance().placeBid(guild.getId(), shopKey, bidAmount);

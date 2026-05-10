@@ -1,8 +1,13 @@
 package ai.others.MerchantGuild;
 
+import org.l2jmobius.gameserver.data.xml.BuyListData;
 import org.l2jmobius.gameserver.managers.MerchantGuildManager;
 import org.l2jmobius.gameserver.model.actor.Npc;
 import org.l2jmobius.gameserver.model.actor.Player;
+import org.l2jmobius.gameserver.model.buylist.BuyListHolder;
+import org.l2jmobius.gameserver.network.serverpackets.ActionFailed;
+import org.l2jmobius.gameserver.network.serverpackets.BuyList;
+import org.l2jmobius.gameserver.network.serverpackets.ExBuySellList;
 
 import ai.AbstractNpcAI;
 
@@ -29,10 +34,23 @@ public class SpecialMerchantAI extends AbstractNpcAI
 		addKillId(SPECIAL_MERCHANT_NPC_ID);
 	}
 
+	private static final int BUYLIST_ID = 9021000;
+
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
-		// Le client ouvre directement la fenêtre d'achat via le buylist XML
+		final BuyListHolder buyList = BuyListData.getInstance().getBuyList(BUYLIST_ID);
+		if (buyList == null)
+		{
+			player.sendMessage("[Guilde] La boutique est temporairement indisponible.");
+			player.sendPacket(ActionFailed.STATIC_PACKET);
+			return null;
+		}
+		player.setLastFolkNPC(npc);
+		player.setInventoryBlockingStatus(true);
+		player.sendPacket(new BuyList(buyList, player.getAdena(), 0));
+		player.sendPacket(new ExBuySellList(player, false));
+		player.sendPacket(ActionFailed.STATIC_PACKET);
 		return null;
 	}
 
