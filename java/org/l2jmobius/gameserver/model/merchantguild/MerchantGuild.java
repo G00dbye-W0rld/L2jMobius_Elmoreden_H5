@@ -6,45 +6,46 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public class MerchantGuild
 {
-	// Seuils de niveau (adenas traités)
+	// 3 niveaux : seuils d'adenas traités cumulés
 	public static final long[] LEVEL_THRESHOLDS =
 	{
-		0L,           // niveau 1
-		50_000_000L,  // niveau 2
-		200_000_000L, // niveau 3
-		600_000_000L, // niveau 4
-		1_500_000_000L // niveau 5
+		0L,             // niveau 1 (départ)
+		100_000_000L,   // niveau 2 — 100M
+		500_000_000L    // niveau 3 — 500M
 	};
 
 	// Licences max par niveau
-	public static final int[] MAX_LICENSES = { 2, 4, 6, 8, 12 };
+	public static final int[] MAX_LICENSES = { 2, 5, 10 };
 
 	private final int _id;
 	private final String _name;
 	private int _consulObjId;
+	private int _clanId;
 	private long _adenaTreasury;
 	private int _level;
 	private long _totalAdenaProcessed;
 	private long _cycleAdenaProcessed;
 	private int _cycleLicenseTicks;
 	private int _cycleTickCount;
+	private boolean _hasPermit;
 
 	private final CopyOnWriteArrayList<MerchantGuildMember> _members = new CopyOnWriteArrayList<>();
 	private final CopyOnWriteArrayList<MerchantLicense> _licenses = new CopyOnWriteArrayList<>();
-	private final CopyOnWriteArrayList<MerchantSpecialItem> _specialItems = new CopyOnWriteArrayList<>();
 
-	public MerchantGuild(int id, String name, int consulObjId, long adenaTreasury, int level,
-		long totalAdenaProcessed, long cycleAdenaProcessed, int cycleLicenseTicks, int cycleTickCount)
+	public MerchantGuild(int id, String name, int consulObjId, int clanId, long adenaTreasury, int level,
+		long totalAdenaProcessed, long cycleAdenaProcessed, int cycleLicenseTicks, int cycleTickCount, boolean hasPermit)
 	{
 		_id = id;
 		_name = name;
 		_consulObjId = consulObjId;
+		_clanId = clanId;
 		_adenaTreasury = adenaTreasury;
 		_level = level;
 		_totalAdenaProcessed = totalAdenaProcessed;
 		_cycleAdenaProcessed = cycleAdenaProcessed;
 		_cycleLicenseTicks = cycleLicenseTicks;
 		_cycleTickCount = cycleTickCount;
+		_hasPermit = hasPermit;
 	}
 
 	public int getMaxLicenses()
@@ -54,20 +55,20 @@ public class MerchantGuild
 
 	public boolean canAccessGiran()
 	{
-		return _level >= 3;
+		return _level >= 2;
 	}
 
 	public boolean canSpawnSpecialMerchant()
 	{
-		return _level >= 4;
+		return _level >= 3;
 	}
 
 	public boolean canBidForCastle()
 	{
-		return _level >= 5;
+		return _level >= 3;
 	}
 
-	/** Score de classement pour le cycle en cours */
+	/** Score de classement pour le cycle en cours. */
 	public double getCycleScore()
 	{
 		final double avgLicenses = _cycleTickCount > 0 ? (double) _cycleLicenseTicks / _cycleTickCount : 0;
@@ -107,14 +108,6 @@ public class MerchantGuild
 	public int getActiveLicenseCount() { return (int) _licenses.stream().filter(l -> !l.isExpired()).count(); }
 
 	// =========================================================================
-	// Special items
-	// =========================================================================
-
-	public void addSpecialItem(MerchantSpecialItem item) { _specialItems.add(item); }
-	public void removeSpecialItem(int itemId) { _specialItems.removeIf(i -> i.getItemId() == itemId); }
-	public List<MerchantSpecialItem> getSpecialItems() { return Collections.unmodifiableList(_specialItems); }
-
-	// =========================================================================
 	// Economy
 	// =========================================================================
 
@@ -131,7 +124,7 @@ public class MerchantGuild
 	{
 		_totalAdenaProcessed += amount;
 		_cycleAdenaProcessed += amount;
-		// Mise à jour niveau
+		// Mise à jour du niveau
 		for (int i = LEVEL_THRESHOLDS.length - 1; i >= 0; i--)
 		{
 			if (_totalAdenaProcessed >= LEVEL_THRESHOLDS[i])
@@ -156,6 +149,13 @@ public class MerchantGuild
 	}
 
 	// =========================================================================
+	// Permit
+	// =========================================================================
+
+	public boolean hasPermit() { return _hasPermit; }
+	public void setHasPermit(boolean value) { _hasPermit = value; }
+
+	// =========================================================================
 	// Getters / Setters
 	// =========================================================================
 
@@ -163,6 +163,8 @@ public class MerchantGuild
 	public String getName() { return _name; }
 	public int getConsulObjId() { return _consulObjId; }
 	public void setConsulObjId(int id) { _consulObjId = id; }
+	public int getClanId() { return _clanId; }
+	public void setClanId(int id) { _clanId = id; }
 	public long getAdenaTreasury() { return _adenaTreasury; }
 	public int getLevel() { return _level; }
 	public long getTotalAdenaProcessed() { return _totalAdenaProcessed; }

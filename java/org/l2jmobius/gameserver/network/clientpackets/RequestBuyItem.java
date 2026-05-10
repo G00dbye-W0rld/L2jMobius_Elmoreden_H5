@@ -273,18 +273,28 @@ public class RequestBuyItem extends ClientPacket
 		{
 			((Merchant) merchant).getCastle().addToTreasury((long) (subTotal * castleTaxRate));
 		}
-		// Merchant Guild : prelevement de marge si le NPC vendeur est une boutique sous licence
+		// Merchant Guild : interception des achats pour le système de guildes marchandes
 		if (merchant instanceof Npc)
 		{
-			final MerchantLicense mgLicense = MerchantGuildManager.getInstance().getActiveLicenseForNpcId(((Npc) merchant).getId());
-			if (mgLicense != null)
+			final Npc merchantNpc = (Npc) merchant;
+			if (merchantNpc.getId() == MerchantGuildManager.SPECIAL_MERCHANT_TEMPLATE_ID)
 			{
-				for (ItemHolder i : _items)
+				// Marchand spécial : 100% des bénéfices dans le trésor de la guilde
+				MerchantGuildManager.getInstance().onSpecialMerchantBuy(merchantNpc, player, subTotal);
+			}
+			else
+			{
+				// Boutique sous licence : prélèvement de la marge si applicable
+				final MerchantLicense mgLicense = MerchantGuildManager.getInstance().getActiveLicenseForNpcId(merchantNpc.getId());
+				if (mgLicense != null)
 				{
-					final Product product = buyList.getProductByItemId(i.getId());
-					if (product != null)
+					for (ItemHolder i : _items)
 					{
-						MerchantGuildManager.getInstance().onLicensedNpcBuy(mgLicense, player, i.getId(), i.getCount(), product.getPrice());
+						final Product product = buyList.getProductByItemId(i.getId());
+						if (product != null)
+						{
+							MerchantGuildManager.getInstance().onLicensedNpcBuy(mgLicense, player, i.getId(), i.getCount(), product.getPrice());
+						}
 					}
 				}
 			}

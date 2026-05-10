@@ -3,65 +3,37 @@
     ============================================================
     ELMOREDEN II — Guildes Marchandes
 
-    NPC 90210 : Boutique Sous Licence (spawné dynamiquement par MerchantGuildManager)
-    NPC 90211 : Marchand Spécial de guilde (spawné dynamiquement par MerchantGuildManager)
-    NPC 90212 : Greffier du Conseil des Guildes (NPC fixe, à placer en ville)
+    NPC 90210 : Marchand Spécial de guilde
+                Spawnable manuellement par le Consul (niveau 3+).
+                Attaquable et tuable — tuer ce NPC donne karma + PK.
+                Liste de vente définie dans buylists/custom/9021000.xml.
+                scriptValue = guildId.
+
+    NPC 90212 : Greffier du Conseil des Guildes (NPC fixe en ville)
     ============================================================
 -->
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
 
     <!-- ============================== -->
-    <!-- BOUTIQUE SOUS LICENCE          -->
-    <!-- Spawné dynamiquement par le    -->
-    <!-- MerchantGuildManager au moment -->
-    <!-- où une guilde remporte une     -->
-    <!-- enchère de boutique.           -->
-    <!-- Le titre et le scriptValue     -->
-    <!-- sont définis à l'exécution.    -->
-    <!-- ============================== -->
-    <npc id="90210" level="60" type="Guard" name="Boutique Sous Licence" usingServerSideName="true" title="" usingServerSideTitle="true">
-        <race>HUMAN</race>
-        <sex>MALE</sex>
-        <stats str="80" int="21" dex="30" wit="20" con="80" men="20">
-            <vitals hp="10000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
-            <attack physical="200" magical="50" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-            <defence physical="300" magical="200" />
-            <speed>
-                <walk ground="50" />
-                <run ground="120" />
-            </speed>
-        </stats>
-        <status talkable="true" undying="true" attackable="false" />
-        <skillList>
-            <skill id="4045" level="1" />
-        </skillList>
-        <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
-        <collision>
-            <radius normal="9" />
-            <height normal="25" />
-        </collision>
-    </npc>
-
-    <!-- ============================== -->
     <!-- MARCHAND SPÉCIAL               -->
-    <!-- Spawné dynamiquement par le    -->
-    <!-- MerchantGuildManager sur ordre -->
-    <!-- du Consul (niveau 4+ requis).  -->
-    <!-- scriptValue = guildId.         -->
+    <!-- Spawnable manuellement via     -->
+    <!-- .marchand (consul niveau 3+).  -->
+    <!-- Attaquable — 5000 HP.          -->
     <!-- ============================== -->
-    <npc id="90211" level="60" type="Folk" name="Marchand Spécial" usingServerSideName="true" title="" usingServerSideTitle="true">
+    <npc id="90210" level="60" type="Folk" name="Marchand de Guilde" usingServerSideName="true" title="" usingServerSideTitle="true">
         <race>HUMAN</race>
         <sex>MALE</sex>
         <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
-            <vitals hp="5000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
-            <attack physical="100" magical="50" random="30" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
-            <defence physical="200" magical="150" />
+            <vitals hp="5000" hpRegen="5.0" mp="1000" mpRegen="2.7" />
+            <attack physical="80" magical="30" random="20" critical="4" accuracy="4" attackSpeed="200" type="SWORD" range="40" distance="80" width="120" />
+            <defence physical="150" magical="100" />
             <speed>
                 <walk ground="50" />
-                <run ground="120" />
+                <run ground="100" />
             </speed>
         </stats>
-        <status talkable="true" undying="true" attackable="false" />
+        <!-- Attaquable par les joueurs, pas invincible -->
+        <status talkable="true" undying="false" attackable="true" />
         <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
         <collision>
             <radius normal="9" />
@@ -72,8 +44,8 @@
     <!-- ============================== -->
     <!-- GREFFIER DU CONSEIL            -->
     <!-- NPC d'interaction fixe,        -->
-    <!-- à placer en ville (ex: Giran). -->
-    <!-- Gère toute l'interface guilde. -->
+    <!-- placé en ville (spawns XML).   -->
+    <!-- Interface guilde complète.     -->
     <!-- ============================== -->
     <npc id="90212" displayId="32298" level="70" type="Folk" name="Greffier du Conseil" usingServerSideName="true" title="Guildes Marchandes" usingServerSideTitle="true">
         <race>HUMAN</race>

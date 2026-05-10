@@ -9,23 +9,27 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ScheduledFuture;
 import java.util.logging.Logger;
 
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
+import org.l2jmobius.gameserver.data.SpawnTable;
+import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.data.xml.NpcData;
+import org.l2jmobius.gameserver.model.Spawn;
 import org.l2jmobius.gameserver.model.World;
 import org.l2jmobius.gameserver.model.actor.Npc;
 import org.l2jmobius.gameserver.model.actor.Player;
 import org.l2jmobius.gameserver.model.actor.templates.NpcTemplate;
+import org.l2jmobius.gameserver.model.clan.Clan;
 import org.l2jmobius.gameserver.model.item.enums.ItemProcessType;
 import org.l2jmobius.gameserver.model.merchantguild.MerchantGuild;
 import org.l2jmobius.gameserver.model.merchantguild.MerchantGuildMember;
 import org.l2jmobius.gameserver.model.merchantguild.MerchantGuildRank;
 import org.l2jmobius.gameserver.model.merchantguild.MerchantLicense;
-import org.l2jmobius.gameserver.model.merchantguild.MerchantSpecialItem;
 import org.l2jmobius.gameserver.model.siege.Castle;
 import org.l2jmobius.gameserver.network.enums.ChatType;
 import org.l2jmobius.gameserver.network.serverpackets.CreatureSay;
@@ -45,25 +49,26 @@ public class MerchantGuildManager
 	// IDs des templates NPC
 	// =========================================================================
 
-	/** Template NPC pour les marchands sous licence. */
-	public static final int LICENSED_NPC_TEMPLATE_ID = 90210;
-	/** Template NPC pour les marchands spéciaux. */
-	public static final int SPECIAL_MERCHANT_TEMPLATE_ID = 90211;
+	/** Template NPC pour les marchands spéciaux de guilde (spawnable manuellement). */
+	public static final int SPECIAL_MERCHANT_TEMPLATE_ID = 90210;
+
+	/** Coût d'achat d'un permis de marchand spécial (déduit du trésor). */
+	public static final long MERCHANT_PERMIT_COST = 1_000_000L;
 
 	// =========================================================================
-	// Boutiques disponibles à la licence : clé → {npcId, x, y, z, heading}
+	// Boutiques disponibles à la licence : shopKey → npcId original
 	// =========================================================================
 
-	/** Map des boutiques licensiables : shopKey → {npcId, x, y, z, heading}. */
-	public static final Map<String, int[]> LICENSABLE_SHOPS;
+	/** Map des boutiques licensiables : shopKey → npcId du vendeur original. */
+	public static final Map<String, Integer> LICENSABLE_SHOPS;
 	static
 	{
-		final Map<String, int[]> shops = new HashMap<>();
-		shops.put("gludio_grocery",  new int[] { 30001, -84058,  243228, -3730, 0 });
-		shops.put("dion_grocery",    new int[] { 30061,  15670,  143956, -2696, 0 });
-		shops.put("giran_grocery",   new int[] { 30003,  83400,  148120, -3404, 0 });
-		shops.put("giran_weapons",   new int[] { 30175,  83635,  148044, -3404, 0 });
-		shops.put("giran_armor",     new int[] { 30176,  83520,  148100, -3404, 0 });
+		final Map<String, Integer> shops = new HashMap<>();
+		shops.put("Épicerie de Gludio",  30001);
+		shops.put("Épicerie de Dion",    30061);
+		shops.put("Épicerie de Giran",   30003);
+		shops.put("Armurerie de Giran",  30175);
+		shops.put("Tanneur de Giran",    30176);
 		LICENSABLE_SHOPS = Collections.unmodifiableMap(shops);
 	}
 
@@ -77,8 +82,6 @@ public class MerchantGuildManager
 	private final Map<Integer, Integer> _playerToGuild = new ConcurrentHashMap<>();
 	/** guildId → NPC marchand spécial actif */
 	private final Map<Integer, Npc> _specialMerchantNpcs = new ConcurrentHashMap<>();
-	/** shopKey → NPC sous licence actif */
-	private final Map<String, Npc> _licensedNpcs = new ConcurrentHashMap<>();
 
 	/** Tâches planifiées du cycle. */
 	private ScheduledFuture<?> _hourlyTask = null;
@@ -90,11 +93,8 @@ public class MerchantGuildManager
 
 	protected MerchantGuildManager()
 	{
-		// Crée les tables si elles n'existent pas
 		initDatabase();
-		// Charge toutes les données depuis la DB
 		loadAll();
-		// Lance les tâches planifiées
 		startCycleTasks();
 		LOGGER.info("MerchantGuildManager: Initialisé avec " + _guildsById.size() + " guildes.");
 	}
@@ -103,9 +103,6 @@ public class MerchantGuildManager
 	// 1. Initialisation DB
 	// =========================================================================
 
-	/**
-	 * Crée les tables manquantes si elles n'existent pas encore.
-	 */
 	private void initDatabase()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -116,15 +113,21 @@ public class MerchantGuildManager
 				"  `id` INT NOT NULL AUTO_INCREMENT," +
 				"  `name` VARCHAR(64) NOT NULL UNIQUE," +
 				"  `consul_obj_id` INT NOT NULL," +
+				"  `clan_id` INT NOT NULL DEFAULT 0," +
 				"  `adena_treasury` BIGINT NOT NULL DEFAULT 0," +
 				"  `level` INT NOT NULL DEFAULT 1," +
 				"  `total_adena_processed` BIGINT NOT NULL DEFAULT 0," +
 				"  `cycle_adena_processed` BIGINT NOT NULL DEFAULT 0," +
 				"  `cycle_license_ticks` INT NOT NULL DEFAULT 0," +
 				"  `cycle_tick_count` INT NOT NULL DEFAULT 0," +
+				"  `has_merchant_permit` TINYINT NOT NULL DEFAULT 0," +
 				"  PRIMARY KEY (`id`)" +
 				") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
 			);
+
+			// Migration douce : ajoute les colonnes si elles n'existent pas encore
+			try { st.executeUpdate("ALTER TABLE `merchant_guilds` ADD COLUMN `clan_id` INT NOT NULL DEFAULT 0"); } catch (Exception ignored) {}
+			try { st.executeUpdate("ALTER TABLE `merchant_guilds` ADD COLUMN `has_merchant_permit` TINYINT NOT NULL DEFAULT 0"); } catch (Exception ignored) {}
 
 			st.executeUpdate(
 				"CREATE TABLE IF NOT EXISTS `merchant_guild_members` (" +
@@ -150,11 +153,6 @@ public class MerchantGuildManager
 				"  `guild_id` INT NOT NULL," +
 				"  `npc_id` INT NOT NULL," +
 				"  `shop_key` VARCHAR(64) NOT NULL," +
-				"  `zone_name` VARCHAR(64) NOT NULL DEFAULT ''," +
-				"  `spawn_x` INT NOT NULL DEFAULT 0," +
-				"  `spawn_y` INT NOT NULL DEFAULT 0," +
-				"  `spawn_z` INT NOT NULL DEFAULT 0," +
-				"  `heading` INT NOT NULL DEFAULT 0," +
 				"  `margin_rate` DOUBLE NOT NULL DEFAULT 0.01," +
 				"  `expires_at` BIGINT NOT NULL DEFAULT 0," +
 				"  `adena_generated` BIGINT NOT NULL DEFAULT 0," +
@@ -169,17 +167,6 @@ public class MerchantGuildManager
 				"  `bid_amount` BIGINT NOT NULL DEFAULT 0," +
 				"  `placed_at` BIGINT NOT NULL DEFAULT 0," +
 				"  PRIMARY KEY (`guild_id`, `shop_key`)" +
-				") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
-			);
-
-			st.executeUpdate(
-				"CREATE TABLE IF NOT EXISTS `merchant_special_items` (" +
-				"  `id` INT NOT NULL AUTO_INCREMENT," +
-				"  `guild_id` INT NOT NULL," +
-				"  `item_id` INT NOT NULL," +
-				"  `price` BIGINT NOT NULL DEFAULT 0," +
-				"  `count` INT NOT NULL DEFAULT -1," +
-				"  PRIMARY KEY (`id`)" +
 				") ENGINE=InnoDB DEFAULT CHARSET=utf8mb4"
 			);
 
@@ -205,15 +192,12 @@ public class MerchantGuildManager
 	// 2. Chargement depuis DB
 	// =========================================================================
 
-	/**
-	 * Charge toutes les guildes, membres, licences et items spéciaux depuis la base de données.
-	 */
 	public void loadAll()
 	{
 		_guildsById.clear();
 		_playerToGuild.clear();
 
-		// Chargement des guildes
+		// Guildes
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement("SELECT * FROM merchant_guilds"))
 		{
@@ -225,12 +209,14 @@ public class MerchantGuildManager
 						rs.getInt("id"),
 						rs.getString("name"),
 						rs.getInt("consul_obj_id"),
+						rs.getInt("clan_id"),
 						rs.getLong("adena_treasury"),
 						rs.getInt("level"),
 						rs.getLong("total_adena_processed"),
 						rs.getLong("cycle_adena_processed"),
 						rs.getInt("cycle_license_ticks"),
-						rs.getInt("cycle_tick_count")
+						rs.getInt("cycle_tick_count"),
+						rs.getInt("has_merchant_permit") == 1
 					);
 					_guildsById.put(guild.getId(), guild);
 				}
@@ -241,7 +227,7 @@ public class MerchantGuildManager
 			LOGGER.warning("MerchantGuildManager.loadAll (guildes): " + e.getMessage());
 		}
 
-		// Chargement des membres
+		// Membres
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement("SELECT * FROM merchant_guild_members"))
 		{
@@ -266,7 +252,7 @@ public class MerchantGuildManager
 			LOGGER.warning("MerchantGuildManager.loadAll (membres): " + e.getMessage());
 		}
 
-		// Chargement des licences
+		// Licences
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement("SELECT * FROM merchant_licenses"))
 		{
@@ -283,20 +269,17 @@ public class MerchantGuildManager
 							guildId,
 							rs.getInt("npc_id"),
 							rs.getString("shop_key"),
-							rs.getString("zone_name"),
-							rs.getInt("spawn_x"),
-							rs.getInt("spawn_y"),
-							rs.getInt("spawn_z"),
-							rs.getInt("heading"),
+							"",
+							0, 0, 0, 0,
 							rs.getDouble("margin_rate"),
 							rs.getLong("expires_at"),
 							rs.getLong("adena_generated")
 						);
 						guild.addLicense(license);
-						// Re-spawne les NPC licenciés non expirés
 						if (!license.isExpired())
 						{
-							spawnLicensedNpc(license, guild.getName());
+							// Applique le titre de la guilde sur le NPC d'origine
+							setNpcTitle(license.getNpcId(), guild.getName());
 						}
 					}
 				}
@@ -307,35 +290,7 @@ public class MerchantGuildManager
 			LOGGER.warning("MerchantGuildManager.loadAll (licences): " + e.getMessage());
 		}
 
-		// Chargement des items spéciaux
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement ps = con.prepareStatement("SELECT * FROM merchant_special_items"))
-		{
-			try (ResultSet rs = ps.executeQuery())
-			{
-				while (rs.next())
-				{
-					final int guildId = rs.getInt("guild_id");
-					final MerchantGuild guild = _guildsById.get(guildId);
-					if (guild != null)
-					{
-						guild.addSpecialItem(new MerchantSpecialItem(
-							rs.getInt("id"),
-							guildId,
-							rs.getInt("item_id"),
-							rs.getLong("price"),
-							rs.getInt("count")
-						));
-					}
-				}
-			}
-		}
-		catch (Exception e)
-		{
-			LOGGER.warning("MerchantGuildManager.loadAll (items spéciaux): " + e.getMessage());
-		}
-
-		// Re-spawne les marchands spéciaux actifs
+		// Marchands spéciaux actifs
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement("SELECT * FROM merchant_special_merchants WHERE active = 1"))
 		{
@@ -344,7 +299,7 @@ public class MerchantGuildManager
 				while (rs.next())
 				{
 					final int guildId = rs.getInt("guild_id");
-					spawnSpecialMerchant(guildId, rs.getInt("x"), rs.getInt("y"), rs.getInt("z"), rs.getInt("heading"));
+					spawnSpecialMerchant(guildId, rs.getInt("x"), rs.getInt("y"), rs.getInt("z"), rs.getInt("heading"), false);
 				}
 			}
 		}
@@ -360,47 +315,47 @@ public class MerchantGuildManager
 
 	/**
 	 * Crée une nouvelle guilde marchande.
-	 * @param consul le joueur fondateur (consul)
-	 * @param name le nom de la guilde
-	 * @param cost le coût en adena de création
-	 * @return le MerchantGuild créé, ou null en cas d'échec (nom dupliqué ou fonds insuffisants)
+	 * Le fondateur doit être chef de son clan.
 	 */
 	public MerchantGuild createGuild(Player consul, String name, long cost)
 	{
-		// Vérification des fonds
+		// Vérification : le consul doit être chef de clan
+		if ((consul.getClan() == null) || !consul.isClanLeader())
+		{
+			consul.sendMessage("[Guilde] Vous devez être chef de votre propre clan pour fonder une guilde marchande.");
+			return null;
+		}
+
 		if (consul.getAdena() < cost)
 		{
 			consul.sendMessage("[Guilde] Fonds insuffisants pour créer la guilde.");
 			return null;
 		}
 
-		// Vérification du nom dupliqué
 		if (getGuildByName(name) != null)
 		{
 			consul.sendMessage("[Guilde] Une guilde avec ce nom existe déjà.");
 			return null;
 		}
 
-		// Vérification que le joueur n'est pas déjà dans une guilde
 		if (_playerToGuild.containsKey(consul.getObjectId()))
 		{
-			consul.sendMessage("[Guilde] Vous êtes déjà membre d'une guilde.");
+			consul.sendMessage("[Guilde] Vous êtes déjà membre d'une guilde marchande.");
 			return null;
 		}
 
-		// Débit de l'adena
 		consul.reduceAdena(ItemProcessType.FEE, cost, null, true);
 
-		// Insertion en DB
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement(
-				"INSERT INTO merchant_guilds (name, consul_obj_id, adena_treasury, level, " +
-				"total_adena_processed, cycle_adena_processed, cycle_license_ticks, cycle_tick_count) " +
-				"VALUES (?, ?, 0, 1, 0, 0, 0, 0)",
+				"INSERT INTO merchant_guilds (name, consul_obj_id, clan_id, adena_treasury, level, " +
+				"total_adena_processed, cycle_adena_processed, cycle_license_ticks, cycle_tick_count, has_merchant_permit) " +
+				"VALUES (?, ?, ?, 0, 1, 0, 0, 0, 0, 0)",
 				Statement.RETURN_GENERATED_KEYS))
 		{
 			ps.setString(1, name);
 			ps.setInt(2, consul.getObjectId());
+			ps.setInt(3, consul.getClan().getId());
 			ps.executeUpdate();
 
 			try (ResultSet generatedKeys = ps.getGeneratedKeys())
@@ -408,10 +363,9 @@ public class MerchantGuildManager
 				if (generatedKeys.next())
 				{
 					final int guildId = generatedKeys.getInt(1);
-					final MerchantGuild guild = new MerchantGuild(guildId, name, consul.getObjectId(), 0, 1, 0, 0, 0, 0);
+					final MerchantGuild guild = new MerchantGuild(guildId, name, consul.getObjectId(), consul.getClan().getId(), 0, 1, 0, 0, 0, 0, false);
 					_guildsById.put(guildId, guild);
 
-					// Ajoute le consul comme membre
 					final MerchantGuildMember consulMember = new MerchantGuildMember(consul.getObjectId(), guildId, MerchantGuildRank.CONSUL);
 					guild.addMember(consulMember);
 					_playerToGuild.put(consul.getObjectId(), guildId);
@@ -425,7 +379,7 @@ public class MerchantGuildManager
 						psMember.executeUpdate();
 					}
 
-					consul.sendMessage("[Guilde] La guilde '" + name + "' a été fondée.");
+					consul.sendMessage("[Guilde] La guilde marchande '" + name + "' a été fondée !");
 					return guild;
 				}
 			}
@@ -437,78 +391,37 @@ public class MerchantGuildManager
 		return null;
 	}
 
-	/**
-	 * Dissout une guilde et supprime toutes ses données en DB et en RAM.
-	 * @param guildId l'identifiant de la guilde à dissoudre
-	 */
 	public void disbandGuild(int guildId)
 	{
 		final MerchantGuild guild = _guildsById.remove(guildId);
-		if (guild == null)
-		{
-			return;
-		}
+		if (guild == null) return;
 
-		// Nettoyage RAM : index joueurs
 		for (MerchantGuildMember member : guild.getMembers())
 		{
 			_playerToGuild.remove(member.getPlayerObjId());
 		}
 
-		// Dépawne le marchand spécial si actif
-		final Npc specialNpc = _specialMerchantNpcs.remove(guildId);
-		if (specialNpc != null)
-		{
-			specialNpc.deleteMe();
-		}
-
-		// Dépawne les NPC sous licence
+		// Réinitialise les titres des NPC sous licence
 		for (MerchantLicense license : guild.getLicenses())
 		{
-			final Npc licensedNpc = _licensedNpcs.remove(license.getShopKey());
-			if (licensedNpc != null)
+			if (!license.isExpired())
 			{
-				licensedNpc.deleteMe();
+				clearNpcTitle(license.getNpcId());
 			}
 		}
 
-		// Suppression en DB
+		final Npc specialNpc = _specialMerchantNpcs.remove(guildId);
+		if (specialNpc != null) specialNpc.deleteMe();
+
 		try (Connection con = DatabaseFactory.getConnection())
 		{
-			try (PreparedStatement ps = con.prepareStatement("DELETE FROM merchant_guilds WHERE id = ?"))
+			for (String table : new String[]{"merchant_guilds", "merchant_guild_members", "merchant_guild_invitations", "merchant_licenses", "merchant_special_merchants", "merchant_license_bids"})
 			{
-				ps.setInt(1, guildId);
-				ps.executeUpdate();
-			}
-			try (PreparedStatement ps = con.prepareStatement("DELETE FROM merchant_guild_members WHERE guild_id = ?"))
-			{
-				ps.setInt(1, guildId);
-				ps.executeUpdate();
-			}
-			try (PreparedStatement ps = con.prepareStatement("DELETE FROM merchant_guild_invitations WHERE guild_id = ?"))
-			{
-				ps.setInt(1, guildId);
-				ps.executeUpdate();
-			}
-			try (PreparedStatement ps = con.prepareStatement("DELETE FROM merchant_licenses WHERE guild_id = ?"))
-			{
-				ps.setInt(1, guildId);
-				ps.executeUpdate();
-			}
-			try (PreparedStatement ps = con.prepareStatement("DELETE FROM merchant_special_items WHERE guild_id = ?"))
-			{
-				ps.setInt(1, guildId);
-				ps.executeUpdate();
-			}
-			try (PreparedStatement ps = con.prepareStatement("DELETE FROM merchant_special_merchants WHERE guild_id = ?"))
-			{
-				ps.setInt(1, guildId);
-				ps.executeUpdate();
-			}
-			try (PreparedStatement ps = con.prepareStatement("DELETE FROM merchant_license_bids WHERE guild_id = ?"))
-			{
-				ps.setInt(1, guildId);
-				ps.executeUpdate();
+				try (PreparedStatement ps = con.prepareStatement("DELETE FROM " + table + " WHERE " + (table.equals("merchant_guilds") ? "id" : "guild_id") + " = ?"))
+				{
+					ps.setInt(1, guildId);
+					ps.executeUpdate();
+				}
 			}
 		}
 		catch (Exception e)
@@ -519,59 +432,32 @@ public class MerchantGuildManager
 		LOGGER.info("MerchantGuildManager: Guilde #" + guildId + " '" + guild.getName() + "' dissoute.");
 	}
 
-	/**
-	 * Retourne une guilde par son identifiant.
-	 */
-	public MerchantGuild getGuildById(int id)
-	{
-		return _guildsById.get(id);
-	}
+	public MerchantGuild getGuildById(int id) { return _guildsById.get(id); }
 
-	/**
-	 * Retourne une guilde par son nom (insensible à la casse).
-	 */
 	public MerchantGuild getGuildByName(String name)
 	{
 		for (MerchantGuild guild : _guildsById.values())
 		{
-			if (guild.getName().equalsIgnoreCase(name))
-			{
-				return guild;
-			}
+			if (guild.getName().equalsIgnoreCase(name)) return guild;
 		}
 		return null;
 	}
 
-	/**
-	 * Retourne la guilde d'un joueur donné, ou null s'il n'en a pas.
-	 */
 	public MerchantGuild getGuildByPlayer(int playerObjId)
 	{
 		final Integer guildId = _playerToGuild.get(playerObjId);
 		return guildId != null ? _guildsById.get(guildId) : null;
 	}
 
-	/**
-	 * Retourne la liste de toutes les guildes.
-	 */
-	public List<MerchantGuild> getAllGuilds()
-	{
-		return new ArrayList<>(_guildsById.values());
-	}
+	public List<MerchantGuild> getAllGuilds() { return new ArrayList<>(_guildsById.values()); }
 
 	// =========================================================================
 	// 4. Gestion des membres
 	// =========================================================================
 
-	/**
-	 * Invite un joueur dans une guilde (crée une invitation valide 48h).
-	 * @param guildId identifiant de la guilde
-	 * @param playerObjId identifiant du joueur invité
-	 */
 	public void invitePlayer(int guildId, int playerObjId)
 	{
 		final long expiresAt = System.currentTimeMillis() + (48L * 60 * 60 * 1000);
-
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement(
 				"REPLACE INTO merchant_guild_invitations (player_obj_id, guild_id, expires_at) VALUES (?, ?, ?)"))
@@ -587,12 +473,6 @@ public class MerchantGuildManager
 		}
 	}
 
-	/**
-	 * Accepte l'invitation en attente pour un joueur.
-	 * Vérifie la validité, insère le membre en DB et en RAM, supprime l'invitation.
-	 * @param player le joueur qui accepte
-	 * @return true si l'acceptation a réussi
-	 */
 	public boolean acceptInvitation(Player player)
 	{
 		final MerchantGuild guild = getPendingInvitation(player.getObjectId());
@@ -604,13 +484,12 @@ public class MerchantGuildManager
 
 		if (_playerToGuild.containsKey(player.getObjectId()))
 		{
-			player.sendMessage("[Guilde] Vous êtes déjà dans une guilde.");
+			player.sendMessage("[Guilde] Vous êtes déjà dans une guilde marchande.");
 			return false;
 		}
 
 		try (Connection con = DatabaseFactory.getConnection())
 		{
-			// Insère le membre
 			try (PreparedStatement ps = con.prepareStatement(
 				"INSERT IGNORE INTO merchant_guild_members (player_obj_id, guild_id, rank_id) VALUES (?, ?, ?)"))
 			{
@@ -619,8 +498,6 @@ public class MerchantGuildManager
 				ps.setInt(3, MerchantGuildRank.APPRENTI.getId());
 				ps.executeUpdate();
 			}
-
-			// Supprime l'invitation
 			try (PreparedStatement ps = con.prepareStatement(
 				"DELETE FROM merchant_guild_invitations WHERE player_obj_id = ?"))
 			{
@@ -634,27 +511,16 @@ public class MerchantGuildManager
 			return false;
 		}
 
-		// Mise à jour RAM
-		final MerchantGuildMember member = new MerchantGuildMember(player.getObjectId(), guild.getId(), MerchantGuildRank.APPRENTI);
-		guild.addMember(member);
+		guild.addMember(new MerchantGuildMember(player.getObjectId(), guild.getId(), MerchantGuildRank.APPRENTI));
 		_playerToGuild.put(player.getObjectId(), guild.getId());
-
 		player.sendMessage("[Guilde] Vous avez rejoint la guilde '" + guild.getName() + "'.");
 		return true;
 	}
 
-	/**
-	 * Exclut un membre de la guilde.
-	 * @param guildId identifiant de la guilde
-	 * @param playerObjId identifiant du joueur à exclure
-	 */
 	public void kickMember(int guildId, int playerObjId)
 	{
 		final MerchantGuild guild = _guildsById.get(guildId);
-		if (guild == null)
-		{
-			return;
-		}
+		if (guild == null) return;
 
 		guild.removeMember(playerObjId);
 		_playerToGuild.remove(playerObjId);
@@ -673,83 +539,42 @@ public class MerchantGuildManager
 		}
 	}
 
-	/**
-	 * Monte d'un rang un membre (APPRENTI → NEGOCIANT → CONSUL).
-	 * @param guildId identifiant de la guilde
-	 * @param playerObjId identifiant du membre
-	 */
 	public void promoteMember(int guildId, int playerObjId)
 	{
 		final MerchantGuild guild = _guildsById.get(guildId);
-		if (guild == null)
-		{
-			return;
-		}
-
+		if (guild == null) return;
 		final MerchantGuildMember member = guild.getMember(playerObjId);
-		if (member == null)
-		{
-			return;
-		}
+		if (member == null) return;
 
 		MerchantGuildRank newRank = null;
 		switch (member.getRank())
 		{
-			case APPRENTI:
-				newRank = MerchantGuildRank.NEGOCIANT;
-				break;
-			case NEGOCIANT:
-				newRank = MerchantGuildRank.CONSUL;
-				break;
-			default:
-				// Déjà consul, pas de promotion possible
-				return;
+			case APPRENTI: newRank = MerchantGuildRank.NEGOCIANT; break;
+			case NEGOCIANT: newRank = MerchantGuildRank.CONSUL; break;
+			default: return;
 		}
-
 		member.setRank(newRank);
 		updateMemberRankInDB(playerObjId, guildId, newRank);
 	}
 
-	/**
-	 * Descend d'un rang un membre (CONSUL → NEGOCIANT → APPRENTI).
-	 * @param guildId identifiant de la guilde
-	 * @param playerObjId identifiant du membre
-	 */
 	public void demoteMember(int guildId, int playerObjId)
 	{
 		final MerchantGuild guild = _guildsById.get(guildId);
-		if (guild == null)
-		{
-			return;
-		}
-
+		if (guild == null) return;
 		final MerchantGuildMember member = guild.getMember(playerObjId);
-		if (member == null)
-		{
-			return;
-		}
+		if (member == null) return;
 
 		MerchantGuildRank newRank = null;
 		switch (member.getRank())
 		{
-			case CONSUL:
-				newRank = MerchantGuildRank.NEGOCIANT;
-				break;
-			case NEGOCIANT:
-				newRank = MerchantGuildRank.APPRENTI;
-				break;
-			default:
-				// Déjà apprenti, pas de rétrogradation possible
-				return;
+			case CONSUL: newRank = MerchantGuildRank.NEGOCIANT; break;
+			case NEGOCIANT: newRank = MerchantGuildRank.APPRENTI; break;
+			default: return;
 		}
-
 		member.setRank(newRank);
 		updateMemberRankInDB(playerObjId, guildId, newRank);
 	}
 
-	/**
-	 * Met à jour le rang d'un membre en base de données.
-	 */
 	private void updateMemberRankInDB(int playerObjId, int guildId, MerchantGuildRank rank)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -767,10 +592,6 @@ public class MerchantGuildManager
 		}
 	}
 
-	/**
-	 * Retourne la guilde pour laquelle le joueur a une invitation valide, ou null.
-	 * @param playerObjId identifiant du joueur
-	 */
 	public MerchantGuild getPendingInvitation(int playerObjId)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -782,13 +603,10 @@ public class MerchantGuildManager
 			{
 				if (rs.next())
 				{
-					final long expiresAt = rs.getLong("expires_at");
-					if (System.currentTimeMillis() <= expiresAt)
+					if (System.currentTimeMillis() <= rs.getLong("expires_at"))
 					{
 						return _guildsById.get(rs.getInt("guild_id"));
 					}
-
-					// Invitation expirée, on la purge
 					try (PreparedStatement psDel = con.prepareStatement(
 						"DELETE FROM merchant_guild_invitations WHERE player_obj_id = ?"))
 					{
@@ -805,10 +623,6 @@ public class MerchantGuildManager
 		return null;
 	}
 
-	/**
-	 * Supprime l'invitation en attente pour un joueur (refus explicite).
-	 * @param playerObjId identifiant du joueur qui refuse
-	 */
 	public void declineInvitation(int playerObjId)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
@@ -829,46 +643,22 @@ public class MerchantGuildManager
 	// =========================================================================
 
 	/**
-	 * Vérifie si un NPC spawné (par son objectId) est un NPC marchand sous licence actif.
-	 * @param npcObjectId l'objectId du NPC en jeu
-	 * @return true si ce NPC est enregistré comme NPC licencié actif
-	 */
-	public boolean isLicensedNpc(int npcObjectId)
-	{
-		for (Npc npc : _licensedNpcs.values())
-		{
-			if (npc.getObjectId() == npcObjectId)
-			{
-				return true;
-			}
-		}
-		return false;
-	}
-
-	/**
 	 * Retourne la licence active pour un NPC de boutique identifié par son template ID.
 	 * Utilisé pour intercepter les achats sur les NPC d'origine (ex. 30003 = épicerie Giran).
-	 * @param npcTemplateId l'ID de template du NPC vendeur
-	 * @return la MerchantLicense active, ou null si aucune licence active ne couvre ce NPC
 	 */
 	public MerchantLicense getActiveLicenseForNpcId(int npcTemplateId)
 	{
-		// Recherche la clé boutique correspondant à ce template NPC
 		String matchedShopKey = null;
-		for (Map.Entry<String, int[]> entry : LICENSABLE_SHOPS.entrySet())
+		for (Map.Entry<String, Integer> entry : LICENSABLE_SHOPS.entrySet())
 		{
-			if (entry.getValue()[0] == npcTemplateId)
+			if (entry.getValue() == npcTemplateId)
 			{
 				matchedShopKey = entry.getKey();
 				break;
 			}
 		}
-		if (matchedShopKey == null)
-		{
-			return null;
-		}
+		if (matchedShopKey == null) return null;
 
-		// Recherche la licence active pour cette boutique
 		for (MerchantGuild guild : _guildsById.values())
 		{
 			for (MerchantLicense license : guild.getLicenses())
@@ -884,41 +674,18 @@ public class MerchantGuildManager
 
 	/**
 	 * Retourne le taux de marge applicable selon l'ID du NPC de boutique.
-	 * @param npcId l'identifiant du NPC de référence de la boutique
-	 * @return taux de marge (ex. 0.01 = 1%)
 	 */
 	public double getMarginRateForNpc(int npcId)
 	{
 		switch (npcId)
 		{
-			// Boutiques d'épicerie (grocery)
-			case 30001:
-			case 30061:
-			case 30003:
-				return 0.01;
-			// Armes
-			case 30175:
-				return 0.025;
-			// Armures
-			case 30176:
-				return 0.025;
-			// Magie (réservé)
-			case 30177:
-				return 0.035;
-			// Forgeron (réservé)
-			case 30178:
-				return 0.04;
-			default:
-				return 0.01;
+			case 30001: case 30061: case 30003: return 0.01;  // 1% épiceries
+			case 30175: return 0.025;                         // 2.5% armes
+			case 30176: return 0.025;                         // 2.5% armures
+			default: return 0.01;
 		}
 	}
 
-	/**
-	 * Enregistre ou met à jour une enchère pour une boutique.
-	 * @param guildId identifiant de la guilde enchérissante
-	 * @param shopKey clé de la boutique
-	 * @param bidAmount montant de l'enchère en adena
-	 */
 	public void placeBid(int guildId, String shopKey, long bidAmount)
 	{
 		if (!LICENSABLE_SHOPS.containsKey(shopKey))
@@ -946,17 +713,16 @@ public class MerchantGuildManager
 
 	/**
 	 * Traite les enchères pour toutes les boutiques listées.
-	 * Si la licence active est expirée, attribue la boutique au plus haut enchérisseur,
-	 * spawne le NPC et notifie les joueurs concernés.
+	 * Appelée toutes les heures.
 	 */
 	public void processLicenseAuctions()
 	{
-		for (Map.Entry<String, int[]> entry : LICENSABLE_SHOPS.entrySet())
+		for (Map.Entry<String, Integer> entry : LICENSABLE_SHOPS.entrySet())
 		{
 			final String shopKey = entry.getKey();
-			final int[] shopData = entry.getValue(); // {npcId, x, y, z, heading}
+			final int npcId = entry.getValue();
 
-			// Vérifie si la licence active est expirée ou absente
+			// Vérifie si une licence active existe déjà
 			boolean needsNewLicense = true;
 			for (MerchantGuild guild : _guildsById.values())
 			{
@@ -968,13 +734,15 @@ public class MerchantGuildManager
 						break;
 					}
 				}
-				if (!needsNewLicense)
-				{
-					break;
-				}
+				if (!needsNewLicense) break;
 			}
 
-			if (!needsNewLicense)
+			// Si la licence vient d'expirer, on réinitialise le titre du NPC
+			if (needsNewLicense)
+			{
+				clearNpcTitle(npcId);
+			}
+			else
 			{
 				continue;
 			}
@@ -1003,54 +771,37 @@ public class MerchantGuildManager
 				continue;
 			}
 
-			if (winnerGuildId < 0)
-			{
-				continue;
-			}
+			if (winnerGuildId < 0) continue;
 
 			final MerchantGuild winnerGuild = _guildsById.get(winnerGuildId);
-			if (winnerGuild == null)
-			{
-				continue;
-			}
+			if (winnerGuild == null) continue;
 
-			// Débite l'enchère du trésor de la guilde
 			if (!winnerGuild.withdrawFromTreasury(highestBid))
 			{
-				LOGGER.warning("MerchantGuildManager.processLicenseAuctions: fonds insuffisants pour la guilde " + winnerGuild.getName() + " (enchère " + shopKey + ")");
+				LOGGER.warning("MerchantGuildManager.processLicenseAuctions: fonds insuffisants pour " + winnerGuild.getName());
 				continue;
 			}
 			saveGuild(winnerGuild);
 
-			// Durée de la licence : 15 jours
 			final long expiresAt = System.currentTimeMillis() + (15L * 24 * 60 * 60 * 1000);
-			final double marginRate = getMarginRateForNpc(shopData[0]);
+			final double marginRate = getMarginRateForNpc(npcId);
 
-			// Insère la licence en DB
 			int licenseId = -1;
 			try (Connection con = DatabaseFactory.getConnection();
 				PreparedStatement ps = con.prepareStatement(
-					"INSERT INTO merchant_licenses (guild_id, npc_id, shop_key, zone_name, spawn_x, spawn_y, spawn_z, heading, margin_rate, expires_at, adena_generated) " +
-					"VALUES (?, ?, ?, '', ?, ?, ?, ?, ?, ?, 0)",
+					"INSERT INTO merchant_licenses (guild_id, npc_id, shop_key, margin_rate, expires_at, adena_generated) VALUES (?, ?, ?, ?, ?, 0)",
 					Statement.RETURN_GENERATED_KEYS))
 			{
 				ps.setInt(1, winnerGuildId);
-				ps.setInt(2, shopData[0]);
+				ps.setInt(2, npcId);
 				ps.setString(3, shopKey);
-				ps.setInt(4, shopData[1]);
-				ps.setInt(5, shopData[2]);
-				ps.setInt(6, shopData[3]);
-				ps.setInt(7, shopData[4]);
-				ps.setDouble(8, marginRate);
-				ps.setLong(9, expiresAt);
+				ps.setDouble(4, marginRate);
+				ps.setLong(5, expiresAt);
 				ps.executeUpdate();
 
 				try (ResultSet generatedKeys = ps.getGeneratedKeys())
 				{
-					if (generatedKeys.next())
-					{
-						licenseId = generatedKeys.getInt(1);
-					}
+					if (generatedKeys.next()) licenseId = generatedKeys.getInt(1);
 				}
 			}
 			catch (Exception e)
@@ -1059,17 +810,13 @@ public class MerchantGuildManager
 				continue;
 			}
 
-			if (licenseId < 0)
-			{
-				continue;
-			}
+			if (licenseId < 0) continue;
 
-			// Crée la licence en RAM
-			final MerchantLicense newLicense = new MerchantLicense(licenseId, winnerGuildId, shopData[0], shopKey, "", shopData[1], shopData[2], shopData[3], shopData[4], marginRate, expiresAt, 0);
+			final MerchantLicense newLicense = new MerchantLicense(licenseId, winnerGuildId, npcId, shopKey, "", 0, 0, 0, 0, marginRate, expiresAt, 0);
 			winnerGuild.addLicense(newLicense);
 
-			// Spawne le NPC
-			spawnLicensedNpc(newLicense, winnerGuild.getName());
+			// Applique le titre de la guilde sur le NPC d'origine
+			setNpcTitle(npcId, winnerGuild.getName());
 
 			// Supprime les enchères pour ce shop
 			try (Connection con = DatabaseFactory.getConnection();
@@ -1083,81 +830,28 @@ public class MerchantGuildManager
 				LOGGER.warning("MerchantGuildManager.processLicenseAuctions (suppression enchères): " + e.getMessage());
 			}
 
-			// Notification serveur
-			Broadcast.toAllOnlinePlayers(new CreatureSay(null, ChatType.BATTLEFIELD, "Guilde Marchande", "La guilde '" + winnerGuild.getName() + "' a remporté la licence pour la boutique '" + shopKey + "'."));
+			Broadcast.toAllOnlinePlayers(new CreatureSay(null, ChatType.BATTLEFIELD, "Guilde Marchande",
+				"La guilde '" + winnerGuild.getName() + "' a remporté la licence pour la boutique '" + shopKey + "'."));
 
-			// Notification au consul de la guilde
 			final Player consul = World.getInstance().getPlayer(winnerGuild.getConsulObjId());
 			if (consul != null)
 			{
-				consul.sendMessage("[Guilde] Félicitations ! Votre guilde a obtenu la licence pour '" + shopKey + "'.");
+				consul.sendMessage("[Guilde] Félicitations ! Votre guilde contrôle désormais '" + shopKey + "'.");
 			}
 
-			LOGGER.info("MerchantGuildManager: Licence '" + shopKey + "' attribuée à la guilde '" + winnerGuild.getName() + "' (enchère: " + highestBid + ").");
+			LOGGER.info("MerchantGuildManager: Licence '" + shopKey + "' → '" + winnerGuild.getName() + "' (enchère: " + highestBid + ").");
 		}
 	}
 
 	/**
-	 * Spawne un NPC marchand sous licence à la position définie dans la licence.
-	 * Le NPC aura le titre de la guilde et son script value sera l'ID de la licence.
-	 * @param license la licence concernée
-	 * @param guildName le nom de la guilde propriétaire
-	 */
-	public void spawnLicensedNpc(MerchantLicense license, String guildName)
-	{
-		// Dépawne l'ancien NPC si présent
-		final Npc oldNpc = _licensedNpcs.remove(license.getShopKey());
-		if (oldNpc != null)
-		{
-			oldNpc.deleteMe();
-		}
-
-		try
-		{
-			final NpcTemplate template = NpcData.getInstance().getTemplate(LICENSED_NPC_TEMPLATE_ID);
-			if (template == null)
-			{
-				LOGGER.warning("MerchantGuildManager.spawnLicensedNpc: template " + LICENSED_NPC_TEMPLATE_ID + " introuvable !");
-				return;
-			}
-
-			final Npc npc = new Npc(template);
-			npc.setSpawn(null);
-			npc.setTitle(guildName);
-			npc.setHeading(license.getHeading());
-			// Stocke l'ID de la licence pour le handler d'achat
-			npc.setScriptValue(license.getId());
-			npc.spawnMe(license.getSpawnX(), license.getSpawnY(), license.getSpawnZ());
-
-			_licensedNpcs.put(license.getShopKey(), npc);
-		}
-		catch (Exception e)
-		{
-			LOGGER.warning("MerchantGuildManager.spawnLicensedNpc: " + e.getMessage());
-		}
-	}
-
-	/**
-	 * Variante directe appelée depuis le handler d'achat avec la licence déjà résolue.
-	 * Utilisée quand l'achat se fait sur le NPC d'origine (template ID matching).
-	 * @param license la licence marchande active
-	 * @param buyer le joueur acheteur
-	 * @param itemId identifiant de l'item acheté
-	 * @param count quantité achetée
-	 * @param pricePerItem prix unitaire en adena
+	 * Appelée depuis RequestBuyItem : prélève la marge sur un achat d'une boutique sous licence.
 	 */
 	public void onLicensedNpcBuy(MerchantLicense license, Player buyer, int itemId, long count, long pricePerItem)
 	{
-		if (license.isExpired())
-		{
-			return;
-		}
+		if (license.isExpired()) return;
 
 		final MerchantGuild ownerGuild = _guildsById.get(license.getGuildId());
-		if (ownerGuild == null)
-		{
-			return;
-		}
+		if (ownerGuild == null) return;
 
 		final long totalPrice = pricePerItem * count;
 		final long margin = (long) (totalPrice * license.getMarginRate());
@@ -1170,63 +864,29 @@ public class MerchantGuildManager
 	}
 
 	/**
-	 * Appelée depuis le handler d'achat lorsqu'un joueur achète à un NPC sous licence.
-	 * Calcule la marge, crédite le trésor de la guilde et enregistre la transaction.
-	 * @param npc le NPC marchand licencié (template 90210, script value = license ID)
-	 * @param buyer le joueur acheteur
-	 * @param itemId identifiant de l'item acheté
-	 * @param count quantité achetée
-	 * @param pricePerItem prix unitaire en adena
+	 * Applique le titre d'une guilde sur le NPC vendeur original (via SpawnTable).
 	 */
-	public void onLicensedNpcBuy(Npc npc, Player buyer, int itemId, long count, long pricePerItem)
+	private void setNpcTitle(int npcTemplateId, String title)
 	{
-		// Retrouve la licence via la script value du NPC
-		final int licenseId = npc.getScriptValue();
-
-		MerchantLicense foundLicense = null;
-		MerchantGuild ownerGuild = null;
-
-		for (MerchantGuild guild : _guildsById.values())
+		final Set<Spawn> spawns = SpawnTable.getInstance().getSpawns(npcTemplateId);
+		if (spawns == null) return;
+		for (Spawn spawn : spawns)
 		{
-			for (MerchantLicense license : guild.getLicenses())
+			final Npc npc = spawn.getLastSpawn();
+			if (npc != null)
 			{
-				if (license.getId() == licenseId)
-				{
-					foundLicense = license;
-					ownerGuild = guild;
-					break;
-				}
-			}
-			if (foundLicense != null)
-			{
-				break;
+				npc.setTitle(title);
+				npc.broadcastInfo();
 			}
 		}
+	}
 
-		if ((foundLicense == null) || (ownerGuild == null))
-		{
-			LOGGER.warning("MerchantGuildManager.onLicensedNpcBuy: licence #" + licenseId + " introuvable.");
-			return;
-		}
-
-		if (foundLicense.isExpired())
-		{
-			return;
-		}
-
-		// Calcul de la marge
-		final long totalPrice = pricePerItem * count;
-		final long margin = (long) (totalPrice * foundLicense.getMarginRate());
-
-		if (margin > 0)
-		{
-			ownerGuild.addToTreasury(margin);
-			ownerGuild.recordTransaction(totalPrice);
-			foundLicense.addAdenaGenerated(margin);
-
-			// Sauvegarde périodique (lazy) — on ne sauvegarde pas à chaque achat
-			// La sauvegarde complète se fera via saveAllTreasuries() chaque heure
-		}
+	/**
+	 * Efface le titre du NPC vendeur original.
+	 */
+	private void clearNpcTitle(int npcTemplateId)
+	{
+		setNpcTitle(npcTemplateId, "");
 	}
 
 	// =========================================================================
@@ -1234,33 +894,64 @@ public class MerchantGuildManager
 	// =========================================================================
 
 	/**
-	 * Spawne un marchand spécial pour la guilde et l'enregistre en DB.
-	 * @param guildId identifiant de la guilde
-	 * @param x coordonnée X
-	 * @param y coordonnée Y
-	 * @param z coordonnée Z
-	 * @param heading orientation
+	 * Achète un permis de marchand spécial pour la guilde (1M déduit du trésor).
 	 */
-	public void spawnSpecialMerchant(int guildId, int x, int y, int z, int heading)
+	public boolean buyMerchantPermit(int guildId)
 	{
 		final MerchantGuild guild = _guildsById.get(guildId);
-		if (guild == null)
-		{
-			return;
-		}
+		if (guild == null) return false;
 
 		if (!guild.canSpawnSpecialMerchant())
 		{
-			LOGGER.warning("MerchantGuildManager.spawnSpecialMerchant: la guilde '" + guild.getName() + "' n'a pas le niveau requis (4+).");
-			return;
+			return false;
 		}
 
-		// Dépawne le précédent si présent
-		final Npc oldNpc = _specialMerchantNpcs.remove(guildId);
-		if (oldNpc != null)
+		if (guild.hasPermit())
 		{
-			oldNpc.deleteMe();
+			return false; // déjà un permis actif
 		}
+
+		if (!guild.withdrawFromTreasury(MERCHANT_PERMIT_COST))
+		{
+			return false; // trésor insuffisant
+		}
+
+		guild.setHasPermit(true);
+		saveGuild(guild);
+		return true;
+	}
+
+	/**
+	 * Spawne le marchand spécial via la voiced command (.marchand).
+	 * Ne déduit rien — le permis a déjà été acheté.
+	 */
+	public boolean spawnSpecialMerchantFromCommand(int guildId, Player player)
+	{
+		final MerchantGuild guild = _guildsById.get(guildId);
+		if (guild == null) return false;
+
+		if (!guild.hasPermit())
+		{
+			player.sendMessage("[Guilde] Aucun permis actif. Rachetez-en un auprès du Greffier du Conseil.");
+			return false;
+		}
+
+		spawnSpecialMerchant(guildId, player.getX(), player.getY(), player.getZ(), player.getHeading(), true);
+		return true;
+	}
+
+	/**
+	 * Spawne physiquement le marchand spécial.
+	 * @param saveToDb true lors d'un nouveau spawn, false lors du rechargement au démarrage
+	 */
+	public void spawnSpecialMerchant(int guildId, int x, int y, int z, int heading, boolean saveToDb)
+	{
+		final MerchantGuild guild = _guildsById.get(guildId);
+		if (guild == null) return;
+
+		// Dépawne l'ancien si présent
+		final Npc oldNpc = _specialMerchantNpcs.remove(guildId);
+		if (oldNpc != null) oldNpc.deleteMe();
 
 		try
 		{
@@ -1277,7 +968,6 @@ public class MerchantGuildManager
 			npc.setHeading(heading);
 			npc.setScriptValue(guildId);
 			npc.spawnMe(x, y, z);
-
 			_specialMerchantNpcs.put(guildId, npc);
 		}
 		catch (Exception e)
@@ -1286,35 +976,34 @@ public class MerchantGuildManager
 			return;
 		}
 
-		// Enregistrement en DB
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement ps = con.prepareStatement(
-				"REPLACE INTO merchant_special_merchants (guild_id, x, y, z, heading, active) VALUES (?, ?, ?, ?, ?, 1)"))
+		if (saveToDb)
 		{
-			ps.setInt(1, guildId);
-			ps.setInt(2, x);
-			ps.setInt(3, y);
-			ps.setInt(4, z);
-			ps.setInt(5, heading);
-			ps.executeUpdate();
-		}
-		catch (Exception e)
-		{
-			LOGGER.warning("MerchantGuildManager.spawnSpecialMerchant (DB): " + e.getMessage());
+			try (Connection con = DatabaseFactory.getConnection();
+				PreparedStatement ps = con.prepareStatement(
+					"REPLACE INTO merchant_special_merchants (guild_id, x, y, z, heading, active) VALUES (?, ?, ?, ?, ?, 1)"))
+			{
+				ps.setInt(1, guildId);
+				ps.setInt(2, x);
+				ps.setInt(3, y);
+				ps.setInt(4, z);
+				ps.setInt(5, heading);
+				ps.executeUpdate();
+			}
+			catch (Exception e)
+			{
+				LOGGER.warning("MerchantGuildManager.spawnSpecialMerchant (DB): " + e.getMessage());
+			}
 		}
 	}
 
 	/**
-	 * Retire le marchand spécial d'une guilde du monde et le marque inactif en DB.
-	 * @param guildId identifiant de la guilde
+	 * Retire le marchand spécial du monde (despawn volontaire par le consul).
+	 * Le permis est conservé.
 	 */
 	public void despawnSpecialMerchant(int guildId)
 	{
 		final Npc npc = _specialMerchantNpcs.remove(guildId);
-		if (npc != null)
-		{
-			npc.deleteMe();
-		}
+		if (npc != null) npc.deleteMe();
 
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement(
@@ -1330,183 +1019,76 @@ public class MerchantGuildManager
 	}
 
 	/**
-	 * Ajoute un item à la liste de vente du marchand spécial d'une guilde.
-	 * @param guildId identifiant de la guilde
-	 * @param itemId identifiant de l'item
-	 * @param price prix de vente en adena
-	 * @param count stock disponible (-1 = illimité)
+	 * Appelée par SpecialMerchantAI.onKill — consomme le permis.
 	 */
-	public void addSpecialItem(int guildId, int itemId, long price, int count)
+	public void onSpecialMerchantKilled(Npc npc)
 	{
+		final int guildId = npc.getScriptValue();
+		_specialMerchantNpcs.remove(guildId);
+
 		final MerchantGuild guild = _guildsById.get(guildId);
-		if (guild == null)
+		if (guild != null)
 		{
-			return;
-		}
+			guild.setHasPermit(false);
+			saveGuild(guild);
 
-		try (Connection con = DatabaseFactory.getConnection();
-			PreparedStatement ps = con.prepareStatement(
-				"INSERT INTO merchant_special_items (guild_id, item_id, price, count) VALUES (?, ?, ?, ?)",
-				Statement.RETURN_GENERATED_KEYS))
-		{
-			ps.setInt(1, guildId);
-			ps.setInt(2, itemId);
-			ps.setLong(3, price);
-			ps.setInt(4, count);
-			ps.executeUpdate();
-
-			try (ResultSet generatedKeys = ps.getGeneratedKeys())
+			// Notifie le consul en ligne
+			final Player consul = World.getInstance().getPlayer(guild.getConsulObjId());
+			if (consul != null)
 			{
-				if (generatedKeys.next())
-				{
-					final int id = generatedKeys.getInt(1);
-					guild.addSpecialItem(new MerchantSpecialItem(id, guildId, itemId, price, count));
-				}
+				consul.sendMessage("[Guilde] Votre Marchand Spécial a été tué ! Rachetez un permis auprès du Greffier du Conseil pour en déployer un nouveau.");
 			}
 		}
-		catch (Exception e)
-		{
-			LOGGER.warning("MerchantGuildManager.addSpecialItem: " + e.getMessage());
-		}
-	}
 
-	/**
-	 * Supprime un item de la liste de vente du marchand spécial d'une guilde.
-	 * @param guildId identifiant de la guilde
-	 * @param itemId identifiant de l'item à retirer
-	 */
-	public void removeSpecialItem(int guildId, int itemId)
-	{
-		final MerchantGuild guild = _guildsById.get(guildId);
-		if (guild == null)
-		{
-			return;
-		}
-
-		guild.removeSpecialItem(itemId);
-
+		// Marque inactif en DB
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement(
-				"DELETE FROM merchant_special_items WHERE guild_id = ? AND item_id = ?"))
+				"UPDATE merchant_special_merchants SET active = 0 WHERE guild_id = ?"))
 		{
 			ps.setInt(1, guildId);
-			ps.setInt(2, itemId);
 			ps.executeUpdate();
 		}
 		catch (Exception e)
 		{
-			LOGGER.warning("MerchantGuildManager.removeSpecialItem: " + e.getMessage());
+			LOGGER.warning("MerchantGuildManager.onSpecialMerchantKilled: " + e.getMessage());
 		}
+
+		LOGGER.info("MerchantGuildManager: Marchand spécial de la guilde #" + guildId + " tué.");
 	}
 
 	/**
-	 * Appelée lorsqu'un joueur achète un item auprès du marchand spécial.
-	 * Vérifie le stock, débite l'acheteur et crédite le trésor de la guilde.
-	 * @param npc le NPC marchand spécial
-	 * @param buyer le joueur acheteur
-	 * @param itemId identifiant de l'item acheté
-	 * @param count quantité achetée
+	 * Appelée depuis RequestBuyItem : crédite 100% du montant total au trésor de la guilde.
 	 */
-	public void onSpecialMerchantBuy(Npc npc, Player buyer, int itemId, int count)
+	public void onSpecialMerchantBuy(Npc npc, Player buyer, long subTotal)
 	{
 		final int guildId = npc.getScriptValue();
 		final MerchantGuild guild = _guildsById.get(guildId);
-		if (guild == null)
-		{
-			buyer.sendMessage("[Marchand] Ce marchand n'est plus actif.");
-			return;
-		}
+		if (guild == null) return;
 
-		// Recherche l'item dans la liste de vente
-		MerchantSpecialItem specialItem = null;
-		for (MerchantSpecialItem si : guild.getSpecialItems())
-		{
-			if (si.getItemId() == itemId)
-			{
-				specialItem = si;
-				break;
-			}
-		}
+		guild.addToTreasury(subTotal);
+		guild.recordTransaction(subTotal);
+	}
 
-		if (specialItem == null)
-		{
-			buyer.sendMessage("[Marchand] Cet article n'est pas disponible.");
-			return;
-		}
-
-		// Vérification du stock
-		if (!specialItem.isUnlimited() && (specialItem.getCount() < count))
-		{
-			buyer.sendMessage("[Marchand] Stock insuffisant (disponible : " + specialItem.getCount() + ").");
-			return;
-		}
-
-		final long totalCost = specialItem.getPrice() * count;
-
-		// Vérification des fonds de l'acheteur
-		if (buyer.getAdena() < totalCost)
-		{
-			buyer.sendMessage("[Marchand] Fonds insuffisants.");
-			return;
-		}
-
-		// Débit de l'acheteur
-		buyer.reduceAdena(ItemProcessType.BUY, totalCost, npc, true);
-
-		// Crédit du trésor de la guilde
-		guild.addToTreasury(totalCost);
-		guild.recordTransaction(totalCost);
-
-		// Décrémente le stock si non illimité
-		if (!specialItem.isUnlimited())
-		{
-			final int newCount = specialItem.getCount() - count;
-			specialItem.setCount(newCount);
-
-			// Mise à jour du stock en DB
-			try (Connection con = DatabaseFactory.getConnection();
-				PreparedStatement ps = con.prepareStatement(
-					"UPDATE merchant_special_items SET count = ? WHERE id = ?"))
-			{
-				ps.setInt(1, newCount);
-				ps.setInt(2, specialItem.getId());
-				ps.executeUpdate();
-			}
-			catch (Exception e)
-			{
-				LOGGER.warning("MerchantGuildManager.onSpecialMerchantBuy (stock): " + e.getMessage());
-			}
-		}
-
-		// Donne l'item à l'acheteur
-		buyer.getInventory().addItem(ItemProcessType.BUY, itemId, count, buyer, npc);
+	/**
+	 * Retourne le NPC marchand spécial actif pour une guilde, ou null.
+	 */
+	public Npc getSpecialMerchantNpc(int guildId)
+	{
+		return _specialMerchantNpcs.get(guildId);
 	}
 
 	// =========================================================================
 	// 7. Cycle et classement (15 jours)
 	// =========================================================================
 
-	/**
-	 * Lance les tâches planifiées du cycle marchand.
-	 * - Toutes les heures : tick des licences + sauvegarde des trésors.
-	 * - Tous les 15 jours : clôture du cycle et attribution du château.
-	 */
 	public void startCycleTasks()
 	{
-		// Annule les tâches précédentes si présentes
-		if (_hourlyTask != null)
-		{
-			_hourlyTask.cancel(false);
-		}
-		if (_cycleTask != null)
-		{
-			_cycleTask.cancel(false);
-		}
+		if (_hourlyTask != null) _hourlyTask.cancel(false);
+		if (_cycleTask != null) _cycleTask.cancel(false);
 
 		final long oneHourMs = 60L * 60 * 1000;
 		final long fifteenDaysMs = 15L * 24 * 60 * 60 * 1000;
 
-		// Tâche horaire : tick des licences, traitement des enchères et sauvegarde des trésors
 		_hourlyTask = ThreadPool.scheduleAtFixedRate(() ->
 		{
 			try
@@ -1524,7 +1106,6 @@ public class MerchantGuildManager
 			}
 		}, oneHourMs, oneHourMs);
 
-		// Tâche de cycle : clôture tous les 15 jours
 		_cycleTask = ThreadPool.scheduleAtFixedRate(() ->
 		{
 			try
@@ -1537,79 +1118,57 @@ public class MerchantGuildManager
 			}
 		}, fifteenDaysMs, fifteenDaysMs);
 
-		LOGGER.info("MerchantGuildManager: Tâches de cycle démarrées (toutes les heures + tous les 15 jours).");
+		LOGGER.info("MerchantGuildManager: Tâches de cycle démarrées.");
 	}
 
-	/**
-	 * Clôture le cycle en cours :
-	 * - Calcule les scores et trouve le gagnant.
-	 * - Assigne la propriété du château de Giran à la guilde gagnante.
-	 * - Annonce le résultat à tous les joueurs en ligne.
-	 * - Réinitialise les cycles de toutes les guildes.
-	 * - Sauvegarde toutes les guildes en DB.
-	 */
 	public void closeCycleAndAwardCastle()
 	{
-		if (_guildsById.isEmpty())
-		{
-			return;
-		}
+		if (_guildsById.isEmpty()) return;
 
-		// Calcul du classement
 		final List<MerchantGuild> ranked = getRanking();
-		if (ranked.isEmpty())
-		{
-			return;
-		}
+		if (ranked.isEmpty()) return;
 
 		final MerchantGuild winner = ranked.get(0);
 
-		// Tente d'assigner le château de Giran
+		// Attribution du château de Giran via ClanTable (ne nécessite pas que le consul soit en ligne)
 		try
 		{
 			final Castle giran = CastleManager.getInstance().getCastle("giran");
 			if (giran != null)
 			{
-				// Retrouve le clan du consul gagnant
-				final Player consul = World.getInstance().getPlayer(winner.getConsulObjId());
-				if ((consul != null) && (consul.getClan() != null))
+				final Clan winnerClan = ClanTable.getInstance().getClan(winner.getClanId());
+				if (winnerClan != null)
 				{
-					giran.setOwner(consul.getClan());
-					LOGGER.info("MerchantGuildManager.closeCycleAndAwardCastle: Château de Giran attribué au clan '" + consul.getClan().getName() + "' (guilde '" + winner.getName() + "').");
+					giran.setOwner(winnerClan);
+					LOGGER.info("MerchantGuildManager: Château de Giran attribué au clan '" + winnerClan.getName() + "' (guilde '" + winner.getName() + "').");
 				}
 				else
 				{
-					LOGGER.warning("MerchantGuildManager.closeCycleAndAwardCastle: consul de la guilde gagnante '" + winner.getName() + "' hors ligne ou sans clan — château non attribué.");
+					LOGGER.warning("MerchantGuildManager: clan #" + winner.getClanId() + " introuvable pour la guilde '" + winner.getName() + "'.");
 				}
 			}
 			else
 			{
-				LOGGER.warning("MerchantGuildManager.closeCycleAndAwardCastle: château 'giran' introuvable.");
+				LOGGER.warning("MerchantGuildManager: château 'giran' introuvable.");
 			}
 		}
 		catch (Exception e)
 		{
-			LOGGER.warning("MerchantGuildManager.closeCycleAndAwardCastle (château): " + e.getMessage());
+			LOGGER.warning("MerchantGuildManager.closeCycleAndAwardCastle: " + e.getMessage());
 		}
 
-		// Annonce serveur
-		Broadcast.toAllOnlinePlayers(new CreatureSay(null, ChatType.BATTLEFIELD, "Guildes Marchandes", "La guilde '" + winner.getName() + "' a remporté le cycle marchand avec un score de " + (long) winner.getCycleScore() + " adenas ! Elle prend le contrôle de Giran."));
+		Broadcast.toAllOnlinePlayers(new CreatureSay(null, ChatType.BATTLEFIELD, "Guildes Marchandes",
+			"La guilde '" + winner.getName() + "' a dominé ce cycle et prend le contrôle du château de Giran !"));
 
-		// Réinitialisation des cycles
 		for (MerchantGuild guild : _guildsById.values())
 		{
 			guild.resetCycle();
 		}
-
-		// Sauvegarde en DB
 		saveAllTreasuries();
 
 		LOGGER.info("MerchantGuildManager: Cycle clôturé. Gagnant : " + winner.getName() + " (score=" + (long) winner.getCycleScore() + ").");
 	}
 
-	/**
-	 * Retourne la liste de toutes les guildes triée par score de cycle (décroissant).
-	 */
 	public List<MerchantGuild> getRanking()
 	{
 		final List<MerchantGuild> list = new ArrayList<>(_guildsById.values());
@@ -1621,26 +1180,24 @@ public class MerchantGuildManager
 	// 8. Sauvegarde DB
 	// =========================================================================
 
-	/**
-	 * Sauvegarde les données d'une guilde en base de données.
-	 * @param guild la guilde à sauvegarder
-	 */
 	public void saveGuild(MerchantGuild guild)
 	{
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement(
-				"UPDATE merchant_guilds SET consul_obj_id = ?, adena_treasury = ?, level = ?, " +
-				"total_adena_processed = ?, cycle_adena_processed = ?, cycle_license_ticks = ?, cycle_tick_count = ? " +
-				"WHERE id = ?"))
+				"UPDATE merchant_guilds SET consul_obj_id = ?, clan_id = ?, adena_treasury = ?, level = ?, " +
+				"total_adena_processed = ?, cycle_adena_processed = ?, cycle_license_ticks = ?, cycle_tick_count = ?, " +
+				"has_merchant_permit = ? WHERE id = ?"))
 		{
 			ps.setInt(1, guild.getConsulObjId());
-			ps.setLong(2, guild.getAdenaTreasury());
-			ps.setInt(3, guild.getLevel());
-			ps.setLong(4, guild.getTotalAdenaProcessed());
-			ps.setLong(5, guild.getCycleAdenaProcessed());
-			ps.setInt(6, guild.getCycleLicenseTicks());
-			ps.setInt(7, guild.getCycleTickCount());
-			ps.setInt(8, guild.getId());
+			ps.setInt(2, guild.getClanId());
+			ps.setLong(3, guild.getAdenaTreasury());
+			ps.setInt(4, guild.getLevel());
+			ps.setLong(5, guild.getTotalAdenaProcessed());
+			ps.setLong(6, guild.getCycleAdenaProcessed());
+			ps.setInt(7, guild.getCycleLicenseTicks());
+			ps.setInt(8, guild.getCycleTickCount());
+			ps.setInt(9, guild.hasPermit() ? 1 : 0);
+			ps.setInt(10, guild.getId());
 			ps.executeUpdate();
 		}
 		catch (Exception e)
@@ -1649,16 +1206,12 @@ public class MerchantGuildManager
 		}
 	}
 
-	/**
-	 * Sauvegarde le trésor de toutes les guildes en base de données.
-	 * Appelée périodiquement (toutes les heures) par la tâche planifiée.
-	 */
 	public void saveAllTreasuries()
 	{
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement(
-				"UPDATE merchant_guilds SET adena_treasury = ?, cycle_adena_processed = ?, " +
-				"total_adena_processed = ?, level = ?, cycle_license_ticks = ?, cycle_tick_count = ? WHERE id = ?"))
+				"UPDATE merchant_guilds SET adena_treasury = ?, cycle_adena_processed = ?, total_adena_processed = ?, " +
+				"level = ?, cycle_license_ticks = ?, cycle_tick_count = ?, has_merchant_permit = ? WHERE id = ?"))
 		{
 			for (MerchantGuild guild : _guildsById.values())
 			{
@@ -1668,7 +1221,8 @@ public class MerchantGuildManager
 				ps.setInt(4, guild.getLevel());
 				ps.setInt(5, guild.getCycleLicenseTicks());
 				ps.setInt(6, guild.getCycleTickCount());
-				ps.setInt(7, guild.getId());
+				ps.setInt(7, guild.hasPermit() ? 1 : 0);
+				ps.setInt(8, guild.getId());
 				ps.addBatch();
 			}
 			ps.executeBatch();

@@ -282,6 +282,7 @@ import handlers.voicedcommandhandlers.CampVoicedCommand;
 import handlers.voicedcommandhandlers.ChangePassword;
 import handlers.voicedcommandhandlers.ChatAdmin;
 import handlers.voicedcommandhandlers.CompanionVoicedCommand;
+import handlers.voicedcommandhandlers.MerchantGuildVoicedCommand;
 import handlers.voicedcommandhandlers.Description;
 import handlers.voicedcommandhandlers.Lang;
 import handlers.voicedcommandhandlers.Offline;
@@ -567,7 +568,8 @@ public class MasterHandler
 			Description.class,
 			RPDice.class,
 			CampVoicedCommand.class,
-			CompanionVoicedCommand.class
+			CompanionVoicedCommand.class,
+			MerchantGuildVoicedCommand.class
 		},
 		{
 			// Target Handlers
