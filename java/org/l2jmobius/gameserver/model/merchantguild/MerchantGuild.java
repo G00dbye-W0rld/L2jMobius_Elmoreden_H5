@@ -50,7 +50,7 @@ public class MerchantGuild
 
 	public int getMaxLicenses()
 	{
-		return MAX_LICENSES[Math.min(_level - 1, MAX_LICENSES.length - 1)];
+		return MAX_LICENSES[Math.max(0, Math.min(_level - 1, MAX_LICENSES.length - 1))];
 	}
 
 	public boolean canAccessGiran()

@@ -110,29 +110,34 @@ public class RequestBuyItem extends ClientPacket
 		Creature merchant = null;
 		if (!player.isGM() && (_listId != CUSTOM_CB_SELL_LIST))
 		{
-			if (!(target instanceof Merchant) || (!player.isInsideRadius3D(target, INTERACTION_DISTANCE)) || (player.getInstanceId() != target.getInstanceId()))
+			// Accepte les marchands standards ET le Marchand Spécial de guilde (NPC Folk 90210)
+			final boolean isSpecialGuildMerchant = (target instanceof Npc) && (((Npc) target).getId() == MerchantGuildManager.SPECIAL_MERCHANT_TEMPLATE_ID);
+			if ((!isSpecialGuildMerchant && !(target instanceof Merchant)) || (!player.isInsideRadius3D(target, INTERACTION_DISTANCE)) || (player.getInstanceId() != target.getInstanceId()))
 			{
 				player.sendPacket(ActionFailed.STATIC_PACKET);
 				return;
 			}
 			merchant = target.asCreature();
 		}
-		
+
 		double castleTaxRate = 0;
 		double baseTaxRate = 0;
+		double guildTaxRate = 0;
+		MerchantLicense mgLicense = null;
+
 		if ((merchant == null) && !player.isGM() && (_listId != CUSTOM_CB_SELL_LIST))
 		{
 			player.sendPacket(ActionFailed.STATIC_PACKET);
 			return;
 		}
-		
+
 		final BuyListHolder buyList = BuyListData.getInstance().getBuyList(_listId);
 		if (buyList == null)
 		{
 			PunishmentManager.handleIllegalPlayerAction(player, "Warning!! Character " + player.getName() + " of account " + player.getAccountName() + " sent a false BuyList list_id " + _listId, Config.DEFAULT_PUNISH);
 			return;
 		}
-		
+
 		if (merchant != null)
 		{
 			if (!buyList.isNpcAllowed(merchant.getId()))
@@ -140,82 +145,99 @@ public class RequestBuyItem extends ClientPacket
 				player.sendPacket(ActionFailed.STATIC_PACKET);
 				return;
 			}
-			
+
 			if (merchant instanceof Merchant)
 			{
 				castleTaxRate = ((Merchant) merchant).getMpc().getCastleTaxRate();
 				baseTaxRate = ((Merchant) merchant).getMpc().getBaseTaxRate();
 			}
-			else
+			// Boutique sous licence de guilde : taxe visible sur le prix acheteur
+			else if (merchant instanceof Npc)
 			{
-				baseTaxRate = 0.5;
+				final int merchantNpcId = merchant.getId();
+				if (merchantNpcId != MerchantGuildManager.SPECIAL_MERCHANT_TEMPLATE_ID)
+				{
+					mgLicense = MerchantGuildManager.getInstance().getActiveLicenseForNpcId(merchantNpcId);
+					if (mgLicense != null)
+					{
+						guildTaxRate = mgLicense.getMarginRate();
+					}
+				}
 			}
 		}
 		
 		long subTotal = 0;
-		
+		long guildTaxTotal = 0;
+
 		// Check for buylist validity and calculates summary values
 		long slots = 0;
 		long weight = 0;
 		for (ItemHolder i : _items)
 		{
 			long price = -1;
-			
+
 			final Product product = buyList.getProductByItemId(i.getId());
 			if (product == null)
 			{
 				PunishmentManager.handleIllegalPlayerAction(player, "Warning!! Character " + player.getName() + " of account " + player.getAccountName() + " sent a false BuyList list_id " + _listId + " and item_id " + i.getId(), Config.DEFAULT_PUNISH);
 				return;
 			}
-			
+
 			if (!product.getItem().isStackable() && (i.getCount() > 1))
 			{
 				PunishmentManager.handleIllegalPlayerAction(player, "Warning!! Character " + player.getName() + " of account " + player.getAccountName() + " tried to purchase invalid quantity of items at the same time.", Config.DEFAULT_PUNISH);
 				player.sendPacket(SystemMessageId.YOU_HAVE_EXCEEDED_THE_QUANTITY_THAT_CAN_BE_INPUTTED);
 				return;
 			}
-			
+
 			price = product.getPrice();
 			if ((product.getItemId() >= 3960) && (product.getItemId() <= 4026))
 			{
 				price *= Config.RATE_SIEGE_GUARDS_PRICE;
 			}
-			
+
 			if (price < 0)
 			{
 				PacketLogger.warning("ERROR, no price found .. wrong buylist ??");
 				player.sendPacket(ActionFailed.STATIC_PACKET);
 				return;
 			}
-			
+
 			if ((price == 0) && !player.isGM() && Config.ONLY_GM_ITEMS_FREE)
 			{
 				player.sendMessage("Ohh Cheat does not work? You have a problem now!");
 				PunishmentManager.handleIllegalPlayerAction(player, "Warning!! Character " + player.getName() + " of account " + player.getAccountName() + " tried buy item for 0 adena.", Config.DEFAULT_PUNISH);
 				return;
 			}
-			
+
 			// trying to buy more then available
 			if (product.hasLimitedStock() && (i.getCount() > product.getCount()))
 			{
 				player.sendPacket(ActionFailed.STATIC_PACKET);
 				return;
 			}
-			
+
 			if ((MAX_ADENA / i.getCount()) < price)
 			{
 				PunishmentManager.handleIllegalPlayerAction(player, "Warning!! Character " + player.getName() + " of account " + player.getAccountName() + " tried to purchase over " + MAX_ADENA + " adena worth of goods.", Config.DEFAULT_PUNISH);
 				return;
 			}
-			// first calculate price per item with tax, then multiply by count
-			price = (long) (price * (1 + castleTaxRate + baseTaxRate));
+
+			// Taxe guilde : calculée sur le prix de base avant autres taxes
+			if (guildTaxRate > 0)
+			{
+				guildTaxTotal += (long) (price * guildTaxRate) * i.getCount();
+			}
+
+			// first calculate price per item with all taxes, then multiply by count
+			price = (long) (price * (1 + castleTaxRate + baseTaxRate + guildTaxRate));
 			subTotal += i.getCount() * price;
 			if (subTotal > MAX_ADENA)
 			{
 				PunishmentManager.handleIllegalPlayerAction(player, "Warning!! Character " + player.getName() + " of account " + player.getAccountName() + " tried to purchase over " + MAX_ADENA + " adena worth of goods.", Config.DEFAULT_PUNISH);
 				return;
 			}
-			
+
 			weight += i.getCount() * product.getItem().getWeight();
 			if (player.getInventory().getItemByItemId(product.getItemId()) == null)
 			{
@@ -282,21 +304,10 @@ public class RequestBuyItem extends ClientPacket
 				// Marchand spécial : 100% des bénéfices dans le trésor de la guilde
 				MerchantGuildManager.getInstance().onSpecialMerchantBuy(merchantNpc, player, subTotal);
 			}
-			else
+			else if ((mgLicense != null) && (guildTaxTotal > 0))
 			{
-				// Boutique sous licence : prélèvement de la marge si applicable
-				final MerchantLicense mgLicense = MerchantGuildManager.getInstance().getActiveLicenseForNpcId(merchantNpc.getId());
-				if (mgLicense != null)
-				{
-					for (ItemHolder i : _items)
-					{
-						final Product product = buyList.getProductByItemId(i.getId());
-						if (product != null)
-						{
-							MerchantGuildManager.getInstance().onLicensedNpcBuy(mgLicense, player, i.getId(), i.getCount(), product.getPrice());
-						}
-					}
-				}
+				// Boutique sous licence : la taxe a été prélevée sur l'acheteur, on la crédite au trésor
+				MerchantGuildManager.getInstance().onLicensedNpcBuy(mgLicense, guildTaxTotal);
 			}
 		}
 		

@@ -7,6 +7,7 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -53,7 +54,30 @@ public class MerchantGuildManager
 	public static final int SPECIAL_MERCHANT_TEMPLATE_ID = 90210;
 
 	/** Coût d'achat d'un permis de marchand spécial (déduit du trésor). */
-	public static final long MERCHANT_PERMIT_COST = 1_000_000L;
+	public static final long MERCHANT_PERMIT_COST = 5_000_000L; // 5 Lingots
+
+	// =========================================================================
+	// Gold Bar (Lingot d'Or) — monnaie forte des guildes marchandes
+	// =========================================================================
+
+	/** ID de l'item Lingot d'Or. */
+	public static final int GOLD_BAR_ID = 3470;
+
+	/** Valeur d'un Lingot d'Or en Adenas. */
+	public static final long GOLD_BAR_VALUE = 1_000_000L;
+
+	/** Enchère minimale : 1 Lingot d'Or. */
+	public static final long MIN_BID_LINGOTS = 1L;
+
+	// =========================================================================
+	// Paliers de taxe — appliqués sur le prix payé par l'acheteur
+	// =========================================================================
+
+	/** Taux de taxe pour chaque palier (0 = Discret 5%, 1 = Standard 20%, 2 = Gourmand 50%). */
+	public static final double[] TAX_TIERS = { 0.05, 0.20, 0.50 };
+
+	/** Labels affichés au Consul. */
+	public static final String[] TAX_TIER_LABELS = { "Discret (5%)", "Standard (20%)", "Gourmand (50%)" };
 
 	// =========================================================================
 	// Boutiques disponibles à la licence : shopKey → npcId original
@@ -63,13 +87,35 @@ public class MerchantGuildManager
 	public static final Map<String, Integer> LICENSABLE_SHOPS;
 	static
 	{
-		final Map<String, Integer> shops = new HashMap<>();
-		shops.put("Épicerie de Gludio",  30001);
-		shops.put("Épicerie de Dion",    30061);
-		shops.put("Épicerie de Giran",   30003);
+		// LinkedHashMap : ordre d'insertion garanti (nécessaire pour l'index dans les enchères)
+		final Map<String, Integer> shops = new LinkedHashMap<>();
+		shops.put("Epicerie de Gludio",  30001);
+		shops.put("Epicerie de Dion",    30061);
+		shops.put("Epicerie de Giran",   30003);
 		shops.put("Armurerie de Giran",  30175);
 		shops.put("Tanneur de Giran",    30176);
 		LICENSABLE_SHOPS = Collections.unmodifiableMap(shops);
+	}
+
+	/**
+	 * Retourne la clé de boutique par son index (0-based) dans LICENSABLE_SHOPS.
+	 * Retourne null si l'index est hors bornes.
+	 */
+	public static String getShopKeyByIndex(int index)
+	{
+		int i = 0;
+		for (String key : LICENSABLE_SHOPS.keySet())
+		{
+			if (i == index) return key;
+			i++;
+		}
+		return null;
+	}
+
+	/** Nombre de boutiques disponibles à la licence. */
+	public static int getShopCount()
+	{
+		return LICENSABLE_SHOPS.size();
 	}
 
 	// =========================================================================
@@ -269,8 +315,6 @@ public class MerchantGuildManager
 							guildId,
 							rs.getInt("npc_id"),
 							rs.getString("shop_key"),
-							"",
-							0, 0, 0, 0,
 							rs.getDouble("margin_rate"),
 							rs.getLong("expires_at"),
 							rs.getLong("adena_generated")
@@ -346,16 +390,20 @@ public class MerchantGuildManager
 
 		consul.reduceAdena(ItemProcessType.FEE, cost, null, true);
 
+		// La totalité de la mise de fondation est versée dans le trésor de départ
+		final long startingTreasury = cost;
+
 		try (Connection con = DatabaseFactory.getConnection();
 			PreparedStatement ps = con.prepareStatement(
 				"INSERT INTO merchant_guilds (name, consul_obj_id, clan_id, adena_treasury, level, " +
 				"total_adena_processed, cycle_adena_processed, cycle_license_ticks, cycle_tick_count, has_merchant_permit) " +
-				"VALUES (?, ?, ?, 0, 1, 0, 0, 0, 0, 0)",
+				"VALUES (?, ?, ?, ?, 1, 0, 0, 0, 0, 0)",
 				Statement.RETURN_GENERATED_KEYS))
 		{
 			ps.setString(1, name);
 			ps.setInt(2, consul.getObjectId());
 			ps.setInt(3, consul.getClan().getId());
+			ps.setLong(4, startingTreasury);
 			ps.executeUpdate();
 
 			try (ResultSet generatedKeys = ps.getGeneratedKeys())
@@ -363,7 +411,7 @@ public class MerchantGuildManager
 				if (generatedKeys.next())
 				{
 					final int guildId = generatedKeys.getInt(1);
-					final MerchantGuild guild = new MerchantGuild(guildId, name, consul.getObjectId(), consul.getClan().getId(), 0, 1, 0, 0, 0, 0, false);
+					final MerchantGuild guild = new MerchantGuild(guildId, name, consul.getObjectId(), consul.getClan().getId(), startingTreasury, 1, 0, 0, 0, 0, false);
 					_guildsById.put(guildId, guild);
 
 					final MerchantGuildMember consulMember = new MerchantGuildMember(consul.getObjectId(), guildId, MerchantGuildRank.CONSUL);
@@ -550,7 +598,19 @@ public class MerchantGuildManager
 		switch (member.getRank())
 		{
 			case APPRENTI: newRank = MerchantGuildRank.NEGOCIANT; break;
-			case NEGOCIANT: newRank = MerchantGuildRank.CONSUL; break;
+			case NEGOCIANT:
+			{
+				// Un seul Consul autorisé : vérifier qu'il n'y en a pas déjà un
+				for (MerchantGuildMember m : guild.getMembers())
+				{
+					if (m.getRank() == MerchantGuildRank.CONSUL)
+					{
+						return; // Consul existant — promotion refusée
+					}
+				}
+				newRank = MerchantGuildRank.CONSUL;
+				break;
+			}
 			default: return;
 		}
 		member.setRank(newRank);
@@ -677,13 +737,8 @@ public class MerchantGuildManager
 	 */
 	public double getMarginRateForNpc(int npcId)
 	{
-		switch (npcId)
-		{
-			case 30001: case 30061: case 30003: return 0.01;  // 1% épiceries
-			case 30175: return 0.025;                         // 2.5% armes
-			case 30176: return 0.025;                         // 2.5% armures
-			default: return 0.01;
-		}
+		// Toutes les boutiques démarrent au palier Discret (5%) — le Consul peut changer via setLicenseTaxTier
+		return TAX_TIERS[0];
 	}
 
 	public void placeBid(int guildId, String shopKey, long bidAmount)
@@ -776,9 +831,26 @@ public class MerchantGuildManager
 			final MerchantGuild winnerGuild = _guildsById.get(winnerGuildId);
 			if (winnerGuild == null) continue;
 
+			// Vérification du plafond de licences avant d'attribuer
+			if (winnerGuild.getActiveLicenseCount() >= winnerGuild.getMaxLicenses())
+			{
+				LOGGER.info("MerchantGuildManager.processLicenseAuctions: guilde '" + winnerGuild.getName() + "' a atteint son plafond de licences (" + winnerGuild.getMaxLicenses() + ") — enchère ignorée.");
+				continue;
+			}
+
 			if (!winnerGuild.withdrawFromTreasury(highestBid))
 			{
-				LOGGER.warning("MerchantGuildManager.processLicenseAuctions: fonds insuffisants pour " + winnerGuild.getName());
+				LOGGER.warning("MerchantGuildManager.processLicenseAuctions: fonds insuffisants pour " + winnerGuild.getName() + " — enchère supprimée.");
+				// Supprime l'enchère défaillante pour que le prochain tour essaie le suivant
+				try (Connection conDel = DatabaseFactory.getConnection();
+					PreparedStatement psDel = conDel.prepareStatement(
+						"DELETE FROM merchant_license_bids WHERE guild_id = ? AND shop_key = ?"))
+				{
+					psDel.setInt(1, winnerGuildId);
+					psDel.setString(2, shopKey);
+					psDel.executeUpdate();
+				}
+				catch (Exception ignored) {}
 				continue;
 			}
 			saveGuild(winnerGuild);
@@ -812,7 +884,7 @@ public class MerchantGuildManager
 
 			if (licenseId < 0) continue;
 
-			final MerchantLicense newLicense = new MerchantLicense(licenseId, winnerGuildId, npcId, shopKey, "", 0, 0, 0, 0, marginRate, expiresAt, 0);
+			final MerchantLicense newLicense = new MerchantLicense(licenseId, winnerGuildId, npcId, shopKey, marginRate, expiresAt, 0);
 			winnerGuild.addLicense(newLicense);
 
 			// Applique le titre de la guilde sur le NPC d'origine
@@ -844,23 +916,158 @@ public class MerchantGuildManager
 	}
 
 	/**
-	 * Appelée depuis RequestBuyItem : prélève la marge sur un achat d'une boutique sous licence.
+	 * Supprime les licences expirées de la RAM et de la base de données.
+	 * Appelée au début de chaque tâche horaire, avant les enchères.
 	 */
-	public void onLicensedNpcBuy(MerchantLicense license, Player buyer, int itemId, long count, long pricePerItem)
+	public void purgeExpiredLicenses()
 	{
-		if (license.isExpired()) return;
+		final List<Integer> expiredIds = new ArrayList<>();
+
+		for (MerchantGuild guild : _guildsById.values())
+		{
+			for (MerchantLicense lic : guild.getLicenses())
+			{
+				if (lic.isExpired())
+				{
+					expiredIds.add(lic.getId());
+					guild.removeLicense(lic.getId());
+					clearNpcTitle(lic.getNpcId());
+				}
+			}
+		}
+
+		if (expiredIds.isEmpty()) return;
+
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement("DELETE FROM merchant_licenses WHERE id = ?"))
+		{
+			for (int id : expiredIds)
+			{
+				ps.setInt(1, id);
+				ps.addBatch();
+			}
+			ps.executeBatch();
+			LOGGER.info("MerchantGuildManager.purgeExpiredLicenses: " + expiredIds.size() + " licence(s) expirée(s) supprimée(s).");
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning("MerchantGuildManager.purgeExpiredLicenses: " + e.getMessage());
+		}
+	}
+
+	/**
+	 * Crédite le trésor de la guilde propriétaire d'une boutique sous licence.
+	 * Le montant de taxe a déjà été prélevé sur l'acheteur dans RequestBuyItem.
+	 *
+	 * @param license    licence active de la boutique
+	 * @param taxAmount  montant exact collecté sur l'acheteur (basePrice * taxRate * count)
+	 */
+	public void onLicensedNpcBuy(MerchantLicense license, long taxAmount)
+	{
+		if (license.isExpired() || taxAmount <= 0) return;
 
 		final MerchantGuild ownerGuild = _guildsById.get(license.getGuildId());
 		if (ownerGuild == null) return;
 
-		final long totalPrice = pricePerItem * count;
-		final long margin = (long) (totalPrice * license.getMarginRate());
-		if (margin > 0)
+		ownerGuild.addToTreasury(taxAmount);
+		ownerGuild.recordTransaction(taxAmount);
+		license.addAdenaGenerated(taxAmount);
+	}
+
+	// =========================================================================
+	// Lingots d'Or : dépôt, retrait, palier de taxe
+	// =========================================================================
+
+	/**
+	 * Dépose des Lingots d'Or depuis l'inventaire du joueur dans le trésor de sa guilde.
+	 * Accessible à tous les membres.
+	 */
+	public boolean depositGoldBars(int guildId, Player player, int count)
+	{
+		if (count <= 0) return false;
+		final MerchantGuild guild = _guildsById.get(guildId);
+		if (guild == null) return false;
+
+		if (player.getInventory().getInventoryItemCount(GOLD_BAR_ID, -1) < count)
 		{
-			ownerGuild.addToTreasury(margin);
-			ownerGuild.recordTransaction(totalPrice);
-			license.addAdenaGenerated(margin);
+			player.sendMessage("[Guilde] Vous n'avez pas assez de Lingots d'Or (besoin : " + count + ").");
+			return false;
 		}
+
+		if (!player.destroyItemByItemId(ItemProcessType.FEE, GOLD_BAR_ID, count, player, true))
+		{
+			return false;
+		}
+
+		final long adenaAmount = (long) count * GOLD_BAR_VALUE;
+		guild.addToTreasury(adenaAmount);
+		guild.recordTransaction(adenaAmount);
+		saveGuild(guild);
+		return true;
+	}
+
+	/**
+	 * Retire des Lingots d'Or du trésor de guilde vers l'inventaire du joueur.
+	 * Réservé au Consul (vérifié dans l'IA).
+	 */
+	public boolean withdrawGoldBars(int guildId, Player player, int count)
+	{
+		if (count <= 0) return false;
+		final MerchantGuild guild = _guildsById.get(guildId);
+		if (guild == null) return false;
+
+		final long adenaAmount = (long) count * GOLD_BAR_VALUE;
+		if (!guild.withdrawFromTreasury(adenaAmount))
+		{
+			player.sendMessage("[Guilde] Tresor insuffisant (besoin : " + count + " Lingot(s) = " + formatAdena(adenaAmount) + " A).");
+			return false;
+		}
+
+		player.getInventory().addItem(ItemProcessType.REWARD, GOLD_BAR_ID, count, player, null);
+		saveGuild(guild);
+		return true;
+	}
+
+	/**
+	 * Change le palier de taxe d'une licence active.
+	 * La modification est immédiate en RAM et persistée en DB.
+	 *
+	 * @param guildId    identifiant de la guilde
+	 * @param licenseId  identifiant de la licence
+	 * @param tierIndex  0 = Discret (5%), 1 = Standard (20%), 2 = Gourmand (50%)
+	 */
+	public boolean setLicenseTaxTier(int guildId, int licenseId, int tierIndex)
+	{
+		if ((tierIndex < 0) || (tierIndex >= TAX_TIERS.length)) return false;
+		final MerchantGuild guild = _guildsById.get(guildId);
+		if (guild == null) return false;
+
+		for (MerchantLicense lic : guild.getLicenses())
+		{
+			if ((lic.getId() == licenseId) && !lic.isExpired())
+			{
+				lic.setMarginRate(TAX_TIERS[tierIndex]);
+				try (Connection con = DatabaseFactory.getConnection();
+					PreparedStatement ps = con.prepareStatement(
+						"UPDATE merchant_licenses SET margin_rate = ? WHERE id = ?"))
+				{
+					ps.setDouble(1, TAX_TIERS[tierIndex]);
+					ps.setInt(2, licenseId);
+					ps.executeUpdate();
+				}
+				catch (Exception e)
+				{
+					LOGGER.warning("MerchantGuildManager.setLicenseTaxTier: " + e.getMessage());
+				}
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private static String formatAdena(long amount)
+	{
+		return java.text.NumberFormat.getInstance(java.util.Locale.FRENCH).format(amount);
 	}
 
 	/**
@@ -1093,6 +1300,7 @@ public class MerchantGuildManager
 		{
 			try
 			{
+				purgeExpiredLicenses();
 				for (MerchantGuild guild : _guildsById.values())
 				{
 					guild.tickLicenseCount();
@@ -1117,6 +1325,21 @@ public class MerchantGuildManager
 				LOGGER.warning("MerchantGuildManager.cycleTask: " + e.getMessage());
 			}
 		}, fifteenDaysMs, fifteenDaysMs);
+
+		// Restauration différée des titres NPC (les spawns XML sont traités après l'init du manager)
+		ThreadPool.schedule(() ->
+		{
+			for (MerchantGuild guild : _guildsById.values())
+			{
+				for (MerchantLicense license : guild.getLicenses())
+				{
+					if (!license.isExpired())
+					{
+						setNpcTitle(license.getNpcId(), guild.getName());
+					}
+				}
+			}
+		}, 60_000);
 
 		LOGGER.info("MerchantGuildManager: Tâches de cycle démarrées.");
 	}

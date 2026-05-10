@@ -3,7 +3,7 @@ package org.l2jmobius.gameserver.model.merchantguild;
 public enum MerchantGuildRank
 {
 	CONSUL(1, "Consul"),
-	NEGOCIANT(2, "Nu{00E9}gociant"),
+	NEGOCIANT(2, "Négociant"),
 	APPRENTI(3, "Apprenti");
 
 	private final int _id;
