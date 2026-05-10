@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Buy list du Marchand Spécial de Guilde (NPC 90210)
+    ID : 9021000
+    100% des achats vont dans le trésor de la guilde propriétaire.
+    Modifiable librement — ajouter/retirer des items selon les besoins du serveur.
+-->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/buylist.xsd">
+    <npcs>
+        <npc>90210</npc>
+    </npcs>
+
+    <!-- ==================== CONSOMMABLES ==================== -->
+    <!-- Healing Potion -->
+    <item id="1060" price="1000" />
+    <!-- Scroll of Escape -->
+    <item id="736"  price="3000" />
+
+    <!-- ==================== MUNITIONS ==================== -->
+    <!-- Arrow -->
+    <item id="17"   price="2" />
+    <!-- Silver Arrow -->
+    <item id="1341" price="3" />
+    <!-- Bone Arrow -->
+    <item id="4928" price="3" />
+    <!-- Bronze Arrow -->
+    <item id="4929" price="4" />
+
+    <!-- ==================== SOULSHOTS ==================== -->
+    <!-- Soulshot: No Grade -->
+    <item id="1835" price="50" />
+    <!-- Soulshot: D Grade -->
+    <item id="1463" price="120" />
+    <!-- Spiritshot: No Grade -->
+    <item id="2509" price="60" />
+    <!-- Spiritshot: D Grade -->
+    <item id="2510" price="140" />
+    <!-- Blessed Spiritshot: No Grade -->
+    <item id="3947" price="90" />
+
+    <!-- ==================== MATÉRIAUX DE BASE ==================== -->
+    <!-- Animal Bone -->
+    <item id="1868" price="200" />
+    <!-- Animal Skin -->
+    <item id="1867" price="150" />
+    <!-- Charcoal -->
+    <item id="1869" price="100" />
+    <!-- Iron Ore -->
+    <item id="1870" price="250" />
+    <!-- Varnish -->
+    <item id="1871" price="300" />
+    <!-- Coal -->
+    <item id="1879" price="200" />
+    <!-- Cokes -->
+    <item id="1880" price="1500" />
+    <!-- Coarse Bone Powder -->
+    <item id="1881" price="800" />
+    <!-- Stone of Purity -->
+    <item id="1882" price="2500" />
+    <!-- Mithril Ore -->
+    <item id="1876" price="1200" />
+    <!-- Oriharukon Ore -->
+    <item id="1877" price="5000" />
+
+    <!-- ==================== DIVERS ==================== -->
+    <!-- Thread -->
+    <item id="1872" price="80" />
+    <!-- Leather -->
+    <item id="1873" price="500" />
+    <!-- Stem -->
+    <item id="1874" price="120" />
+    <!-- Dye : STR+1 CON-1 -->
+    <item id="4445" price="50000" />
+    <!-- Dye : DEX+1 CON-1 -->
+    <item id="4447" price="50000" />
+    <!-- Dye : INT+1 MEN-1 -->
+    <item id="4455" price="50000" />
+
+</list>
