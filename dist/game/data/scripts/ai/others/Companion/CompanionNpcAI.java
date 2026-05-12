@@ -385,7 +385,7 @@ public class CompanionNpcAI extends AbstractNpcAI
 		final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
 		final StringBuilder sb = new StringBuilder();
 		
-		sb.append("<html><title>").append(npc.getName()).append("</title><body>");
+		sb.append("<html><title>Compagnon</title><body>");
 		
 		sb.append("<center>");
 		sb.append("<img src=\"L2UI_CH3.herotower_deco\" width=256 height=32><br>");
@@ -393,7 +393,7 @@ public class CompanionNpcAI extends AbstractNpcAI
 		sb.append("<table>");
 		sb.append("<tr>");
 		sb.append("<td align=center>");
-		sb.append("<font color=\"LEVEL\" >").append(npc.getName()).append("</font>");
+		sb.append("<font color=\"LEVEL\">Compagnon</font>");
 		sb.append("</td>");
 		sb.append("</tr>");
 		sb.append("</table>");
