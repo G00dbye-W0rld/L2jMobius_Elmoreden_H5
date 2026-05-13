@@ -6,12 +6,12 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public class MerchantGuild
 {
-	// 3 niveaux : seuils d'adenas traités cumulés
+	// 3 niveaux : seuils d'adenas traités cumulés (revenus de commerce uniquement)
 	public static final long[] LEVEL_THRESHOLDS =
 	{
-		0L, // niveau 1 (départ)
-		10_000_000L, // niveau 2 — 10M
-		50_000_000L // niveau 3 — 50M
+		0L,          // niveau 1 (départ)
+		10_000_000L, // niveau 2 — 10M de revenus commerciaux
+		50_000_000L  // niveau 3 — 50M de revenus commerciaux
 	};
 	
 	// Licences max par niveau

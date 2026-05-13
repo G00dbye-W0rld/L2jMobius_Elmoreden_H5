@@ -1080,14 +1080,27 @@ public class MerchantGuildManager
 	 */
 	public void onLicensedNpcBuy(MerchantLicense license, long taxAmount)
 	{
-		if (license.isExpired() || taxAmount <= 0) return;
+		if (license.isExpired() || (taxAmount <= 0)) return;
 
 		final MerchantGuild ownerGuild = _guildsById.get(license.getGuildId());
 		if (ownerGuild == null) return;
 
+		final int levelBefore = ownerGuild.getLevel();
 		ownerGuild.addToTreasury(taxAmount);
 		ownerGuild.recordTransaction(taxAmount);
 		license.addAdenaGenerated(taxAmount);
+
+		// Persiste immédiatement si le niveau vient de monter (évite toute perte sur restart)
+		if (ownerGuild.getLevel() > levelBefore)
+		{
+			saveGuild(ownerGuild);
+			// Notifie le consul en ligne
+			final Player consul = World.getInstance().getPlayer(ownerGuild.getConsulObjId());
+			if (consul != null)
+			{
+				consul.sendMessage("[Guildes Marchandes] Votre guilde est passee au niveau " + ownerGuild.getLevel() + " !");
+			}
+		}
 	}
 
 	// =========================================================================
@@ -1387,8 +1400,20 @@ public class MerchantGuildManager
 		final MerchantGuild guild = _guildsById.get(guildId);
 		if (guild == null) return;
 
+		final int levelBefore = guild.getLevel();
 		guild.addToTreasury(subTotal);
 		guild.recordTransaction(subTotal);
+
+		// Persiste immédiatement si le niveau vient de monter
+		if (guild.getLevel() > levelBefore)
+		{
+			saveGuild(guild);
+			final Player consul = World.getInstance().getPlayer(guild.getConsulObjId());
+			if (consul != null)
+			{
+				consul.sendMessage("[Guildes Marchandes] Votre guilde est passee au niveau " + guild.getLevel() + " !");
+			}
+		}
 	}
 
 	/**

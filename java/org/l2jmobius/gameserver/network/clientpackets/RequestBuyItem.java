@@ -150,10 +150,17 @@ public class RequestBuyItem extends ClientPacket
 			{
 				castleTaxRate = ((Merchant) merchant).getMpc().getCastleTaxRate();
 				baseTaxRate = ((Merchant) merchant).getMpc().getBaseTaxRate();
+				// Les marchands standards Giran (Merchant extends Folk extends Npc) peuvent aussi
+				// être sous licence de guilde — la vérification doit être dans ce bloc, PAS en else if.
+				mgLicense = MerchantGuildManager.getInstance().getActiveLicenseForNpcId(merchant.getId());
+				if (mgLicense != null)
+				{
+					guildTaxRate = mgLicense.getMarginRate();
+				}
 			}
-			// Boutique sous licence de guilde : taxe visible sur le prix acheteur
 			else if (merchant instanceof Npc)
 			{
+				// NPC Folk non-Merchant (ex. Marchand Spécial 90210) — pas de taxe château
 				final int merchantNpcId = merchant.getId();
 				if (merchantNpcId != MerchantGuildManager.SPECIAL_MERCHANT_TEMPLATE_ID)
 				{
