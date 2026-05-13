@@ -119,6 +119,12 @@ public class RequestBuyItem extends ClientPacket
 			}
 			merchant = target.asCreature();
 		}
+		else if (player.isGM() && (target instanceof Creature) && (_listId != CUSTOM_CB_SELL_LIST))
+		{
+			// Les GMs restent exemptés des vérifications de distance/instance,
+			// mais on renseigne 'merchant' pour que la taxe guilde s'applique quand même.
+			merchant = target.asCreature();
+		}
 
 		double castleTaxRate = 0;
 		double baseTaxRate = 0;
