@@ -157,9 +157,9 @@ public class EnhancedRPHandler
 
 		// --- NOUVEAU : Recompense spectateurs ---
 		// Pourcentage des gains du RPeur reversé aux spectateurs (haute qualité uniquement)
-		public static double AUDIENCE_REWARD_PCT      = 0.10; // 10% de ce que gagne le RPeur
-		public static long   AUDIENCE_MIN_XP          = 100;  // minimum garanti
-		public static long   AUDIENCE_MIN_SP          = 50;
+		public static double AUDIENCE_REWARD_PCT      = 0.25; // 25% de ce que gagne le RPeur
+		public static long   AUDIENCE_MIN_XP          = 1_000; // minimum garanti
+		public static long   AUDIENCE_MIN_SP          = 500;
 
 		// --- NOUVEAU : Grades RP ---
 		// Seuils en nombre de messages totaux. 5 grades.
