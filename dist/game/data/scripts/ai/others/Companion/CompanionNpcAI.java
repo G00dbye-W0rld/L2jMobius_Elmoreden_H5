@@ -390,9 +390,9 @@ public class CompanionNpcAI extends AbstractNpcAI
 		sb.append("<center>");
 		sb.append("<img src=\"L2UI_CH3.herotower_deco\" width=256 height=32><br>");
 		
-		sb.append("<table>");
+		sb.append("<table width=260>");
 		sb.append("<tr>");
-		sb.append("<td align=center>");
+		sb.append("<td width=260 align=center>");
 		sb.append("<font color=\"LEVEL\">Compagnon</font>");
 		sb.append("</td>");
 		sb.append("</tr>");
