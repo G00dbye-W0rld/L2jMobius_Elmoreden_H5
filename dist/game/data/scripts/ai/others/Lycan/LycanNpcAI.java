@@ -10,7 +10,7 @@ import ai.AbstractNpcAI;
 /**
  * IA du NPC 900060 — Murken le Chamane (Ancien de la Meute).
  * <p>
- * Pages HTML servies depuis {@code data/html/mobs/900060/} :
+ * Pages HTML servies depuis {@code data/scripts/ai/others/Lycan/} :
  * </p>
  * <ul>
  * <li>{@code index.htm} — Accueil (non-lycan)</li>
@@ -224,10 +224,12 @@ public class LycanNpcAI extends AbstractNpcAI
 	// Utilitaires
 	// =========================================================================
 	
+	private static final String HTML_BASE = "data/scripts/ai/others/Lycan/";
+
 	private void sendHtml(Player player, Npc npc, String filename)
 	{
 		final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
-		html.setFile(player, filename);
+		html.setFile(player, HTML_BASE + filename);
 		player.sendPacket(html);
 	}
 	
