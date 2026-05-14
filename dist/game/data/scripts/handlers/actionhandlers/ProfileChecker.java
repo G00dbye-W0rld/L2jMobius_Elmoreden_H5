@@ -20,6 +20,7 @@ import org.l2jmobius.gameserver.model.events.EventType;
 import org.l2jmobius.gameserver.model.events.ListenerRegisterType;
 import org.l2jmobius.gameserver.model.events.annotations.RegisterEvent;
 import org.l2jmobius.gameserver.model.events.annotations.RegisterType;
+import org.l2jmobius.gameserver.model.events.holders.actor.player.OnPlayerLevelChanged;
 import org.l2jmobius.gameserver.model.events.holders.actor.player.OnPlayerLogin;
 import org.l2jmobius.gameserver.model.skill.AbnormalType;
 import org.l2jmobius.gameserver.model.skill.Skill;
@@ -72,9 +73,6 @@ public class ProfileChecker extends AbstractNpcAI
 	/** Intervalle (secondes) de re-vérification pour les personnages paralysés (réponse rapide). */
 	private static final int RECHECK_INTERVAL_SECONDS = 5;
 
-	/** Intervalle (secondes) de re-vérification pour les joueurs non paralysés (< niv. {@value MIN_LEVEL_FOR_FREEZE}). */
-	private static final int RECHECK_INTERVAL_SOFT_SECONDS = 300; // 5 minutes
-	
 	/** Durée de la période de grâce en heures. */
 	private static final int GRACE_PERIOD_HOURS = 48;
 
@@ -109,9 +107,9 @@ public class ProfileChecker extends AbstractNpcAI
 	}
 	
 	// =========================================================================
-	// ÉVÉNEMENT : LOGIN
+	// ÉVÉNEMENTS
 	// =========================================================================
-	
+
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
 	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
@@ -121,9 +119,28 @@ public class ProfileChecker extends AbstractNpcAI
 		{
 			return;
 		}
-		
+
 		// On laisse quelques secondes pour que le client soit bien initialisé
 		ThreadPool.schedule(() -> checkPlayerProfile(player), CHECK_DELAY_SECONDS * 1000L);
+	}
+
+	/**
+	 * Déclenche un check immédiat quand un joueur franchit le seuil {@value MIN_LEVEL_FOR_FREEZE}.
+	 * Pas de tâche planifiée pour les niveaux inférieurs : cet événement suffit.
+	 */
+	@RegisterEvent(EventType.ON_PLAYER_LEVEL_CHANGED)
+	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
+	public void onPlayerLevelChanged(OnPlayerLevelChanged event)
+	{
+		if (event.getOldLevel() < MIN_LEVEL_FOR_FREEZE && event.getNewLevel() >= MIN_LEVEL_FOR_FREEZE)
+		{
+			final Player player = event.getPlayer();
+			if ((player == null) || player.isGM())
+			{
+				return;
+			}
+			checkPlayerProfile(player);
+		}
 	}
 	
 	// =========================================================================
@@ -170,14 +187,22 @@ public class ProfileChecker extends AbstractNpcAI
 	/**
 	 * Gère un personnage sans fiche liée.
 	 * <ul>
-	 * <li>Délai actif → whisper de grâce, recheck rapide.</li>
-	 * <li>Délai expiré + niv. ≥ {@value MIN_LEVEL_FOR_FREEZE} → paralysie + recheck rapide.</li>
-	 * <li>Délai expiré + niv. < {@value MIN_LEVEL_FOR_FREEZE} → whisper <b>uniquement si {@code sendWarning}</b>, recheck lent (5 min).</li>
+	 * <li>Niv. &lt; {@value MIN_LEVEL_FOR_FREEZE} → recheck lent (5 min), aucun message, aucune deadline créée.</li>
+	 * <li>Niv. ≥ {@value MIN_LEVEL_FOR_FREEZE} + délai actif → whisper de grâce, recheck toutes les 5 min.</li>
+	 * <li>Niv. ≥ {@value MIN_LEVEL_FOR_FREEZE} + délai expiré → paralysie + whisper, recheck rapide (5 s).</li>
 	 * </ul>
-	 * @param sendWarning {@code true} pour le premier check post-login, {@code false} pour les recheks silencieux.
+	 * @param sendWarning {@code true} pour le premier check post-login (non utilisé ici, conservé pour compatibilité).
 	 */
 	private void handleMissingProfile(Player player, boolean sendWarning)
 	{
+		// Niveau insuffisant : on ne crée pas de deadline, pas de message.
+		// La période de grâce de 48h ne démarre qu'à partir du niveau MIN_LEVEL_FOR_FREEZE.
+		// Le handler ON_PLAYER_LEVEL_CHANGED se chargera du check au passage du seuil.
+		if (player.getLevel() < MIN_LEVEL_FOR_FREEZE)
+		{
+			return;
+		}
+
 		final GraceStatus grace = getOrCreateGrace(player.getObjectId());
 
 		if (grace == null)
@@ -189,27 +214,18 @@ public class ProfileChecker extends AbstractNpcAI
 
 		if (grace.isActive)
 		{
-			// Encore dans le délai → whisper sans paralysie, recheck rapide
+			// Encore dans le délai → whisper au login uniquement, pas de recheck périodique.
+			// Le joueur sera averti à chaque reconnexion jusqu'à expiration ou liaison de la fiche.
 			sendGraceWarning(player, grace.hoursLeft);
-			scheduleRecheck(player, RECHECK_INTERVAL_SECONDS * 1000L);
 		}
-		else if (player.getLevel() >= MIN_LEVEL_FOR_FREEZE)
+		else
 		{
-			// Délai expiré ET niveau >= 70 → paralysie, recheck rapide pour libérer dès que la fiche est liée
+			// Délai expiré et niveau >= MIN_LEVEL_FOR_FREEZE → paralysie, recheck rapide (5 s)
+			// pour libérer dès que la fiche est liée, sans attendre un relog.
 			sendExpiredWarning(player, true);
 			applyParalyze(player);
 			_paralyzedPlayers.add(player.getObjectId());
 			scheduleRecheck(player, RECHECK_INTERVAL_SECONDS * 1000L);
-		}
-		else
-		{
-			// Délai expiré mais niveau < 70 : on notifie UNE SEULE FOIS à la connexion,
-			// puis recheck lent (5 min) en silence pour détecter liaison de fiche ou passage niv. 70.
-			if (sendWarning)
-			{
-				sendExpiredWarning(player, false);
-			}
-			scheduleRecheck(player, RECHECK_INTERVAL_SOFT_SECONDS * 1000L);
 		}
 	}
 	
