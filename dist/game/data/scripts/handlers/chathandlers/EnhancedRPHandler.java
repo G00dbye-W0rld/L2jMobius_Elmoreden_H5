@@ -35,6 +35,12 @@ import org.l2jmobius.gameserver.util.Broadcast;
 public class EnhancedRPHandler
 {
 	// =========================================================================
+	// Cache (déclaré avant le bloc static pour éviter les forward references)
+	// =========================================================================
+
+	private static final Map<Integer, RPStats> _cache = new ConcurrentHashMap<>();
+
+	// =========================================================================
 	// Initialisation de la base de données
 	// =========================================================================
 
@@ -181,8 +187,6 @@ public class EnhancedRPHandler
 	// =========================================================================
 	// Cache et stats
 	// =========================================================================
-
-	private static final Map<Integer, RPStats> _cache = new ConcurrentHashMap<>();
 
 	private static class RPStats
 	{
