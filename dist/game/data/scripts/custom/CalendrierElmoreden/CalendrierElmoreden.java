@@ -88,7 +88,7 @@ public class CalendrierElmoreden extends AbstractNpcAI
 	 * Déclenché à la connexion d'un joueur. Attend 5 secondes (le temps que l'interface client soit chargée) puis affiche la date RP sur l'écran.
 	 */
 	@RegisterEvent(EventType.ON_PLAYER_LOGIN)
-	@RegisterType(ListenerRegisterType.GLOBAL)
+	@RegisterType(ListenerRegisterType.GLOBAL_PLAYERS)
 	public void onPlayerLogin(OnPlayerLogin event)
 	{
 		final Player player = event.getPlayer();
@@ -131,7 +131,7 @@ public class CalendrierElmoreden extends AbstractNpcAI
 	// -----------------------------------------------------------------------
 	
 	/**
-	 * Construit la date complète au format RP. Exemple : "Eiden, le 10 Maeryn — An 227 de l'Ère du Désordre"
+	 * Construit la date complete au format RP. Exemple : "Eiden, le 10 Maeryn - An 227 de l'Ere du Desordre"
 	 * @return la date formatée
 	 */
 	public static String getDateComplete()
@@ -142,7 +142,7 @@ public class CalendrierElmoreden extends AbstractNpcAI
 		final String mois = MOIS_RP[cal.get(Calendar.MONTH) + 1];
 		final int anneeRP = cal.get(Calendar.YEAR) - DECALAGE_ANNEE;
 		
-		return jour + ", le " + jourMois + " " + mois + " \u2014 An " + anneeRP + " de l\u2019\u00c8re du D\u00e9sordre";
+		return jour + ", le " + jourMois + " " + mois + " - An " + anneeRP + " de l'Ere du Desordre";
 	}
 	
 	/** @return le nom RP du mois actuel */
@@ -167,7 +167,7 @@ public class CalendrierElmoreden extends AbstractNpcAI
 	// Point d'entrée du script
 	// -----------------------------------------------------------------------
 	
-	public static void main()
+	public static void main(String[] args)
 	{
 		new CalendrierElmoreden();
 	}
