@@ -1303,6 +1303,7 @@ public class MerchantGuildManager
 			npc.setHeading(heading);
 			npc.setScriptValue(guildId);
 			npc.spawnMe(x, y, z);
+			npc.broadcastInfo(); // Envoie le titre aux clients à portée
 			_specialMerchantNpcs.put(guildId, npc);
 		}
 		catch (Exception e)

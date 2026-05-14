@@ -110,6 +110,9 @@ public class CouncilClerkAI extends AbstractNpcAI
 			case "withdraw_gold_form":
 				showWithdrawGoldForm(npc, player);
 				break;
+			case "distribute_form":
+				showDistributeForm(npc, player);
+				break;
 			default:
 			{
 				if (event.startsWith("create_guild_confirm "))
@@ -336,7 +339,16 @@ public class CouncilClerkAI extends AbstractNpcAI
 		}
 		sb.append("</td></tr>");
 		sb.append("<tr><td colspan=2><font color=\"4A4A4A\">Niv. via revenus de commerce. Depots de Lingots sans effet.</font></td></tr>");
-		sb.append("<tr><td><font color=\"B09878\">Tresor :</font></td><td><font color=\"00FF00\">").append(formatAdena(guild.getAdenaTreasury())).append(" A</font></td></tr>");
+		final long gTreasury = guild.getAdenaTreasury();
+		final long gLingots = gTreasury / MerchantGuildManager.GOLD_BAR_VALUE;
+		final long gRem = gTreasury % MerchantGuildManager.GOLD_BAR_VALUE;
+		sb.append("<tr><td><font color=\"B09878\">Tresor :</font></td><td>");
+		sb.append("<font color=\"FFD700\">").append(gLingots).append(" L</font>");
+		if (gRem > 0)
+		{
+			sb.append(" <font color=\"00FF00\">+").append(formatCompact(gRem)).append(" A</font>");
+		}
+		sb.append("</td></tr>");
 		sb.append("<tr><td><font color=\"B09878\">Licences :</font></td><td>").append(guild.getActiveLicenseCount()).append(" / ").append(guild.getMaxLicenses()).append("</td></tr>");
 		final long cycleScoreLingots = (long) guild.getCycleScore() / MerchantGuildManager.GOLD_BAR_VALUE;
 		sb.append("<tr><td><font color=\"B09878\">Score cycle :</font></td><td><font color=\"FFD700\">").append(cycleScoreLingots).append(" L</font></td></tr>");
@@ -484,81 +496,201 @@ public class CouncilClerkAI extends AbstractNpcAI
 			showMainPage(npc, player);
 			return;
 		}
-		
+
 		final MerchantGuildMember self = guild.getMember(player.getObjectId());
 		final boolean isConsul = (self != null) && (self.getRank() == MerchantGuildRank.CONSUL);
-		
+
 		final long treasury = guild.getAdenaTreasury();
 		final long lingots = treasury / MerchantGuildManager.GOLD_BAR_VALUE;
 		final long remainder = treasury % MerchantGuildManager.GOLD_BAR_VALUE;
 		final long playerLingots = player.getInventory().getInventoryItemCount(MerchantGuildManager.GOLD_BAR_ID, -1);
-		
+
 		final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
 		final StringBuilder sb = new StringBuilder();
-		
+
 		sb.append("<html><title>Tresor</title><body>");
 		sb.append("<center><img src=\"L2UI_EPIC.HtmlWnd_PremiumManagerWnd_Store_IMG\" width=256 height=64><br>");
 		sb.append("<font color=\"FFAA00\">Tresor de la guilde</font><br>");
 		sb.append("<table width=270><tr><td bgcolor=\"3D2B1F\" height=1></td></tr></table></center><br>");
-		
+
 		sb.append("<table width=270 bgcolor=\"111111\">");
 		sb.append("<tr><td width=140><font color=\"B09878\">Tresor :</font></td><td>");
-		sb.append("<font color=\"FFD700\">").append(lingots).append(" Lingot").append(lingots > 1 ? "s" : "").append("</font>");
+		sb.append("<font color=\"FFD700\">").append(lingots).append(" L</font>");
 		if (remainder > 0)
 		{
-			sb.append(" <font color=\"808080\">+ ").append(formatAdena(remainder)).append(" A</font>");
+			sb.append(" <font color=\"808080\">+").append(formatCompact(remainder)).append(" A</font>");
 		}
 		sb.append("</td></tr>");
-		sb.append("<tr><td><font color=\"B09878\">Total Adenas :</font></td><td><font color=\"606060\">").append(formatAdena(treasury)).append(" A</font></td></tr>");
+		sb.append("<tr><td><font color=\"B09878\">Total Adenas :</font></td><td><font color=\"606060\">").append(formatCompact(treasury)).append(" A</font></td></tr>");
 		sb.append("<tr><td><font color=\"B09878\">Membres :</font></td><td>").append(guild.getMemberCount()).append("</td></tr>");
-		sb.append("<tr><td><font color=\"B09878\">Total traite :</font></td><td>").append(formatAdena(guild.getTotalAdenaProcessed())).append(" A</td></tr>");
+		sb.append("<tr><td><font color=\"B09878\">Total traite :</font></td><td>").append(formatCompact(guild.getTotalAdenaProcessed())).append(" A</td></tr>");
+		sb.append("<tr><td><font color=\"B09878\">Vos Lingots :</font></td><td><font color=\"FFD700\">").append(playerLingots).append(" L</font></td></tr>");
 		sb.append("</table><br>");
-		
-		// --- Depot (tous les membres) ---
-		sb.append("<font color=\"B09878\">Deposer des Lingots dans le tresor :</font><br>");
-		sb.append("<font color=\"606060\">Vous en avez : ").append(playerLingots).append("</font><br><br>");
-		sb.append("<center><table width=250><tr>");
-		sb.append("<td><edit var=\"dep_qty\" width=100>1</edit></td>");
-		sb.append("<td><button value=\"Deposer\" action=\"bypass -h Quest CouncilClerkAI deposit_gold $dep_qty\" width=120 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
-		sb.append("</tr></table></center><br>");
-		
-		// --- Retrait (Consul uniquement) ---
+
+		// Boutons d'action — chaque formulaire est sur sa propre page (1 seul edit par page)
+		sb.append("<center><table width=250>");
+		sb.append("<tr><td align=center>");
+		sb.append("<button value=\"Deposer des Lingots\" action=\"bypass -h Quest CouncilClerkAI deposit_gold_form\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\">");
+		sb.append("</td></tr><tr><td height=2></td></tr>");
+
 		if (isConsul && (lingots > 0))
 		{
-			sb.append("<font color=\"B09878\">Retirer des Lingots du tresor :</font><br>");
-			sb.append("<font color=\"606060\">Disponibles : ").append(lingots).append(" Lingot").append(lingots > 1 ? "s" : "").append("</font><br><br>");
-			sb.append("<center><table width=250><tr>");
-			sb.append("<td><edit var=\"wit_qty\" width=100>1</edit></td>");
-			sb.append("<td><button value=\"Retirer\" action=\"bypass -h Quest CouncilClerkAI withdraw_gold $wit_qty\" width=120 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
-			sb.append("</tr></table></center><br>");
+			sb.append("<tr><td align=center>");
+			sb.append("<button value=\"Retirer des Lingots\" action=\"bypass -h Quest CouncilClerkAI withdraw_gold_form\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\">");
+			sb.append("</td></tr><tr><td height=2></td></tr>");
 		}
-		
-		// --- Distribution Adenas (Consul uniquement) ---
+
 		if (isConsul && (guild.getMemberCount() > 0) && (treasury > 0))
 		{
-			final long sharePerMember = treasury / guild.getMemberCount();
-			sb.append("<font color=\"B09878\">Distribuer des Adenas aux membres en ligne :</font><br><br>");
-			sb.append("<center><table width=250><tr>");
-			sb.append("<td><edit var=\"dist_amount\" width=120>").append(sharePerMember).append("</edit></td>");
-			sb.append("<td><button value=\"Distribuer\" action=\"bypass -h Quest CouncilClerkAI distribute $dist_amount\" width=110 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
-			sb.append("</tr></table></center><br>");
+			sb.append("<tr><td align=center>");
+			sb.append("<button value=\"Distribuer des Adenas\" action=\"bypass -h Quest CouncilClerkAI distribute_form\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\">");
+			sb.append("</td></tr><tr><td height=2></td></tr>");
 		}
-		
-		sb.append("<center><button value=\"Retour\" action=\"bypass -h Quest CouncilClerkAI my_guild\" width=130 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></center>");
+
+		sb.append("<tr><td align=center>");
+		sb.append("<button value=\"Retour\" action=\"bypass -h Quest CouncilClerkAI my_guild\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\">");
+		sb.append("</td></tr>");
+		sb.append("</table></center>");
 		sb.append("</body></html>");
 		html.setHtml(sb.toString());
 		player.sendPacket(html);
 	}
-	
+
 	private void showDepositGoldForm(Npc npc, Player player)
 	{
-		// Redélègue à showTreasuryPage qui contient déjà le formulaire inline
-		showTreasuryPage(npc, player);
+		final MerchantGuild guild = MerchantGuildManager.getInstance().getGuildByPlayer(player.getObjectId());
+		if (guild == null)
+		{
+			showMainPage(npc, player);
+			return;
+		}
+
+		final long playerLingots = player.getInventory().getInventoryItemCount(MerchantGuildManager.GOLD_BAR_ID, -1);
+		final long treasury = guild.getAdenaTreasury();
+		final long lingots = treasury / MerchantGuildManager.GOLD_BAR_VALUE;
+
+		final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
+		final StringBuilder sb = new StringBuilder();
+
+		sb.append("<html><title>Deposer</title><body>");
+		sb.append("<center><img src=\"L2UI_EPIC.HtmlWnd_PremiumManagerWnd_Store_IMG\" width=256 height=64><br>");
+		sb.append("<font color=\"FFAA00\">Deposer des Lingots</font><br>");
+		sb.append("<table width=270><tr><td bgcolor=\"3D2B1F\" height=1></td></tr></table></center><br>");
+
+		sb.append("<table width=270 bgcolor=\"111111\">");
+		sb.append("<tr><td width=140><font color=\"B09878\">Tresor actuel :</font></td><td><font color=\"FFD700\">").append(lingots).append(" L</font></td></tr>");
+		sb.append("<tr><td><font color=\"B09878\">Vos Lingots :</font></td><td><font color=\"FFD700\">").append(playerLingots).append(" L</font></td></tr>");
+		sb.append("</table><br>");
+
+		sb.append("<font color=\"808080\">Quantite de Lingots a deposer :</font><br><br>");
+		sb.append("<center><edit var=\"dep_qty\" width=200>1</edit></center><br><br>");
+		sb.append("<center><table width=250><tr>");
+		sb.append("<td align=center><button value=\"Deposer\" action=\"bypass -h Quest CouncilClerkAI deposit_gold $dep_qty\" width=115 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
+		sb.append("<td align=center><button value=\"Retour\" action=\"bypass -h Quest CouncilClerkAI treasury\" width=115 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
+		sb.append("</tr></table></center>");
+		sb.append("</body></html>");
+		html.setHtml(sb.toString());
+		player.sendPacket(html);
 	}
-	
+
 	private void showWithdrawGoldForm(Npc npc, Player player)
 	{
-		showTreasuryPage(npc, player);
+		final MerchantGuild guild = MerchantGuildManager.getInstance().getGuildByPlayer(player.getObjectId());
+		if (guild == null)
+		{
+			showMainPage(npc, player);
+			return;
+		}
+
+		final MerchantGuildMember self = guild.getMember(player.getObjectId());
+		if ((self == null) || (self.getRank() != MerchantGuildRank.CONSUL))
+		{
+			showTreasuryPage(npc, player);
+			return;
+		}
+
+		final long treasury = guild.getAdenaTreasury();
+		final long lingots = treasury / MerchantGuildManager.GOLD_BAR_VALUE;
+
+		if (lingots <= 0)
+		{
+			player.sendMessage("[Guilde] Aucun Lingot disponible dans le tresor.");
+			showTreasuryPage(npc, player);
+			return;
+		}
+
+		final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
+		final StringBuilder sb = new StringBuilder();
+
+		sb.append("<html><title>Retirer</title><body>");
+		sb.append("<center><img src=\"L2UI_EPIC.HtmlWnd_PremiumManagerWnd_Store_IMG\" width=256 height=64><br>");
+		sb.append("<font color=\"FFAA00\">Retirer des Lingots</font><br>");
+		sb.append("<table width=270><tr><td bgcolor=\"3D2B1F\" height=1></td></tr></table></center><br>");
+
+		sb.append("<table width=270 bgcolor=\"111111\">");
+		sb.append("<tr><td width=140><font color=\"B09878\">Disponibles :</font></td><td><font color=\"FFD700\">").append(lingots).append(" L</font></td></tr>");
+		sb.append("</table><br>");
+
+		sb.append("<font color=\"808080\">Quantite de Lingots a retirer :</font><br><br>");
+		sb.append("<center><edit var=\"wit_qty\" width=200>1</edit></center><br><br>");
+		sb.append("<center><table width=250><tr>");
+		sb.append("<td align=center><button value=\"Retirer\" action=\"bypass -h Quest CouncilClerkAI withdraw_gold $wit_qty\" width=115 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
+		sb.append("<td align=center><button value=\"Retour\" action=\"bypass -h Quest CouncilClerkAI treasury\" width=115 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
+		sb.append("</tr></table></center>");
+		sb.append("</body></html>");
+		html.setHtml(sb.toString());
+		player.sendPacket(html);
+	}
+
+	private void showDistributeForm(Npc npc, Player player)
+	{
+		final MerchantGuild guild = MerchantGuildManager.getInstance().getGuildByPlayer(player.getObjectId());
+		if (guild == null)
+		{
+			showMainPage(npc, player);
+			return;
+		}
+
+		final MerchantGuildMember self = guild.getMember(player.getObjectId());
+		if ((self == null) || (self.getRank() != MerchantGuildRank.CONSUL))
+		{
+			showTreasuryPage(npc, player);
+			return;
+		}
+
+		final long treasury = guild.getAdenaTreasury();
+		if (treasury <= 0)
+		{
+			player.sendMessage("[Guilde] Tresor vide.");
+			showTreasuryPage(npc, player);
+			return;
+		}
+
+		final long sharePerMember = (guild.getMemberCount() > 0) ? (treasury / guild.getMemberCount()) : treasury;
+
+		final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
+		final StringBuilder sb = new StringBuilder();
+
+		sb.append("<html><title>Distribuer</title><body>");
+		sb.append("<center><img src=\"L2UI_EPIC.HtmlWnd_PremiumManagerWnd_Store_IMG\" width=256 height=64><br>");
+		sb.append("<font color=\"FFAA00\">Distribuer des Adenas</font><br>");
+		sb.append("<table width=270><tr><td bgcolor=\"3D2B1F\" height=1></td></tr></table></center><br>");
+
+		sb.append("<table width=270 bgcolor=\"111111\">");
+		sb.append("<tr><td width=140><font color=\"B09878\">Tresor :</font></td><td><font color=\"FFD700\">").append(formatCompact(treasury)).append(" A</font></td></tr>");
+		sb.append("<tr><td><font color=\"B09878\">Membres :</font></td><td>").append(guild.getMemberCount()).append("</td></tr>");
+		sb.append("<tr><td><font color=\"B09878\">Part suggere/membre :</font></td><td><font color=\"00FF00\">").append(formatCompact(sharePerMember)).append(" A</font></td></tr>");
+		sb.append("</table><br>");
+
+		sb.append("<font color=\"808080\">Montant (Adenas) par membre en ligne :</font><br><br>");
+		sb.append("<center><edit var=\"dist_amount\" width=200>").append(sharePerMember).append("</edit></center><br><br>");
+		sb.append("<center><table width=250><tr>");
+		sb.append("<td align=center><button value=\"Distribuer\" action=\"bypass -h Quest CouncilClerkAI distribute $dist_amount\" width=115 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
+		sb.append("<td align=center><button value=\"Retour\" action=\"bypass -h Quest CouncilClerkAI treasury\" width=115 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
+		sb.append("</tr></table></center>");
+		sb.append("</body></html>");
+		html.setHtml(sb.toString());
+		player.sendPacket(html);
 	}
 	
 	private void showLicensesPage(Npc npc, Player player)
@@ -603,7 +735,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 			sb.append("<tr><td colspan=4><font color=\"FFAA00\">").append(sanitize(lic.getShopKey())).append("</font></td></tr>");
 			sb.append("<tr>");
 			sb.append("<td width=80><font color=\"B09878\">Taxe :</font> <font color=\"FFFF00\">").append(currentTierPct).append("%</font></td>");
-			sb.append("<td width=60><font color=\"B09878\">Revenus :</font></td><td>").append(formatAdena(lic.getAdenaGenerated())).append(" A</td>");
+			sb.append("<td width=60><font color=\"B09878\">Revenus :</font></td><td>").append(formatCompact(lic.getAdenaGenerated())).append(" A</td>");
 			sb.append("<td><font color=\"").append(remainingDays <= 2 ? "FF4444" : "606060").append("\">").append(remainingDays).append("j</font></td>");
 			sb.append("</tr>");
 			
@@ -872,7 +1004,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 		sb.append("<table width=270 bgcolor=\"111111\">");
 		sb.append("<tr><td><font color=\"B09878\">Niveau :</font></td><td>").append(guild.getLevel()).append("</td></tr>");
 		sb.append("<tr><td><font color=\"B09878\">Membres :</font></td><td>").append(guild.getMemberCount()).append("</td></tr>");
-		sb.append("<tr><td><font color=\"B09878\">Tresor :</font></td><td>").append(formatAdena(guild.getAdenaTreasury())).append(" A</td></tr>");
+		sb.append("<tr><td><font color=\"B09878\">Tresor :</font></td><td>").append(formatCompact(guild.getAdenaTreasury())).append(" A</td></tr>");
 		sb.append("</table><br><br>");
 		
 		sb.append("<center><table width=250><tr>");
@@ -1126,7 +1258,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 		if (amount < MIN_DISTRIBUTE)
 		{
 			player.sendMessage("[Guilde] Montant invalide.");
-			showTreasuryPage(npc, player);
+			showDistributeForm(npc, player);
 			return;
 		}
 		
@@ -1144,16 +1276,16 @@ public class CouncilClerkAI extends AbstractNpcAI
 		if (onlineMembers.isEmpty())
 		{
 			player.sendMessage("[Guilde] Aucun membre en ligne pour recevoir la distribution.");
-			showTreasuryPage(npc, player);
+			showDistributeForm(npc, player);
 			return;
 		}
-		
+
 		// Ne débiter que ce qui sera effectivement distribué
 		final long totalNeeded = amount * onlineMembers.size();
 		if (!guild.withdrawFromTreasury(totalNeeded))
 		{
-			player.sendMessage("[Guilde] Tresor insuffisant (besoin : " + formatAdena(totalNeeded) + " Adenas pour " + onlineMembers.size() + " membres en ligne).");
-			showTreasuryPage(npc, player);
+			player.sendMessage("[Guilde] Tresor insuffisant (besoin : " + formatCompact(totalNeeded) + " A pour " + onlineMembers.size() + " membres en ligne).");
+			showDistributeForm(npc, player);
 			return;
 		}
 		
@@ -1162,10 +1294,10 @@ public class CouncilClerkAI extends AbstractNpcAI
 		for (Player memberPlayer : onlineMembers)
 		{
 			memberPlayer.addAdena(ItemProcessType.REWARD, amount, null, true);
-			memberPlayer.sendMessage("[Guilde] Distribution : +" + formatAdena(amount) + " Adenas du tresor.");
+			memberPlayer.sendMessage("[Guilde] Distribution : +" + formatCompact(amount) + " A du tresor.");
 		}
-		
-		player.sendMessage("[Guilde] Distribution effectuee : " + formatAdena(amount) + " A x " + onlineMembers.size() + " membres en ligne.");
+
+		player.sendMessage("[Guilde] Distribution effectuee : " + formatCompact(amount) + " A x " + onlineMembers.size() + " membres en ligne.");
 		showTreasuryPage(npc, player);
 	}
 	
@@ -1282,21 +1414,25 @@ public class CouncilClerkAI extends AbstractNpcAI
 			showMainPage(npc, player);
 			return;
 		}
-		
+
 		if (count <= 0)
 		{
 			player.sendMessage("[Guilde] Quantite invalide.");
-			showTreasuryPage(npc, player);
+			showDepositGoldForm(npc, player);
 			return;
 		}
-		
+
 		if (MerchantGuildManager.getInstance().depositGoldBars(guild.getId(), player, count))
 		{
-			player.sendMessage("[Guilde] Depot de " + count + " Lingot(s) dans le tresor (+" + formatAdena(count * MerchantGuildManager.GOLD_BAR_VALUE) + " A).");
+			player.sendMessage("[Guilde] Depot de " + count + " Lingot(s) dans le tresor.");
+			showTreasuryPage(npc, player);
 		}
-		showTreasuryPage(npc, player);
+		else
+		{
+			showDepositGoldForm(npc, player);
+		}
 	}
-	
+
 	private void handleWithdrawGold(Npc npc, Player player, int count)
 	{
 		final MerchantGuild guild = getGuildWithConsulCheck(player);
@@ -1304,19 +1440,23 @@ public class CouncilClerkAI extends AbstractNpcAI
 		{
 			return;
 		}
-		
+
 		if (count <= 0)
 		{
 			player.sendMessage("[Guilde] Quantite invalide.");
-			showTreasuryPage(npc, player);
+			showWithdrawGoldForm(npc, player);
 			return;
 		}
-		
+
 		if (MerchantGuildManager.getInstance().withdrawGoldBars(guild.getId(), player, count))
 		{
 			player.sendMessage("[Guilde] Retrait de " + count + " Lingot(s) du tresor.");
+			showTreasuryPage(npc, player);
 		}
-		showTreasuryPage(npc, player);
+		else
+		{
+			showWithdrawGoldForm(npc, player);
+		}
 	}
 	
 	private void handleSetTax(Npc npc, Player player, int licenseId, int tierIndex)
@@ -1485,6 +1625,27 @@ public class CouncilClerkAI extends AbstractNpcAI
 	private static String formatAdena(long amount)
 	{
 		return NumberFormat.getInstance(Locale.FRENCH).format(amount);
+	}
+
+	/**
+	 * Affichage compact des grands montants : évite les dépassements de colonnes HTML.
+	 * Ex : 5 745 589 → "5.7 M" | 12 000 000 → "12.0 M" | 900 000 → "900 k" | 500 → "500"
+	 */
+	private static String formatCompact(long amount)
+	{
+		if (amount >= 1_000_000_000L)
+		{
+			return String.format("%.1f Md", amount / 1_000_000_000.0);
+		}
+		if (amount >= 1_000_000L)
+		{
+			return String.format("%.1f M", amount / 1_000_000.0);
+		}
+		if (amount >= 1_000L)
+		{
+			return String.format("%.0f k", amount / 1_000.0);
+		}
+		return String.valueOf(amount);
 	}
 	
 	private static int safeParseInt(String s, int def)
