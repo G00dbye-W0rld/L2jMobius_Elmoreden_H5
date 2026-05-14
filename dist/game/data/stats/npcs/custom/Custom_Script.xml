@@ -1508,7 +1508,7 @@
 		</collision>
 	</npc>
 	<!--====== Lycanthropie =======-->
-<npc id="900060" displayId="35019" name="Murken le Chamane" usingServerSideName="true" title="Lycanthropie" usingServerSideTitle="true" type="Folk">
+<npc id="900060" displayId="78014" name="Murken le Chamane" usingServerSideName="true" title="Lycanthropie" usingServerSideTitle="true" type="Folk">
 		<collision>
 			<radius normal="8" />
 			<height normal="23" />
