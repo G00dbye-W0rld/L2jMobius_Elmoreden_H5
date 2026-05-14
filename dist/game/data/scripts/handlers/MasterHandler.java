@@ -290,6 +290,7 @@ import handlers.voicedcommandhandlers.OfflinePlay;
 import handlers.voicedcommandhandlers.Online;
 import handlers.voicedcommandhandlers.Premium;
 import handlers.voicedcommandhandlers.RPDice;
+import handlers.voicedcommandhandlers.RPVoicedCommand;
 import handlers.voicedcommandhandlers.Title;
 import handlers.voicedcommandhandlers.Wedding;
 
@@ -567,6 +568,7 @@ public class MasterHandler
 			Title.class,
 			Description.class,
 			RPDice.class,
+			RPVoicedCommand.class,
 			CampVoicedCommand.class,
 			CompanionVoicedCommand.class,
 			MerchantGuildVoicedCommand.class
