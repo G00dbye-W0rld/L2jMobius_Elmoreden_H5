@@ -111,7 +111,7 @@
 		<set name="effectPoint" val="1" />
 		<set name="magicLevel" val="1" />
 		<set name="operateType" val="A2" />
-		<set name="reuseDelay" val="7200" />
+		<set name="reuseDelay" val="7200000" />
 		<set name="targetType" val="SELF" />
 		<cond>
 			<player canTransform="true" />
