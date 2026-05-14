@@ -103,4 +103,23 @@
 			</effect>
 		</for>
 	</skill>
+	<skill id="10006" levels="1" name="Lycanthropie">
+		<!-- Transform into a cute Lycanthrope for 5 minutes. -->
+		<set name="abnormalLevel" val="1" />
+		<set name="abnormalTime" val="900" />
+		<set name="abnormalType" val="TRANSFORM" />
+		<set name="effectPoint" val="1" />
+		<set name="magicLevel" val="1" />
+		<set name="operateType" val="A2" />
+		<set name="reuseDelay" val="7200000" />
+		<set name="targetType" val="SELF" />
+		<cond>
+			<player canTransform="true" />
+		</cond>
+		<for>
+			<effect name="Transformation">
+				<param id="10001" />
+			</effect>
+		</for>
+	</skill>
 </list>

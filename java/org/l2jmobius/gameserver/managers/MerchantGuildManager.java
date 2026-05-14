@@ -1090,11 +1090,13 @@ public class MerchantGuildManager
 		ownerGuild.recordTransaction(taxAmount);
 		license.addAdenaGenerated(taxAmount);
 
-		// Persiste immédiatement si le niveau vient de monter (évite toute perte sur restart)
+		// Sauvegarde immédiate à chaque transaction : garantit que total_adena_processed
+		// n'est jamais perdu entre deux ticks horaires en cas de restart.
+		saveGuild(ownerGuild);
+
+		// Notifie le consul si le niveau vient de monter
 		if (ownerGuild.getLevel() > levelBefore)
 		{
-			saveGuild(ownerGuild);
-			// Notifie le consul en ligne
 			final Player consul = World.getInstance().getPlayer(ownerGuild.getConsulObjId());
 			if (consul != null)
 			{
@@ -1303,6 +1305,7 @@ public class MerchantGuildManager
 			npc.setHeading(heading);
 			npc.setScriptValue(guildId);
 			npc.spawnMe(x, y, z);
+			npc.broadcastInfo(); // Envoie le titre aux clients à portée
 			_specialMerchantNpcs.put(guildId, npc);
 		}
 		catch (Exception e)
@@ -1404,10 +1407,13 @@ public class MerchantGuildManager
 		guild.addToTreasury(subTotal);
 		guild.recordTransaction(subTotal);
 
-		// Persiste immédiatement si le niveau vient de monter
+		// Sauvegarde immédiate à chaque vente : garantit que total_adena_processed
+		// n'est jamais perdu entre deux ticks horaires en cas de restart.
+		saveGuild(guild);
+
+		// Notifie le consul si le niveau vient de monter
 		if (guild.getLevel() > levelBefore)
 		{
-			saveGuild(guild);
 			final Player consul = World.getInstance().getPlayer(guild.getConsulObjId());
 			if (consul != null)
 			{

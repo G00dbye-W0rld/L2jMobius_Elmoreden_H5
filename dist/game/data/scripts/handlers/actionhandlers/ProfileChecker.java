@@ -69,11 +69,17 @@ public class ProfileChecker extends AbstractNpcAI
 	/** Délai (secondes) avant le premier check après login. */
 	private static final int CHECK_DELAY_SECONDS = 10;
 	
-	/** Intervalle (secondes) de re-vérification pour les personnages en attente. */
+	/** Intervalle (secondes) de re-vérification pour les personnages paralysés (réponse rapide). */
 	private static final int RECHECK_INTERVAL_SECONDS = 5;
+
+	/** Intervalle (secondes) de re-vérification pour les joueurs non paralysés (< niv. {@value MIN_LEVEL_FOR_FREEZE}). */
+	private static final int RECHECK_INTERVAL_SOFT_SECONDS = 300; // 5 minutes
 	
 	/** Durée de la période de grâce en heures. */
 	private static final int GRACE_PERIOD_HOURS = 48;
+
+	/** Niveau minimum à partir duquel le freeze est appliqué en cas de délai expiré. */
+	private static final int MIN_LEVEL_FOR_FREEZE = 70;
 	
 	/** Cooldown entre deux messages au joueur (en secondes). */
 	private static final int MESSAGE_COOLDOWN_SECONDS = 900; // 5 minutes
@@ -120,6 +126,31 @@ public class ProfileChecker extends AbstractNpcAI
 		ThreadPool.schedule(() -> checkPlayerProfile(player), CHECK_DELAY_SECONDS * 1000L);
 	}
 	
+	// =========================================================================
+	// LOGIQUE PRINCIPALE
+	// =========================================================================
+
+	/**
+	 * Point d'entrée du check : fiche liée ou pas ?
+	 */
+	private void checkPlayerProfile(Player player)
+	{
+		if (!isOnline(player))
+		{
+			return;
+		}
+
+		if (hasLinkedProfile(player.getObjectId()))
+		{
+			// Fiche liée : on libère si besoin et on s'arrête
+			freePlayer(player);
+			return;
+		}
+
+		// Pas de fiche liée : premier check après login → on notifie
+		handleMissingProfile(player, true);
+	}
+
 	/**
 	 * Vérifie si on peut envoyer un message au joueur (cooldown anti-spam).
 	 */
@@ -136,65 +167,57 @@ public class ProfileChecker extends AbstractNpcAI
 		return false;
 	}
 	
-	// =========================================================================
-	// LOGIQUE PRINCIPALE
-	// =========================================================================
-	
 	/**
-	 * Point d'entrée du check : fiche liée ou pas ?
+	 * Gère un personnage sans fiche liée.
+	 * <ul>
+	 * <li>Délai actif → whisper de grâce, recheck rapide.</li>
+	 * <li>Délai expiré + niv. ≥ {@value MIN_LEVEL_FOR_FREEZE} → paralysie + recheck rapide.</li>
+	 * <li>Délai expiré + niv. < {@value MIN_LEVEL_FOR_FREEZE} → whisper <b>uniquement si {@code sendWarning}</b>, recheck lent (5 min).</li>
+	 * </ul>
+	 * @param sendWarning {@code true} pour le premier check post-login, {@code false} pour les recheks silencieux.
 	 */
-	private void checkPlayerProfile(Player player)
-	{
-		if (!isOnline(player))
-		{
-			return;
-		}
-		
-		if (hasLinkedProfile(player.getObjectId()))
-		{
-			// Fiche liée : on libère si besoin et on s'arrête
-			freePlayer(player);
-			return;
-		}
-		
-		// Pas de fiche liée : gestion du délai de grâce
-		handleMissingProfile(player);
-	}
-	
-	/**
-	 * Gère un personnage sans fiche liée : crée la deadline si nécessaire, puis avertit ou paralyse selon que le délai est actif ou expiré.
-	 */
-	private void handleMissingProfile(Player player)
+	private void handleMissingProfile(Player player, boolean sendWarning)
 	{
 		final GraceStatus grace = getOrCreateGrace(player.getObjectId());
-		
+
 		if (grace == null)
 		{
 			// Erreur BDD : on ne bloque pas le joueur par défaut
 			LOGGER.warning("ProfileChecker: Impossible de vérifier la grâce pour " + player.getName() + " (charId=" + player.getObjectId() + "). Accès autorisé par défaut.");
 			return;
 		}
-		
+
 		if (grace.isActive)
 		{
-			// Encore dans le délai → whisper sans paralysie
+			// Encore dans le délai → whisper sans paralysie, recheck rapide
 			sendGraceWarning(player, grace.hoursLeft);
-			scheduleRecheck(player);
+			scheduleRecheck(player, RECHECK_INTERVAL_SECONDS * 1000L);
+		}
+		else if (player.getLevel() >= MIN_LEVEL_FOR_FREEZE)
+		{
+			// Délai expiré ET niveau >= 70 → paralysie, recheck rapide pour libérer dès que la fiche est liée
+			sendExpiredWarning(player, true);
+			applyParalyze(player);
+			_paralyzedPlayers.add(player.getObjectId());
+			scheduleRecheck(player, RECHECK_INTERVAL_SECONDS * 1000L);
 		}
 		else
 		{
-			// Délai expiré → paralysie
-			sendExpiredWarning(player);
-			applyParalyze(player);
-			_paralyzedPlayers.add(player.getObjectId());
-			scheduleRecheck(player);
+			// Délai expiré mais niveau < 70 : on notifie UNE SEULE FOIS à la connexion,
+			// puis recheck lent (5 min) en silence pour détecter liaison de fiche ou passage niv. 70.
+			if (sendWarning)
+			{
+				sendExpiredWarning(player, false);
+			}
+			scheduleRecheck(player, RECHECK_INTERVAL_SOFT_SECONDS * 1000L);
 		}
 	}
 	
 	/**
 	 * Re-vérification périodique : libère le joueur dès que la fiche est liée.
+	 * @param delayMs délai avant le prochain check (rapide pour les freezés, lent pour les < niv. {@value MIN_LEVEL_FOR_FREEZE})
 	 */
-	private void scheduleRecheck(Player player)
+	private void scheduleRecheck(Player player, long delayMs)
 	{
 		ThreadPool.schedule(() ->
 		{
@@ -204,7 +227,7 @@ public class ProfileChecker extends AbstractNpcAI
 				_lastMessageTime.remove(player.getObjectId());
 				return;
 			}
-			
+
 			if (hasLinkedProfile(player.getObjectId()))
 			{
 				freePlayer(player);
@@ -212,10 +235,10 @@ public class ProfileChecker extends AbstractNpcAI
 			}
 			else
 			{
-				// Réévalue : le délai a pu expirer depuis le dernier check
-				handleMissingProfile(player);
+				// Rechek silencieux : sendWarning = false pour ne pas respammer le joueur
+				handleMissingProfile(player, false);
 			}
-		}, RECHECK_INTERVAL_SECONDS * 1000L);
+		}, delayMs);
 	}
 	
 	// =========================================================================
@@ -314,16 +337,27 @@ public class ProfileChecker extends AbstractNpcAI
 		sendPacket(player, "Rendez-vous dans Mon Compte > Mes fiches RP, puis liez la fiche à votre personnage. Sans cela, vous serez immobilisé.");
 	}
 	
-	/** Whisper quand le délai est expiré (avec paralysie). */
-	private void sendExpiredWarning(Player player)
+	/**
+	 * Whisper quand le délai est expiré.
+	 * @param frozen {@code true} si le joueur est/sera paralysé, {@code false} si seulement averti (niveau < {@value MIN_LEVEL_FOR_FREEZE})
+	 */
+	private void sendExpiredWarning(Player player, boolean frozen)
 	{
 		if (!isOnline(player) || !canSendMessage(player))
 		{
 			return;
 		}
-		
-		sendPacket(player, "Votre délai de création de fiche RP est écoulé. Vous êtes immobilisé.");
-		sendPacket(player, "Créez et liez votre fiche sur " + SITE_URL + " (Mon Compte > Mes fiches RP) pour retrouver l'accès complet.");
+
+		if (frozen)
+		{
+			sendPacket(player, "Votre délai de création de fiche RP est écoulé. Vous êtes immobilisé.");
+			sendPacket(player, "Créez et liez votre fiche sur " + SITE_URL + " (Mon Compte > Mes fiches RP) pour retrouver l'accès complet.");
+		}
+		else
+		{
+			sendPacket(player, "Votre délai de création de fiche RP est écoulé. Pensez à créer votre fiche sur : " + SITE_URL);
+			sendPacket(player, "Rendez-vous dans Mon Compte > Mes fiches RP. Le freeze sera actif à partir du niveau " + MIN_LEVEL_FOR_FREEZE + ".");
+		}
 	}
 	
 	/** Envoie un whisper STAFF au joueur. */
