@@ -3,8 +3,8 @@
 	<transform id="10001" type="CURSED" can_swim="1" normal_attackable="1" setName="Lycanthrope" setTitle="">
 		<Male>
 			<common>
-				<base range="20" attackSpeed="500" attackType="SWORD" critRate="25" mAtk="5" pAtk="150" randomDamage="15" />
-				<stats str="68" int="21" con="50" dex="76" wit="11" men="25" />
+				<base range="20" attackSpeed="500" attackType="SWORD" critRate="25" mAtk="5" pAtk="50" randomDamage="15" />
+				<stats str="58" int="21" con="50" dex="56" wit="11" men="25" />
 				<defense chest="65" legs="38" head="25" feet="15" gloves="18" underwear="5" cloak="2" />
 				<magicDefense rear="9" lear="9" rfinger="5" lfinger="5" neck="13" />
 				<collision radius="12" height="36.5" />
@@ -12,11 +12,10 @@
 			</common>
 			<actions>0 1 2 4 5 15 16 17 18 19 21 22 23 32 36 39 41 42 43 44 45 46 47 48 52 53 54 55 63 64 65 70 1000 1001 1003 1004 1005 1006 1007 1008 1009 1010 1011 1012 1013 1014 1015 1016 1017 1018 1019 1020 1021 1022 1023 1024 1025 1026 1027 1028 1029 1030 1031 1032 1033 1034 1035 1036 1037 1038 1039 1040 1041 1042 1043 1044 1045 1046 1047 1048 1049 1050 1051 1052 1053 1054 1055 1056 1057 1058 1059 1060 1061 1062 1063 1064 1065 1066 1067 1068 1069 1070 1071 1072 1073 1074 1075 1076 1077 1078 1079 1080 1081 1082 1083 1084 1089 1090 1091 1092 1093 1094 1095 1096 1097 1098</actions>
 			<skills>
-				<skill id="350" level="1" /> <!-- Physical Mirror -->
-				<skill id="1092" level="7" /> <!-- Fear -->
-				<skill id="362" level="1" /> <!-- Armor Crush -->
-				<skill id="3630" level="1" /> <!-- Void Burst -->
-				<skill id="3631" level="1" /> <!-- Void Flow -->
+				<skill id="576" level="4" /> <!-- Paw Strike -->
+				<skill id="585" level="1" /> <!-- Fast Moving -->
+				<skill id="587" level="2" /> <!-- Earth Storm -->
+				<skill id="573" level="1" /> <!-- Earthquake -->
 			</skills>
 			<levels>
 				<level val="1" levelMod="0.9" hp="80.0" mp="30.0" cp="40.0" hpRegen="2.0" mpRegen="0.9" cpRegen="2.0" />
@@ -122,20 +121,19 @@
 		</Male>
 		<Female>
 			<common>
-				<base range="20" attackSpeed="500" attackType="SWORD" critRate="25" mAtk="5" pAtk="150" randomDamage="15" />
-				<stats str="68" int="21" con="50" dex="76" wit="11" men="25" />
+				<base range="20" attackSpeed="500" attackType="SWORD" critRate="25" mAtk="5" pAtk="50" randomDamage="15" />
+				<stats str="58" int="21" con="50" dex="56" wit="11" men="25" />
 				<defense chest="65" legs="38" head="25" feet="15" gloves="18" underwear="5" cloak="2" />
 				<magicDefense rear="9" lear="9" rfinger="5" lfinger="5" neck="13" />
-				<collision radius="12" height="36.5725" />
+				<collision radius="12" height="36.5" />
 				<moving walk="80" run="140" waterWalk="50" waterRun="50" flyWalk="0" flyRun="0" unknownWalk="0" unknownRun="0" />
 			</common>
 			<actions>0 1 2 4 5 15 16 17 18 19 21 22 23 32 36 39 41 42 43 44 45 46 47 48 52 53 54 55 63 64 65 70 1000 1001 1003 1004 1005 1006 1007 1008 1009 1010 1011 1012 1013 1014 1015 1016 1017 1018 1019 1020 1021 1022 1023 1024 1025 1026 1027 1028 1029 1030 1031 1032 1033 1034 1035 1036 1037 1038 1039 1040 1041 1042 1043 1044 1045 1046 1047 1048 1049 1050 1051 1052 1053 1054 1055 1056 1057 1058 1059 1060 1061 1062 1063 1064 1065 1066 1067 1068 1069 1070 1071 1072 1073 1074 1075 1076 1077 1078 1079 1080 1081 1082 1083 1084 1089 1090 1091 1092 1093 1094 1095 1096 1097 1098</actions>
 			<skills>
-				<skill id="350" level="1" /> <!-- Physical Mirror -->
-				<skill id="1092" level="7" /> <!-- Fear -->
-				<skill id="362" level="1" /> <!-- Armor Crush -->
-				<skill id="3630" level="1" /> <!-- Void Burst -->
-				<skill id="3631" level="1" /> <!-- Void Flow -->
+				<skill id="576" level="4" /> <!-- Paw Strike -->
+				<skill id="585" level="1" /> <!-- Fast Moving -->
+				<skill id="587" level="2" /> <!-- Earth Storm -->
+				<skill id="573" level="1" /> <!-- Earthquake -->
 			</skills>
 			<levels>
 				<level val="1" levelMod="0.9" hp="80.0" mp="30.0" cp="40.0" hpRegen="2.0" mpRegen="0.9" cpRegen="2.0" />
