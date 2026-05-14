@@ -29,6 +29,7 @@ public class LycanNpcAI extends AbstractNpcAI
 
 	public LycanNpcAI()
 	{
+		addStartNpc(NPC_ID);
 		addFirstTalkId(NPC_ID);
 		addTalkId(NPC_ID);
 
