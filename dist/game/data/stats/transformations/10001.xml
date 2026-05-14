@@ -3,8 +3,8 @@
 	<transform id="10001" type="CURSED" can_swim="1" normal_attackable="1" setName="Lycanthrope" setTitle="">
 		<Male>
 			<common>
-				<base range="20" attackSpeed="500" attackType="SWORD" critRate="25" mAtk="5" pAtk="450" randomDamage="15" />
-				<stats str="88" int="21" con="80" dex="76" wit="11" men="25" />
+				<base range="20" attackSpeed="500" attackType="SWORD" critRate="25" mAtk="5" pAtk="150" randomDamage="15" />
+				<stats str="68" int="21" con="50" dex="76" wit="11" men="25" />
 				<defense chest="65" legs="38" head="25" feet="15" gloves="18" underwear="5" cloak="2" />
 				<magicDefense rear="9" lear="9" rfinger="5" lfinger="5" neck="13" />
 				<collision radius="12" height="36.5" />
@@ -122,8 +122,8 @@
 		</Male>
 		<Female>
 			<common>
-				<base range="20" attackSpeed="500" attackType="SWORD" critRate="25" mAtk="5" pAtk="450" randomDamage="15" />
-				<stats str="88" int="21" con="80" dex="76" wit="11" men="25" />
+				<base range="20" attackSpeed="500" attackType="SWORD" critRate="25" mAtk="5" pAtk="150" randomDamage="15" />
+				<stats str="68" int="21" con="50" dex="76" wit="11" men="25" />
 				<defense chest="65" legs="38" head="25" feet="15" gloves="18" underwear="5" cloak="2" />
 				<magicDefense rear="9" lear="9" rfinger="5" lfinger="5" neck="13" />
 				<collision radius="12" height="36.5725" />
