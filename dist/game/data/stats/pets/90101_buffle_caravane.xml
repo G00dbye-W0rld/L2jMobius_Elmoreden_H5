@@ -4,23 +4,6 @@
         <set name="food" val="2515" />
 		<set name="hungry_limit" val="55" />
 		<set name="load" val="54510" />
-		<skills>
-			<skill minLevel="1" skillId="10004" skillLevel="1" />
-			<skill minLevel="20" skillId="10004" skillLevel="3" />
-			<skill minLevel="30" skillId="10004" skillLevel="4" />
-			<skill minLevel="45" skillId="10004" skillLevel="5" />
-			<skill minLevel="52" skillId="10004" skillLevel="6" />
-			<skill minLevel="61" skillId="10004" skillLevel="7" />
-			<skill minLevel="70" skillId="10004" skillLevel="8" />
-			<skill minLevel="1" skillId="10005" skillLevel="1" />
-			<skill minLevel="20" skillId="10005" skillLevel="2" />
-			<skill minLevel="30" skillId="10005" skillLevel="3" />
-			<skill minLevel="45" skillId="10005" skillLevel="4" />
-			<skill minLevel="52" skillId="10005" skillLevel="5" />
-			<skill minLevel="61" skillId="10005" skillLevel="6" />
-			<skill minLevel="70" skillId="10005" skillLevel="7" />
-			<skill minLevel="80" skillId="10005" skillLevel="8" />
-		</skills>
 		<stats>
 			<stat level="1">
 				<set name="max_meal" val="248" />

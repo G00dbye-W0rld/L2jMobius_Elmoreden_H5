@@ -467,7 +467,7 @@ public class LycanManager
 		_savedKarma.put(player.getObjectId(), current);
 		if (current <= 0)
 		{
-			player.setKarma(10);
+			player.setKarma(999999);
 		}
 	}
 	

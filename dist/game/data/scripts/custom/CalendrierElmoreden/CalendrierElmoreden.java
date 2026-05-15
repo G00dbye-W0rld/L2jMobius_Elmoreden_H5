@@ -103,9 +103,9 @@ public class CalendrierElmoreden extends AbstractNpcAI
 			}
 			
 			// Affichage de la date RP pendant 6 secondes
-			player.sendPacket(new ExShowScreenMessage(getDateComplete(), 6000));
+			player.sendPacket(new ExShowScreenMessage(getDateComplete(), 12000));
 			
-		}, 5000);
+		}, 15000);
 	}
 	
 	/**
