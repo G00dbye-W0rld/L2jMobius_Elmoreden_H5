@@ -1,38 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
-<!--====== PET CUSTOM - Esclavagiste =======-->
-<npc id="90101" displayId="31358" level="1" type="Pet" name="Esclave" usingServerSideName="true">
-    <parameters>
-			<skill name="Heal1" id="10004" level="1" /> <!-- Battle Heal Trick -->
-			<skill name="Heal2" id="10005" level="1" /> <!-- Recharge -->
-	</parameters>
+<!--====== PET CUSTOM - Buffle de Charge =======-->
+<npc id="90101" displayId="61000" level="1" type="Pet" name="Buffle de Charge" usingServerSideName="true">
 	<race>MERCENARY</race>
-		<sex>MALE</sex>
-		<equipment rhand="301" /> <!-- rhand: Scorpion -->
-		<stats str="65" int="80" dex="60" wit="80" con="79" men="80">
-			<vitals hp="1.95422" hpRegen="5" mp="1.2" mpRegen="3" />
-			<attack physical="1" magical="800" random="30" critical="6" accuracy="-3.75" attackSpeed="153" type="POLE" range="80" distance="80" width="120" />
-			<defence physical="1" magical="1" />
-			<speed>
-				<walk ground="30" />
-				<run ground="150" />
-			</speed>
-			<hitTime>390</hitTime>
-		</stats>
-		<status undying="false" />
-		<skillList>
-			<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
-			<skill id="4449" level="1" /> <!-- Resist Hold -->
-			<skill id="10004" level="1" /> <!-- battle heal -->
-			<skill id="10005" level="1" /> <!-- Recharge -->
-		</skillList>
-		<shots soul="2" spirit="2" />
-		<corpseTime>1200</corpseTime>
-		<exCrtEffect>false</exCrtEffect>
-		<collision>
-			<radius normal="6" />
-			<height normal="21" />
-		</collision>
+	<sex>MALE</sex>
+	<stats str="80" int="20" dex="40" wit="20" con="90" men="40">
+		<vitals hp="3.5" hpRegen="8" mp="0.5" mpRegen="1" />
+		<attack physical="50" magical="10" random="20" critical="4" accuracy="-2" attackSpeed="200" type="FIST" range="60" distance="60" width="60" />
+		<defence physical="60" magical="30" />
+		<speed>
+			<walk ground="60" />
+			<run ground="140" />
+		</speed>
+		<hitTime>600</hitTime>
+	</stats>
+	<status undying="false" />
+	<skillList>
+		<skill id="4121" level="1" /> <!-- Summoned Monster Magic Protection -->
+		<skill id="4449" level="1" /> <!-- Resist Hold -->
+	</skillList>
+	<shots soul="0" spirit="0" />
+	<corpseTime>1200</corpseTime>
+	<exCrtEffect>false</exCrtEffect>
+	<collision>
+		<radius normal="25" />
+		<height normal="27" />
+	</collision>
 </npc>
 <!--====== Guilde des Assassins =======-->
 <npc id="90007" displayId="35019" name="Contact" usingServerSideName="true" title="Guilde de la Main" usingServerSideTitle="true" type="Folk">
