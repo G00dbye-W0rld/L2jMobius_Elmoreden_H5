@@ -1390,15 +1390,17 @@ public class CouncilClerkAI extends AbstractNpcAI
 			return;
 		}
 		
-		// Avertissement sur-engagement multi-bids
+		// Rejet si l'engagement total dépasse le trésor disponible
 		final long existingBids = MerchantGuildManager.getInstance().getTotalPendingBids(guild.getId());
 		final long existingOnThisShop = MerchantGuildManager.getInstance().getGuildBidForShop(guild.getId(), shopKey);
 		final long totalCommitment = (existingBids - existingOnThisShop) + bidAmount;
 		if (totalCommitment > guild.getAdenaTreasury())
 		{
-			final long totalL = totalCommitment / MerchantGuildManager.GOLD_BAR_VALUE;
+			final long manquantL = (totalCommitment - guild.getAdenaTreasury()) / MerchantGuildManager.GOLD_BAR_VALUE;
 			final long treasuryL = guild.getAdenaTreasury() / MerchantGuildManager.GOLD_BAR_VALUE;
-			player.sendMessage("[Guilde] Attention : vos bids cumules (" + totalL + " L) depassent votre tresor (" + treasuryL + " L). Les bids en surplus seront annules si plusieurs shops se liberent en meme temps.");
+			player.sendMessage("[Guilde] Enchere refusee : vos bids cumules depasseraient votre tresor (" + treasuryL + " L disponible, manque " + manquantL + " L).");
+			showBidForm(npc, player, shopIndex);
+			return;
 		}
 		
 		MerchantGuildManager.getInstance().placeBid(guild.getId(), shopKey, bidAmount);
