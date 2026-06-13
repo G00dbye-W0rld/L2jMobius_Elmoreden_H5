@@ -1023,8 +1023,13 @@ public class VillageMaster extends Folk
 			player.sendPacket(SystemMessageId.YOU_ARE_NOT_AUTHORIZED_TO_DO_THAT);
 			return;
 		}
-		
+
 		final Clan clan = player.getClan();
+		if (clan.getName().equalsIgnoreCase(org.l2jmobius.gameserver.managers.LycanManager.LYCAN_CLAN_NAME))
+		{
+			player.sendMessage("Ce clan est lié à une ancienne malédiction et ne peut être dissous.");
+			return;
+		}
 		if (clan.getAllyId() != 0)
 		{
 			player.sendPacket(SystemMessageId.YOU_CANNOT_DISPERSE_THE_CLANS_IN_YOUR_ALLIANCE);

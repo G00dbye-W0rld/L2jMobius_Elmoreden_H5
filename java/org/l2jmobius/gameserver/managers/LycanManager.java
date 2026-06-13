@@ -66,7 +66,7 @@ public class LycanManager
 	public static final int LYCAN_SKILL_LEVEL = 1;
 	public static final int LYCAN_TRANSFORM_ID = 10001;
 	public static final long TRANSFORM_COOLDOWN_MS = 2L * 3_600_000L; // 2 heures
-	public static final String LYCAN_CLAN_NAME = "Lycan";
+	public static final String LYCAN_CLAN_NAME = "La Meute";
 	
 	// =========================================================================
 	// État
@@ -153,7 +153,17 @@ public class LycanManager
 					_lycanClan = ClanTable.getInstance().getClan(clanId);
 					if (_lycanClan == null)
 					{
-						LOGGER.warning("LycanManager: Clan ID " + clanId + " stocke mais introuvable dans ClanTable.");
+						LOGGER.warning("LycanManager: Clan ID " + clanId + " stocke mais introuvable — recherche par nom.");
+						_lycanClan = ClanTable.getInstance().getClanByName(LYCAN_CLAN_NAME);
+						if (_lycanClan != null)
+						{
+							saveClanId(_lycanClan.getId());
+							LOGGER.info("LycanManager: Clan '" + LYCAN_CLAN_NAME + "' retrouve par nom (ID=" + _lycanClan.getId() + "), clan_id mis a jour.");
+						}
+						else
+						{
+							LOGGER.warning("LycanManager: Clan '" + LYCAN_CLAN_NAME + "' introuvable par nom non plus — sera recrée au prochain enrolement.");
+						}
 					}
 					else
 					{
@@ -307,7 +317,14 @@ public class LycanManager
 	 */
 	private void enforceClanMembership(Player player, boolean firstJoin)
 	{
-		// Création du clan lors du premier enrôlement
+		// Détecter une référence périmée (clan supprimé de ClanTable mais encore en mémoire)
+		if ((_lycanClan != null) && (ClanTable.getInstance().getClan(_lycanClan.getId()) == null))
+		{
+			LOGGER.warning("LycanManager: Reference clan perimee (ID=" + _lycanClan.getId() + ") — reset.");
+			_lycanClan = null;
+		}
+
+		// Création du clan lors du premier enrôlement (ou après disparition)
 		if (_lycanClan == null)
 		{
 			player.setClanCreateExpiryTime(0L); // Contourner le délai de création
@@ -315,7 +332,8 @@ public class LycanManager
 			if (_lycanClan != null)
 			{
 				saveClanId(_lycanClan.getId());
-				LOGGER.info("LycanManager: Clan '" + LYCAN_CLAN_NAME + "' cree par " + player.getName() + " (ID=" + _lycanClan.getId() + ").");
+				_lycanClan.changeLevel(8); // Niveau maximum
+				LOGGER.info("LycanManager: Clan '" + LYCAN_CLAN_NAME + "' cree par " + player.getName() + " (ID=" + _lycanClan.getId() + ", niveau 8).");
 			}
 			// Le joueur est automatiquement chef via createClan() — pas besoin d'addClanMember
 			return;
@@ -525,8 +543,8 @@ public class LycanManager
 			return;
 		}
 		
-		// Ré-affiliation au clan si le joueur en est sorti entre deux sessions
-		if ((_lycanClan != null) && (player.getClanId() != _lycanClan.getId()))
+		// Ré-affiliation au clan si le joueur en est sorti ou si le clan a disparu
+		if ((_lycanClan == null) || (player.getClanId() != _lycanClan.getId()))
 		{
 			player.sendMessage("[Meute] La malédiction vous rappelle à la Meute. Votre appartenance est irreversible.");
 			enforceClanMembership(player, false);
