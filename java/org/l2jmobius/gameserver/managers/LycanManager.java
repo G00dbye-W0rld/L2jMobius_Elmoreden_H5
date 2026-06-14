@@ -66,7 +66,7 @@ public class LycanManager
 	public static final int LYCAN_SKILL_LEVEL = 1;
 	public static final int LYCAN_TRANSFORM_ID = 10001;
 	public static final long TRANSFORM_COOLDOWN_MS = 2L * 3_600_000L; // 2 heures
-	public static final String LYCAN_CLAN_NAME = "La Meute";
+	public static final String LYCAN_CLAN_NAME = "LaMeute";
 	
 	// =========================================================================
 	// État
@@ -327,7 +327,7 @@ public class LycanManager
 		// Création du clan lors du premier enrôlement (ou après disparition)
 		if (_lycanClan == null)
 		{
-			player.setClanCreateExpiryTime(0L); // Contourner le délai de création
+			player.setClanCreateExpiryTime(0L);
 			_lycanClan = ClanTable.getInstance().createClan(player, LYCAN_CLAN_NAME);
 			if (_lycanClan != null)
 			{
