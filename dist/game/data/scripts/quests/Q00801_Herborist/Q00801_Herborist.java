@@ -1,4 +1,4 @@
-package quests.Q10506_Herborist;
+package quests.Q00801_Herborist;
 
 import org.l2jmobius.gameserver.model.actor.Npc;
 import org.l2jmobius.gameserver.model.actor.Player;
@@ -10,7 +10,7 @@ import org.l2jmobius.gameserver.model.quest.State;
  * Quête : Le Masque de la Peste de Giran Version SOLO et RÉPÉTABLE
  * @author Harda
  */
-public class Q10506_Herborist extends Quest
+public class Q00801_Herborist extends Quest
 {
 	// NPC
 	private static final int HERBORISTE_GIRAN = 900400;
@@ -39,9 +39,9 @@ public class Q10506_Herborist extends Quest
 	private static final int DROP_CHANCE_PLANTES = 80; // 80% pour les plantes
 	private static final int DROP_CHANCE_ESSENCES = 70; // 70% pour les essences
 	
-	public Q10506_Herborist()
+	public Q00801_Herborist()
 	{
-		super(10506);
+		super(801);
 		addStartNpc(HERBORISTE_GIRAN);
 		addTalkId(HERBORISTE_GIRAN);
 		addKillId(MOBS);
