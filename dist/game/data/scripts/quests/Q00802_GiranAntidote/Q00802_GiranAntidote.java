@@ -1,4 +1,4 @@
-package quests.Q10507_GiranAntidote;
+package quests.Q00802_GiranAntidote;
 
 import org.l2jmobius.gameserver.model.actor.Npc;
 import org.l2jmobius.gameserver.model.actor.Player;
@@ -12,7 +12,7 @@ import org.l2jmobius.gameserver.model.quest.State;
  * @author Harda
  * @version 2.0 - Flow révisé
  */
-public class Q10507_GiranAntidote extends Quest
+public class Q00802_GiranAntidote extends Quest
 {
 	// NPCs
 	private static final int HERBORISTE = 900400; // Herboriste à Dion (début)
@@ -51,9 +51,9 @@ public class Q10507_GiranAntidote extends Quest
 	private static final int SCROLL_LORD_VAMPIRE = 10587; // Lord of Vampire
 	private static final int SCROLL_SPIRIT_PHOENIX = 10591; // Spirit of Phoenix
 	
-	public Q10507_GiranAntidote()
+	public Q00802_GiranAntidote()
 	{
-		super(10507);
+		super(802);
 		addStartNpc(HERBORISTE); // La quête commence chez l'Herboriste à Dion
 		addTalkId(HERBORISTE, DUROK);
 		addKillId(PIRATE_ZOMBIE);

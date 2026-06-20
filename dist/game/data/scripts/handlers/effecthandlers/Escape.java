@@ -62,10 +62,17 @@ public class Escape extends AbstractEffect
 		{
 			return;
 		}
-		
+
 		if (effected.isPlayer())
 		{
 			final Player player = effected.asPlayer();
+
+			// Caravane — bloque la téléportation si mission en cours
+			if (org.l2jmobius.gameserver.managers.CaravanManager.hasCaravanBuff(player))
+			{
+				player.sendMessage("[Caravane] Vous ne pouvez pas utiliser de Scroll of Escape pendant une mission de caravane !");
+				return;
+			}
 			final KrateiArena arena = player.getKrateiArena();
 			if (arena != null)
 			{

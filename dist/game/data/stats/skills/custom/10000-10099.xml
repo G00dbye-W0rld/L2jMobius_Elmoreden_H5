@@ -37,11 +37,9 @@
 		<set name="isMagic" val="1" /> <!-- Magic Skill -->
 		<set name="operateType" val="P" />
 	</skill>
-	<skill id="10003" levels="1" name="Summon Mercenary">
-	    <set name="displayId" val="1013" />
+	<skill id="10003" levels="1" name="Invoquer le Buffle de Charge">
+		<set name="displayId" val="4038" />
 		<set name="hitTime" val="5000" />
-		<set name="itemConsumeCount" val="1" />
-		<set name="itemConsumeId" val="30101" />
 		<set name="isMagic" val="2" /> <!-- Static Skill -->
 		<set name="magicLevel" val="1" />
 		<set name="operateType" val="A1" />
@@ -120,6 +118,21 @@
 			<effect name="Transformation">
 				<param id="10001" />
 			</effect>
+		</for>
+	</skill>
+	<skill id="10010" levels="1" name="Convoi de Caravane">
+		<set name="abnormalLevel" val="1" />
+		<set name="abnormalTime" val="-1" />
+		<set name="abnormalType" val="NONE" />
+		<set name="abnormalVisualEffect" val="NONE" />
+		<set name="icon" val="icon.skill0000" />
+		<set name="isMagic" val="2" />
+		<set name="magicLevel" val="1" />
+		<set name="operateType" val="A2" />
+		<set name="targetType" val="SELF" />
+		<set name="isDebuff" val="false" />
+		<for>
+			<effect name="Buff" />
 		</for>
 	</skill>
 </list>

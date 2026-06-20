@@ -77,7 +77,17 @@ public class RequestGetItemFromPet extends ClientPacket
 		{
 			return;
 		}
-		
+
+		// Caravane — empêche de retirer la cargaison du Buffle
+		final int itemId = item.getId();
+		if ((itemId == org.l2jmobius.gameserver.managers.CaravanManager.CARGO_RAW_MATERIALS) ||
+			(itemId == org.l2jmobius.gameserver.managers.CaravanManager.CARGO_CRYSTALS) ||
+			(itemId == org.l2jmobius.gameserver.managers.CaravanManager.CARGO_WEAPONS))
+		{
+			player.sendMessage("[Caravane] Vous ne pouvez pas retirer la cargaison du Buffle pendant la mission !");
+			return;
+		}
+
 		if (_amount > item.getCount())
 		{
 			PunishmentManager.handleIllegalPlayerAction(player, getClass().getSimpleName() + ": Character " + player.getName() + " of account " + player.getAccountName() + " tried to get item with oid " + _objectId + " from pet but has invalid count " + _amount + " item count: " + item.getCount(), Config.DEFAULT_PUNISH);

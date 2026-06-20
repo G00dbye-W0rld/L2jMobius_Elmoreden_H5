@@ -498,6 +498,8 @@ import quests.Q00715_PathToBecomingALordGoddard.Q00715_PathToBecomingALordGoddar
 import quests.Q00716_PathToBecomingALordRune.Q00716_PathToBecomingALordRune;
 import quests.Q00726_LightWithinTheDarkness.Q00726_LightWithinTheDarkness;
 import quests.Q00727_HopeWithinTheDarkness.Q00727_HopeWithinTheDarkness;
+import quests.Q00801_Herborist.Q00801_Herborist;
+import quests.Q00802_GiranAntidote.Q00802_GiranAntidote;
 import quests.Q00901_HowLavasaurusesAreMade.Q00901_HowLavasaurusesAreMade;
 import quests.Q00902_ReclaimOurEra.Q00902_ReclaimOurEra;
 import quests.Q00903_TheCallOfAntharas.Q00903_TheCallOfAntharas;
@@ -541,8 +543,6 @@ import quests.Q10502_FreyaEmbroideredSoulCloak.Q10502_FreyaEmbroideredSoulCloak;
 import quests.Q10503_FrintezzaEmbroideredSoulCloak.Q10503_FrintezzaEmbroideredSoulCloak;
 import quests.Q10504_JewelOfAntharas.Q10504_JewelOfAntharas;
 import quests.Q10505_JewelOfValakas.Q10505_JewelOfValakas;
-import quests.Q10506_Herborist.Q10506_Herborist;
-import quests.Q10507_GiranAntidote.Q10507_GiranAntidote;
 
 /**
  * @author NosBit, Mobius
@@ -1071,8 +1071,8 @@ public class QuestMasterHandler
 		Q10503_FrintezzaEmbroideredSoulCloak.class,
 		Q10504_JewelOfAntharas.class,
 		Q10505_JewelOfValakas.class,
-		Q10506_Herborist.class,
-		Q10507_GiranAntidote.class,
+		Q00801_Herborist.class,
+		Q00802_GiranAntidote.class,
 	};
 	
 	public static void main(String[] args)
