@@ -64,6 +64,14 @@ public class Teleporter extends Npc
 		final int condition = validateCondition(player);
 		final StringTokenizer st = new StringTokenizer(command, " ");
 		final String actualCommand = st.nextToken(); // Get actual command
+		// Caravane — bloque la téléportation si mission en cours
+		if (org.l2jmobius.gameserver.managers.CaravanManager.hasCaravanBuff(player))
+		{
+			final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());
+			html.setHtml("<html><body><br><center><font color=\"LEVEL\">Caravane en cours</font></center><br>Vous ne pouvez pas utiliser les services de téléportation pendant une mission de caravane.<br>Livrez d'abord votre cargaison ou abandonnez la mission.</body></html>");
+			player.sendPacket(html);
+			return;
+		}
 		if (player.isAffectedBySkill(6201) || player.isAffectedBySkill(6202) || player.isAffectedBySkill(6203))
 		{
 			final NpcHtmlMessage html = new NpcHtmlMessage(getObjectId());

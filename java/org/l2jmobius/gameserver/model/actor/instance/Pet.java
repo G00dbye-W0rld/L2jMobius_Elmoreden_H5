@@ -637,6 +637,18 @@ public class Pet extends Summon
 		{
 			return false;
 		}
+
+		// Caravane — notifie le manager si ce pet est un Buffle en mission
+		if ((owner != null) && org.l2jmobius.gameserver.managers.CaravanManager.getInstance().isBuffalo(this))
+		{
+			final org.l2jmobius.gameserver.managers.CaravanManager caravanMgr = org.l2jmobius.gameserver.managers.CaravanManager.getInstance();
+			if (caravanMgr.hasActiveMission(owner.getObjectId()))
+			{
+				final Player killerPlayer = (killer != null && killer.isPlayer()) ? killer.asPlayer() : null;
+				caravanMgr.onBuffaloDeath(owner, killerPlayer);
+			}
+		}
+
 		stopFeed();
 		sendPacket(SystemMessageId.THE_PET_HAS_BEEN_KILLED_IF_YOU_DON_T_RESURRECT_IT_WITHIN_24_HOURS_THE_PET_S_BODY_WILL_DISAPPEAR_ALONG_WITH_ALL_THE_PET_S_ITEMS);
 		DecayTaskManager.getInstance().add(this);

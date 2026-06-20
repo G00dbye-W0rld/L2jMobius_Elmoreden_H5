@@ -11394,11 +11394,18 @@ public class Player extends Playable
 	@Override
 	public boolean deleteMe()
 	{
+		// Caravane — annule la mission si le joueur se déconnecte
+		try
+		{
+			org.l2jmobius.gameserver.managers.CaravanManager.getInstance().onPlayerLogout(this);
+		}
+		catch (Exception ignored) {}
+
 		if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_LOGOUT, this))
 		{
 			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerLogout(this), this);
 		}
-		
+
 		try
 		{
 			for (ZoneType zone : ZoneManager.getInstance().getZones(this))
