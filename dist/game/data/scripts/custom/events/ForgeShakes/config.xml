@@ -22,8 +22,8 @@
 		   <schedule pattern="0 22 * * *" /> (fin soirée)
 		
 		🗓️ RAIDS HEBDOMADAIRES (mardi, jeudi, samedi seulement) : -->
-		   <schedule pattern="0 20 * * 1,3,5" /> <!--(20h lun/mer/ven)-->
-		   <schedule pattern="0 2 * * 1,3,5" />  <!--(20h lun/mer/ven)-->
+		   <schedule pattern="0 21 * * 3,5" /> <!--(20h lun/mer/ven)-->
+		   <schedule pattern="0 2 * * 3,5" />  <!--(20h lun/mer/ven)-->
 		<!--
 		🎲 RAIDS ALÉATOIRES (toutes les 3-4 heures) :
 		   <schedule pattern="0 */4 * * *" /> (toutes les 4h)
