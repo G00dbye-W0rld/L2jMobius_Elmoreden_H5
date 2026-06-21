@@ -63,17 +63,7 @@ public class CaravanReceiverAI extends AbstractNpcAI
 	private static final String HEADER =
 		"<html><title>Receptionnaire</title><body><center>" +
 		"<img src=\"L2UI_CH3.herotower_deco\" width=256 height=32>" +
-		"<table><tr>" +
-		"<td><img src=\"L2UI_CT1.MiniMap_DF_ICN_Center\" width=32 height=32></td>" +
-		"<td valign=top><img src=alphabet.alphabet_c width=32 height=32 align=left></td>" +
-		"<td valign=top><img src=alphabet.alphabet_o width=32 height=32 align=left></td>" +
-		"<td valign=top><img src=alphabet.alphabet_n width=32 height=32 align=left></td>" +
-		"<td valign=top><img src=alphabet.alphabet_v width=32 height=32 align=left></td>" +
-		"<td valign=top><img src=alphabet.alphabet_o width=32 height=32 align=left></td>" +
-		"<td valign=top><img src=alphabet.alphabet_i width=32 height=32 align=left></td>" +
-		"<td valign=top><img src=alphabet.alphabet_s width=32 height=32 align=left></td>" +
-		"<td><img src=\"L2UI_CT1.MiniMap_DF_ICN_Center\" width=32 height=32></td>" +
-		"</tr></table><br1></center><br>";
+		"<br1></center><br>";
 
 	private static final String FOOTER =
 		"<br1><center>" +
@@ -121,7 +111,6 @@ public class CaravanReceiverAI extends AbstractNpcAI
 			else
 			{
 				sb.append("<center><table><tr>");
-				sb.append("<td><button action=\"\" width=32 height=32 back=\"icon.etc_box_of_adventure_i00\" fore=\"icon.etc_box_of_adventure_i00\"></td>");
 				sb.append("<td><button value=\"Livrer la cargaison\" action=\"bypass -h Quest CaravanReceiverAI deliver\" width=200 height=32 back=\"L2UI_CT1.Windows_DF_Drawer_Bg_Darker\" fore=\"L2UI_CT1.Windows_DF_Drawer_Bg_Darker\"></td>");
 				sb.append("</tr></table></center>");
 			}
