@@ -92,6 +92,12 @@ public class CaravanMasterAI extends AbstractNpcAI
 			return null;
 		}
 
+		if ("return".equals(event))
+		{
+			sendMainPage(player, npc);
+			return null;
+		}
+
 		return null;
 	}
 

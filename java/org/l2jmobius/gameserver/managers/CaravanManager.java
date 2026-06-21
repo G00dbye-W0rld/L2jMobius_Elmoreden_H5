@@ -8,6 +8,9 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.logging.Logger;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.SkillData;
@@ -19,7 +22,10 @@ import org.l2jmobius.gameserver.model.item.instance.Item;
 import org.l2jmobius.gameserver.model.merchantguild.MerchantGuild;
 import org.l2jmobius.gameserver.model.skill.Skill;
 import org.l2jmobius.gameserver.model.skill.enums.SkillFinishType;
+import org.l2jmobius.gameserver.network.SystemMessageId;
 import org.l2jmobius.gameserver.network.serverpackets.PetInventoryUpdate;
+import org.l2jmobius.gameserver.network.serverpackets.StatusUpdate;
+import org.l2jmobius.gameserver.network.serverpackets.SystemMessage;
 
 /**
  * Gestionnaire des caravanes marchandes.
@@ -443,20 +449,21 @@ public class CaravanManager
 			return false;
 		}
 
+		final PetInventoryUpdate petIU = new PetInventoryUpdate(cargo);
 		pet.getInventory().destroyItem(ItemProcessType.FEE, cargo, player, null);
-		pet.sendPacket(new PetInventoryUpdate(cargo));
+		pet.sendPacket(petIU);
 
 		final int distIdx = mission.getRoute().getDistanceIndex();
 		final int cargoIdx = mission.getCargoType().getDifficultyIndex();
 		final int imperialCoins = REWARD_IMPERIAL_COINS[distIdx][cargoIdx];
 		final int goldBars = REWARD_GOLD_BARS[distIdx][cargoIdx];
 
-		player.getInventory().addItem(ItemProcessType.REWARD, IMPERIAL_COIN_ID, imperialCoins, player, null);
-		player.sendMessage("[Caravane] Livraison réussie ! Vous recevez " + imperialCoins + " Pièce(s) de l'ancien Empire.");
+		giveItemWithSystemMsg(player, IMPERIAL_COIN_ID, imperialCoins);
 
 		final MerchantGuild guild = MerchantGuildManager.getInstance().getGuildByPlayer(player.getObjectId());
 		if ((guild != null) && (goldBars > 0))
 		{
+			giveItemWithSystemMsg(player, GOLD_BAR_ID, goldBars);
 			guild.addToTreasury((long) goldBars * MerchantGuildManager.GOLD_BAR_VALUE);
 			guild.recordTransaction((long) goldBars * MerchantGuildManager.GOLD_BAR_VALUE);
 			MerchantGuildManager.getInstance().saveGuild(guild);
@@ -490,14 +497,15 @@ public class CaravanManager
 		final ActiveMission mission = _activeMissions.remove(owner.getObjectId());
 		if (mission == null) return;
 
+		removeCargoFromPet(owner, mission.getCargoType().getItemId());
 		removeCaravanBuff(owner);
 		owner.sendMessage("[Caravane] Votre Buffle est mort ! La cargaison est perdue.");
 
-		if (killer != null && killer != owner)
+		if ((killer != null) && (killer != owner))
 		{
 			final int pvpReward = PVP_REWARD_IMPERIAL_COINS[mission.getCargoType().getDifficultyIndex()];
-			killer.getInventory().addItem(ItemProcessType.REWARD, IMPERIAL_COIN_ID, pvpReward, killer, null);
-			killer.sendMessage("[Caravane] Vous avez intercepté une caravane ! +" + pvpReward + " Pièce(s) de l'ancien Empire.");
+			giveItemWithSystemMsg(killer, IMPERIAL_COIN_ID, pvpReward);
+			killer.sendMessage("[Caravane] Vous avez intercepté une caravane !");
 
 			killer.setKarma(killer.getKarma() + 500);
 			killer.broadcastUserInfo();
@@ -510,6 +518,7 @@ public class CaravanManager
 		if (mission != null)
 		{
 			removeCargoFromPet(player, mission.getCargoType().getItemId());
+			removeCaravanBuff(player);
 		}
 	}
 
@@ -548,10 +557,35 @@ public class CaravanManager
 			final Item cargo = pet.getInventory().getItemByItemId(cargoItemId);
 			if (cargo != null)
 			{
+				final PetInventoryUpdate petIU = new PetInventoryUpdate(cargo);
 				pet.getInventory().destroyItem(ItemProcessType.FEE, cargo, player, null);
-				pet.sendPacket(new PetInventoryUpdate(cargo));
+				pet.sendPacket(petIU);
 			}
 		}
+	}
+
+	private static void giveItemWithSystemMsg(Player player, int itemId, long count)
+	{
+		final Item item = player.getInventory().addItem(ItemProcessType.REWARD, itemId, count, player, null);
+		if (item == null) return;
+
+		if (count > 1)
+		{
+			final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_HAVE_EARNED_S2_S1_S);
+			sm.addItemName(item);
+			sm.addLong(count);
+			player.sendPacket(sm);
+		}
+		else
+		{
+			final SystemMessage sm = new SystemMessage(SystemMessageId.YOU_HAVE_EARNED_S1);
+			sm.addItemName(item);
+			player.sendPacket(sm);
+		}
+
+		final StatusUpdate su = new StatusUpdate(player);
+		su.addAttribute(StatusUpdate.CUR_LOAD, player.getCurrentLoad());
+		player.sendPacket(su);
 	}
 
 	private void recordCompletion(int playerObjId, String missionKey)
@@ -577,20 +611,25 @@ public class CaravanManager
 	{
 		ThreadPool.scheduleAtFixedRate(() ->
 		{
+			final List<Integer> expiredIds = new ArrayList<>();
 			for (Map.Entry<Integer, ActiveMission> entry : _activeMissions.entrySet())
 			{
 				if (entry.getValue().isExpired())
 				{
-					final int playerObjId = entry.getKey();
-					final Player player = org.l2jmobius.gameserver.model.World.getInstance().getPlayer(playerObjId);
-					if (player != null)
-					{
-						cancelMission(player, "Temps écoulé ! La cargaison est perdue.");
-					}
-					else
-					{
-						_activeMissions.remove(playerObjId);
-					}
+					expiredIds.add(entry.getKey());
+				}
+			}
+
+			for (int playerObjId : expiredIds)
+			{
+				final Player player = org.l2jmobius.gameserver.model.World.getInstance().getPlayer(playerObjId);
+				if (player != null)
+				{
+					cancelMission(player, "Temps écoulé ! La cargaison est perdue.");
+				}
+				else
+				{
+					_activeMissions.remove(playerObjId);
 				}
 			}
 		}, 60_000, 60_000);

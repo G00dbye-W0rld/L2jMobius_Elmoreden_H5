@@ -122,7 +122,7 @@
 	</skill>
 	<skill id="10010" levels="1" name="Convoi de Caravane">
 		<set name="abnormalLevel" val="1" />
-		<set name="abnormalTime" val="-1" />
+		<set name="abnormalTime" val="7200" />
 		<set name="abnormalType" val="NONE" />
 		<set name="abnormalVisualEffect" val="NONE" />
 		<set name="icon" val="icon.skill0000" />
