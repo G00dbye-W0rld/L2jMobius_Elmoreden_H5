@@ -35,7 +35,7 @@ import custom.events.TheHunt.AssassinGuildManagerDB;
 public class AssassinGuildBypassHandler implements IBypassHandler
 {
 	private static final Logger LOGGER = Logger.getLogger(AssassinGuildBypassHandler.class.getName());
-	private static final boolean DEBUG = true;
+	private static final boolean DEBUG = false;
 	
 	private static final String[] COMMANDS =
 	{
@@ -321,7 +321,13 @@ public class AssassinGuildBypassHandler implements IBypassHandler
 		boolean isAssassin = AssassinGuildManagerDB.isPlayerAssassin(player.getObjectId());
 		html.replace("%ismember%", isAssassin ? "Oui" : "Non");
 		html.replace("%totalassassins%", String.valueOf(AssassinGuildManagerDB.getTotalAssassinsCount()));
-		
+
+		// Variables de stats
+		final int[] stats = AssassinGuildManagerDB.getPlayerStats(player.getObjectId());
+		html.replace("%huntkills%", String.valueOf(stats[0]));
+		html.replace("%huntsurvival%", String.valueOf(stats[1]));
+		html.replace("%huntscount%", String.valueOf(stats[2]));
+
 		// Variables conditionnelles
 		if (player.getLevel() >= MIN_LEVEL_TO_JOIN)
 		{
