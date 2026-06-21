@@ -1,15 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <event name="TheHunt" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../../xsd/event.xsd">
     <!--
-    Chasse à la Prime - Version "Loup-Garou Light"
-    Event discret où cible et chasseur(s) sont choisis secrètement
-    Les autres joueurs ne savent pas qui participe
+    La Chasse : event discret de chasse a la prime.
+    Declenchement a 20h chaque soir. Un delai aleatoire de 0 a 4h
+    est ajoute en interne, donc l'event demarre entre 20h et minuit.
+    Ne demarre que s'il y a assez de joueurs et d'assassins en ligne.
     -->
-    
-    <!-- Tous les soirs à 18h et 20h 
-    <schedule pattern="0 18 * * *" />
-    <schedule pattern="0 20 * * *" />-->
-    <!-- Optionnel: Weekend intensif -->
-    <!-- <schedule pattern="0 16 * * 6" /> Samedi 16h -->
-<schedule pattern="30 21 * * 6" />
+    <schedule pattern="0 20 * * *" />
 </event>

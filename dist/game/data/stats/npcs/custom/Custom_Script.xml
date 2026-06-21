@@ -36,10 +36,10 @@
 	</npc>
 <!--====== EVENT Election =======-->
 <!--NPC Election 90014-->
-	<npc id="90014" displayId="35229" name="Scribe" usingServerSideName="true" title="Bureau de vote" usingServerSideTitle="true" type="Folk">
+	<npc id="90014" displayId="4310" name="Scribe" usingServerSideName="true" title="Bureau de vote" usingServerSideTitle="true" type="Folk">
 		<collision>
 			<radius normal="8" />
-			<height normal="23" />
+			<height normal="22" />
 		</collision>
 	</npc>
 	
