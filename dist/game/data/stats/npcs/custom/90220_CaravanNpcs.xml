@@ -19,7 +19,7 @@
     <!-- ============================== -->
     <!-- MAÎTRE DE CARAVANE (GIRAN)     -->
     <!-- ============================== -->
-    <npc id="90220" displayId="30854" level="70" type="Folk" name="Maître de Caravane" usingServerSideName="true" title="Caravanes Marchandes" usingServerSideTitle="true">
+    <npc id="90220" displayId="30538" level="70" type="Folk" name="Maître de Caravane" usingServerSideName="true" title="Caravanes Marchandes" usingServerSideTitle="true">
         <race>HUMAN</race>
         <sex>MALE</sex>
         <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -37,15 +37,15 @@
         </skillList>
         <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
         <collision>
-            <radius normal="13.5" />
-            <height normal="20.5" />
+            <radius normal="8" />
+            <height normal="17.5" />
         </collision>
     </npc>
 
     <!-- ============================== -->
     <!-- RÉCEPTIONNAIRES                -->
     <!-- ============================== -->
-    <npc id="90221" displayId="30854" level="70" type="Folk" name="Réceptionnaire" usingServerSideName="true" title="Caravanes - Dion" usingServerSideTitle="true">
+    <npc id="90221" displayId="31584" level="70" type="Folk" name="Réceptionnaire" usingServerSideName="true" title="Caravanes - Dion" usingServerSideTitle="true">
         <race>HUMAN</race>
         <sex>MALE</sex>
         <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -63,12 +63,12 @@
         </skillList>
         <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
         <collision>
-            <radius normal="13.5" />
-            <height normal="20.5" />
+            <radius normal="8" />
+            <height normal="17.5" />
         </collision>
     </npc>
 
-    <npc id="90222" displayId="30854" level="70" type="Folk" name="Réceptionnaire" usingServerSideName="true" title="Caravanes - Oren" usingServerSideTitle="true">
+    <npc id="90222" displayId="31584" level="70" type="Folk" name="Réceptionnaire" usingServerSideName="true" title="Caravanes - Oren" usingServerSideTitle="true">
         <race>HUMAN</race>
         <sex>MALE</sex>
         <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -86,12 +86,12 @@
         </skillList>
         <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
         <collision>
-            <radius normal="13.5" />
-            <height normal="20.5" />
+            <radius normal="8" />
+            <height normal="17.5" />
         </collision>
     </npc>
 
-    <npc id="90223" displayId="30854" level="70" type="Folk" name="Réceptionnaire" usingServerSideName="true" title="Caravanes - Heine" usingServerSideTitle="true">
+    <npc id="90223" displayId="31584" level="70" type="Folk" name="Réceptionnaire" usingServerSideName="true" title="Caravanes - Heine" usingServerSideTitle="true">
         <race>HUMAN</race>
         <sex>MALE</sex>
         <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -109,12 +109,12 @@
         </skillList>
         <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
         <collision>
-            <radius normal="13.5" />
-            <height normal="20.5" />
+            <radius normal="8" />
+            <height normal="17.5" />
         </collision>
     </npc>
 
-    <npc id="90224" displayId="30854" level="70" type="Folk" name="Réceptionnaire" usingServerSideName="true" title="Caravanes - Aden" usingServerSideTitle="true">
+    <npc id="90224" displayId="31584" level="70" type="Folk" name="Réceptionnaire" usingServerSideName="true" title="Caravanes - Aden" usingServerSideTitle="true">
         <race>HUMAN</race>
         <sex>MALE</sex>
         <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -132,12 +132,12 @@
         </skillList>
         <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
         <collision>
-            <radius normal="13.5" />
-            <height normal="20.5" />
+            <radius normal="8" />
+            <height normal="17.5" />
         </collision>
     </npc>
 
-    <npc id="90225" displayId="30854" level="70" type="Folk" name="Réceptionnaire" usingServerSideName="true" title="Caravanes - Goddard" usingServerSideTitle="true">
+    <npc id="90225" displayId="31584" level="70" type="Folk" name="Réceptionnaire" usingServerSideName="true" title="Caravanes - Goddard" usingServerSideTitle="true">
         <race>HUMAN</race>
         <sex>MALE</sex>
         <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -155,12 +155,12 @@
         </skillList>
         <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
         <collision>
-            <radius normal="13.5" />
-            <height normal="20.5" />
+            <radius normal="8" />
+            <height normal="17.5" />
         </collision>
     </npc>
 
-    <npc id="90226" displayId="30854" level="70" type="Folk" name="Réceptionnaire" usingServerSideName="true" title="Caravanes - Gludin" usingServerSideTitle="true">
+    <npc id="90226" displayId="31584" level="70" type="Folk" name="Réceptionnaire" usingServerSideName="true" title="Caravanes - Gludin" usingServerSideTitle="true">
         <race>HUMAN</race>
         <sex>MALE</sex>
         <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -178,8 +178,8 @@
         </skillList>
         <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
         <collision>
-            <radius normal="13.5" />
-            <height normal="20.5" />
+            <radius normal="8" />
+            <height normal="17.5" />
         </collision>
     </npc>
 
@@ -188,7 +188,7 @@
     <!-- Boutique RP : echange pet +    -->
     <!-- armures contre PI              -->
     <!-- ============================== -->
-    <npc id="90228" displayId="30854" level="70" type="Merchant" name="Intendant des Caravanes" usingServerSideName="true" title="Recompenses" usingServerSideTitle="true">
+    <npc id="90228" displayId="13182" level="70" type="Merchant" name="Intendant des Caravanes" usingServerSideName="true" title="Recompenses" usingServerSideTitle="true">
         <race>HUMAN</race>
         <sex>MALE</sex>
         <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -206,8 +206,8 @@
         </skillList>
         <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
         <collision>
-            <radius normal="13.5" />
-            <height normal="20.5" />
+            <radius normal="7" />
+            <height normal="15" />
         </collision>
     </npc>
 
