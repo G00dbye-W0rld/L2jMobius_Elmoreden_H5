@@ -175,23 +175,22 @@ public class CaravanManager
 
 	public static final int[][] INGREDIENTS_RAW =
 	{
-		{1864, 500},  // Stem ×500
-		{1865, 200},  // Varnish ×200
-		{1867, 200},  // Animal Skin ×200
+		{1864, 50},   // Stem ×50
+		{1867, 50},   // Animal Skin ×50
 	};
 
 	public static final int[][] INGREDIENTS_CRYSTALS =
 	{
 		{1460, 50},   // Crystal B ×50
-		{1461, 20},   // Crystal A ×20
+		{1461, 50},   // Crystal A ×50
+		{1462, 25},   // Crystal S ×25
 	};
 
 	public static final int[][] INGREDIENTS_WEAPONS =
 	{
-		{1874, 100},  // Oriharukon Ore ×100
-		{1871, 50},   // Charcoal ×50
-		{4039, 20},   // Mold Glue ×20
-		{4044, 10},   // Thons ×10
+		{142, 1},     // Keshanberk ×1
+		{72, 1},      // Stormbringer ×1
+		{729, 1},     // Enchant Weapon A ×1
 	};
 
 	// =========================================================================

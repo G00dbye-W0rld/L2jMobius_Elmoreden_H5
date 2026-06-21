@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd">
+
+<!-- Echange Baby Buffalo Panpipe contre Collier de Buffle -->
+<item><ingredient id="6648" count="1"/><production id="30100" count="1"/></item>
+
+</list>
