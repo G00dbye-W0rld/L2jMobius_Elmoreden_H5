@@ -6,24 +6,49 @@
 <!-- ============================================ -->
 
 <!-- Elite Elegia Heavy -->
-<item><ingredient id="46666" count="50"/><production id="45572" count="1"/></item> <!-- Elite Elegia Helmet -->
-<item><ingredient id="46666" count="150"/><production id="45575" count="1"/></item> <!-- Elite Elegia Breastplate -->
-<item><ingredient id="46666" count="150"/><production id="45578" count="1"/></item> <!-- Elite Elegia Gaiter -->
-<item><ingredient id="46666" count="50"/><production id="45581" count="1"/></item> <!-- Elite Elegia Gauntlet -->
-<item><ingredient id="46666" count="50"/><production id="45584" count="1"/></item> <!-- Elite Elegia Boots -->
+<item><ingredient id="46666" count="100"/><production id="45572" count="1"/></item> <!-- Elite Elegia Helmet -->
+<item><ingredient id="46666" count="200"/><production id="45575" count="1"/></item> <!-- Elite Elegia Breastplate -->
+<item><ingredient id="46666" count="200"/><production id="45578" count="1"/></item> <!-- Elite Elegia Gaiter -->
+<item><ingredient id="46666" count="100"/><production id="45581" count="1"/></item> <!-- Elite Elegia Gauntlet -->
+<item><ingredient id="46666" count="100"/><production id="45584" count="1"/></item> <!-- Elite Elegia Boots -->
 
 <!-- Elite Elegia Light -->
-<item><ingredient id="46666" count="50"/><production id="45573" count="1"/></item> <!-- Elite Elegia Leather Helmet -->
-<item><ingredient id="46666" count="150"/><production id="45576" count="1"/></item> <!-- Elite Elegia Leather Breastplate -->
-<item><ingredient id="46666" count="150"/><production id="45579" count="1"/></item> <!-- Elite Elegia Leather Legging -->
-<item><ingredient id="46666" count="50"/><production id="45582" count="1"/></item> <!-- Elite Elegia Leather Gloves -->
-<item><ingredient id="46666" count="50"/><production id="45585" count="1"/></item> <!-- Elite Elegia Leather Boots -->
+<item><ingredient id="46666" count="100"/><production id="45573" count="1"/></item> <!-- Elite Elegia Leather Helmet -->
+<item><ingredient id="46666" count="200"/><production id="45576" count="1"/></item> <!-- Elite Elegia Leather Breastplate -->
+<item><ingredient id="46666" count="200"/><production id="45579" count="1"/></item> <!-- Elite Elegia Leather Legging -->
+<item><ingredient id="46666" count="100"/><production id="45582" count="1"/></item> <!-- Elite Elegia Leather Gloves -->
+<item><ingredient id="46666" count="100"/><production id="45585" count="1"/></item> <!-- Elite Elegia Leather Boots -->
 
 <!-- Elite Elegia Robe -->
-<item><ingredient id="46666" count="50"/><production id="45574" count="1"/></item> <!-- Elite Elegia Circlet -->
-<item><ingredient id="46666" count="150"/><production id="45577" count="1"/></item> <!-- Elite Elegia Tunic -->
-<item><ingredient id="46666" count="150"/><production id="45580" count="1"/></item> <!-- Elite Elegia Stockings -->
-<item><ingredient id="46666" count="50"/><production id="45583" count="1"/></item> <!-- Elite Elegia Gloves -->
-<item><ingredient id="46666" count="50"/><production id="45586" count="1"/></item> <!-- Elite Elegia Shoes -->
+<item><ingredient id="46666" count="100"/><production id="45574" count="1"/></item> <!-- Elite Elegia Circlet -->
+<item><ingredient id="46666" count="200"/><production id="45577" count="1"/></item> <!-- Elite Elegia Tunic -->
+<item><ingredient id="46666" count="200"/><production id="45580" count="1"/></item> <!-- Elite Elegia Stockings -->
+<item><ingredient id="46666" count="100"/><production id="45583" count="1"/></item> <!-- Elite Elegia Gloves -->
+<item><ingredient id="46666" count="100"/><production id="45586" count="1"/></item> <!-- Elite Elegia Shoes -->
+
+<!-- ============================================ -->
+<!-- CRONOS ARMOR - Anciennes pieces imperiales -->
+<!-- ============================================ -->
+
+<!-- CRONOS ARMOR Heavy -->
+<item><ingredient id="46666" count="100"/><production id="51100" count="1"/></item> <!-- Head -->
+<item><ingredient id="46666" count="200"/><production id="51103" count="1"/></item> <!-- Breastplate -->
+<item><ingredient id="46666" count="200"/><production id="51106" count="1"/></item> <!-- Gaiters -->
+<item><ingredient id="46666" count="100"/><production id="51109" count="1"/></item> <!-- Gloves -->
+<item><ingredient id="46666" count="100"/><production id="51112" count="1"/></item> <!-- Boots -->
+
+<!-- CRONOS ARMOR Light -->
+<item><ingredient id="46666" count="100"/><production id="51101" count="1"/></item> <!-- Head -->
+<item><ingredient id="46666" count="200"/><production id="51104" count="1"/></item> <!-- Breastplate -->
+<item><ingredient id="46666" count="200"/><production id="51107" count="1"/></item> <!-- Gaiters -->
+<item><ingredient id="46666" count="100"/><production id="51110" count="1"/></item> <!-- Gloves -->
+<item><ingredient id="46666" count="100"/><production id="51113" count="1"/></item> <!-- Boots -->
+
+<!-- CRONOS ARMOR Robe -->
+<item><ingredient id="46666" count="100"/><production id="51102" count="1"/></item> <!-- Head -->
+<item><ingredient id="46666" count="200"/><production id="51105" count="1"/></item> <!-- Breastplate -->
+<item><ingredient id="46666" count="200"/><production id="51108" count="1"/></item> <!-- Gaiters -->
+<item><ingredient id="46666" count="100"/><production id="51111" count="1"/></item> <!-- Gloves -->
+<item><ingredient id="46666" count="100"/><production id="51114" count="1"/></item> <!-- Boots -->
 
 </list>

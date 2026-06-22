@@ -4,94 +4,94 @@
 <!-- Forgotten Scrolls contre Anciennes pieces imperiales (5 PI chaque) -->
 
 <!-- Tank -->
-<item><ingredient id="46666" count="5"/><production id="10554" count="1"/></item> <!-- Anti-Magic Armor -->
-<item><ingredient id="46666" count="5"/><production id="10555" count="1"/></item> <!-- Seed of Revenge -->
-<item><ingredient id="46666" count="5"/><production id="10556" count="1"/></item> <!-- Hell Scream -->
-<item><ingredient id="46666" count="5"/><production id="10591" count="1"/></item> <!-- Spirit of Phoenix -->
-<item><ingredient id="46666" count="5"/><production id="10592" count="1"/></item> <!-- Eva's Will -->
-<item><ingredient id="46666" count="5"/><production id="10593" count="1"/></item> <!-- Pain of Shilen -->
+<item><ingredient id="46666" count="75"/><production id="10554" count="1"/></item> <!-- Anti-Magic Armor -->
+<item><ingredient id="46666" count="75"/><production id="10555" count="1"/></item> <!-- Seed of Revenge -->
+<item><ingredient id="46666" count="75"/><production id="10556" count="1"/></item> <!-- Hell Scream -->
+<item><ingredient id="46666" count="75"/><production id="10591" count="1"/></item> <!-- Spirit of Phoenix -->
+<item><ingredient id="46666" count="75"/><production id="10592" count="1"/></item> <!-- Eva's Will -->
+<item><ingredient id="46666" count="75"/><production id="10593" count="1"/></item> <!-- Pain of Shilen -->
 
 <!-- Guerrier -->
-<item><ingredient id="46666" count="5"/><production id="10560" count="1"/></item> <!-- Expose Weak Point -->
-<item><ingredient id="46666" count="5"/><production id="10568" count="1"/></item> <!-- Weapon Blockade -->
-<item><ingredient id="46666" count="5"/><production id="10569" count="1"/></item> <!-- Force of Destruction -->
-<item><ingredient id="46666" count="5"/><production id="10570" count="1"/></item> <!-- Demolition Impact -->
-<item><ingredient id="46666" count="5"/><production id="10567" count="1"/></item> <!-- Dread Pool -->
-<item><ingredient id="46666" count="5"/><production id="10571" count="1"/></item> <!-- Golem Armor -->
+<item><ingredient id="46666" count="75"/><production id="10560" count="1"/></item> <!-- Expose Weak Point -->
+<item><ingredient id="46666" count="75"/><production id="10568" count="1"/></item> <!-- Weapon Blockade -->
+<item><ingredient id="46666" count="75"/><production id="10569" count="1"/></item> <!-- Force of Destruction -->
+<item><ingredient id="46666" count="75"/><production id="10570" count="1"/></item> <!-- Demolition Impact -->
+<item><ingredient id="46666" count="75"/><production id="10567" count="1"/></item> <!-- Dread Pool -->
+<item><ingredient id="46666" count="75"/><production id="10571" count="1"/></item> <!-- Golem Armor -->
 
 <!-- Rogue/Archer -->
-<item><ingredient id="46666" count="5"/><production id="10559" count="1"/></item> <!-- Sixth Sense -->
-<item><ingredient id="46666" count="5"/><production id="10561" count="1"/></item> <!-- Exciting Adventure -->
-<item><ingredient id="46666" count="5"/><production id="10562" count="1"/></item> <!-- Wind Riding -->
-<item><ingredient id="46666" count="5"/><production id="10563" count="1"/></item> <!-- Ghost Walking -->
-<item><ingredient id="46666" count="5"/><production id="10564" count="1"/></item> <!-- Flame Hawk -->
-<item><ingredient id="46666" count="5"/><production id="10565" count="1"/></item> <!-- Arrow Rain -->
-<item><ingredient id="46666" count="5"/><production id="10566" count="1"/></item> <!-- Ghost Piercing -->
-<item><ingredient id="46666" count="5"/><production id="10594" count="1"/></item> <!-- Wild Shot -->
+<item><ingredient id="46666" count="75"/><production id="10559" count="1"/></item> <!-- Sixth Sense -->
+<item><ingredient id="46666" count="75"/><production id="10561" count="1"/></item> <!-- Exciting Adventure -->
+<item><ingredient id="46666" count="75"/><production id="10562" count="1"/></item> <!-- Wind Riding -->
+<item><ingredient id="46666" count="75"/><production id="10563" count="1"/></item> <!-- Ghost Walking -->
+<item><ingredient id="46666" count="75"/><production id="10564" count="1"/></item> <!-- Flame Hawk -->
+<item><ingredient id="46666" count="75"/><production id="10565" count="1"/></item> <!-- Arrow Rain -->
+<item><ingredient id="46666" count="75"/><production id="10566" count="1"/></item> <!-- Ghost Piercing -->
+<item><ingredient id="46666" count="75"/><production id="10594" count="1"/></item> <!-- Wild Shot -->
 
 <!-- Mage -->
-<item><ingredient id="46666" count="5"/><production id="10572" count="1"/></item> <!-- Flame Armor -->
-<item><ingredient id="46666" count="5"/><production id="10573" count="1"/></item> <!-- Frost Armor -->
-<item><ingredient id="46666" count="5"/><production id="10574" count="1"/></item> <!-- Hurricane Armor -->
-<item><ingredient id="46666" count="5"/><production id="10575" count="1"/></item> <!-- Vampiric Mist -->
-<item><ingredient id="46666" count="5"/><production id="10595" count="1"/></item> <!-- Lightning Shock -->
+<item><ingredient id="46666" count="75"/><production id="10572" count="1"/></item> <!-- Flame Armor -->
+<item><ingredient id="46666" count="75"/><production id="10573" count="1"/></item> <!-- Frost Armor -->
+<item><ingredient id="46666" count="75"/><production id="10574" count="1"/></item> <!-- Hurricane Armor -->
+<item><ingredient id="46666" count="75"/><production id="10575" count="1"/></item> <!-- Vampiric Mist -->
+<item><ingredient id="46666" count="75"/><production id="10595" count="1"/></item> <!-- Lightning Shock -->
 
 <!-- Support/Healer -->
-<item><ingredient id="46666" count="5"/><production id="10557" count="1"/></item> <!-- Song of Windstorm -->
-<item><ingredient id="46666" count="5"/><production id="10558" count="1"/></item> <!-- Dance of Blade Storm -->
-<item><ingredient id="46666" count="5"/><production id="10576" count="1"/></item> <!-- Servitor Barrier -->
-<item><ingredient id="46666" count="5"/><production id="10577" count="1"/></item> <!-- Excessive Loyalty -->
-<item><ingredient id="46666" count="5"/><production id="10578" count="1"/></item> <!-- Mutual Response -->
-<item><ingredient id="46666" count="5"/><production id="10585" count="1"/></item> <!-- Sublime Self Sacrifice -->
-<item><ingredient id="46666" count="5"/><production id="10586" count="1"/></item> <!-- Blessing of Eva -->
-<item><ingredient id="46666" count="5"/><production id="10587" count="1"/></item> <!-- Lord of Vampire -->
-<item><ingredient id="46666" count="5"/><production id="10588" count="1"/></item> <!-- Thorn Root -->
-<item><ingredient id="46666" count="5"/><production id="10589" count="1"/></item> <!-- Seal of Limit -->
+<item><ingredient id="46666" count="75"/><production id="10557" count="1"/></item> <!-- Song of Windstorm -->
+<item><ingredient id="46666" count="75"/><production id="10558" count="1"/></item> <!-- Dance of Blade Storm -->
+<item><ingredient id="46666" count="75"/><production id="10576" count="1"/></item> <!-- Servitor Barrier -->
+<item><ingredient id="46666" count="75"/><production id="10577" count="1"/></item> <!-- Excessive Loyalty -->
+<item><ingredient id="46666" count="75"/><production id="10578" count="1"/></item> <!-- Mutual Response -->
+<item><ingredient id="46666" count="75"/><production id="10585" count="1"/></item> <!-- Sublime Self Sacrifice -->
+<item><ingredient id="46666" count="75"/><production id="10586" count="1"/></item> <!-- Blessing of Eva -->
+<item><ingredient id="46666" count="75"/><production id="10587" count="1"/></item> <!-- Lord of Vampire -->
+<item><ingredient id="46666" count="75"/><production id="10588" count="1"/></item> <!-- Thorn Root -->
+<item><ingredient id="46666" count="75"/><production id="10589" count="1"/></item> <!-- Seal of Limit -->
 
 <!-- Buff/Chant -->
-<item><ingredient id="46666" count="5"/><production id="10579" count="1"/></item> <!-- Improve Combat -->
-<item><ingredient id="46666" count="5"/><production id="10580" count="1"/></item> <!-- Improve Magic -->
-<item><ingredient id="46666" count="5"/><production id="10581" count="1"/></item> <!-- Improve Condition -->
-<item><ingredient id="46666" count="5"/><production id="10582" count="1"/></item> <!-- Improve Critical Attack -->
-<item><ingredient id="46666" count="5"/><production id="10583" count="1"/></item> <!-- Improve Shield Defense -->
-<item><ingredient id="46666" count="5"/><production id="10584" count="1"/></item> <!-- Improve Movement -->
-<item><ingredient id="46666" count="5"/><production id="10608" count="1"/></item> <!-- Chant of Combat -->
-<item><ingredient id="46666" count="5"/><production id="10609" count="1"/></item> <!-- Chant of Critical -->
-<item><ingredient id="46666" count="5"/><production id="10610" count="1"/></item> <!-- Chant of Blood Awakening -->
+<item><ingredient id="46666" count="75"/><production id="10579" count="1"/></item> <!-- Improve Combat -->
+<item><ingredient id="46666" count="75"/><production id="10580" count="1"/></item> <!-- Improve Magic -->
+<item><ingredient id="46666" count="75"/><production id="10581" count="1"/></item> <!-- Improve Condition -->
+<item><ingredient id="46666" count="75"/><production id="10582" count="1"/></item> <!-- Improve Critical Attack -->
+<item><ingredient id="46666" count="75"/><production id="10583" count="1"/></item> <!-- Improve Shield Defense -->
+<item><ingredient id="46666" count="75"/><production id="10584" count="1"/></item> <!-- Improve Movement -->
+<item><ingredient id="46666" count="75"/><production id="10608" count="1"/></item> <!-- Chant of Combat -->
+<item><ingredient id="46666" count="75"/><production id="10609" count="1"/></item> <!-- Chant of Critical -->
+<item><ingredient id="46666" count="75"/><production id="10610" count="1"/></item> <!-- Chant of Blood Awakening -->
 
 <!-- Dagger -->
-<item><ingredient id="46666" count="5"/><production id="12768" count="1"/></item> <!-- Evasion Counter -->
-<item><ingredient id="46666" count="5"/><production id="12769" count="1"/></item> <!-- Evasion Chance -->
-<item><ingredient id="46666" count="5"/><production id="12770" count="1"/></item> <!-- Evasion Haste -->
-<item><ingredient id="46666" count="5"/><production id="12771" count="1"/></item> <!-- Shadow Step -->
+<item><ingredient id="46666" count="75"/><production id="12768" count="1"/></item> <!-- Evasion Counter -->
+<item><ingredient id="46666" count="75"/><production id="12769" count="1"/></item> <!-- Evasion Chance -->
+<item><ingredient id="46666" count="75"/><production id="12770" count="1"/></item> <!-- Evasion Haste -->
+<item><ingredient id="46666" count="75"/><production id="12771" count="1"/></item> <!-- Shadow Step -->
 
 <!-- H5 Scrolls -->
-<item><ingredient id="46666" count="5"/><production id="14198" count="1"/></item> <!-- Song of Purification -->
-<item><ingredient id="46666" count="5"/><production id="14199" count="1"/></item> <!-- Dance of Berserker -->
-<item><ingredient id="46666" count="5"/><production id="14200" count="1"/></item> <!-- Summon Imperial Phoenix -->
-<item><ingredient id="46666" count="5"/><production id="14201" count="1"/></item> <!-- Maximum Force Focus -->
-<item><ingredient id="46666" count="5"/><production id="14202" count="1"/></item> <!-- Maximum Sonic Focus -->
-<item><ingredient id="46666" count="5"/><production id="14207" count="1"/></item> <!-- Deflect Magic -->
-<item><ingredient id="46666" count="5"/><production id="14208" count="1"/></item> <!-- Final Secret -->
-<item><ingredient id="46666" count="5"/><production id="14209" count="1"/></item> <!-- Hide -->
-<item><ingredient id="46666" count="5"/><production id="14210" count="1"/></item> <!-- Dual Dagger Mastery -->
-<item><ingredient id="46666" count="5"/><production id="14211" count="1"/></item> <!-- Seven Arrow -->
-<item><ingredient id="46666" count="5"/><production id="14212" count="1"/></item> <!-- Enlightenment Wizard -->
-<item><ingredient id="46666" count="5"/><production id="14213" count="1"/></item> <!-- Enlightenment Healer -->
-<item><ingredient id="46666" count="5"/><production id="14214" count="1"/></item> <!-- Chant of Movement -->
-<item><ingredient id="46666" count="5"/><production id="14215" count="1"/></item> <!-- Combat of Pa'agrio -->
-<item><ingredient id="46666" count="5"/><production id="14216" count="1"/></item> <!-- Critical of Pa'agrio -->
-<item><ingredient id="46666" count="5"/><production id="14217" count="1"/></item> <!-- Condition of Pa'agrio -->
-<item><ingredient id="46666" count="5"/><production id="14218" count="1"/></item> <!-- Dual Blow -->
-<item><ingredient id="46666" count="5"/><production id="14219" count="1"/></item> <!-- Magician's Will -->
-<item><ingredient id="46666" count="5"/><production id="14220" count="1"/></item> <!-- Silent Mind -->
-<item><ingredient id="46666" count="5"/><production id="14221" count="1"/></item> <!-- Turn Stone -->
-<item><ingredient id="46666" count="5"/><production id="14225" count="1"/></item> <!-- Counter Critical -->
-<item><ingredient id="46666" count="5"/><production id="14226" count="1"/></item> <!-- Onslaught of Pa'agrio -->
-<item><ingredient id="46666" count="5"/><production id="14227" count="1"/></item> <!-- Great Fury -->
-<item><ingredient id="46666" count="5"/><production id="17030" count="1"/></item> <!-- Create Item Lv 10 -->
-<item><ingredient id="46666" count="5"/><production id="14204" count="1"/></item> <!-- Spirit of the Cat -->
-<item><ingredient id="46666" count="5"/><production id="14205" count="1"/></item> <!-- Spirit of the Unicorn -->
-<item><ingredient id="46666" count="5"/><production id="14206" count="1"/></item> <!-- Spirit of the Phantom -->
+<item><ingredient id="46666" count="75"/><production id="14198" count="1"/></item> <!-- Song of Purification -->
+<item><ingredient id="46666" count="75"/><production id="14199" count="1"/></item> <!-- Dance of Berserker -->
+<item><ingredient id="46666" count="75"/><production id="14200" count="1"/></item> <!-- Summon Imperial Phoenix -->
+<item><ingredient id="46666" count="75"/><production id="14201" count="1"/></item> <!-- Maximum Force Focus -->
+<item><ingredient id="46666" count="75"/><production id="14202" count="1"/></item> <!-- Maximum Sonic Focus -->
+<item><ingredient id="46666" count="75"/><production id="14207" count="1"/></item> <!-- Deflect Magic -->
+<item><ingredient id="46666" count="75"/><production id="14208" count="1"/></item> <!-- Final Secret -->
+<item><ingredient id="46666" count="75"/><production id="14209" count="1"/></item> <!-- Hide -->
+<item><ingredient id="46666" count="75"/><production id="14210" count="1"/></item> <!-- Dual Dagger Mastery -->
+<item><ingredient id="46666" count="75"/><production id="14211" count="1"/></item> <!-- Seven Arrow -->
+<item><ingredient id="46666" count="75"/><production id="14212" count="1"/></item> <!-- Enlightenment Wizard -->
+<item><ingredient id="46666" count="75"/><production id="14213" count="1"/></item> <!-- Enlightenment Healer -->
+<item><ingredient id="46666" count="75"/><production id="14214" count="1"/></item> <!-- Chant of Movement -->
+<item><ingredient id="46666" count="75"/><production id="14215" count="1"/></item> <!-- Combat of Pa'agrio -->
+<item><ingredient id="46666" count="75"/><production id="14216" count="1"/></item> <!-- Critical of Pa'agrio -->
+<item><ingredient id="46666" count="75"/><production id="14217" count="1"/></item> <!-- Condition of Pa'agrio -->
+<item><ingredient id="46666" count="75"/><production id="14218" count="1"/></item> <!-- Dual Blow -->
+<item><ingredient id="46666" count="75"/><production id="14219" count="1"/></item> <!-- Magician's Will -->
+<item><ingredient id="46666" count="75"/><production id="14220" count="1"/></item> <!-- Silent Mind -->
+<item><ingredient id="46666" count="75"/><production id="14221" count="1"/></item> <!-- Turn Stone -->
+<item><ingredient id="46666" count="75"/><production id="14225" count="1"/></item> <!-- Counter Critical -->
+<item><ingredient id="46666" count="75"/><production id="14226" count="1"/></item> <!-- Onslaught of Pa'agrio -->
+<item><ingredient id="46666" count="75"/><production id="14227" count="1"/></item> <!-- Great Fury -->
+<item><ingredient id="46666" count="75"/><production id="17030" count="1"/></item> <!-- Create Item Lv 10 -->
+<item><ingredient id="46666" count="75"/><production id="14204" count="1"/></item> <!-- Spirit of the Cat -->
+<item><ingredient id="46666" count="75"/><production id="14205" count="1"/></item> <!-- Spirit of the Unicorn -->
+<item><ingredient id="46666" count="75"/><production id="14206" count="1"/></item> <!-- Spirit of the Phantom -->
 
 </list>

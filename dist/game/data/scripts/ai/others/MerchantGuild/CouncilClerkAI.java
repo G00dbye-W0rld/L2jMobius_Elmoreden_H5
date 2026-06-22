@@ -1058,7 +1058,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 		sb.append("<tr><td width=130><font color=\"B09878\">Permis :</font></td><td>");
 		if (hasPermit)
 		{
-			final String[] specNames = {"Guerrier", "Rogue/Archer", "Mage/Support"};
+			final String[] specNames = {"Lot 1", "Lot 2", "Lot 3"};
 			final int spec = guild.getMerchantSpec();
 			sb.append("<font color=\"00AA00\">Actif</font> <font color=\"808080\">(").append(specNames[Math.max(0, Math.min(spec, 2))]).append(")</font>");
 		}
@@ -1543,11 +1543,11 @@ public class CouncilClerkAI extends AbstractNpcAI
 		sb.append("<font color=\"808080\">Cout du permis : </font><font color=\"FFD700\">").append(formatAdena(MerchantGuildManager.MERCHANT_PERMIT_COST)).append(" A du tresor</font><br><br>");
 		sb.append("<font color=\"808080\">Chaque specialisation offre des Forgotten Scrolls et des Blessed SoE differents. Choisissez selon vos besoins :</font><br><br>");
 		sb.append("<center><table width=250>");
-		sb.append("<tr><td align=center><button value=\"Guerrier (Tank/Melee)\" action=\"bypass -h Quest CouncilClerkAI buy_permit_warrior\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
+		sb.append("<tr><td align=center><button value=\"Lot 1\" action=\"bypass -h Quest CouncilClerkAI buy_permit_warrior\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
 		sb.append("<tr><td height=2></td></tr>");
-		sb.append("<tr><td align=center><button value=\"Rogue / Archer\" action=\"bypass -h Quest CouncilClerkAI buy_permit_rogue\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
+		sb.append("<tr><td align=center><button value=\"Lot 2\" action=\"bypass -h Quest CouncilClerkAI buy_permit_rogue\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
 		sb.append("<tr><td height=2></td></tr>");
-		sb.append("<tr><td align=center><button value=\"Mage / Support\" action=\"bypass -h Quest CouncilClerkAI buy_permit_mage\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
+		sb.append("<tr><td align=center><button value=\"Lot 3\" action=\"bypass -h Quest CouncilClerkAI buy_permit_mage\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
 		sb.append("<tr><td height=2></td></tr>");
 		sb.append("<tr><td align=center><button value=\"Retour\" action=\"bypass -h Quest CouncilClerkAI special_merchant\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
 		sb.append("</table></center>");
@@ -1585,7 +1585,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 		guild.setMerchantSpec(spec);
 		MerchantGuildManager.getInstance().saveGuild(guild);
 
-		final String[] specNames = {"Guerrier", "Rogue/Archer", "Mage/Support"};
+		final String[] specNames = {"Lot 1", "Lot 2", "Lot 3"};
 		player.sendMessage("[Guilde] Permis achete ! Specialisation : " + specNames[spec] + ". Utilisez .marchand pour l'invoquer.");
 		showSpecialMerchantPage(npc, player);
 	}
