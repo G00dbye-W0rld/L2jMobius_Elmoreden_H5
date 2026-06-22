@@ -24,6 +24,7 @@ import org.l2jmobius.gameserver.model.Spawn;
 import org.l2jmobius.gameserver.model.World;
 import org.l2jmobius.gameserver.model.actor.Npc;
 import org.l2jmobius.gameserver.model.actor.Player;
+import org.l2jmobius.gameserver.model.actor.instance.Guard;
 import org.l2jmobius.gameserver.model.actor.templates.NpcTemplate;
 import org.l2jmobius.gameserver.model.clan.Clan;
 import org.l2jmobius.gameserver.model.item.enums.ItemProcessType;
@@ -182,6 +183,7 @@ public class MerchantGuildManager
 			// Migration douce : ajoute les colonnes si elles n'existent pas encore
 			try { st.executeUpdate("ALTER TABLE `merchant_guilds` ADD COLUMN `clan_id` INT NOT NULL DEFAULT 0"); } catch (Exception ignored) {}
 			try { st.executeUpdate("ALTER TABLE `merchant_guilds` ADD COLUMN `has_merchant_permit` TINYINT NOT NULL DEFAULT 0"); } catch (Exception ignored) {}
+			try { st.executeUpdate("ALTER TABLE `merchant_guilds` ADD COLUMN `merchant_spec` INT NOT NULL DEFAULT 0"); } catch (Exception ignored) {}
 
 			st.executeUpdate(
 				"CREATE TABLE IF NOT EXISTS `merchant_guild_members` (" +
@@ -328,6 +330,8 @@ public class MerchantGuildManager
 			{
 				while (rs.next())
 				{
+					int specVal = 0;
+					try { specVal = rs.getInt("merchant_spec"); } catch (Exception ignored) {}
 					final MerchantGuild guild = new MerchantGuild(
 						rs.getInt("id"),
 						rs.getString("name"),
@@ -339,7 +343,8 @@ public class MerchantGuildManager
 						rs.getLong("cycle_adena_processed"),
 						rs.getInt("cycle_license_ticks"),
 						rs.getInt("cycle_tick_count"),
-						rs.getInt("has_merchant_permit") == 1
+						rs.getInt("has_merchant_permit") == 1,
+						specVal
 					);
 					_guildsById.put(guild.getId(), guild);
 				}
@@ -488,7 +493,7 @@ public class MerchantGuildManager
 				if (generatedKeys.next())
 				{
 					final int guildId = generatedKeys.getInt(1);
-					final MerchantGuild guild = new MerchantGuild(guildId, name, consul.getObjectId(), consul.getClan().getId(), startingTreasury, 1, 0, 0, 0, 0, false);
+					final MerchantGuild guild = new MerchantGuild(guildId, name, consul.getObjectId(), consul.getClan().getId(), startingTreasury, 1, 0, 0, 0, 0, false, 0);
 					_guildsById.put(guildId, guild);
 
 					final MerchantGuildMember consulMember = new MerchantGuildMember(consul.getObjectId(), guildId, MerchantGuildRank.CONSUL);
@@ -1299,13 +1304,13 @@ public class MerchantGuildManager
 				return;
 			}
 
-			final Npc npc = new Npc(template);
+			final Guard npc = new Guard(template);
 			npc.setSpawn(null);
 			npc.setTitle(guild.getName());
 			npc.setHeading(heading);
 			npc.setScriptValue(guildId);
 			npc.spawnMe(x, y, z);
-			npc.broadcastInfo(); // Envoie le titre aux clients à portée
+			npc.broadcastInfo();
 			_specialMerchantNpcs.put(guildId, npc);
 		}
 		catch (Exception e)
@@ -1634,7 +1639,7 @@ public class MerchantGuildManager
 			PreparedStatement ps = con.prepareStatement(
 				"UPDATE merchant_guilds SET consul_obj_id = ?, clan_id = ?, adena_treasury = ?, level = ?, " +
 				"total_adena_processed = ?, cycle_adena_processed = ?, cycle_license_ticks = ?, cycle_tick_count = ?, " +
-				"has_merchant_permit = ? WHERE id = ?"))
+				"has_merchant_permit = ?, merchant_spec = ? WHERE id = ?"))
 		{
 			ps.setInt(1, guild.getConsulObjId());
 			ps.setInt(2, guild.getClanId());
@@ -1645,7 +1650,8 @@ public class MerchantGuildManager
 			ps.setInt(7, guild.getCycleLicenseTicks());
 			ps.setInt(8, guild.getCycleTickCount());
 			ps.setInt(9, guild.hasPermit() ? 1 : 0);
-			ps.setInt(10, guild.getId());
+			ps.setInt(10, guild.getMerchantSpec());
+			ps.setInt(11, guild.getId());
 			ps.executeUpdate();
 		}
 		catch (Exception e)

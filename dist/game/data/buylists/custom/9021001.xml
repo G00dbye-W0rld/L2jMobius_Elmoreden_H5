@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Marchand Special Guilde - Specialisation GUERRIER (buylist 1) -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/buylist.xsd">
+    <npcs><npc>90210</npc></npcs>
+
+    <!-- ==================== FORGOTTEN SCROLLS GUERRIER ==================== -->
+    <item id="10554" price="120000" /> <!-- Anti-Magic Armor -->
+    <item id="10555" price="120000" /> <!-- Seed of Revenge -->
+    <item id="10560" price="120000" /> <!-- Expose Weak Point -->
+    <item id="10568" price="120000" /> <!-- Weapon Blockade -->
+    <item id="10569" price="120000" /> <!-- Force of Destruction -->
+    <item id="10570" price="120000" /> <!-- Demolition Impact -->
+    <item id="10567" price="120000" /> <!-- Dread Pool -->
+
+    <!-- ==================== BLESSED SCROLL OF ESCAPE ==================== -->
+    <item id="13731" price="12000" /> <!-- BSoE Gludio -->
+    <item id="13733" price="12000" /> <!-- BSoE Giran -->
+    <item id="13735" price="12000" /> <!-- BSoE Aden -->
+
+    <!-- ==================== MONTURES ET TRANSFORMATIONS ==================== -->
+    <item id="22191" price="500000" /> <!-- Rocking Horse Mount 7j -->
+    <item id="21391" price="500000" /> <!-- Steam Beetle Mount 7j -->
+    <item id="13253" price="300000" /> <!-- Pumpkin Transformation 7j -->
+    <item id="14088" price="300000" /> <!-- Snow Kung Transformation 7j -->
+    <item id="14089" price="300000" /> <!-- Scarecrow Jack Transformation 7j -->
+    <item id="14090" price="300000" /> <!-- Tin Golem Transformation 7j -->
+
+    <!-- ==================== CONSOMMABLES COMMUNS ==================== -->
+    <item id="1835" price="50" />   <!-- Soulshot NG -->
+    <item id="2509" price="60" />   <!-- Spiritshot NG -->
+    <item id="1463" price="120" />  <!-- Soulshot D -->
+    <item id="1464" price="200" />  <!-- Soulshot C -->
+    <item id="3947" price="90" />   <!-- Blessed Spiritshot NG -->
+    <item id="3948" price="150" />  <!-- Blessed Spiritshot D -->
+    <item id="3949" price="250" />  <!-- Blessed Spiritshot C -->
+    <item id="5146" price="500" />  <!-- Compressed Blessed Spiritshot NG -->
+    <item id="5140" price="400" />  <!-- Compressed Spiritshot NG -->
+    <item id="5134" price="350" />  <!-- Compressed Soulshot NG -->
+    <item id="5262" price="1000" /> <!-- Greater Compressed Blessed Spiritshot NG -->
+    <item id="5256" price="800" />  <!-- Greater Compressed Spiritshot NG -->
+    <item id="5250" price="700" />  <!-- Greater Compressed Soulshot NG -->
+
+    <!-- ==================== MUNITIONS ==================== -->
+    <item id="17" price="2" />      <!-- Wooden Arrow -->
+    <item id="1341" price="3" />    <!-- Bone Arrow -->
+    <item id="1342" price="5" />    <!-- Steel Arrow -->
+    <item id="1343" price="8" />    <!-- Silver Arrow -->
+    <item id="1344" price="12" />   <!-- Mithril Arrow -->
+    <item id="9633" price="3" />    <!-- Bone Bolt -->
+    <item id="9634" price="5" />    <!-- Steel Bolt -->
+    <item id="9635" price="8" />    <!-- Silver Bolt -->
+    <item id="9636" price="12" />   <!-- Mithril Bolt -->
+
+    <!-- ==================== POTIONS ET SOINS ==================== -->
+    <item id="1060" price="1000" /> <!-- Lesser Healing Potion -->
+    <item id="1061" price="3000" /> <!-- Greater Healing Potion -->
+    <item id="1831" price="400" />  <!-- Antidote -->
+    <item id="1832" price="800" />  <!-- Greater Antidote -->
+    <item id="1833" price="300" />  <!-- Bandage -->
+    <item id="1834" price="500" />  <!-- Emergency Dressing -->
+    <item id="734" price="5000" />  <!-- Haste Potion -->
+    <item id="735" price="8000" />  <!-- Alacrity Potion -->
+    <item id="6035" price="10000" /> <!-- Magic Haste Potion -->
+    <item id="6037" price="2000" /> <!-- Waking Scroll -->
+    <item id="737" price="5000" />  <!-- Scroll of Resurrection -->
+    <item id="4679" price="5000" /> <!-- Bless of Eva -->
+
+    <!-- ==================== ELIXIRS ==================== -->
+    <item id="8622" price="1500" /> <!-- Elixir of Life NG -->
+    <item id="8623" price="3000" /> <!-- Elixir of Life D -->
+    <item id="8624" price="5000" /> <!-- Elixir of Life C -->
+    <item id="8634" price="1500" /> <!-- Elixir of CP NG -->
+    <item id="8635" price="3000" /> <!-- Elixir of CP D -->
+    <item id="8636" price="5000" /> <!-- Elixir of CP C -->
+    <item id="8637" price="8000" /> <!-- Elixir of CP B -->
+    <item id="8638" price="12000" /> <!-- Elixir of CP A -->
+    <item id="8639" price="15000" /> <!-- Elixir of CP S -->
+    <item id="8629" price="3000" /> <!-- Elixir of Mental Strength D -->
+
+    <!-- ==================== SCROLLS RECOVERY ==================== -->
+    <item id="8594" price="2000" /> <!-- Recovery NG -->
+    <item id="8595" price="4000" /> <!-- Recovery D -->
+    <item id="8596" price="6000" /> <!-- Recovery C -->
+    <item id="8597" price="8000" /> <!-- Recovery B -->
+    <item id="8598" price="12000" /> <!-- Recovery A -->
+    <item id="8599" price="15000" /> <!-- Recovery S -->
+
+    <!-- ==================== DIVERS ==================== -->
+    <item id="3031" price="1000" /> <!-- Spirit Ore -->
+    <item id="1785" price="800" />  <!-- Soul Ore -->
+    <item id="5589" price="5000" /> <!-- Energy Stone -->
+    <item id="1661" price="500" />  <!-- Thief Key -->
+    <item id="5192" price="2000" /> <!-- Rope of Magic D -->
+    <item id="5193" price="4000" /> <!-- Rope of Magic C -->
+    <item id="5194" price="8000" /> <!-- Rope of Magic B -->
+    <item id="5195" price="15000" /> <!-- Rope of Magic A -->
+    <item id="5196" price="25000" /> <!-- Rope of Magic S -->
+    <item id="2130" price="1000" /> <!-- Gemstone D -->
+    <item id="2131" price="3000" /> <!-- Gemstone C -->
+    <item id="2132" price="8000" /> <!-- Gemstone B -->
+    <item id="8615" price="5000" /> <!-- Summoning Crystal -->
+    <item id="8658" price="3000" /> <!-- Mysterious Solvent -->
+    <item id="8871" price="1000" /> <!-- Strategy Guide -->
+    <item id="10409" price="5000" /> <!-- Bottle of Souls -->
+    <item id="4625" price="100" />  <!-- Dice Heart -->
+    <item id="4626" price="100" />  <!-- Dice Spade -->
+    <item id="4627" price="100" />  <!-- Dice Clover -->
+    <item id="4628" price="100" />  <!-- Dice Diamond -->
+    <item id="8872" price="1000" /> <!-- Flash Gunpowder -->
+    <item id="21746" price="5000" /> <!-- Maestro Key -->
+    <item id="7134" price="5000" /> <!-- SoE Rune -->
+</list>
