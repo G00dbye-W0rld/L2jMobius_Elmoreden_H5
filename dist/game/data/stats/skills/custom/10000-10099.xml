@@ -199,4 +199,19 @@
 			<effect name="Buff" />
 		</for>
 	</skill>
+	<skill id="10015" levels="1" name="Purification d'Einhasad">
+		<set name="abnormalLevel" val="10" />
+		<set name="abnormalTime" val="7200" />
+		<set name="abnormalType" val="SILENCE" />
+		<set name="abnormalVisualEffect" val="SILENCE" />
+		<set name="icon" val="icon.skill1064" />
+		<set name="isMagic" val="2" />
+		<set name="magicLevel" val="1" />
+		<set name="operateType" val="A2" />
+		<set name="targetType" val="ONE" />
+		<set name="isDebuff" val="true" />
+		<for>
+			<effect name="Mute" />
+		</for>
+	</skill>
 </list>

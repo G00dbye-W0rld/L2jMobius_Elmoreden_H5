@@ -298,6 +298,43 @@ public class VampireManager
 		}
 	}
 
+	public void removeVampire(Player player)
+	{
+		// Retirer les skills
+		for (int skillId : VAMPIRE_SKILL_IDS)
+		{
+			final Skill skill = player.getKnownSkill(skillId);
+			if (skill != null)
+			{
+				player.removeSkill(skill, true);
+			}
+		}
+
+		// Retirer le buff passif
+		if (player.isAffectedBySkill(SKILL_NIGHT_BUFF))
+		{
+			player.stopSkillEffects(SkillFinishType.REMOVED, SKILL_NIGHT_BUFF);
+		}
+
+		// Retirer de la RAM
+		_onlineVampires.remove(player.getObjectId());
+
+		// Supprimer de la DB
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement("DELETE FROM vampire_data WHERE player_obj_id = ?"))
+		{
+			ps.setInt(1, player.getObjectId());
+			ps.executeUpdate();
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning("VampireManager.removeVampire: " + e.getMessage());
+		}
+
+		player.sendSkillList();
+		LOGGER.info("VampireManager: " + player.getName() + " n'est plus un vampire.");
+	}
+
 	public boolean canTransmit(int vampireObjId)
 	{
 		final VampireData data = _onlineVampires.get(vampireObjId);

@@ -205,6 +205,11 @@ public class LycanManager
 	{
 		return isLycan(player.getObjectId());
 	}
+
+	public void removeLycan(int charId)
+	{
+		_lycans.remove(charId);
+	}
 	
 	/** true si le cooldown de 2h est écoulé. */
 	public boolean canTransform(Player player)
