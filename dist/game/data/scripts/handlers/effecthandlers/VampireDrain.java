@@ -47,6 +47,12 @@ public class VampireDrain extends AbstractEffect
 		final Player vampire = effector.asPlayer();
 		final Player donor = effected.asPlayer();
 
+		if (vampire.getObjectId() == donor.getObjectId())
+		{
+			vampire.sendMessage("[Vampire] Vous ne pouvez pas vous drainer vous-meme.");
+			return;
+		}
+
 		final VampireManager mgr = VampireManager.getInstance();
 		if (!mgr.isVampire(vampire.getObjectId()))
 		{

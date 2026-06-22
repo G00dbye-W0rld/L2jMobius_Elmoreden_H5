@@ -51,6 +51,12 @@ public class VampireEmbrace extends AbstractEffect
 			return;
 		}
 
+		if (org.l2jmobius.gameserver.managers.LycanManager.getInstance().isLycan(target.getObjectId()))
+		{
+			sire.sendMessage("[Vampire] Le sang lycanthrope de cette personne rejette la malediction.");
+			return;
+		}
+
 		if (!mgr.canTransmit(sire.getObjectId()))
 		{
 			if (mgr.getVampireData(sire.getObjectId()).getTotalFeeds() < VampireManager.MIN_FEEDS_TO_TRANSMIT)

@@ -102,6 +102,7 @@ public class VampireManager
 		startHungerChecker();
 		startKarmaChecker();
 		startNightBuffChecker();
+		startPeriodicSave();
 		LOGGER.info("VampireManager: Initialise.");
 	}
 
@@ -222,6 +223,12 @@ public class VampireManager
 	{
 		if (isVampire(target.getObjectId()))
 		{
+			return false;
+		}
+
+		if (LycanManager.getInstance().isLycan(target.getObjectId()))
+		{
+			target.sendMessage("[Vampire] Le sang lycanthrope rejette la malediction vampirique.");
 			return false;
 		}
 
@@ -433,6 +440,17 @@ public class VampireManager
 	// =========================================================================
 	// Sauvegarde
 	// =========================================================================
+
+	private void startPeriodicSave()
+	{
+		ThreadPool.scheduleAtFixedRate(() ->
+		{
+			for (VampireData data : _onlineVampires.values())
+			{
+				saveVampireData(data);
+			}
+		}, 1_800_000, 1_800_000); // 30 minutes
+	}
 
 	private void saveVampireData(VampireData data)
 	{

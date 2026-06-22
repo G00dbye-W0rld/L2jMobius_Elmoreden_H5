@@ -136,6 +136,12 @@ public class EilhalderAI extends AbstractNpcAI
 			sb.append("Je sens le sang maudit en vous, " + player.getName() + ". Vous etes deja des notres.<br><br>");
 			sb.append("Allez. Nourrissez-vous. Prosperez. La nuit nous appartient.<br>");
 		}
+		else if (org.l2jmobius.gameserver.managers.LycanManager.getInstance().isLycan(player.getObjectId()))
+		{
+			sb.append("Eilhalder vous observe et recule d'un pas.<br><br>");
+			sb.append("<font color=\"ff6600\">Votre sang... il pue le loup. Partez.</font><br><br>");
+			sb.append("Les enfants de la lune et les enfants de la nuit ne se melangent pas. Jamais.<br>");
+		}
 		else
 		{
 			sb.append("Vous etes venu jusqu'ici... Rares sont ceux qui trouvent ce lieu.<br><br>");
@@ -159,6 +165,12 @@ public class EilhalderAI extends AbstractNpcAI
 	private void handleEmbrace(Player player, Npc npc)
 	{
 		final VampireManager mgr = VampireManager.getInstance();
+
+		if (org.l2jmobius.gameserver.managers.LycanManager.getInstance().isLycan(player.getObjectId()))
+		{
+			player.sendMessage("[Vampire] Eilhalder recule en grondant. Votre sang de lycanthrope le repousse.");
+			return;
+		}
 
 		if (mgr.isVampire(player.getObjectId()))
 		{
