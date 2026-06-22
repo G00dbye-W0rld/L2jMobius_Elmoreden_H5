@@ -179,9 +179,10 @@
 		<set name="targetType" val="SELF" />
 		<set name="isDebuff" val="false" />
 		<for>
-			<effect name="Buff" />
-			<add order="0" stat="runSpd" val="10" />
-			<add order="0" stat="regen_hp" val="5" />
+			<effect name="Buff">
+			<add stat="runSpd" val="10" />
+			<add stat="regHp" val="5" />
+			</effect>
 		</for>
 	</skill>
 	<skill id="10014" levels="1" name="Marque du Donneur">

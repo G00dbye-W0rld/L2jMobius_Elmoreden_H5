@@ -11,7 +11,7 @@
 -->
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
 
-    <npc id="90230" displayId="25732" level="80" type="Folk" name="Eilhalder Von Hellmann" usingServerSideName="true" title="Maison Von Hellmann" usingServerSideTitle="true">
+    <npc id="90230" displayId="35647" level="80" type="Folk" name="Eilhalder Von Hellmann" usingServerSideName="true" title="Maison Von Hellmann" usingServerSideTitle="true">
         <race>UNDEAD</race>
         <sex>MALE</sex>
         <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -29,12 +29,12 @@
         </skillList>
         <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
         <collision>
-            <radius normal="13.5" />
-            <height normal="20.5" />
+            <radius normal="7" />
+            <height normal="25.8" />
         </collision>
     </npc>
 
-    <npc id="90231" displayId="31522" level="70" type="Folk" name="Miroir de Sang" usingServerSideName="true" title="Lignee vampirique" usingServerSideTitle="true">
+    <npc id="90231" displayId="18914" level="70" type="Folk" name="Miroir de Sang" usingServerSideName="true" title="Lignee vampirique" usingServerSideTitle="true">
         <race>UNDEAD</race>
         <sex>FEMALE</sex>
         <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
@@ -52,8 +52,8 @@
         </skillList>
         <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
         <collision>
-            <radius normal="13.5" />
-            <height normal="20.5" />
+            <radius normal="18" />
+            <height normal="30" />
         </collision>
     </npc>
 

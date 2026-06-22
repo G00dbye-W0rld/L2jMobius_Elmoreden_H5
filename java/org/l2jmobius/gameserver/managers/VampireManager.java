@@ -22,7 +22,7 @@ import org.l2jmobius.gameserver.model.events.holders.actor.player.OnPlayerLogout
 import org.l2jmobius.gameserver.model.events.listeners.ConsumerEventListener;
 import org.l2jmobius.gameserver.model.skill.Skill;
 import org.l2jmobius.gameserver.model.skill.enums.SkillFinishType;
-import org.l2jmobius.gameserver.taskmanagers.GameTimeTaskManager;
+import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
 
 /**
  * Gestionnaire du systeme vampirique.
@@ -101,7 +101,7 @@ public class VampireManager
 		registerListeners();
 		startHungerChecker();
 		startKarmaChecker();
-		startNightBuffChecker();
+		startPassiveBuffChecker();
 		startPeriodicSave();
 		LOGGER.info("VampireManager: Initialise.");
 	}
@@ -194,7 +194,7 @@ public class VampireManager
 					_onlineVampires.put(player.getObjectId(), data);
 
 					giveVampireSkills(player);
-					applyNightBuff(player);
+					applyPassiveBuff(player);
 
 					player.sendMessage("[Vampire] La soif de sang vous accompagne...");
 				}
@@ -261,11 +261,14 @@ public class VampireManager
 			incrementSireDescendants(sireId);
 		}
 
+		// Animation de transformation
+		target.broadcastPacket(new MagicSkillUse(target, target, 1519, 1, 3000, 0));
+
 		// Donner les skills vampiriques
 		giveVampireSkills(target);
 
-		// Appliquer le buff nocturne si c'est la nuit
-		applyNightBuff(target);
+		// Appliquer le buff passif
+		applyPassiveBuff(target);
 
 		target.sendMessage("[Vampire] La malediction coule dans vos veines. Vous etes devenu un vampire.");
 		LOGGER.info("VampireManager: " + target.getName() + " est devenu vampire (sire=" + sireId + ").");
@@ -315,7 +318,7 @@ public class VampireManager
 		data.addFeed();
 		saveVampireData(data);
 
-		vampire.sendMessage("[Vampire] Vous vous etes nourri. La soif s'apaise.");
+		vampire.sendMessage("[Vampire] Le sang coule en vous. La soif s'apaise.");
 
 		// Marque du Donneur sur la cible
 		final Skill mark = SkillData.getInstance().getSkill(SKILL_DONOR_MARK, 1);
@@ -360,7 +363,7 @@ public class VampireManager
 				}
 				else if (hunger == 10)
 				{
-					player.sendMessage("[Vampire] ATTENTION : La frenesie approche. Nourrissez-vous immediatement !");
+					player.sendMessage("[Vampire] ATTENTION : La frenesie approche. Buvez immediatement !");
 				}
 			}
 		}, 720_000, 720_000); // 12 minutes = 720 000 ms
@@ -397,39 +400,26 @@ public class VampireManager
 		}, 300_000, 300_000); // 5 minutes
 	}
 
-	private void startNightBuffChecker()
+	private void startPassiveBuffChecker()
 	{
-		// Toutes les 30 secondes : verifie jour/nuit et applique/retire le buff
+		// Toutes les 60 secondes : verifie que le buff passif est actif sur les vampires connectes
 		ThreadPool.scheduleAtFixedRate(() ->
 		{
-			final boolean isNight = GameTimeTaskManager.getInstance().isNight();
 			for (Map.Entry<Integer, VampireData> entry : _onlineVampires.entrySet())
 			{
 				final Player player = World.getInstance().getPlayer(entry.getKey());
 				if ((player == null) || !player.isOnline()) continue;
 
-				if (isNight)
+				if (!player.isAffectedBySkill(SKILL_NIGHT_BUFF))
 				{
-					if (!player.isAffectedBySkill(SKILL_NIGHT_BUFF))
-					{
-						applyNightBuff(player);
-					}
-				}
-				else
-				{
-					if (player.isAffectedBySkill(SKILL_NIGHT_BUFF))
-					{
-						player.stopSkillEffects(SkillFinishType.REMOVED, SKILL_NIGHT_BUFF);
-					}
+					applyPassiveBuff(player);
 				}
 			}
-		}, 30_000, 30_000);
+		}, 60_000, 60_000);
 	}
 
-	private void applyNightBuff(Player player)
+	private void applyPassiveBuff(Player player)
 	{
-		if (!GameTimeTaskManager.getInstance().isNight()) return;
-
 		final Skill buff = SkillData.getInstance().getSkill(SKILL_NIGHT_BUFF, 1);
 		if (buff != null)
 		{

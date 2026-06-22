@@ -479,9 +479,9 @@
         <height normal="23" />
     </collision>
     <parameters>
-        <skill name="Skill01_ID" id="31"  level="6"  /> <!-- Bleed -->
+        <skill name="Skill01_ID" id="4615"  level="6"  /> <!-- Bleed -->
         <skill name="Skill02_ID" id="172" level="4"  /> <!-- Shadow Step -->
-        <skill name="Skill03_ID" id="344" level="4"  /> <!-- Deadly Blow -->
+        <skill name="Skill03_ID" id="263" level="1"  /> <!-- Deadly Blow -->
         <skill name="Skill04_ID" id="401" level="3"  /> <!-- Dash -->
     </parameters>
     <skillList>

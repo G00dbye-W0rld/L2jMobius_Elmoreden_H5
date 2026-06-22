@@ -33,12 +33,12 @@
     <item id="3947" price="90" />   <!-- Blessed Spiritshot NG -->
     <item id="3948" price="150" />  <!-- Blessed Spiritshot D -->
     <item id="3949" price="250" />  <!-- Blessed Spiritshot C -->
-    <item id="5146" price="500" />  <!-- Compressed Blessed Spiritshot NG -->
-    <item id="5140" price="400" />  <!-- Compressed Spiritshot NG -->
-    <item id="5134" price="350" />  <!-- Compressed Soulshot NG -->
-    <item id="5262" price="1000" /> <!-- Greater Compressed Blessed Spiritshot NG -->
-    <item id="5256" price="800" />  <!-- Greater Compressed Spiritshot NG -->
-    <item id="5250" price="700" />  <!-- Greater Compressed Soulshot NG -->
+    <item id="5146" price="6000" />  <!-- Compressed Blessed Spiritshot NG -->
+    <item id="5140" price="2500" />  <!-- Compressed Spiritshot NG -->
+    <item id="5134" price="1200" />  <!-- Compressed Soulshot NG -->
+    <item id="5262" price="20000" /> <!-- Greater Compressed Blessed Spiritshot NG -->
+    <item id="5256" price="8500" />  <!-- Greater Compressed Spiritshot NG -->
+    <item id="5250" price="4000" />  <!-- Greater Compressed Soulshot NG -->
 
     <!-- ==================== MUNITIONS ==================== -->
     <item id="17" price="2" />      <!-- Wooden Arrow -->
@@ -80,10 +80,10 @@
     <!-- ==================== SCROLLS RECOVERY ==================== -->
     <item id="8594" price="2000" /> <!-- Recovery NG -->
     <item id="8595" price="4000" /> <!-- Recovery D -->
-    <item id="8596" price="6000" /> <!-- Recovery C -->
-    <item id="8597" price="8000" /> <!-- Recovery B -->
-    <item id="8598" price="12000" /> <!-- Recovery A -->
-    <item id="8599" price="15000" /> <!-- Recovery S -->
+    <item id="8596" price="7500" /> <!-- Recovery C -->
+    <item id="8597" price="15000" /> <!-- Recovery B -->
+    <item id="8598" price="25000" /> <!-- Recovery A -->
+    <item id="8599" price="42000" /> <!-- Recovery S -->
 
     <!-- ==================== DIVERS ==================== -->
     <item id="3031" price="1000" /> <!-- Spirit Ore -->
@@ -98,15 +98,15 @@
     <item id="2130" price="1000" /> <!-- Gemstone D -->
     <item id="2131" price="3000" /> <!-- Gemstone C -->
     <item id="2132" price="8000" /> <!-- Gemstone B -->
-    <item id="8615" price="5000" /> <!-- Summoning Crystal -->
+    <item id="8615" price="18000" /> <!-- Summoning Crystal -->
     <item id="8658" price="3000" /> <!-- Mysterious Solvent -->
-    <item id="8871" price="1000" /> <!-- Strategy Guide -->
+    <item id="8871" price="23000" /> <!-- Strategy Guide -->
     <item id="10409" price="5000" /> <!-- Bottle of Souls -->
-    <item id="4625" price="100" />  <!-- Dice Heart -->
-    <item id="4626" price="100" />  <!-- Dice Spade -->
-    <item id="4627" price="100" />  <!-- Dice Clover -->
-    <item id="4628" price="100" />  <!-- Dice Diamond -->
+    <item id="4625" price="300" />  <!-- Dice Heart -->
+    <item id="4626" price="300" />  <!-- Dice Spade -->
+    <item id="4627" price="300" />  <!-- Dice Clover -->
+    <item id="4628" price="300" />  <!-- Dice Diamond -->
     <item id="8872" price="1000" /> <!-- Flash Gunpowder -->
     <item id="21746" price="5000" /> <!-- Maestro Key -->
-    <item id="7134" price="5000" /> <!-- SoE Rune -->
+    <item id="7134" price="18000" /> <!-- SoE Rune -->
 </list>

@@ -190,7 +190,7 @@ public class EilhalderAI extends AbstractNpcAI
 			sb.append("- Nourrissez-vous regulierement sur d'autres joueurs.<br>");
 			sb.append("- La nuit vous rend plus fort.<br>");
 			sb.append("- Si la faim vous consume, votre nature se revelera a tous.<br>");
-			sb.append("- Apres 20 nourrissages, vous pourrez transmettre la malediction.<br><br>");
+			sb.append("- Apres 20 repas de sang, vous pourrez transmettre la malediction.<br><br>");
 			sb.append("Bienvenue dans l'eternite, " + player.getName() + ".<br>");
 			sb.append("<br><center><img src=\"L2UI_CH3.herotower_deco\" width=256 height=32></center>");
 			sb.append("</body></html>");

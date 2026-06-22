@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
+﻿<?xml version="1.0" encoding="UTF-8"?>
 <!-- Marchand Special Guilde - Specialisation ROGUE/ARCHER (buylist 2) -->
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/buylist.xsd">
     <npcs><npc>90210</npc></npcs>
@@ -33,12 +33,12 @@
     <item id="3947" price="90" />
     <item id="3948" price="150" />
     <item id="3949" price="250" />
-    <item id="5146" price="500" />
-    <item id="5140" price="400" />
-    <item id="5134" price="350" />
-    <item id="5262" price="1000" />
-    <item id="5256" price="800" />
-    <item id="5250" price="700" />
+    <item id="5146" price="6000" />
+    <item id="5140" price="2500" />
+    <item id="5134" price="1200" />
+    <item id="5262" price="20000" />
+    <item id="5256" price="8500" />
+    <item id="5250" price="4000" />
 
     <!-- ==================== MUNITIONS ==================== -->
     <item id="17" price="2" />
@@ -80,10 +80,10 @@
     <!-- ==================== SCROLLS RECOVERY ==================== -->
     <item id="8594" price="2000" />
     <item id="8595" price="4000" />
-    <item id="8596" price="6000" />
-    <item id="8597" price="8000" />
-    <item id="8598" price="12000" />
-    <item id="8599" price="15000" />
+    <item id="8596" price="7500" />
+    <item id="8597" price="15000" />
+    <item id="8598" price="25000" />
+    <item id="8599" price="42000" />
 
     <!-- ==================== DIVERS ==================== -->
     <item id="3031" price="1000" />
@@ -98,15 +98,16 @@
     <item id="2130" price="1000" />
     <item id="2131" price="3000" />
     <item id="2132" price="8000" />
-    <item id="8615" price="5000" />
+    <item id="8615" price="18000" />
     <item id="8658" price="3000" />
-    <item id="8871" price="1000" />
+    <item id="8871" price="23000" />
     <item id="10409" price="5000" />
-    <item id="4625" price="100" />
-    <item id="4626" price="100" />
-    <item id="4627" price="100" />
-    <item id="4628" price="100" />
+    <item id="4625" price="300" />
+    <item id="4626" price="300" />
+    <item id="4627" price="300" />
+    <item id="4628" price="300" />
     <item id="8872" price="1000" />
     <item id="21746" price="5000" />
-    <item id="7134" price="5000" />
+    <item id="7134" price="18000" />
 </list>
+
