@@ -14,12 +14,16 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.xml.SkillData;
 import org.l2jmobius.gameserver.model.World;
+import org.l2jmobius.gameserver.model.actor.Creature;
 import org.l2jmobius.gameserver.model.actor.Player;
 import org.l2jmobius.gameserver.model.events.Containers;
 import org.l2jmobius.gameserver.model.events.EventType;
+import org.l2jmobius.gameserver.model.events.holders.actor.creature.OnCreatureSkillUse;
 import org.l2jmobius.gameserver.model.events.holders.actor.player.OnPlayerLogin;
 import org.l2jmobius.gameserver.model.events.holders.actor.player.OnPlayerLogout;
 import org.l2jmobius.gameserver.model.events.listeners.ConsumerEventListener;
+import org.l2jmobius.gameserver.model.events.listeners.FunctionEventListener;
+import org.l2jmobius.gameserver.model.events.returns.TerminateReturn;
 import org.l2jmobius.gameserver.model.skill.Skill;
 import org.l2jmobius.gameserver.model.skill.enums.SkillFinishType;
 import org.l2jmobius.gameserver.network.serverpackets.MagicSkillUse;
@@ -111,6 +115,69 @@ public class VampireManager
 		final var container = Containers.Players();
 		container.addListener(new ConsumerEventListener(container, EventType.ON_PLAYER_LOGIN, (Consumer<OnPlayerLogin>) event -> onPlayerLogin(event.getPlayer()), this));
 		container.addListener(new ConsumerEventListener(container, EventType.ON_PLAYER_LOGOUT, (Consumer<OnPlayerLogout>) event -> onPlayerLogout(event.getPlayer()), this));
+
+		final var globalContainer = Containers.Global();
+		globalContainer.addListener(new FunctionEventListener(globalContainer, EventType.ON_CREATURE_SKILL_USE, (java.util.function.Function<OnCreatureSkillUse, TerminateReturn>) this::onSkillUse, this));
+	}
+
+	private TerminateReturn onSkillUse(OnCreatureSkillUse event)
+	{
+		if (event.getSkill().getId() != SKILL_DARK_EMBRACE)
+		{
+			return null;
+		}
+
+		final Creature caster = event.getCaster();
+		if (!caster.isPlayer())
+		{
+			return null;
+		}
+
+		final Player sire = caster.asPlayer();
+
+		if (!isVampire(sire.getObjectId()))
+		{
+			sire.sendMessage("[Vampire] Vous n'etes pas un vampire.");
+			return new TerminateReturn(true, true, true);
+		}
+
+		final Creature target = event.getTarget();
+		if ((target == null) || !target.isPlayer())
+		{
+			sire.sendMessage("[Vampire] Vous devez cibler un joueur.");
+			return new TerminateReturn(true, true, true);
+		}
+
+		final Player targetPlayer = target.asPlayer();
+
+		if (isVampire(targetPlayer.getObjectId()))
+		{
+			sire.sendMessage("[Vampire] Cette personne est deja un vampire.");
+			return new TerminateReturn(true, true, true);
+		}
+
+		if (LycanManager.getInstance().isLycan(targetPlayer.getObjectId()))
+		{
+			sire.sendMessage("[Vampire] Le sang lycanthrope de cette personne rejette la malediction.");
+			return new TerminateReturn(true, true, true);
+		}
+
+		if (!canTransmit(sire.getObjectId()))
+		{
+			final VampireData data = getVampireData(sire.getObjectId());
+			if ((data != null) && (data.getTotalFeeds() < MIN_FEEDS_TO_TRANSMIT))
+			{
+				sire.sendMessage("[Vampire] Vous devez avoir bu au moins " + MIN_FEEDS_TO_TRANSMIT + " repas de sang pour transmettre la malediction.");
+			}
+			else
+			{
+				sire.sendMessage("[Vampire] Vous avez atteint le nombre maximum de descendants (" + MAX_DESCENDANTS + ").");
+			}
+			return new TerminateReturn(true, true, true);
+		}
+
+		sire.sendMessage("[Vampire] L'Etreinte Sombre commence... 10 minutes d'incantation.");
+		return null;
 	}
 
 	// =========================================================================
