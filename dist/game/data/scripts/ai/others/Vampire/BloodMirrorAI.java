@@ -98,7 +98,7 @@ public class BloodMirrorAI extends AbstractNpcAI
 				sb.append("<table width=270 bgcolor=\"111111\">");
 				sb.append("<tr><td width=130><font color=\"B09878\">Soif de Sang :</font></td><td><font color=\"" + hungerColor + "\">" + hungerLabel + " (" + hunger + "/100)</font></td></tr>");
 				sb.append("<tr><td><font color=\"B09878\">Sire :</font></td><td><font color=\"FFAA00\">" + mgr.getSireName(data.getSireId()) + "</font></td></tr>");
-				sb.append("<tr><td><font color=\"B09878\">Nourrissages :</font></td><td>" + data.getTotalFeeds() + "</td></tr>");
+				sb.append("<tr><td><font color=\"B09878\">Repas de sang :</font></td><td>" + data.getTotalFeeds() + "</td></tr>");
 				sb.append("<tr><td><font color=\"B09878\">Descendants :</font></td><td>" + data.getDescendantsCount() + " / " + VampireManager.MAX_DESCENDANTS + "</td></tr>");
 
 				// Date de transformation
@@ -118,7 +118,7 @@ public class BloodMirrorAI extends AbstractNpcAI
 				}
 				else
 				{
-					sb.append("<font color=\"808080\">Requiert " + VampireManager.MIN_FEEDS_TO_TRANSMIT + " nourrissages (" + data.getTotalFeeds() + "/" + VampireManager.MIN_FEEDS_TO_TRANSMIT + ")</font>");
+					sb.append("<font color=\"808080\">Requiert " + VampireManager.MIN_FEEDS_TO_TRANSMIT + " repas (" + data.getTotalFeeds() + "/" + VampireManager.MIN_FEEDS_TO_TRANSMIT + ")</font>");
 				}
 				sb.append("</td></tr>");
 
