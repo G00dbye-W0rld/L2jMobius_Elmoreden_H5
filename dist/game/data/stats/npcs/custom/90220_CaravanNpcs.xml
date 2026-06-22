@@ -188,7 +188,7 @@
     <!-- Boutique RP : echange pet +    -->
     <!-- armures contre PI              -->
     <!-- ============================== -->
-    <npc id="90228" displayId="13182" level="70" type="Merchant" name="Intendant des Caravanes" usingServerSideName="true" title="Recompenses" usingServerSideTitle="true">
+    <npc id="90228" displayId="13182" level="70" type="Merchant" name="Elmo the Cat" usingServerSideName="true" title="Recompenses" usingServerSideTitle="true">
         <race>HUMAN</race>
         <sex>MALE</sex>
         <stats str="40" int="21" dex="30" wit="20" con="43" men="20">

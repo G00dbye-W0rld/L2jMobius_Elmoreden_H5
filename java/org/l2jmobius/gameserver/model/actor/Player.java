@@ -11401,6 +11401,7 @@ public class Player extends Playable
 		}
 		catch (Exception ignored) {}
 
+
 		if (EventDispatcher.getInstance().hasListener(EventType.ON_PLAYER_LOGOUT, this))
 		{
 			EventDispatcher.getInstance().notifyEventAsync(new OnPlayerLogout(this), this);

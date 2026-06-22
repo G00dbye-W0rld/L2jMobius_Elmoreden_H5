@@ -135,4 +135,67 @@
 			<effect name="Buff" />
 		</for>
 	</skill>
+	<skill id="10011" levels="1" name="Drain de Sang">
+		<set name="castRange" val="40" />
+		<set name="effectRange" val="100" />
+		<set name="hitTime" val="4000" />
+		<set name="icon" val="icon.skill1578" />
+		<set name="isMagic" val="2" />
+		<set name="magicLevel" val="1" />
+		<set name="mpConsume" val="0" />
+		<set name="operateType" val="A1" />
+		<set name="reuseDelay" val="300000" />
+		<set name="targetType" val="ONE" />
+		<for>
+			<effect name="VampireDrain">
+				<param power="500" />
+			</effect>
+		</for>
+	</skill>
+	<skill id="10012" levels="1" name="Etreinte Sombre">
+		<set name="castRange" val="40" />
+		<set name="effectRange" val="100" />
+		<set name="hitTime" val="1200000" />
+		<set name="icon" val="icon.skill1562" />
+		<set name="isMagic" val="2" />
+		<set name="magicLevel" val="1" />
+		<set name="mpConsume" val="0" />
+		<set name="operateType" val="A1" />
+		<set name="reuseDelay" val="3600000" />
+		<set name="targetType" val="ONE" />
+		<for>
+			<effect name="VampireEmbrace" />
+		</for>
+	</skill>
+	<skill id="10013" levels="1" name="Sang Maudit">
+		<set name="abnormalLevel" val="1" />
+		<set name="abnormalTime" val="7200" />
+		<set name="abnormalType" val="NONE" />
+		<set name="abnormalVisualEffect" val="NONE" />
+		<set name="icon" val="icon.skill0000" />
+		<set name="isMagic" val="2" />
+		<set name="magicLevel" val="1" />
+		<set name="operateType" val="A2" />
+		<set name="targetType" val="SELF" />
+		<set name="isDebuff" val="false" />
+		<for>
+			<effect name="Buff" />
+			<add order="0" stat="runSpd" val="10" />
+			<add order="0" stat="regen_hp" val="5" />
+		</for>
+	</skill>
+	<skill id="10014" levels="1" name="Marque du Donneur">
+		<set name="abnormalLevel" val="1" />
+		<set name="abnormalTime" val="1800" />
+		<set name="abnormalType" val="NONE" />
+		<set name="icon" val="icon.skill1562" />
+		<set name="isMagic" val="2" />
+		<set name="magicLevel" val="1" />
+		<set name="operateType" val="A2" />
+		<set name="targetType" val="ONE" />
+		<set name="isDebuff" val="false" />
+		<for>
+			<effect name="Buff" />
+		</for>
+	</skill>
 </list>

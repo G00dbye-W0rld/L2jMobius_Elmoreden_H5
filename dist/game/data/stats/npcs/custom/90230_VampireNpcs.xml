@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    ELMOREDEN II — Systeme Vampirique
+
+    NPC 90230 : Eilhalder Von Hellmann
+                Spawn aleatoire a Rune, 2h/soir.
+                Transforme les joueurs en vampires.
+
+    NPC 90231 : Miroir de Sang
+                NPC fixe, consulte les infos vampiriques.
+-->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
+
+    <npc id="90230" displayId="25732" level="80" type="Folk" name="Eilhalder Von Hellmann" usingServerSideName="true" title="Maison Von Hellmann" usingServerSideTitle="true">
+        <race>UNDEAD</race>
+        <sex>MALE</sex>
+        <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+            <vitals hp="50000" hpRegen="10.0" mp="5000" mpRegen="5.0" />
+            <attack physical="500" magical="300" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+            <defence physical="500" magical="400" />
+            <speed>
+                <walk ground="50" />
+                <run ground="120" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="true" attackable="false" />
+        <skillList>
+            <skill id="4045" level="1" />
+        </skillList>
+        <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
+        <collision>
+            <radius normal="13.5" />
+            <height normal="20.5" />
+        </collision>
+    </npc>
+
+    <npc id="90231" displayId="31522" level="70" type="Folk" name="Miroir de Sang" usingServerSideName="true" title="Lignee vampirique" usingServerSideTitle="true">
+        <race>UNDEAD</race>
+        <sex>FEMALE</sex>
+        <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+            <vitals hp="1000" hpRegen="7.5" mp="1000" mpRegen="2.7" />
+            <attack physical="50" magical="30" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+            <defence physical="100" magical="80" />
+            <speed>
+                <walk ground="50" />
+                <run ground="120" />
+            </speed>
+        </stats>
+        <status talkable="true" undying="true" attackable="false" />
+        <skillList>
+            <skill id="4045" level="1" />
+        </skillList>
+        <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
+        <collision>
+            <radius normal="13.5" />
+            <height normal="20.5" />
+        </collision>
+    </npc>
+
+</list>
