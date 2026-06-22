@@ -197,6 +197,8 @@ public class EffectMasterHandler
 		Unsummon.class,
 		UnsummonAgathion.class,
 		VitalityPointUp.class,
+		VampireDrain.class,
+		VampireEmbrace.class,
 	};
 	
 	@SuppressWarnings("unchecked")
