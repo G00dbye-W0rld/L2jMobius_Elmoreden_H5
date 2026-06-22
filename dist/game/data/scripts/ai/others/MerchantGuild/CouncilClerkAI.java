@@ -99,7 +99,16 @@ public class CouncilClerkAI extends AbstractNpcAI
 				showSpecialMerchantPage(npc, player);
 				break;
 			case "buy_permit":
-				handleBuyPermit(npc, player);
+				showBuyPermitForm(npc, player);
+				break;
+			case "buy_permit_warrior":
+				handleBuyPermitWithSpec(npc, player, 0);
+				break;
+			case "buy_permit_rogue":
+				handleBuyPermitWithSpec(npc, player, 1);
+				break;
+			case "buy_permit_mage":
+				handleBuyPermitWithSpec(npc, player, 2);
 				break;
 			case "despawn_special":
 				handleDespawnSpecial(npc, player);
@@ -1049,7 +1058,9 @@ public class CouncilClerkAI extends AbstractNpcAI
 		sb.append("<tr><td width=130><font color=\"B09878\">Permis :</font></td><td>");
 		if (hasPermit)
 		{
-			sb.append("<font color=\"00AA00\">Actif</font>");
+			final String[] specNames = {"Guerrier", "Rogue/Archer", "Mage/Support"};
+			final int spec = guild.getMerchantSpec();
+			sb.append("<font color=\"00AA00\">Actif</font> <font color=\"808080\">(").append(specNames[Math.max(0, Math.min(spec, 2))]).append(")</font>");
 		}
 		else
 		{
@@ -1082,7 +1093,7 @@ public class CouncilClerkAI extends AbstractNpcAI
 		{
 			if (guild.getAdenaTreasury() >= MerchantGuildManager.MERCHANT_PERMIT_COST)
 			{
-				sb.append("<tr><td align=center><button value=\"Acheter un permis (1 000 000 A)\" action=\"bypass -h Quest CouncilClerkAI buy_permit\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
+				sb.append("<tr><td align=center><button value=\"Acheter un permis (").append(formatAdena(MerchantGuildManager.MERCHANT_PERMIT_COST)).append(" A)\" action=\"bypass -h Quest CouncilClerkAI buy_permit\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
 				sb.append("<tr><td height=2></td></tr>");
 			}
 			else
@@ -1504,36 +1515,78 @@ public class CouncilClerkAI extends AbstractNpcAI
 		showMainPage(npc, player);
 	}
 	
-	private void handleBuyPermit(Npc npc, Player player)
+	private void showBuyPermitForm(Npc npc, Player player)
 	{
 		final MerchantGuild guild = getGuildWithConsulCheck(player);
-		if (guild == null)
-		{
-			return;
-		}
-		
+		if (guild == null) return;
+
 		if (!guild.canSpawnSpecialMerchant())
 		{
 			player.sendMessage("[Guilde] Niveau 3 requis pour le Marchand Special.");
 			showMyGuildPage(npc, player);
 			return;
 		}
-		
+
 		if (guild.hasPermit())
 		{
-			player.sendMessage("[Guilde] Vous avez déjà un permis actif.");
+			player.sendMessage("[Guilde] Vous avez deja un permis actif.");
 			showSpecialMerchantPage(npc, player);
 			return;
 		}
-		
+
+		final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
+		final StringBuilder sb = new StringBuilder();
+		sb.append("<html><title>Specialisation</title><body>");
+		sb.append("<center><img src=\"L2UI_EPIC.HtmlWnd_PremiumManagerWnd_Store_IMG\" width=256 height=64><br>");
+		sb.append("<font color=\"FFAA00\">Choisir la specialisation</font><br>");
+		sb.append("<table width=270><tr><td bgcolor=\"3D2B1F\" height=1></td></tr></table></center><br>");
+		sb.append("<font color=\"808080\">Cout du permis : </font><font color=\"FFD700\">").append(formatAdena(MerchantGuildManager.MERCHANT_PERMIT_COST)).append(" A du tresor</font><br><br>");
+		sb.append("<font color=\"808080\">Chaque specialisation offre des Forgotten Scrolls et des Blessed SoE differents. Choisissez selon vos besoins :</font><br><br>");
+		sb.append("<center><table width=250>");
+		sb.append("<tr><td align=center><button value=\"Guerrier (Tank/Melee)\" action=\"bypass -h Quest CouncilClerkAI buy_permit_warrior\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
+		sb.append("<tr><td height=2></td></tr>");
+		sb.append("<tr><td align=center><button value=\"Rogue / Archer\" action=\"bypass -h Quest CouncilClerkAI buy_permit_rogue\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
+		sb.append("<tr><td height=2></td></tr>");
+		sb.append("<tr><td align=center><button value=\"Mage / Support\" action=\"bypass -h Quest CouncilClerkAI buy_permit_mage\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
+		sb.append("<tr><td height=2></td></tr>");
+		sb.append("<tr><td align=center><button value=\"Retour\" action=\"bypass -h Quest CouncilClerkAI special_merchant\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
+		sb.append("</table></center>");
+		sb.append("</body></html>");
+		html.setHtml(sb.toString());
+		player.sendPacket(html);
+	}
+
+	private void handleBuyPermitWithSpec(Npc npc, Player player, int spec)
+	{
+		final MerchantGuild guild = getGuildWithConsulCheck(player);
+		if (guild == null) return;
+
+		if (!guild.canSpawnSpecialMerchant())
+		{
+			player.sendMessage("[Guilde] Niveau 3 requis pour le Marchand Special.");
+			showMyGuildPage(npc, player);
+			return;
+		}
+
+		if (guild.hasPermit())
+		{
+			player.sendMessage("[Guilde] Vous avez deja un permis actif.");
+			showSpecialMerchantPage(npc, player);
+			return;
+		}
+
 		if (!MerchantGuildManager.getInstance().buyMerchantPermit(guild.getId()))
 		{
 			player.sendMessage("[Guilde] Tresor insuffisant. Il faut " + formatAdena(MerchantGuildManager.MERCHANT_PERMIT_COST) + " Adenas.");
 			showSpecialMerchantPage(npc, player);
 			return;
 		}
-		
-		player.sendMessage("[Guilde] Permis de Marchand Special acheté ! Utilisez .marchand pour l'invoquer.");
+
+		guild.setMerchantSpec(spec);
+		MerchantGuildManager.getInstance().saveGuild(guild);
+
+		final String[] specNames = {"Guerrier", "Rogue/Archer", "Mage/Support"};
+		player.sendMessage("[Guilde] Permis achete ! Specialisation : " + specNames[spec] + ". Utilisez .marchand pour l'invoquer.");
 		showSpecialMerchantPage(npc, player);
 	}
 	

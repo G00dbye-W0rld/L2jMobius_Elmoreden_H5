@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Marchand Special Guilde - Specialisation MAGE/SUPPORT (buylist 3) -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../xsd/buylist.xsd">
+    <npcs><npc>90210</npc></npcs>
+
+    <!-- ==================== FORGOTTEN SCROLLS MAGE/SUPPORT ==================== -->
+    <item id="10557" price="120000" /> <!-- Song of Windstorm -->
+    <item id="10558" price="120000" /> <!-- Dance of Blade Storm -->
+    <item id="10572" price="120000" /> <!-- Flame Armor -->
+    <item id="10573" price="120000" /> <!-- Frost Armor -->
+    <item id="10575" price="120000" /> <!-- Vampiric Mist -->
+    <item id="10585" price="120000" /> <!-- Sublime Self Sacrifice -->
+    <item id="10587" price="120000" /> <!-- Lord of Vampire -->
+
+    <!-- ==================== BLESSED SCROLL OF ESCAPE ==================== -->
+    <item id="13736" price="12000" /> <!-- BSoE Innadril -->
+    <item id="13738" price="12000" /> <!-- BSoE Rune -->
+    <item id="13739" price="12000" /> <!-- BSoE Schuttgart -->
+
+    <!-- ==================== MONTURES ET TRANSFORMATIONS ==================== -->
+    <item id="22191" price="500000" /> <!-- Rocking Horse Mount 7j -->
+    <item id="21391" price="500000" /> <!-- Steam Beetle Mount 7j -->
+    <item id="13253" price="300000" /> <!-- Pumpkin Transformation 7j -->
+    <item id="14088" price="300000" /> <!-- Snow Kung Transformation 7j -->
+    <item id="14089" price="300000" /> <!-- Scarecrow Jack Transformation 7j -->
+    <item id="14090" price="300000" /> <!-- Tin Golem Transformation 7j -->
+
+    <!-- ==================== CONSOMMABLES COMMUNS ==================== -->
+    <item id="1835" price="50" />
+    <item id="2509" price="60" />
+    <item id="1463" price="120" />
+    <item id="1464" price="200" />
+    <item id="3947" price="90" />
+    <item id="3948" price="150" />
+    <item id="3949" price="250" />
+    <item id="5146" price="500" />
+    <item id="5140" price="400" />
+    <item id="5134" price="350" />
+    <item id="5262" price="1000" />
+    <item id="5256" price="800" />
+    <item id="5250" price="700" />
+
+    <!-- ==================== MUNITIONS ==================== -->
+    <item id="17" price="2" />
+    <item id="1341" price="3" />
+    <item id="1342" price="5" />
+    <item id="1343" price="8" />
+    <item id="1344" price="12" />
+    <item id="9633" price="3" />
+    <item id="9634" price="5" />
+    <item id="9635" price="8" />
+    <item id="9636" price="12" />
+
+    <!-- ==================== POTIONS ET SOINS ==================== -->
+    <item id="1060" price="1000" />
+    <item id="1061" price="3000" />
+    <item id="1831" price="400" />
+    <item id="1832" price="800" />
+    <item id="1833" price="300" />
+    <item id="1834" price="500" />
+    <item id="734" price="5000" />
+    <item id="735" price="8000" />
+    <item id="6035" price="10000" />
+    <item id="6037" price="2000" />
+    <item id="737" price="5000" />
+    <item id="4679" price="5000" />
+
+    <!-- ==================== ELIXIRS ==================== -->
+    <item id="8622" price="1500" />
+    <item id="8623" price="3000" />
+    <item id="8624" price="5000" />
+    <item id="8634" price="1500" />
+    <item id="8635" price="3000" />
+    <item id="8636" price="5000" />
+    <item id="8637" price="8000" />
+    <item id="8638" price="12000" />
+    <item id="8639" price="15000" />
+    <item id="8629" price="3000" />
+
+    <!-- ==================== SCROLLS RECOVERY ==================== -->
+    <item id="8594" price="2000" />
+    <item id="8595" price="4000" />
+    <item id="8596" price="6000" />
+    <item id="8597" price="8000" />
+    <item id="8598" price="12000" />
+    <item id="8599" price="15000" />
+
+    <!-- ==================== DIVERS ==================== -->
+    <item id="3031" price="1000" />
+    <item id="1785" price="800" />
+    <item id="5589" price="5000" />
+    <item id="1661" price="500" />
+    <item id="5192" price="2000" />
+    <item id="5193" price="4000" />
+    <item id="5194" price="8000" />
+    <item id="5195" price="15000" />
+    <item id="5196" price="25000" />
+    <item id="2130" price="1000" />
+    <item id="2131" price="3000" />
+    <item id="2132" price="8000" />
+    <item id="8615" price="5000" />
+    <item id="8658" price="3000" />
+    <item id="8871" price="1000" />
+    <item id="10409" price="5000" />
+    <item id="4625" price="100" />
+    <item id="4626" price="100" />
+    <item id="4627" price="100" />
+    <item id="4628" price="100" />
+    <item id="8872" price="1000" />
+    <item id="21746" price="5000" />
+    <item id="7134" price="5000" />
+</list>

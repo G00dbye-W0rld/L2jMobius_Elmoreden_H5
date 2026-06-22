@@ -34,12 +34,16 @@ public class SpecialMerchantAI extends AbstractNpcAI
 		addKillId(SPECIAL_MERCHANT_NPC_ID);
 	}
 
-	private static final int BUYLIST_ID = 9021000;
+	private static final int[] BUYLIST_IDS = {9021001, 9021002, 9021003};
 
 	@Override
 	public String onFirstTalk(Npc npc, Player player)
 	{
-		final BuyListHolder buyList = BuyListData.getInstance().getBuyList(BUYLIST_ID);
+		final int guildId = npc.getScriptValue();
+		final org.l2jmobius.gameserver.model.merchantguild.MerchantGuild guild = MerchantGuildManager.getInstance().getGuildById(guildId);
+		final int spec = (guild != null) ? guild.getMerchantSpec() : 0;
+		final int buylistId = BUYLIST_IDS[Math.max(0, Math.min(spec, BUYLIST_IDS.length - 1))];
+		final BuyListHolder buyList = BuyListData.getInstance().getBuyList(buylistId);
 		if (buyList == null)
 		{
 			player.sendMessage("[Guilde] La boutique est temporairement indisponible.");

@@ -279,8 +279,8 @@ public class CaravanMasterAI extends AbstractNpcAI
 		switch (cargo)
 		{
 			case RAW_MATERIALS: return "Stem x50, Animal Skin x50";
-			case CRYSTALS: return "Crystal B x50, Crystal A x50, Crystal S x25";
-			case WEAPONS: return "Keshanberk x1, Stormbringer x1, Enchant Weapon A x1";
+			case CRYSTALS: return "Crystal B x80, Crystal A x50, Crystal S x25";
+			case WEAPONS: return "Keshanberk x1, Dragon Slayer x1, Enchant Weapon A x5";
 			default: return "";
 		}
 	}

@@ -20,7 +20,7 @@
     <!-- .marchand (consul niveau 3+).  -->
     <!-- Attaquable — 5000 HP.          -->
     <!-- ============================== -->
-    <npc id="90210" displayId="30552" level="60" type="Folk" name="Marchand de Guilde" usingServerSideName="true" title="" usingServerSideTitle="true">
+    <npc id="90210" displayId="30552" level="60" type="Guard" name="Marchand de Guilde" usingServerSideName="true" title="" usingServerSideTitle="true">
         <race>HUMAN</race>
         <sex>MALE</sex>
         <stats str="40" int="21" dex="30" wit="20" con="43" men="20">

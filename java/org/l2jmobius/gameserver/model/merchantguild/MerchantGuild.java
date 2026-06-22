@@ -33,11 +33,12 @@ public class MerchantGuild
 	private int _cycleLicenseTicks;
 	private int _cycleTickCount;
 	private boolean _hasPermit;
-	
+	private int _merchantSpec; // 0=Guerrier, 1=Rogue/Archer, 2=Mage/Support
+
 	private final CopyOnWriteArrayList<MerchantGuildMember> _members = new CopyOnWriteArrayList<>();
 	private final CopyOnWriteArrayList<MerchantLicense> _licenses = new CopyOnWriteArrayList<>();
-	
-	public MerchantGuild(int id, String name, int consulObjId, int clanId, long adenaTreasury, int level, long totalAdenaProcessed, long cycleAdenaProcessed, int cycleLicenseTicks, int cycleTickCount, boolean hasPermit)
+
+	public MerchantGuild(int id, String name, int consulObjId, int clanId, long adenaTreasury, int level, long totalAdenaProcessed, long cycleAdenaProcessed, int cycleLicenseTicks, int cycleTickCount, boolean hasPermit, int merchantSpec)
 	{
 		_id = id;
 		_name = name;
@@ -50,6 +51,7 @@ public class MerchantGuild
 		_cycleLicenseTicks = cycleLicenseTicks;
 		_cycleTickCount = cycleTickCount;
 		_hasPermit = hasPermit;
+		_merchantSpec = merchantSpec;
 	}
 	
 	public int getMaxLicenses()
@@ -188,6 +190,16 @@ public class MerchantGuild
 	public void setHasPermit(boolean value)
 	{
 		_hasPermit = value;
+	}
+
+	public int getMerchantSpec()
+	{
+		return _merchantSpec;
+	}
+
+	public void setMerchantSpec(int spec)
+	{
+		_merchantSpec = spec;
 	}
 	
 	// =========================================================================
