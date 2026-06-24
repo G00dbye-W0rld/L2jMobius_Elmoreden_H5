@@ -280,6 +280,12 @@ public class LycanManager
 		{
 			return false;
 		}
+
+		if (VampireManager.getInstance().isVampire(player.getObjectId()))
+		{
+			player.sendMessage("[Meute] Le sang vampirique en vous rejette la malediction lycanthrope.");
+			return false;
+		}
 		
 		final long joinDate = System.currentTimeMillis();
 		
