@@ -57,8 +57,8 @@ public class GiranPlague extends AbstractNpcAI
 	private static final int PLAGUE_DOT_LEVEL = 3;
 	
 	// Timings
-	private static final int CHECK_INTERVAL = 2000;
-	private static final int DAMAGE_INTERVAL = 10000;
+	private static final int CHECK_INTERVAL = 10000;
+	private static final int DAMAGE_INTERVAL = 30000;
 	
 	// Stades de la maladie (en millisecondes dans la zone)
 	private static final long STAGE_1_TIME = 0; // Immédiat - Premiers signes
@@ -313,9 +313,10 @@ public class GiranPlague extends AbstractNpcAI
 			if ((currentTime - data.lastDamage) >= DAMAGE_INTERVAL)
 			{
 				final int damage = STAGE_DAMAGE[Math.min(data.currentStage, STAGE_DAMAGE.length - 1)];
-				if (damage > 0)
+				if ((damage > 0) && (player.getCurrentHp() > 1))
 				{
-					player.reduceCurrentHp(damage, player, null);
+					final double safeDamage = Math.min(damage, player.getCurrentHp() - 1);
+					player.reduceCurrentHp(safeDamage, player, null);
 				}
 				
 				// Réappliquer effets si nécessaire

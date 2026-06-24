@@ -28,21 +28,12 @@
 	</collision>
 </npc>
 <!--====== Guilde des Assassins =======-->
-<npc id="90007" displayId="35019" name="Contact" usingServerSideName="true" title="Guilde de la Main" usingServerSideTitle="true" type="Folk">
+<npc id="90007" displayId="4310" name="Contact" usingServerSideName="true" title="Guilde de la Main" usingServerSideTitle="true" type="Folk">
 		<collision>
 			<radius normal="8" />
 			<height normal="23" />
 		</collision>
 	</npc>
-<!--====== EVENT Election =======-->
-<!--NPC Election 90014-->
-	<npc id="90014" displayId="4310" name="Scribe" usingServerSideName="true" title="Bureau de vote" usingServerSideTitle="true" type="Folk">
-		<collision>
-			<radius normal="8" />
-			<height normal="22" />
-		</collision>
-	</npc>
-	
 <!--====== EVENT FLORAN PILLARD =======-->
 <!--MOB POUR AUTOEVENT PILLARD a partir des ID 900100-->
 	<npc id="900100" displayId="20209" level="30" name="Pillard" usingServerSideName="true" usingServerSideTitle="true" title="Event" type="EventMonster">

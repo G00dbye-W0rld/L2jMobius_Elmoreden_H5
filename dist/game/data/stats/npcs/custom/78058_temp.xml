@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NPCs temporaires pour localiser les spawns fantomes - A SUPPRIMER -->
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../../xsd/npcs.xsd">
+
+    <npc id="78058" displayId="13148" level="1" type="Folk" name="TEMP-78058" usingServerSideName="true" title="A SUPPRIMER" usingServerSideTitle="true">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+            <vitals hp="100" hpRegen="5" mp="100" mpRegen="2" />
+            <attack physical="10" magical="10" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+            <defence physical="100" magical="80" />
+            <speed><walk ground="50" /><run ground="120" /></speed>
+        </stats>
+        <status talkable="true" undying="true" attackable="false" />
+        <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
+        <collision><radius normal="15" /><height normal="30" /></collision>
+    </npc>
+
+    <npc id="85100" displayId="13148" level="1" type="Folk" name="TEMP-85100" usingServerSideName="true" title="A SUPPRIMER" usingServerSideTitle="true">
+        <race>HUMAN</race>
+        <sex>MALE</sex>
+        <stats str="40" int="21" dex="30" wit="20" con="43" men="20">
+            <vitals hp="100" hpRegen="5" mp="100" mpRegen="2" />
+            <attack physical="10" magical="10" random="10" critical="4" accuracy="5" attackSpeed="253" type="SWORD" range="40" distance="80" width="120" />
+            <defence physical="100" magical="80" />
+            <speed><walk ground="50" /><run ground="120" /></speed>
+        </stats>
+        <status talkable="true" undying="true" attackable="false" />
+        <ai aggroRange="0" clanHelpRange="0" isAggressive="false" />
+        <collision><radius normal="15" /><height normal="30" /></collision>
+    </npc>
+
+</list>

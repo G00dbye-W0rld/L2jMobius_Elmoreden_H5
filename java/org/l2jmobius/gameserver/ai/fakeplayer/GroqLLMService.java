@@ -363,19 +363,22 @@ public class GroqLLMService
 		{
 			sb.append("═══ SITUATION ACTUELLE ═══\n");
 
-			// HP du maître
+			// Utiliser le background du compagnon pour determiner la relation
+			final String ownerRef = playerName;
+
+			// HP du proprietaire
 			final int hpPercent = (int) ((player.getCurrentHp() * 100.0) / Math.max(1, player.getMaxHp()));
 			if (hpPercent < 30)
 			{
-				sb.append("⚠ Ton maître est GRAVEMENT BLESSÉ (" + hpPercent + "% HP) — tu es inquiet(e) et pressé(e).\n");
+				sb.append("⚠ " + ownerRef + " est GRAVEMENT BLESSÉ(E) (" + hpPercent + "% HP) — tu es inquiet(e) et pressé(e).\n");
 			}
 			else if (hpPercent < 70)
 			{
-				sb.append("Ton maître est légèrement blessé (" + hpPercent + "% HP).\n");
+				sb.append(ownerRef + " est légèrement blessé(e) (" + hpPercent + "% HP).\n");
 			}
 			else
 			{
-				sb.append("Ton maître est en bonne santé.\n");
+				sb.append(ownerRef + " est en bonne santé.\n");
 			}
 
 			// État de combat
@@ -392,7 +395,7 @@ public class GroqLLMService
 			}
 			else if (intention == Intention.FOLLOW)
 			{
-				sb.append("Tu suis fidèlement ton maître.\n");
+				sb.append("Tu suis fidèlement " + ownerRef + ".\n");
 			}
 
 			sb.append("\n");

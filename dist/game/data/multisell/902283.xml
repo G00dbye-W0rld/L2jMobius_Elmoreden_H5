@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd">
+
+<npcs><npc>90228</npc></npcs>
+
+<!-- Agathions contre Anciennes pieces imperiales (50 PI chaque) -->
+
+<item><ingredient id="46666" count="50"/><production id="20221" count="1"/></item> <!-- White Maneki Neko -->
+<item><ingredient id="46666" count="50"/><production id="20222" count="1"/></item> <!-- Black Maneki Neko -->
+<item><ingredient id="46666" count="50"/><production id="20223" count="1"/></item> <!-- Brown Maneki Neko -->
+<item><ingredient id="46666" count="50"/><production id="20662" count="1"/></item> <!-- Utanka -->
+<item><ingredient id="46666" count="50"/><production id="10326" count="1"/></item> <!-- Little Devil -->
+<item><ingredient id="46666" count="50"/><production id="20236" count="1"/></item> <!-- Pegasus -->
+<item><ingredient id="46666" count="50"/><production id="20309" count="1"/></item> <!-- Dryad -->
+<item><ingredient id="46666" count="50"/><production id="20230" count="1"/></item> <!-- One-Eyed Bat Drove -->
+<item><ingredient id="46666" count="50"/><production id="13756" count="1"/></item> <!-- Knight -->
+<item><ingredient id="46666" count="50"/><production id="20252" count="1"/></item> <!-- Bugbear -->
+
+</list>

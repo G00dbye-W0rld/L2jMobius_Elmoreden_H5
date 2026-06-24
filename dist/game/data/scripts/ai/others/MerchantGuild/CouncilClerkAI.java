@@ -113,6 +113,12 @@ public class CouncilClerkAI extends AbstractNpcAI
 			case "despawn_special":
 				handleDespawnSpecial(npc, player);
 				break;
+			case "confirm_disband":
+				showDisbandConfirm(npc, player);
+				break;
+			case "do_disband":
+				handleDisband(npc, player);
+				break;
 			case "deposit_gold_form":
 				showDepositGoldForm(npc, player);
 				break;
@@ -388,8 +394,14 @@ public class CouncilClerkAI extends AbstractNpcAI
 			sb.append("<tr><td height=2></td></tr>");
 		}
 		
+		if (isConsul)
+		{
+			sb.append("<tr><td height=8></td></tr>");
+			sb.append("<tr><td align=center><button value=\"Dissoudre la guilde\" action=\"bypass -h Quest CouncilClerkAI confirm_disband\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
+		}
+
 		sb.append("<tr><td align=center><button value=\"Retour\" action=\"bypass -h Quest CouncilClerkAI main\" width=230 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td></tr>");
-		
+
 		sb.append("</table></center>");
 		sb.append("</body></html>");
 		
@@ -1401,6 +1413,14 @@ public class CouncilClerkAI extends AbstractNpcAI
 			return;
 		}
 		
+		// Rejet si le plafond de licences est atteint
+		if (guild.getActiveLicenseCount() >= guild.getMaxLicenses())
+		{
+			player.sendMessage("[Guilde] Plafond de licences atteint (" + guild.getMaxLicenses() + " max pour votre niveau). Montez en niveau ou attendez qu'une licence expire.");
+			showAuctionsPage(npc, player);
+			return;
+		}
+
 		// Rejet si l'engagement total dépasse le trésor disponible
 		final long existingBids = MerchantGuildManager.getInstance().getTotalPendingBids(guild.getId());
 		final long existingOnThisShop = MerchantGuildManager.getInstance().getGuildBidForShop(guild.getId(), shopKey);
@@ -1603,10 +1623,48 @@ public class CouncilClerkAI extends AbstractNpcAI
 		showSpecialMerchantPage(npc, player);
 	}
 	
+	private void showDisbandConfirm(Npc npc, Player player)
+	{
+		final MerchantGuild guild = getGuildWithConsulCheck(player);
+		if (guild == null) return;
+
+		final NpcHtmlMessage html = new NpcHtmlMessage(npc.getObjectId());
+		final StringBuilder sb = new StringBuilder();
+		sb.append("<html><title>Dissolution</title><body>");
+		sb.append("<center><img src=\"L2UI_EPIC.HtmlWnd_PremiumManagerWnd_Store_IMG\" width=256 height=64><br>");
+		sb.append("<font color=\"FF4444\">Dissolution de la guilde</font><br>");
+		sb.append("<table width=270><tr><td bgcolor=\"3D2B1F\" height=1></td></tr></table></center><br>");
+		sb.append("<font color=\"FF4444\">ATTENTION : Cette action est irreversible.</font><br><br>");
+		sb.append("La dissolution entrainera :<br>");
+		sb.append("- La perte de toutes les licences actives<br>");
+		sb.append("- La perte du tresor restant<br>");
+		sb.append("- L'expulsion de tous les membres<br>");
+		sb.append("- La destruction du Marchand Special<br><br>");
+		sb.append("Etes-vous certain de vouloir dissoudre <font color=\"FFAA00\">" + sanitize(guild.getName()) + "</font> ?<br><br>");
+		sb.append("<center><table width=250><tr>");
+		sb.append("<td align=center><button value=\"Confirmer\" action=\"bypass -h Quest CouncilClerkAI do_disband\" width=115 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
+		sb.append("<td align=center><button value=\"Annuler\" action=\"bypass -h Quest CouncilClerkAI my_guild\" width=115 height=28 back=\"L2UI_CT1.Button_DF_Down\" fore=\"L2UI_CT1.Button_DF\"></td>");
+		sb.append("</tr></table></center>");
+		sb.append("</body></html>");
+		html.setHtml(sb.toString());
+		player.sendPacket(html);
+	}
+
+	private void handleDisband(Npc npc, Player player)
+	{
+		final MerchantGuild guild = getGuildWithConsulCheck(player);
+		if (guild == null) return;
+
+		final String guildName = guild.getName();
+		MerchantGuildManager.getInstance().disbandGuild(guild.getId());
+		player.sendMessage("[Guilde] La guilde '" + guildName + "' a ete dissoute.");
+		showMainPage(npc, player);
+	}
+
 	// =========================================================================
 	// Helpers
 	// =========================================================================
-	
+
 	private MerchantGuild getGuildWithConsulCheck(Player player)
 	{
 		final MerchantGuild guild = MerchantGuildManager.getInstance().getGuildByPlayer(player.getObjectId());

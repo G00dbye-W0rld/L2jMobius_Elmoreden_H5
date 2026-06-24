@@ -350,6 +350,7 @@ public class CaravanManager
 	protected CaravanManager()
 	{
 		initDatabase();
+		purgeOldWeeklyData();
 		startExpirationChecker();
 		LOGGER.info("CaravanManager: Initialisé.");
 	}
@@ -713,6 +714,25 @@ public class CaravanManager
 		}
 	}
 	
+	private void purgeOldWeeklyData()
+	{
+		final int currentWeek = getCurrentWeekNumber();
+		try (Connection con = DatabaseFactory.getConnection();
+			PreparedStatement ps = con.prepareStatement("DELETE FROM caravan_weekly_log WHERE week_number < ?"))
+		{
+			ps.setInt(1, currentWeek - 1);
+			final int purged = ps.executeUpdate();
+			if (purged > 0)
+			{
+				LOGGER.info("CaravanManager: " + purged + " ancienne(s) entree(s) hebdomadaire(s) purgee(s).");
+			}
+		}
+		catch (Exception e)
+		{
+			LOGGER.warning("CaravanManager.purgeOldWeeklyData: " + e.getMessage());
+		}
+	}
+
 	private void startExpirationChecker()
 	{
 		ThreadPool.scheduleAtFixedRate(() ->

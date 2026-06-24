@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <list xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../xsd/multisell.xsd">
 
-<!-- Forgotten Scrolls contre Anciennes pieces imperiales (5 PI chaque) -->
+<npcs><npc>90228</npc></npcs>
+
+<!-- Forgotten Scrolls contre Anciennes pieces imperiales (75 PI chaque) -->
 
 <!-- Tank -->
 <item><ingredient id="46666" count="75"/><production id="10554" count="1"/></item> <!-- Anti-Magic Armor -->

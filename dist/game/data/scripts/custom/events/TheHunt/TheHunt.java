@@ -112,7 +112,8 @@ public class TheHunt extends Event
 
 		if (_delayTask != null)
 		{
-			_delayTask.cancel(false);
+			LOGGER.info("TheHunt: Une chasse est deja programmee, pas de nouveau declenchement.");
+			return;
 		}
 
 		final long delayMs = Rnd.get(0, 4 * 60) * 60 * 1000L;

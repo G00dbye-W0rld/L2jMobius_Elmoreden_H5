@@ -201,7 +201,7 @@
 	<!-- repeatStyle="cycle" : boucle continue                      -->
 	<!-- ========================================================== -->
 	<route name="FPC_Goddard_Theron" repeat="true" repeatStyle="cycle">
-	    <target id="80009" spawnX="146722" spawnY="-46381" spawnZ="-2700" />
+	    <target id="80009" spawnX="146772" spawnY="-55738" spawnZ="-2776" />
 	    <point X="146772" Y="-55738" Z="-2776" delay="5" run="false" />
 	    <point X="147191" Y="-56337" Z="-2776" delay="7" run="false" />
 	    <point X="147454" Y="-56190" Z="-2776" delay="85" run="false" />
