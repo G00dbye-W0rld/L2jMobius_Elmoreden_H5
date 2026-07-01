@@ -1,11 +1,7 @@
 /*
- * ELMOREDEN II — FakePlayerChatListener.java (VERSION CORRIGÉE)
- * 
- * Système de chat intelligent pour Fake Players avec LLM.
- * CORRIGÉ : Compatible avec la nouvelle signature de OllamaLLMService.
- * 
- * EMPLACEMENT :
- *   gameserver/java/org/l2jmobius/gameserver/ai/fakeplayer/FakePlayerChatListener.java
+ * ELMOREDEN II — FakePlayerChatListener.java
+ *
+ * Système de chat intelligent pour Fake Players avec LLM Groq.
  */
 package org.l2jmobius.gameserver.ai.fakeplayer;
 
@@ -36,9 +32,6 @@ public class FakePlayerChatListener
 	
 	private static final int CHAT_RADIUS = FakePlayerLLMConfig.CHAT_LISTEN_RADIUS;
 	private static final long COOLDOWN_MS = FakePlayerLLMConfig.REPLY_COOLDOWN_MS;
-	
-	/** Timeout pour l'appel Ollama (ms). */
-	private static final long OLLAMA_TIMEOUT_MS = 5000L;
 	
 	/** Probabilité de base de réponse (%). */
 	private static final int BASE_RESPONSE_CHANCE = 30;
@@ -231,7 +224,7 @@ public class FakePlayerChatListener
 	// =========================================================================
 	
 	/**
-	 * Génère la réponse du FPC via le LLM et l'envoie en chat. CORRIGÉ : Utilise la nouvelle signature statique de OllamaLLMService.
+	 * Génère la réponse du FPC via Groq et l'envoie en chat.
 	 */
 	private void generateAndSendResponse(Npc fpc, Player player, String message, FakePlayerRPProfile profile)
 	{

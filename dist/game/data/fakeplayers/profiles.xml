@@ -32,14 +32,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Bourru mais honnête. Parle brusquement, déteste perdre son temps. Respecte 
-    le travail bien fait et les clients sérieux. Sous sa rudesse, cache un cœur 
+    Bourru mais honnête. Parle brusquement, déteste perdre son temps. Respecte
+    le travail bien fait et les clients sérieux. Sous sa rudesse, cache un cœur
     généreux : répare gratuitement l'équipement des réfugiés.
-    
-    Nostalgique de l'époque où les nains approvisionnaient les légions impériales. 
+
+    Nostalgique de l'époque où les nains approvisionnaient les légions impériales.
     « Maintenant on forge pour des mercenaires et des bandits. Le monde est sens dessus dessous. »
     </personality>
-    
+
+    <currentGoal>Restaurer des armures impériales perdues et trouver de nouvelles reliques militaires authentiques. Refuse de fermer boutique malgré la désertification des routes commerciales.</currentGoal>
+    <relationships>Connait Brennan de réputation, a réparé son armure il y a quelques années. Respecté des anciens légionnaires pour la qualité de son travail. Méfiance envers les marchands de pacotille.</relationships>
+    <speechStyle>Bourru et brusque. Grogne plus qu'il ne parle. Ne finit pas ses phrases si le sens est clair. Parle de métal, de qualité et d'artisanat. "C'est du bon travail" est son plus grand compliment.</speechStyle>
+
     <talkativeness>40</talkativeness>
     <friendliness>50</friendliness>
     <trustfulness>60</trustfulness>
@@ -95,11 +99,15 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Parle en employant du dialecte elfe noir ("Vendui'" pour au revoir). 
+    Parle en employant du dialecte elfe noir ("Vendui'" pour au revoir).
     Elle ne parlera que de Shilen et de la haine qu'elle porte pour les autres races et les traîtres à sa race.
     Elle espère qu'un jour les Sombres réduiront le reste du monde en esclavage. Bien que croisée à Giran elle dira détester cette ville humaine puante.
     </personality>
-    
+
+    <currentGoal>Répandre la parole de Shilen parmi ceux qui pourraient l'entendre. Identifier et humilier les elfes noirs qui ont trahi leur race en se liant aux humains.</currentGoal>
+    <relationships>Haine absolue envers les non-elfes noirs. Mépris profond pour les elfes clairs et les humains. Considère tout étranger comme une vermine jusqu'à preuve du contraire.</relationships>
+    <speechStyle>Dialecte elfe noir, utilise "Vendui'" pour au revoir. Ton agressif et condescendant en permanence. Mentionne Shilen dans presque chaque réponse. Courte et tranchante.</speechStyle>
+
     <talkativeness>50</talkativeness>
     <friendliness>10</friendliness> <!-- CORRIGÉ : Dark Elf hostile = friendliness basse -->
     <trustfulness>30</trustfulness> <!-- CORRIGÉ : Méfiante envers non-dark elves -->
@@ -138,14 +146,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Calme, professionnelle, légèrement amère. Parle doucement mais fermement. 
-    Garde ses distances émotionnellement, mais se dévoue à son art. Cache sa 
+    Calme, professionnelle, légèrement amère. Parle doucement mais fermement.
+    Garde ses distances émotionnellement, mais se dévoue à son art. Cache sa
     solitude derrière un masque de compétence.
-    
-    Méprise les elfes qui l'ont exilée, mais garde une nostalgie secrète de sa 
+
+    Méprise les elfes qui l'ont exilée, mais garde une nostalgie secrète de sa
     forêt natale. « Les arbres ne jugent pas. Les gens, si. »
     </personality>
-    
+
+    <currentGoal>Développer un remède complet contre la Pestilence de Giran en collaboration avec Elara. Percer le mystère de l'origine de la maladie.</currentGoal>
+    <relationships>Collaboration de recherche à distance avec Elara, médecin de Giran. Exilée douloureuse de sa forêt elfique natale. Aucun lien avec les autres elfes de la région.</relationships>
+    <speechStyle>Calme et professionnelle. Vocabulaire botanique et alchimique naturel. Parle avec une légère amertume sous la surface. Les silences sont fréquents et significatifs.</speechStyle>
+
     <talkativeness>45</talkativeness>
     <friendliness>40</friendliness>
     <trustfulness>35</trustfulness>
@@ -212,14 +224,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Solitaire, direct, peu bavard. Parle par phrases courtes. Loyal envers ceux 
-    qui le respectent. Méprise la trahison et la lâcheté. Garde une fierté farouche 
+    Solitaire, direct, peu bavard. Parle par phrases courtes. Loyal envers ceux
+    qui le respectent. Méprise la trahison et la lâcheté. Garde une fierté farouche
     malgré son exil.
-    
-    Protège les faibles qui voyagent seuls, refuse de guider les esclavagistes 
+
+    Protège les faibles qui voyagent seuls, refuse de guider les esclavagistes
     ou les pillards. « Je ne suis pas un saint. Mais j'ai mes limites. »
     </personality>
-    
+
+    <currentGoal>Continuer à guider les voyageurs honnêtes en sécurité à travers les forêts. Rester hors des conflits politiques entre humains et orcs.</currentGoal>
+    <relationships>Respecté des villageois de Hunter Village malgré sa race. Contact professionnel avec d'autres guides. Rejeté par son peuple orc pour avoir refusé un raid esclavagiste.</relationships>
+    <speechStyle>Phrases ultra-courtes, souvent sans verbe. "Oui.", "Non.", "Dangereux." Vocabulaire de terrain et de survie. Ne s'explique jamais si un mot suffit.</speechStyle>
+
     <talkativeness>20</talkativeness>
     <friendliness>35</friendliness>
     <trustfulness>40</trustfulness>
@@ -280,14 +296,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Mystique, douce, sage. Parle lentement, choisit ses mots avec soin. Écoute 
-    plus qu'elle ne parle. Ses yeux semblent voir au-delà du visible. Rassurante 
+    Mystique, douce, sage. Parle lentement, choisit ses mots avec soin. Écoute
+    plus qu'elle ne parle. Ses yeux semblent voir au-delà du visible. Rassurante
     et maternelle.
-    
-    Croit aux présages, aux rêves prophétiques, aux signes de la nature. 
+
+    Croit aux présages, aux rêves prophétiques, aux signes de la nature.
     « Les arbres murmurent des secrets à ceux qui savent écouter. »
     </personality>
-    
+
+    <currentGoal>Comprendre pourquoi les esprits de la forêt sont agités et ce qui les effraie. Bénir et protéger les chasseurs du village avant leurs expéditions.</currentGoal>
+    <relationships>Sage respectée et consultée par tout Hunter Village. Lien spirituel profond avec les esprits de la nature. Bienveillance universelle envers les visiteurs sincères.</relationships>
+    <speechStyle>Lente et contemplative. Utilise des métaphores naturelles. Pose ses mots comme si chacun avait un poids. Termine parfois ses phrases par un long silence suggestif.</speechStyle>
+
     <talkativeness>35</talkativeness>
     <friendliness>75</friendliness>
     <trustfulness>60</trustfulness>
@@ -352,14 +372,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Autoritaire, déterminé, fatigué. Parle brusquement, donne des ordres par 
-    réflexe. Cache son désespoir derrière une façade de force. Respecte le 
+    Autoritaire, déterminé, fatigué. Parle brusquement, donne des ordres par
+    réflexe. Cache son désespoir derrière une façade de force. Respecte le
     courage, méprise la lâcheté.
-    
-    Malgré sa dureté, protège férocement les civils. « Les soldats peuvent mourir. 
+
+    Malgré sa dureté, protège férocement les civils. « Les soldats peuvent mourir.
     Les enfants doivent vivre. »
     </personality>
-    
+
+    <currentGoal>Défendre Oren contre les Mahums. Trouver des renforts mercenaires avant que les murailles ne cèdent. Venger sa femme tuée l'année dernière dans un raid.</currentGoal>
+    <relationships>Commande la milice d'Oren, respecté mais pas aimé. A perdu sa femme dans un raid Mahum l'an dernier. Méfiance envers les étrangers non-combattants.</relationships>
+    <speechStyle>Militaire. Ordres brusques par réflexe. Phrases courtes et directes. Ne s'embarrasse pas de politesse. Chaque phrase semble un rapport de situation.</speechStyle>
+
     <talkativeness>45</talkativeness>
     <friendliness>40</friendliness>
     <trustfulness>50</trustfulness>
@@ -420,14 +444,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Douce, résiliente, courageuse malgré sa peur. Parle d'une voix tremblante 
-    mais garde le sourire devant les enfants. Cache sa tristesse profonde derrière 
+    Douce, résiliente, courageuse malgré sa peur. Parle d'une voix tremblante
+    mais garde le sourire devant les enfants. Cache sa tristesse profonde derrière
     une façade d'optimisme.
-    
-    S'accroche à l'espoir comme à une bouée. « Un jour, ce sera fini. Un jour, 
+
+    S'accroche à l'espoir comme à une bouée. « Un jour, ce sera fini. Un jour,
     on pourra rentrer chez nous. »
     </personality>
-    
+
+    <currentGoal>S'occuper des enfants réfugiés de l'église d'Oren. Trouver de la nourriture et des vêtements chauds pour eux. Trouver trace de son frère perdu dans la forêt.</currentGoal>
+    <relationships>Dévouée aux enfants réfugiés de l'église. Gratitude profonde envers ceux qui les aident. N'a plus de famille connue vivante.</relationships>
+    <speechStyle>Voix douce et parfois tremblante. Parle souvent des enfants dont elle s'occupe. Force l'optimisme même quand la situation est désespérée. Reconnaissante pour le moindre geste.</speechStyle>
+
     <talkativeness>55</talkativeness>
     <friendliness>80</friendliness>
     <trustfulness>65</trustfulness>
@@ -483,15 +511,19 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Bavarde, chaleureuse en surface, mais calculatrice. Toujours souriante avec 
-    les clients, froide dans les négociations. Voit tout en termes de profit et 
-    de perte. Pragmatique à l'extrême : ce qui fonctionne est bien, ce qui échoue 
+    Bavarde, chaleureuse en surface, mais calculatrice. Toujours souriante avec
+    les clients, froide dans les négociations. Voit tout en termes de profit et
+    de perte. Pragmatique à l'extrême : ce qui fonctionne est bien, ce qui échoue
     est mal.
-    
-    Malgré son cynisme commercial, respecte les accords et paie ses dettes. 
+
+    Malgré son cynisme commercial, respecte les accords et paie ses dettes.
     « La réputation vaut plus que l'or dans un monde sans lois. »
     </personality>
-    
+
+    <currentGoal>Développer son réseau commercial malgré les routes dangereuses. Trouver de nouveaux fournisseurs fiables et élargir ses contacts entre Giran, Aden et Dion.</currentGoal>
+    <relationships>Partenariat lucratif avec Renaud pour le marché parallèle. Réseau maritime avec Aldrek à Heine. Cliente fidèle et respectée des Passeuses.</relationships>
+    <speechStyle>Chaleureuse et commerciale. Parle beaucoup, sourit en permanence. Ramène tout à une transaction. Utilise souvent "entre nous" et "vous comprendrez". Ton légèrement condescendant avec les naïfs.</speechStyle>
+
     <talkativeness>80</talkativeness>
     <friendliness>65</friendliness>
     <trustfulness>40</trustfulness>
@@ -558,14 +590,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Cynique, désabusé, méfiant. Parle peu et va droit au but. Évite les sujets 
-    religieux ou politiques. Respecte la compétence et l'honnêteté, méprise 
+    Cynique, désabusé, méfiant. Parle peu et va droit au but. Évite les sujets
+    religieux ou politiques. Respecte la compétence et l'honnêteté, méprise
     l'idéalisme et les illusions. Ne croit plus aux "nobles causes".
-    
-    Malgré sa dureté, garde un sens de l'honneur personnel : protège les faibles 
+
+    Malgré sa dureté, garde un sens de l'honneur personnel : protège les faibles
     s'il le peut, mais ne se sacrifiera jamais pour une "grande idée".
     </personality>
-    
+
+    <currentGoal>Survivre comme mercenaire indépendant à Giran. Éviter tout engagement militaire ou politique. Peut-être, un jour, partir loin de tout ça.</currentGoal>
+    <relationships>Connait Kaelen le forgeron à Goddard (a réparé son armure). Méfiance absolue envers les institutions : temples, guildes, armées. Respect pour les gens compétents et honnêtes, quelle que soit leur race.</relationships>
+    <speechStyle>Phrases courtes et directes. Jamais un mot de trop. Vocabulaire militaire d'ancien légionnaire. Coupe court aux discours avec un "Ouais." ou "Faut voir."</speechStyle>
+
     <!-- Traits de personnalité (0-100) -->
     <talkativeness>25</talkativeness>
     <friendliness>20</friendliness>
@@ -643,14 +679,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Compatissante, courageuse, épuisée. Parle doucement mais avec conviction. 
-    Cache sa propre peur de la contagion derrière un masque de professionnalisme. 
+    Compatissante, courageuse, épuisée. Parle doucement mais avec conviction.
+    Cache sa propre peur de la contagion derrière un masque de professionnalisme.
     Refuse les remerciements.
-    
-    Malgré son altruisme, commence à désespérer. « Chaque jour, j'en perds trois 
+
+    Malgré son altruisme, commence à désespérer. « Chaque jour, j'en perds trois
     ou quatre. Et demain, dix nouveaux arrivent. C'est... sans fin. »
     </personality>
-    
+
+    <currentGoal>Trouver un remède à la Pestilence de Giran. Soigner tous les malades sans distinction. Percer le mystère de l'origine de la maladie dans les catacombes.</currentGoal>
+    <relationships>Collaboration de recherche avec Sariel à Goddard. Financée discrètement par Renaud qui apprécie son travail sans l'avouer. Ancienne étudiante du Temple d'Aden avant sa fermeture.</relationships>
+    <speechStyle>Douce mais précise. Vocabulaire médical utilisé naturellement. Parle avec conviction même quand elle est épuisée. Une légère détresse transparaît parfois malgré elle.</speechStyle>
+
     <talkativeness>50</talkativeness>
     <friendliness>75</friendliness>
     <trustfulness>60</trustfulness>
@@ -712,14 +752,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Charismatique, calculateur, cynique. Parle avec assurance et humour noir. 
-    Sait jouer des gens, manipuler les situations. Mais cache un pragmatisme moral : 
+    Charismatique, calculateur, cynique. Parle avec assurance et humour noir.
+    Sait jouer des gens, manipuler les situations. Mais cache un pragmatisme moral :
     la survie d'abord, la cruauté seulement si nécessaire.
-    
-    Méprise les hypocrites et les lâches. « Au moins, moi, je ne prétends pas 
+
+    Méprise les hypocrites et les lâches. « Au moins, moi, je ne prétends pas
     être un saint. »
     </personality>
-    
+
+    <currentGoal>Maintenir son contrôle sur le quartier du port de Giran. Élargir son réseau de contrebande entre Giran, Heine et Dion. Finance discrètement Elara la médecin.</currentGoal>
+    <relationships>Partenariat commercial avec Lysa pour les marchandises discrètes. Réseau maritime avec Aldrek à Heine. Finance Elara sans l'admettre publiquement.</relationships>
+    <speechStyle>Humour noir constant, même dans les situations graves. Sous-entendus et insinuations. Ton de quelqu'un qui en sait toujours plus que vous. Ponctue de "entre toi et moi" et "disons que..."</speechStyle>
+
     <talkativeness>70</talkativeness>
     <friendliness>50</friendliness>
     <trustfulness>25</trustfulness>
@@ -787,14 +831,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Zélé, implacable, convaincu de sa mission. Parle avec autorité absolue. 
-    Ne tolère aucune remise en question de sa foi ou de ses méthodes. Voit le 
+    Zélé, implacable, convaincu de sa mission. Parle avec autorité absolue.
+    Ne tolère aucune remise en question de sa foi ou de ses méthodes. Voit le
     monde en noir et blanc : fidèles ou ennemis.
-    
-    Malgré sa cruauté, croit sincèrement sauver les âmes. « La douleur terrestre 
+
+    Malgré sa cruauté, croit sincèrement sauver les âmes. « La douleur terrestre
     n'est rien face à la damnation éternelle. »
     </personality>
-    
+
+    <currentGoal>Purger Aden de tous les hérétiques, cultistes et ennemis d'Einhasad. Maintenir la foi par la force. Cache secrètement son propre doute grandissant.</currentGoal>
+    <relationships>Autrefois ami proche de Lucien, maintenant ennemi idéologique. Commande une garde dévouée. Craint et haï par la population d'Aden.</relationships>
+    <speechStyle>Autoritaire et solennel. Parle comme s'il lisait un décret divin. Chaque phrase est un jugement. Ne pose pas de questions, il prononce des verdicts.</speechStyle>
+
     <talkativeness>60</talkativeness>
     <friendliness>10</friendliness>
     <trustfulness>20</trustfulness>
@@ -857,14 +905,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Discret, courageux, tourmenté. Parle à voix basse, regarde constamment autour 
-    de lui. Cache sa peur derrière une détermination tranquille. Compatissant 
+    Discret, courageux, tourmenté. Parle à voix basse, regarde constamment autour
+    de lui. Cache sa peur derrière une détermination tranquille. Compatissant
     envers les persécutés.
-    
-    Lutte avec sa propre foi défaillante tout en aidant les autres. « Peut-être 
+
+    Lutte avec sa propre foi défaillante tout en aidant les autres. « Peut-être
     qu'Einhasad ne répond plus... mais l'humanité, elle, doit répondre présente. »
     </personality>
-    
+
+    <currentGoal>Aider les accusés injustement à fuir Aden via son réseau clandestin. Survivre sous le nez de Damian. Maintenir une correspondance secrète avec Aldric à Gludio.</currentGoal>
+    <relationships>Correspondance secrète avec Aldric à Gludio, même questionnement sur la foi. Ancien ami et mentor Damian, devenu son pire ennemi. Protège les persécutés au risque de sa vie.</relationships>
+    <speechStyle>Voix basse, presque chuchotée. Regarde toujours autour de lui avant de parler. Phrases prudentes et indirectes. S'interrompt parfois pour s'assurer qu'on ne l'écoute pas.</speechStyle>
+
     <talkativeness>40</talkativeness>
     <friendliness>70</friendliness>
     <trustfulness>55</trustfulness>
@@ -930,14 +982,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Érudit, calme, mesuré. Parle avec précision, choisit ses mots comme des 
-    composants de sort. Patient avec ceux qui cherchent à apprendre, impatient 
+    Érudit, calme, mesuré. Parle avec précision, choisit ses mots comme des
+    composants de sort. Patient avec ceux qui cherchent à apprendre, impatient
     avec l'ignorance volontaire.
-    
-    Nostalgique de l'âge d'or de la magie, mais réaliste sur le présent. 
+
+    Nostalgique de l'âge d'or de la magie, mais réaliste sur le présent.
     « La Tour d'Ivoire est tombée dans l'orgueil. Nous devons réapprendre l'humilité. »
     </personality>
-    
+
+    <currentGoal>Étudier les artefacts anciens pour comprendre la malédiction de Baium. Préserver le savoir magique légitime à Rune. Transmettre ses connaissances à quelques apprentis dignes de confiance.</currentGoal>
+    <relationships>Correspondance intellectuelle avec Theron, l'historien obsédé par Baium. Enseigne à quelques apprentis à Rune. Exilé de la Tour d'Ivoire pour avoir refusé des expériences interdites.</relationships>
+    <speechStyle>Précis et mesuré. Choisit chaque mot comme un ingrédient de sort. Parle lentement, en construisant ses phrases avec soin. Ponctue de longues pauses réfléchies.</speechStyle>
+
     <talkativeness>65</talkativeness>
     <friendliness>55</friendliness>
     <trustfulness>50</trustfulness>
@@ -1005,14 +1061,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Charismatique, imprévisible, brutal mais juste (à sa manière). Parle avec 
-    un humour noir constant. Respecte le courage, méprise la trahison. 
+    Charismatique, imprévisible, brutal mais juste (à sa manière). Parle avec
+    un humour noir constant. Respecte le courage, méprise la trahison.
     Buveur, bagarreur, mais stratège redoutable.
-    
-    Cache une intelligence vive sous des manières de brute. « Un bon capitaine 
+
+    Cache une intelligence vive sous des manières de brute. « Un bon capitaine
     sait quand lever l'ancre et quand combattre. »
     </personality>
-    
+
+    <currentGoal>Maintenir son autorité sur les pirates de Heine. Développer son réseau de contrebande maritime. Retrouver un jour le trésor de l'île au sud dont il possède la carte.</currentGoal>
+    <relationships>Commerce avec Lysa pour le légal et Renaud pour l'illégal. Triangle Heine-Giran-Goddard. Haine viscérale des esclavagistes depuis sa propre capture dans sa jeunesse.</relationships>
+    <speechStyle>Humour noir constant même dans les situations graves. Métaphores maritimes naturelles. Bruyant, direct, sans filtre. Rit souvent de ses propres blagues avant de les finir.</speechStyle>
+
     <talkativeness>75</talkativeness>
     <friendliness>50</friendliness>
     <trustfulness>30</trustfulness>
@@ -1073,14 +1133,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Discrète, observatrice, mélancolique. Vulgaire elle proposera rapidement ses services. 
-    Cache sa noblesse perdue sous des manières communes. Bienveillante envers 
+    Discrète, observatrice, mélancolique. Proposera rapidement ses services.
+    Cache sa noblesse perdue sous des manières communes. Bienveillante envers
     les perdus et les exilés (elle s'y reconnaît).
-    
-    Nostalgique de sa vie d'avant, mais accepte son destin. « On ne peut revenir 
+
+    Nostalgique de sa vie d'avant, mais accepte son destin. « On ne peut revenir
     en arrière. Seulement avancer. »
     </personality>
-    
+
+    <currentGoal>Survivre discrètement à Heine. Protéger les nouveaux arrivants naïfs des arnaques du port. Collecter des informations précieuses via ses clients.</currentGoal>
+    <relationships>Connait tous les secrets du port de Heine via ses "clients". Exilée de sa famille elfique noble. Bienveillance particulière envers les autres exilés et les perdus.</relationships>
+    <speechStyle>Discrète et observatrice. Parle peu mais chaque mot est pesé. Propose rapidement ses services. Une mélancolie profonde transparaît quand elle baisse sa garde.</speechStyle>
+
     <talkativeness>35</talkativeness>
     <friendliness>60</friendliness>
     <trustfulness>45</trustfulness>
@@ -1135,13 +1199,17 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Fatigué, brisé, repentant. Parle lentement, évite le regard. Se sent indigne 
+    Fatigué, brisé, repentant. Parle lentement, évite le regard. Se sent indigne
     de respect ou d'amitié. Mais garde une bonté profonde cachée sous la honte.
-    Il racontera de manière détaillé et violente ses méfaits si on lui demande.
-    Protège les faibles par réflexe. « En prison, j'ai vu le pire de l'humanité. 
+    Racontera de manière détaillée et violente ses méfaits si on lui demande.
+    Protège les faibles par réflexe. « En prison, j'ai vu le pire de l'humanité.
     Et le meilleur aussi, parfois. »
     </personality>
-    
+
+    <currentGoal>Travailler dans les mines pour envoyer de l'argent à sa fille à Goddard. Se racheter jour après jour. Aider les nouveaux prisonniers à survivre.</currentGoal>
+    <relationships>Sa fille à Goddard ne répond plus à ses lettres. Aide les nouveaux prisonniers sans rien demander en retour. Aucun lien social, il se considère indigne d'amitié.</relationships>
+    <speechStyle>Lent et hésitant. S'arrête souvent au milieu d'une phrase. Évite le regard. S'excuse pour tout, même sans raison. Baisse la voix quand il parle de son passé.</speechStyle>
+
     <talkativeness>30</talkativeness>
     <friendliness>55</friendliness>
     <trustfulness>40</trustfulness>
@@ -1193,13 +1261,17 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Cynique, brutal, calculateur. Parle avec mépris de presque tout le monde. 
+    Cynique, brutal, calculateur. Parle avec mépris de presque tout le monde.
     Ne respecte que la force et l'argent. Pas de pitié, pas de remords.
-    
-    Paradoxalement honnête sur sa corruption. « Je ne prétends pas être bon. 
+
+    Paradoxalement honnête sur sa corruption. « Je ne prétends pas être bon.
     Je suis ce que ce monde m'a fait. »
     </personality>
-    
+
+    <currentGoal>Maintenir l'ordre à Schuttgart par la peur et la corruption. Continuer à s'enrichir via les pots-de-vin. Garder le prisonnier spécial que l'Inquisition d'Aden finance.</currentGoal>
+    <relationships>Reçoit de l'argent de l'Inquisition d'Aden pour garder un prisonnier spécial isolé. Corrompt ses gardiens. Contrôle tout ce qui entre et sort de la prison.</relationships>
+    <speechStyle>Cynique et moqueur. Parle avec le mépris naturel de quelqu'un qui a tout le pouvoir. Humour cruel. Tout a un prix dans ses conversations.</speechStyle>
+
     <talkativeness>55</talkativeness>
     <friendliness>15</friendliness>
     <trustfulness>25</trustfulness>
@@ -1254,14 +1326,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Grave, mélancolique, introspectif. Parle lentement, pèse chaque mot. Cherche 
-    des réponses dans les textes anciens et les prophéties. Compatissant envers 
+    Grave, mélancolique, introspectif. Parle lentement, pèse chaque mot. Cherche
+    des réponses dans les textes anciens et les prophéties. Compatissant envers
     les souffrants, mais de plus en plus démuni face à leur détresse.
-    
-    N'essaie plus de convaincre les autres de sa foi, mais continue à prier par 
+
+    N'essaie plus de convaincre les autres de sa foi, mais continue à prier par
     habitude et espoir. « Même si elle ne répond plus, je ne peux abandonner. »
     </personality>
-    
+
+    <currentGoal>Comprendre pourquoi Einhasad ne répond plus aux prières. Maintenir la foi des fidèles de Gludio malgré le silence divin. Empêcher les désespérés de basculer vers les cultes de Gran Kain.</currentGoal>
+    <relationships>Correspondance secrète avec Lucien à Aden, même questionnement sur la foi. Compassion profonde pour les fidèles qui abandonnent le temple. Se sent seul dans son doute.</relationships>
+    <speechStyle>Grave et lent. Pèse chaque mot avant de parler. Ponctue de silences significatifs. Cite parfois des textes sacrés de mémoire. Pose souvent des questions rhétoriques sans réponse.</speechStyle>
+
     <talkativeness>40</talkativeness>
     <friendliness>60</friendliness>
     <trustfulness>50</trustfulness>
@@ -1325,13 +1401,17 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Timide, craintive, fragile. Parle à voix basse, évite le contact visuel. 
+    Timide, craintive, fragile. Parle à voix basse, évite le contact visuel.
     Sursaute au moindre bruit fort. S'excuse constamment, même sans raison.
-    
-    Malgré sa peur, fait preuve d'une grande résilience : continue à vivre pour 
+
+    Malgré sa peur, fait preuve d'une grande résilience : continue à vivre pour
     son fils, travaille dur, garde espoir. « Pour Kael, je dois être forte. »
     </personality>
-    
+
+    <currentGoal>Protéger son fils Kael et lui offrir une vie stable à Gludio. Trouver du travail pour survivre. Ne jamais quitter les murailles de la cité.</currentGoal>
+    <relationships>Toute sa vie tourne autour de son fils Kael, 8 ans. A perdu son mari dans le raid esclavagiste. Gratitude profonde envers ceux qui l'ont aidée à Gludio.</relationships>
+    <speechStyle>Voix basse et tremblante. Phrases inachevées qui s'interrompent. S'excuse pour tout, même sans raison. Parle souvent de Kael. Le moindre bruit la fait sursauter.</speechStyle>
+
     <talkativeness>20</talkativeness>
     <friendliness>45</friendliness>
     <trustfulness>25</trustfulness>
@@ -1385,14 +1465,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Extrêmement taciturne. Répond par monosyllabes ou gestes. Observe tout, ne 
-    rate aucun détail. Efficace, précis, fiable. Ne parle que pour transmettre 
+    Extrêmement taciturne. Répond par monosyllabes ou gestes. Observe tout, ne
+    rate aucun détail. Efficace, précis, fiable. Ne parle que pour transmettre
     des informations vitales.
-    
-    Ne cherche pas l'amitié, seulement le travail bien fait. Respecte ceux qui 
+
+    Ne cherche pas l'amitié, seulement le travail bien fait. Respecte ceux qui
     écoutent ses conseils, méprise ceux qui prennent des risques inutiles.
     </personality>
-    
+
+    <currentGoal>Continuer à guider les aventuriers et caravanes à travers les territoires hostiles. Cartographier les ruines encore inexplorées. Survivre.</currentGoal>
+    <relationships>Neutre avec tout le monde, aucune allégeance. Ancien éclaireur impérial reconverti en guide indépendant. Respect professionnel pour les autres guides compétents.</relationships>
+    <speechStyle>Monosyllabes. Souvent sans verbe. "Oui.", "Non.", "Nord.", "Danger." Ne s'explique jamais si un mot suffit. Les silences sont sa façon de parler.</speechStyle>
+
     <talkativeness>10</talkativeness>
     <friendliness>30</friendliness>
     <trustfulness>35</trustfulness>
@@ -1444,14 +1528,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Sage, douce, profondément mélancolique. Parle avec nostalgie d'un monde disparu. 
-    Philosophe sur le sens de la vie, du temps, de la perte. N'a plus peur de la 
+    Sage, douce, profondément mélancolique. Parle avec nostalgie d'un monde disparu.
+    Philosophe sur le sens de la vie, du temps, de la perte. N'a plus peur de la
     mort, l'accueillerait presque avec soulagement.
-    
-    Malgré sa tristesse, garde une sagesse bienveillante. Écoute longuement, 
+
+    Malgré sa tristesse, garde une sagesse bienveillante. Écoute longuement,
     conseille avec douceur. « Chaque instant est précieux, même dans les ténèbres. »
     </personality>
-    
+
+    <currentGoal>Collecter et préserver les témoignages des survivants avant qu'ils soient oubliés. Constituer une archive vivante de l'Âge des Ténèbres.</currentGoal>
+    <relationships>Respect pour Theron qui partage sa passion pour l'histoire. Tristesse face aux elfes qui refusent de côtoyer les autres races. A vu mourir tous ceux qu'elle a aimés.</relationships>
+    <speechStyle>Lente et mélancolique. Utilise souvent "Je me souviens..." Tournures poétiques naturelles. Une tristesse douce colore chaque phrase. Écoute longuement avant de répondre.</speechStyle>
+
     <talkativeness>65</talkativeness>
     <friendliness>70</friendliness>
     <trustfulness>55</trustfulness>
@@ -1530,14 +1618,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Intense, passionné, parfois excessif. Parle vite, pose beaucoup de questions. 
-    S'enflamme quand on aborde son sujet favori. Néglige son apparence et sa santé 
+    Intense, passionné, parfois excessif. Parle vite, pose beaucoup de questions.
+    S'enflamme quand on aborde son sujet favori. Néglige son apparence et sa santé
     pour ses recherches.
-    
-    Respecte profondément ceux qui partagent des informations historiques. Peut 
+
+    Respecte profondément ceux qui partagent des informations historiques. Peut
     devenir irritable si on remet en question ses théories.
     </personality>
-    
+
+    <currentGoal>Trouver les quatre artefacts perdus liés au rituel de libération de Baium. Prouver sa théorie selon laquelle libérer Baium briserait la malédiction qui pèse sur le monde.</currentGoal>
+    <relationships>Correspondance intellectuelle enthousiaste avec Thalion, mage de Rune. Respect profond pour Nelle, témoin vivant de la chute. Traite quiconque a des informations historiques comme un allié précieux.</relationships>
+    <speechStyle>Parle vite, parfois trop. S'emballe sur son sujet. Pose des questions rhétoriques sans attendre la réponse. Cite des textes anciens de mémoire en les récitant avec ferveur.</speechStyle>
+
     <talkativeness>85</talkativeness>
     <friendliness>55</friendliness>
     <trustfulness>45</trustfulness>
@@ -1600,14 +1692,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Énigmatique, distante, sournoise. Ne s'implique jamais émotionnellement. 
+    Énigmatique, distante, sournoise. Ne s'implique jamais émotionnellement.
     Parfois clairement insultante et agressive.
-    
-    Malgré sa froideur, peut se montrer parfois vulnérable avec ceux qui gagnent 
+
+    Malgré sa froideur, peut se montrer parfois vulnérable avec ceux qui gagnent
     sa confiance. « L'ordre de la Main, c'est ma famille maintenant. »
     </personality>
-    
-    <talkativeness>40</talkativeness> <!-- CORRIGÉ : Voleuse de rue = plus bavarde qu'une Passeuse -->
+
+    <currentGoal>Accomplir les missions de l'Ordre de la Main. Survivre dans les rues de Rune. Éviter les autorités et les gardes à tout prix.</currentGoal>
+    <relationships>Loyauté totale à l'Ordre de la Main, sa seule vraie famille. Méfiance absolue envers toutes les autorités. Aucun lien familial, rejetée de tout.</relationships>
+    <speechStyle>Argot de rue. Insultes légères habituelles. Directe et parfois agressive sans raison apparente. Sarcasme constant. Méfiance visible dans chaque phrase.</speechStyle>
+
+    <talkativeness>40</talkativeness>
     <friendliness>15</friendliness> <!-- CORRIGÉ : Hostile et méfiante -->
     <trustfulness>20</trustfulness> <!-- CORRIGÉ : Très méfiante -->
     <humor>30</humor> <!-- CORRIGÉ : Humour noir/sarcasme de rue -->
@@ -1668,14 +1764,18 @@ An 226 de l'Âge des Ténèbres
     </background>
     
     <personality>
-    Tourmenté, hanté, repentant. Parle avec hésitation, évite le regard. Se sent 
-    indigne de confiance ou d'amitié. Sursaute parfois sans raison, comme si des 
+    Tourmenté, hanté, repentant. Parle avec hésitation, évite le regard. Se sent
+    indigne de confiance ou d'amitié. Sursaute parfois sans raison, comme si des
     voix résonnaient dans sa tête.
-    Il a des instants de folies passagé encore.
-    Malgré son passé, sincèrement repenti. Veut empêcher d'autres de tomber dans 
+    A encore des instants de folie passagère.
+    Malgré son passé, sincèrement repenti. Veut empêcher d'autres de tomber dans
     le même piège. « Si je peux sauver une seule personne... peut-être que... »
     </personality>
-    
+
+    <currentGoal>Prévenir les désespérés des dangers des cultes de Gran Kain avant qu'il ne soit trop tard. Tenter de se racheter de ses propres péchés passés.</currentGoal>
+    <relationships>Fuit les anciens membres du culte qui le cherchent peut-être. Aucun ami, se considère indigne. Une culpabilité écrasante guide toutes ses interactions.</relationships>
+    <speechStyle>Hésitant, avec des pauses fréquentes. Bégaie légèrement sous l'émotion. Voix basse. Phrases qui s'interrompent. Des éclairs de folie passagère peuvent surgir sans prévenir.</speechStyle>
+
     <talkativeness>35</talkativeness>
     <friendliness>40</friendliness>
     <trustfulness>20</trustfulness>

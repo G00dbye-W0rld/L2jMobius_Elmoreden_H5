@@ -128,7 +128,7 @@ public class CaravanManager
 		DION(NPC_RECEIVER_DION, "Dion", 0, 3_600_000L),
 		OREN(NPC_RECEIVER_OREN, "Oren", 0, 3_600_000L),
 		HEINE(NPC_RECEIVER_HEINE, "Heine", 1, 5_400_000L),
-		ADEN(NPC_RECEIVER_ADEN, "Aden", 1, 5_400_000L),
+		ADEN(NPC_RECEIVER_ADEN, "Aden", 1, 9_400_000L),
 		GODDARD(NPC_RECEIVER_GODDARD, "Goddard", 2, 7_200_000L),
 		GLUDIN(NPC_RECEIVER_GLUDIN, "Gludin", 2, 7_200_000L);
 		
@@ -732,7 +732,7 @@ public class CaravanManager
 			LOGGER.warning("CaravanManager.purgeOldWeeklyData: " + e.getMessage());
 		}
 	}
-
+	
 	private void startExpirationChecker()
 	{
 		ThreadPool.scheduleAtFixedRate(() ->

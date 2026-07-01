@@ -311,15 +311,15 @@
     <!--  isAggressive=true / aggroRange=600.                        -->
     <!-- ════════════════════════════════════════════════════════════ -->
 
-    <!-- 81007 · RENARD · Gladiator (classId=2) · Armure incomplète  -->
+    <!-- 81007 · Brigand · Gladiator (classId=2) · Armure incomplète  -->
     <!-- 343/344 max=1 → remplacés par skills Gladiator confirmés    -->
-    <npc id="81007" level="72" type="Monster" name="Renard" title="Déserteur">
+    <npc id="81007" level="72" type="Monster" name="Brigand">
         <race>HUMAN</race>
         <sex>MALE</sex>
         <stats str="88" int="40" dex="60" wit="38" con="84" men="36">
-            <vitals hp="28000" hpRegen="13.0" mp="2800" mpRegen="2.0" />
-            <attack physical="4800" magical="1300" random="30" critical="105" accuracy="185" attackSpeed="520" type="SWORD" range="40" distance="80" width="120" />
-            <defence physical="4200" magical="2400" />
+            <vitals hp="5800" hpRegen="13.0" mp="2800" mpRegen="2.0" />
+            <attack physical="180" magical="130" random="30" critical="105" accuracy="185" attackSpeed="520" type="SWORD" range="40" distance="80" width="120" />
+            <defence physical="420" magical="240" />
             <attribute>
                 <defence fire="200" water="200" wind="200" earth="200" holy="200" dark="200" />
             </attribute>
@@ -330,8 +330,8 @@
         </stats>
         <status talkable="false" attackable="true" />
         <!-- Armure impériale récupérée — pièces dépareillées, pas de set -->
-        <fakePlayer classId="2" hair="0" hairColor="3" face="2"
-            equipChest="358" equipLegs="2380" equipRHand="5706" />
+        <fakePlayer classId="89" hair="0" hairColor="3" face="2"
+            equipChest="32005" equipRHand="5706" equipHair="32107"/>
         <ai type="FIGHTER" clanHelpRange="700" aggroRange="600" isAggressive="true">
             <clanList>
                 <clan>FAKE_BANDIT</clan>
