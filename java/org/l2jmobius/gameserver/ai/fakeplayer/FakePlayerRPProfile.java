@@ -1,18 +1,8 @@
 /*
  * ELMOREDEN II — FakePlayerRPProfile.java
- * 
+ *
  * Représente le profil RP complet d'un Fake Player :
  * identité, personnalité, histoire, style de langage, connaissances.
- * 
- * RESPONSABILITÉS :
- *   - Stocker toutes les données du profil (chargées depuis XML)
- *   - Construire le prompt pour Ollama (buildLLMPrompt)
- *   - Calculer la probabilité de réponse selon personnalité
- *   - Fournir les informations partageables selon conditions
- * 
- * UTILISATION :
- *   FakePlayerRPProfile profile = FakePlayerProfileData.getInstance().getProfile("Gareth");
- *   String prompt = profile.buildLLMPrompt(playerName, message, history, infoToShare);
  */
 package org.l2jmobius.gameserver.ai.fakeplayer;
 
@@ -143,117 +133,6 @@ public class FakePlayerRPProfile
 		_trustfulness = Math.max(0, Math.min(100, trustfulness));
 		_humor = Math.max(0, Math.min(100, humor));
 		_knowledge = knowledge != null ? knowledge : new ArrayList<>();
-	}
-	
-	// =========================================================================
-	// CONSTRUCTION DU PROMPT POUR OLLAMA
-	// =========================================================================
-	
-	/**
-	 * Construit le prompt complet pour Ollama. Format structuré inspiré du document de spec.
-	 * @param playerName le nom du joueur qui parle
-	 * @param playerMessage le message du joueur
-	 * @param conversationHistory l'historique des 5-10 derniers messages (peut être null)
-	 * @param relationshipLevel le niveau de relation actuel (0-100)
-	 * @param shareableInfos les informations à intégrer naturellement (peut être null ou vide)
-	 * @return le prompt complet prêt à envoyer à Ollama
-	 */
-	public String buildLLMPrompt(String playerName, String playerMessage, List<String> conversationHistory, int relationshipLevel, List<KnowledgeInfo> shareableInfos)
-	{
-		final StringBuilder prompt = new StringBuilder(1500);
-		
-		// IDENTITÉ
-		prompt.append("═══ TON IDENTITÉ ═══\n");
-		prompt.append("Tu es ").append(_name).append(", ");
-		prompt.append(_race).append(" ").append(_class).append(" de ").append(_age).append(" ans, ");
-		prompt.append("originaire de ").append(_homeland).append(".\n");
-		prompt.append("Tu es actuellement ").append(_role).append(".\n\n");
-		
-		// HISTOIRE
-		prompt.append("═══ TON HISTOIRE ═══\n");
-		prompt.append(_background).append("\n\n");
-		
-		// PERSONNALITÉ
-		prompt.append("═══ TA PERSONNALITÉ ═══\n");
-		prompt.append(_personality).append("\n\n");
-		
-		// OBJECTIF ACTUEL
-		prompt.append("═══ TON OBJECTIF ACTUEL ═══\n");
-		prompt.append(_currentGoal).append("\n\n");
-		
-		// RELATIONS
-		prompt.append("═══ TES RELATIONS ═══\n");
-		prompt.append(_relationships).append("\n\n");
-		
-		// STYLE DE LANGAGE
-		prompt.append("═══ TON STYLE DE LANGAGE ═══\n");
-		prompt.append(_speechStyle).append("\n\n");
-		
-		// RELATION AVEC LE JOUEUR
-		prompt.append("═══ RELATION AVEC ").append(playerName.toUpperCase()).append(" ═══\n");
-		prompt.append("Niveau : ").append(relationshipLevel).append("/100 (");
-		if (relationshipLevel < 20)
-		{
-			prompt.append("hostile/méfiant");
-		}
-		else if (relationshipLevel < 40)
-		{
-			prompt.append("distant");
-		}
-		else if (relationshipLevel < 60)
-		{
-			prompt.append("neutre");
-		}
-		else if (relationshipLevel < 80)
-		{
-			prompt.append("cordial");
-		}
-		else
-		{
-			prompt.append("ami proche");
-		}
-		prompt.append(")\n\n");
-		
-		// HISTORIQUE DE CONVERSATION (si existe)
-		if ((conversationHistory != null) && !conversationHistory.isEmpty())
-		{
-			prompt.append("═══ CONVERSATION RÉCENTE AVEC ").append(playerName.toUpperCase()).append(" ═══\n");
-			for (String line : conversationHistory)
-			{
-				prompt.append(line).append("\n");
-			}
-			prompt.append("\n");
-		}
-		
-		// INFOS À PARTAGER (si fournies)
-		if ((shareableInfos != null) && !shareableInfos.isEmpty())
-		{
-			prompt.append("═══ INFOS UTILES À PARTAGER ═══\n");
-			prompt.append("Tu connais ces informations et peux les partager naturellement :\n");
-			for (KnowledgeInfo info : shareableInfos)
-			{
-				prompt.append("- ").append(info.getContent()).append("\n");
-			}
-			prompt.append("\n");
-		}
-		
-		// MESSAGE DU JOUEUR
-		prompt.append("═══ MESSAGE DU JOUEUR ═══\n");
-		prompt.append(playerName).append(" te dit : \"").append(playerMessage).append("\"\n\n");
-		
-		// INSTRUCTIONS FINALES
-		prompt.append("═══ INSTRUCTIONS ═══\n");
-		prompt.append("Réponds en RESTANT DANS TON PERSONNAGE.\n");
-		prompt.append("Maximum 2-3 phrases courtes.\n");
-		prompt.append("Style médiéval fantasy naturel.\n");
-		prompt.append("Ne sors JAMAIS de ton rôle.\n");
-		if ((shareableInfos != null) && !shareableInfos.isEmpty())
-		{
-			prompt.append("Intègre les infos naturellement dans ta réponse si pertinent.\n");
-		}
-		prompt.append("\nTA RÉPONSE :");
-		
-		return prompt.toString();
 	}
 	
 	// =========================================================================

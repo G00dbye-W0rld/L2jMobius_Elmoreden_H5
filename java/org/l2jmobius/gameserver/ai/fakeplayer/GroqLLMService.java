@@ -1,15 +1,12 @@
 /*
  * ELMOREDEN II — GroqLLMService.java
- * 
- * Service de génération de réponses IA via GROQ API (100% GRATUIT).
- * Utilise llama-3.3-70b pour des réponses de HAUTE qualité SANS COÛT.
- * 
- * EMPLACEMENT :
- *   gameserver/java/org/l2jmobius/gameserver/ai/fakeplayer/GroqLLMService.java
- * 
+ *
+ * Service de génération de réponses IA via Groq API.
+ * Modèle : openai/gpt-oss-120b
+ *
  * SETUP :
- *   1. Créer un compte GRATUIT : https://console.groq.com
- *   2. Créer une API key (gratuite)
+ *   1. Créer un compte sur https://console.groq.com
+ *   2. Créer une API key
  *   3. Ajouter dans FakePlayerLLM.ini : GroqApiKey = gsk_XXXXXXX
  */
 package org.l2jmobius.gameserver.ai.fakeplayer;
@@ -33,8 +30,7 @@ import org.l2jmobius.gameserver.model.actor.Player;
 
 /**
  * Service de génération de réponses IA pour les Fake Players via Groq API.
- * GROQ = API GRATUITE donnant accès à llama-3.3-70b (140x plus gros que qwen).
- * 
+ *
  * @author Elmoreden II Staff
  */
 public class GroqLLMService
@@ -44,7 +40,7 @@ public class GroqLLMService
 	// Configuration Groq
 	private static final String GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 	private static final String GROQ_API_KEY = FakePlayerLLMConfig.GROQ_API_KEY;
-	private static final String GROQ_MODEL = "llama-3.3-70b-versatile"; // Meilleur modèle gratuit
+	private static final String GROQ_MODEL = "openai/gpt-oss-120b";
 	private static final int MAX_TOKENS = FakePlayerLLMConfig.MAX_TOKENS;
 	private static final double TEMPERATURE = FakePlayerLLMConfig.TEMPERATURE;
 	
@@ -108,7 +104,25 @@ public class GroqLLMService
 		
 		sb.append("═══ TA PERSONNALITÉ ═══\n");
 		sb.append(profile.getPersonality()).append("\n\n");
-		
+
+		if ((profile.getCurrentGoal() != null) && !profile.getCurrentGoal().isEmpty())
+		{
+			sb.append("═══ TON OBJECTIF ACTUEL ═══\n");
+			sb.append(profile.getCurrentGoal()).append("\n\n");
+		}
+
+		if ((profile.getRelationships() != null) && !profile.getRelationships().isEmpty())
+		{
+			sb.append("═══ TES RELATIONS AVEC LE MONDE ═══\n");
+			sb.append(profile.getRelationships()).append("\n\n");
+		}
+
+		if ((profile.getSpeechStyle() != null) && !profile.getSpeechStyle().isEmpty())
+		{
+			sb.append("═══ TON STYLE DE LANGAGE ═══\n");
+			sb.append(profile.getSpeechStyle()).append("\n\n");
+		}
+
 		// TRAITS → COMPORTEMENTS
 		sb.append("═══ COMMENT TU PARLES ═══\n");
 		
@@ -341,7 +355,24 @@ public class GroqLLMService
 			
 			default:
 			{
-				sb.append("Exemples génériques.\n");
+				if (relationship < 20)
+				{
+					sb.append("Exemples typiques :\n");
+					sb.append("- 'Comment vas-tu ?' → 'Ça va.'\n");
+					sb.append("- 'Tu peux m'aider ?' → 'Pourquoi ?'\n");
+				}
+				else if (relationship < 60)
+				{
+					sb.append("Exemples typiques :\n");
+					sb.append("- 'Comment vas-tu ?' → 'Bien, merci. Et toi ?'\n");
+					sb.append("- 'Tu peux m'aider ?' → 'Selon ce que tu veux, oui.'\n");
+				}
+				else
+				{
+					sb.append("Exemples typiques :\n");
+					sb.append("- 'Comment vas-tu ?' → 'Mieux maintenant que tu es là.'\n");
+					sb.append("- 'Tu peux m'aider ?' → 'Bien sûr, demande.'\n");
+				}
 				break;
 			}
 		}
@@ -363,8 +394,7 @@ public class GroqLLMService
 		{
 			sb.append("═══ SITUATION ACTUELLE ═══\n");
 
-			// Utiliser le background du compagnon pour determiner la relation
-			final String ownerRef = playerName;
+			final String ownerRef = playerName + " (ton maître)";
 
 			// HP du proprietaire
 			final int hpPercent = (int) ((player.getCurrentHp() * 100.0) / Math.max(1, player.getMaxHp()));
@@ -436,7 +466,7 @@ public class GroqLLMService
 		}
 		
 		final StringBuilder sb = new StringBuilder("Conversation récente :\n");
-		final int start = Math.max(0, memory.size() - 3);
+		final int start = Math.max(0, memory.size() - 6);
 		for (int i = start; i < memory.size(); i++)
 		{
 			sb.append("- ").append(memory.get(i)).append("\n");
@@ -545,7 +575,7 @@ public class GroqLLMService
 		cleaned = cleaned.replaceAll("^(Réponse|Response|Je réponds|Je dis) ?:? ?", "");
 		
 		final int firstDot = cleaned.indexOf('.');
-		if (firstDot > 0 && firstDot < 150)
+		if (firstDot > 20 && firstDot < 150)
 		{
 			cleaned = cleaned.substring(0, firstDot + 1).trim();
 		}

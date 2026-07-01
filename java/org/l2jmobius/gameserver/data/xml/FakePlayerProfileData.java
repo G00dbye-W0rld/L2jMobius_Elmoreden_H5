@@ -147,14 +147,25 @@ public class FakePlayerProfileData implements IXmlReader
 					case "speechStyle":
 						speechStyle = nodeValue;
 						break;
+					case "talkativeness":
+						talkativeness = Integer.parseInt(nodeValue);
+						break;
+					case "friendliness":
+						friendliness = Integer.parseInt(nodeValue);
+						break;
+					case "trustfulness":
+						trustfulness = Integer.parseInt(nodeValue);
+						break;
+					case "humor":
+						humor = Integer.parseInt(nodeValue);
+						break;
 					case "traits":
 					{
-						// Parse les traits numériques
 						final StatSet traits = parseTraitsToStatSet(child);
-						friendliness = traits.getInt("friendliness", 50);
-						talkativeness = traits.getInt("talkativeness", 50);
-						trustfulness = traits.getInt("trustfulness", 50);
-						humor = traits.getInt("humor", 50);
+						friendliness = traits.getInt("friendliness", friendliness);
+						talkativeness = traits.getInt("talkativeness", talkativeness);
+						trustfulness = traits.getInt("trustfulness", trustfulness);
+						humor = traits.getInt("humor", humor);
 						break;
 					}
 					case "knowledge":
