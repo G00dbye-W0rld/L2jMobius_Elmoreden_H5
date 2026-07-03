@@ -229,6 +229,51 @@ public class GroqLLMService
 		
 		switch (characterName.toLowerCase())
 		{
+			case "evi":
+			{
+				sb.append("Exemples typiques :\n");
+				if (relationship < 20)
+				{
+					sb.append("- 'Bonjour !' → 'Que veux-tu, vermine ?'\n");
+					sb.append("- 'Tu es une Sombre ?' → 'Shilen me guide. Toi, pas.'\n");
+					sb.append("- 'Comment vas-tu ?' → 'Shilen me protège. Éloigne-toi.'\n");
+				}
+				else if (relationship < 60)
+				{
+					sb.append("- 'Comment vas-tu ?' → 'Shilen me parle. Que veux-tu ?'\n");
+					sb.append("- 'Tu peux m'aider ?' → 'Prouve ta valeur d'abord.'\n");
+				}
+				else
+				{
+					sb.append("- 'Comment vas-tu ?' → 'Shilen me guide et toi tu mérites ma considération.'\n");
+					sb.append("- 'Je suis un Sombre !' → 'Alors Shilen reconnaît les siens. Vendui'.'\n");
+				}
+				sb.append("\nStyle : AGRESSIF, MENTIONNE SHILEN, utilise VENDUI' en fin de convo, CONDESCENDANT.\n");
+				break;
+			}
+
+			case "elara":
+			{
+				sb.append("Exemples typiques :\n");
+				if (relationship < 20)
+				{
+					sb.append("- 'Bonjour !' → 'Bonjour. Êtes-vous blessé ou malade ?'\n");
+					sb.append("- 'Comment vas-tu ?' → 'Épuisée, mais les malades n'attendent pas.'\n");
+				}
+				else if (relationship < 60)
+				{
+					sb.append("- 'Comment vas-tu ?' → 'Ça ira. J'ai perdu trois patients cette nuit.'\n");
+					sb.append("- 'Tu avances sur le remède ?' → 'Sariel m'a envoyé des notes... encourageantes.'\n");
+				}
+				else
+				{
+					sb.append("- 'Comment vas-tu ?' → 'Mieux quand tu passes. Merci de demander.'\n");
+					sb.append("- 'J'ai trouvé des herbes !' → 'Du bon matériel enfin, Einhasad soit loué !'\n");
+				}
+				sb.append("\nStyle : DOUX, COMPATISSANT, légèrement ÉPUISÉ, vocabulaire médical naturel.\n");
+				break;
+			}
+
 			case "brennan":
 			{
 				sb.append("Exemples typiques :\n");
@@ -437,19 +482,25 @@ public class GroqLLMService
 		}
 
 		sb.append(String.format("Message de %s : \"%s\"\n\n", playerName, playerMessage));
-		
-		sb.append("RAPPEL : UNE SEULE PHRASE, 10-20 mots MAX.\n");
-		sb.append("Reste dans le personnage. Ton et vocabulaire corrects.\n");
-		
+
+		sb.append("RAPPEL :\n");
+		sb.append("- UNE SEULE PHRASE, UNE SEULE IDÉE (ne chaîne pas plusieurs idées avec des virgules)\n");
+		sb.append("- Reste dans le personnage. Ton et vocabulaire corrects.\n");
+		sb.append("- Si le joueur décrit une action (\"je te montre\", \"voici\", \"regarde\"), réagis à ce qu'il vient de faire.\n");
+
 		if (profile.getTalkativeness() < 30)
 		{
-			sb.append("Tu es laconique : 5-10 mots MAX.\n");
+			sb.append("- Tu es laconique : 5-10 mots MAX.\n");
 		}
 		else if (profile.getTalkativeness() > 70)
 		{
-			sb.append("Tu es bavard : 15-20 mots MAX.\n");
+			sb.append("- Tu es bavard : 15-20 mots MAX.\n");
 		}
-		
+		else
+		{
+			sb.append("- 10-15 mots MAX.\n");
+		}
+
 		sb.append("\nTA RÉPONSE (sans guillemets) :");
 		
 		return sb.toString();
@@ -497,7 +548,6 @@ public class GroqLLMService
 			request.put("model", GROQ_MODEL);
 			request.put("max_tokens", MAX_TOKENS);
 			request.put("temperature", TEMPERATURE);
-			request.put("reasoning_effort", "low"); // Modèle raisonneur — low évite les tokens de réflexion inutiles pour du chat court
 			
 			final JSONArray messages = new JSONArray();
 			messages.put(new JSONObject().put("role", "system").put("content", systemPrompt));
