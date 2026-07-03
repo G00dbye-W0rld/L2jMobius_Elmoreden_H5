@@ -497,15 +497,14 @@ public class GroqLLMService
 			request.put("model", GROQ_MODEL);
 			request.put("max_tokens", MAX_TOKENS);
 			request.put("temperature", TEMPERATURE);
+			request.put("reasoning_effort", "low"); // Modèle raisonneur — low évite les tokens de réflexion inutiles pour du chat court
 			
 			final JSONArray messages = new JSONArray();
 			messages.put(new JSONObject().put("role", "system").put("content", systemPrompt));
 			messages.put(new JSONObject().put("role", "user").put("content", userPrompt));
 			request.put("messages", messages);
 			
-			final JSONArray stop = new JSONArray();
-			stop.put("\n\n");
-			request.put("stop", stop);
+			// Pas de stop sequence : le modèle gère lui-même la fin de réponse
 			
 			if (FakePlayerLLMConfig.LOG_PROMPTS)
 			{
@@ -570,6 +569,8 @@ public class GroqLLMService
 		}
 		
 		String cleaned = response.trim();
+		// Supprimer les blocs <think>...</think> des modèles raisonneurs
+		cleaned = cleaned.replaceAll("(?s)<think>.*?</think>", "").trim();
 		cleaned = cleaned.replaceAll("^\"|\"$", "");
 		cleaned = cleaned.replaceAll("^'|'$", "");
 		cleaned = cleaned.replaceAll("^(Réponse|Response|Je réponds|Je dis) ?:? ?", "");
