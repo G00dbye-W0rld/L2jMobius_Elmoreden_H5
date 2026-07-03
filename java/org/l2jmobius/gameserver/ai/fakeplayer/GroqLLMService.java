@@ -40,7 +40,7 @@ public class GroqLLMService
 	// Configuration Groq
 	private static final String GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 	private static final String GROQ_API_KEY = FakePlayerLLMConfig.GROQ_API_KEY;
-	private static final String GROQ_MODEL = "openai/gpt-oss-120b";
+	private static final String GROQ_MODEL = FakePlayerLLMConfig.GROQ_MODEL;
 	private static final int MAX_TOKENS = FakePlayerLLMConfig.MAX_TOKENS;
 	private static final double TEMPERATURE = FakePlayerLLMConfig.TEMPERATURE;
 	
