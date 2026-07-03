@@ -110,8 +110,8 @@ public class FakePlayerLLMConfig
 			// ═══════════════════════════════════════════════════════
 			
 			GROQ_API_KEY = properties.getProperty("GroqApiKey", "");
-			GROQ_MODEL = properties.getProperty("GroqModel", "llama-3.3-70b-versatile");
-			MAX_TOKENS = Integer.parseInt(properties.getProperty("MaxTokens", "50"));
+			GROQ_MODEL = properties.getProperty("GroqModel", "openai/gpt-oss-120b");
+			MAX_TOKENS = Integer.parseInt(properties.getProperty("MaxTokens", "120"));
 			TEMPERATURE = Double.parseDouble(properties.getProperty("Temperature", "0.7"));
 			
 			// ═══════════════════════════════════════════════════════
@@ -204,8 +204,8 @@ public class FakePlayerLLMConfig
 		
 		// Groq config
 		GROQ_API_KEY = "";
-		GROQ_MODEL = "llama-3.3-70b-versatile";
-		MAX_TOKENS = 50;
+		GROQ_MODEL = "openai/gpt-oss-120b";
+		MAX_TOKENS = 120;
 		TEMPERATURE = 0.7;
 		
 		// Comportement

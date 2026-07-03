@@ -40,7 +40,7 @@ public class GroqLLMService
 	// Configuration Groq
 	private static final String GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 	private static final String GROQ_API_KEY = FakePlayerLLMConfig.GROQ_API_KEY;
-	private static final String GROQ_MODEL = "openai/gpt-oss-120b";
+	private static final String GROQ_MODEL = FakePlayerLLMConfig.GROQ_MODEL;
 	private static final int MAX_TOKENS = FakePlayerLLMConfig.MAX_TOKENS;
 	private static final double TEMPERATURE = FakePlayerLLMConfig.TEMPERATURE;
 	
@@ -497,15 +497,14 @@ public class GroqLLMService
 			request.put("model", GROQ_MODEL);
 			request.put("max_tokens", MAX_TOKENS);
 			request.put("temperature", TEMPERATURE);
+			request.put("reasoning_effort", "low"); // Modèle raisonneur — low évite les tokens de réflexion inutiles pour du chat court
 			
 			final JSONArray messages = new JSONArray();
 			messages.put(new JSONObject().put("role", "system").put("content", systemPrompt));
 			messages.put(new JSONObject().put("role", "user").put("content", userPrompt));
 			request.put("messages", messages);
 			
-			final JSONArray stop = new JSONArray();
-			stop.put("\n\n");
-			request.put("stop", stop);
+			// Pas de stop sequence : le modèle gère lui-même la fin de réponse
 			
 			if (FakePlayerLLMConfig.LOG_PROMPTS)
 			{
@@ -570,6 +569,8 @@ public class GroqLLMService
 		}
 		
 		String cleaned = response.trim();
+		// Supprimer les blocs <think>...</think> des modèles raisonneurs
+		cleaned = cleaned.replaceAll("(?s)<think>.*?</think>", "").trim();
 		cleaned = cleaned.replaceAll("^\"|\"$", "");
 		cleaned = cleaned.replaceAll("^'|'$", "");
 		cleaned = cleaned.replaceAll("^(Réponse|Response|Je réponds|Je dis) ?:? ?", "");
