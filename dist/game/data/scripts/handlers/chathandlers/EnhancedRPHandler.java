@@ -130,15 +130,15 @@ public class EnhancedRPHandler
 		// Récompenses de base par palier de niveau
 		public static long BASE_XP_TIER1 = 3_800;
 		public static long BASE_XP_TIER2 = 5_600;
-		public static long BASE_XP_TIER3 = 9_500;
-		public static long BASE_XP_TIER4 = 18_000;
-		public static long BASE_XP_TIER5 = 32_000;
+		public static long BASE_XP_TIER3 = 75_000;   // Niv 41-60 : XP augmenté pour rester significatif
+		public static long BASE_XP_TIER4 = 200_000;  // Niv 61-75 : ~0.02% du niveau 70
+		public static long BASE_XP_TIER5 = 400_000;  // Niv 76-87 : ~0.02% du niveau 80
 
 		public static long BASE_SP_TIER1 = 2_400;
 		public static long BASE_SP_TIER2 = 3_600;
-		public static long BASE_SP_TIER3 = 6_500;
-		public static long BASE_SP_TIER4 = 12_000;
-		public static long BASE_SP_TIER5 = 20_000;
+		public static long BASE_SP_TIER3 = 50_000;
+		public static long BASE_SP_TIER4 = 140_000;
+		public static long BASE_SP_TIER5 = 280_000;
 
 		// Bonus spéciaux
 		public static double WEEKEND_MULTIPLIER   = 1.5;
@@ -164,9 +164,9 @@ public class EnhancedRPHandler
 		// --- NOUVEAU : Grades RP ---
 		// Seuils en nombre de messages totaux. 5 grades.
 		public static int[]    RP_GRADE_THRESHOLDS = { 50, 200, 500, 1_000, 2_000 };
-		public static String[] RP_GRADE_NAMES      = { "Conteur Novice", "Conteur", "Barde", "Grand Barde", "Maitre Conteur" };
+		public static String[] RP_GRADE_NAMES      = { "Ame Naissante", "Voix Reconnue", "Presence Marquante", "Figure Legendaire", "Legende d'Elmoreden" };
 		// A partir de quel grade l'annonce est diffusee a tout le serveur (vs locale)
-		public static int RP_GLOBAL_ANNOUNCE_FROM_GRADE = 3; // Barde+
+		public static int RP_GLOBAL_ANNOUNCE_FROM_GRADE = 3; // Presence Marquante+
 
 		// --- NOUVEAU : Classement ---
 		public static int LEADERBOARD_SIZE = 10;
@@ -472,7 +472,7 @@ public class EnhancedRPHandler
 
 	/**
 	 * Calcule le grade courant d'un joueur selon son nombre total de messages.
-	 * Grade 0 = aucun, 1 à 5 = Conteur Novice → Maitre Conteur.
+	 * Grade 0 = aucun, 1 à 5 = Ame Naissante → Legende d'Elmoreden.
 	 */
 	private static int computeGrade(int totalMessages)
 	{
@@ -771,7 +771,7 @@ public class EnhancedRPHandler
 		else
 		{
 			final int toNext = RPConfig.RP_GRADE_THRESHOLDS[0] - stats.totalMessages;
-			player.sendMessage("Grade RP       : Aucun (encore " + Math.max(0, toNext) + " messages pour Conteur Novice)");
+			player.sendMessage("Grade RP       : Aucun (encore " + Math.max(0, toNext) + " messages pour " + RPConfig.RP_GRADE_NAMES[0] + ")");
 		}
 		if (stats.rpGrade < RPConfig.RP_GRADE_THRESHOLDS.length)
 		{
