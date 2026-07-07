@@ -16,7 +16,7 @@ public class Q00802_GiranAntidote extends Quest
 {
 	// NPCs
 	private static final int HERBORISTE = 900400; // Herboriste à Dion (début)
-	private static final int DUROK = 85205; // Marchand à Giran Port
+	private static final int DUROK = 85205; // Marchand sur la place de Giran
 	
 	// Mobs
 	private static final int PIRATE_ZOMBIE = 20836; // Devil Isle
@@ -89,7 +89,7 @@ public class Q00802_GiranAntidote extends Quest
 				if (qs.isCreated())
 				{
 					qs.startQuest(); // Cond 1 : Aller voir Durok
-					htmltext = "900400-11.htm";
+					htmltext = "900400-started.htm";
 				}
 				break;
 			}
