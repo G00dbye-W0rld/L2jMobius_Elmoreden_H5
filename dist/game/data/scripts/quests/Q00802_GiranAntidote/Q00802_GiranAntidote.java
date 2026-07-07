@@ -16,7 +16,7 @@ public class Q00802_GiranAntidote extends Quest
 {
 	// NPCs
 	private static final int HERBORISTE = 900400; // Herboriste à Dion (début)
-	private static final int DUROK = 85205; // Marchand à Giran Port
+	private static final int DUROK = 85205; // Marchand sur la place de Giran
 	
 	// Mobs
 	private static final int PIRATE_ZOMBIE = 20836; // Devil Isle
@@ -28,7 +28,7 @@ public class Q00802_GiranAntidote extends Quest
 	
 	// Récompenses
 	private static final int ANTIDOTE_GIRAN = 46668; // Antidote permanent
-	private static final long REWARD_ADENA = 1500000; // 1M5 Adena
+	private static final long REWARD_ADENA = 3000000; // 3M Adena
 	// Quantités requises
 	private static final int REQUIRED_PLAGUE_DUST = 50;
 	private static final int REQUIRED_FISH_OIL = 100;
@@ -89,7 +89,7 @@ public class Q00802_GiranAntidote extends Quest
 				if (qs.isCreated())
 				{
 					qs.startQuest(); // Cond 1 : Aller voir Durok
-					htmltext = "900400-11.htm";
+					htmltext = "900400-started.htm";
 				}
 				break;
 			}
@@ -191,12 +191,11 @@ public class Q00802_GiranAntidote extends Quest
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
 		
-		// PRIORITÉ : Si Q10506 (Masque) est ACTIVEMENT en cours (cond > 0), laisser passer
-		// Note: Q10506 est répétable, donc elle retourne à State.CREATED après completion
-		final QuestState qs10506 = player.getQuestState("Q10506_Herborist");
-		if ((qs10506 != null) && qs10506.isStarted() && (qs10506.getCond() > 0))
+		// Si Q00801 (Masque) est activement en cours, laisser le NPC la gérer
+		final QuestState qs00801 = player.getQuestState("Q00801_Herborist");
+		if ((qs00801 != null) && qs00801.isStarted() && (qs00801.getCond() > 0))
 		{
-			return null; // Q10506 en cours active, laisser la gérer
+			return null;
 		}
 		
 		switch (qs.getState())
@@ -329,7 +328,7 @@ public class Q00802_GiranAntidote extends Quest
 		// Donne les récompenses
 		giveItems(player, ANTIDOTE_GIRAN, 1);
 		giveAdena(player, REWARD_ADENA, true);
-		addExpAndSp(player, 200000, 20000);
+		addExpAndSp(player, 2000000, 200000);
 		giveItems(player, scrollId, 1); // Forgotten Scroll choisi
 		
 		// Complète la quête (NON répétable)

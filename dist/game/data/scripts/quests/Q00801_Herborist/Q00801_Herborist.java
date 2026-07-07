@@ -61,6 +61,7 @@ public class Q00801_Herborist extends Quest
 		
 		switch (event)
 		{
+			case "900400-02.htm":
 			case "900400-03.htm":
 			case "900400-04.htm":
 			{
@@ -141,14 +142,7 @@ public class Q00801_Herborist extends Quest
 				}
 				break;
 			}
-			case State.COMPLETED:
-			{
-				// Comme la quête est répétable, on ne devrait normalement pas arriver ici
-				// Mais au cas où, on remet le joueur en état CREATED
-				qs.setState(State.CREATED);
-				htmltext = "900400-02.htm";
-				break;
-			}
+
 		}
 		return htmltext;
 	}
