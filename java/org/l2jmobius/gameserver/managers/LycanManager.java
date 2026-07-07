@@ -20,6 +20,7 @@ import org.l2jmobius.commons.database.DatabaseFactory;
 import org.l2jmobius.commons.threads.ThreadPool;
 import org.l2jmobius.gameserver.data.sql.ClanTable;
 import org.l2jmobius.gameserver.data.xml.SkillData;
+import org.l2jmobius.gameserver.managers.MapRegionManager;
 import org.l2jmobius.gameserver.model.World;
 import org.l2jmobius.gameserver.model.actor.Player;
 import org.l2jmobius.gameserver.model.clan.Clan;
@@ -553,7 +554,20 @@ public class LycanManager
 		{
 			return;
 		}
-		
+
+		// Récupération crash : si le serveur s'est arrêté pendant une transformation active,
+		// _savedKarma est vide mais le karma est toujours à 999999 en DB.
+		// On détecte ce cas via la valeur magique 999999 sans entrée active dans _savedKarma.
+		if ((player.getKarma() == 999999) && !_savedKarma.containsKey(player.getObjectId()))
+		{
+			final long lastTransform = _lastTransform.getOrDefault(player.getObjectId(), 0L);
+			if (lastTransform > 0)
+			{
+				player.setKarma(0);
+				player.sendMessage("[Lycanthrope] La metamorphose a ete interrompue. La marque rouge s'est dissipee.");
+			}
+		}
+
 		// Ré-affiliation au clan si le joueur en est sorti ou si le clan a disparu
 		if ((_lycanClan == null) || (player.getClanId() != _lycanClan.getId()))
 		{
