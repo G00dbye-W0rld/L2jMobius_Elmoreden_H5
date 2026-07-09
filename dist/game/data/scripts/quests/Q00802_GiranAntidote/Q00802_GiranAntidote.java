@@ -191,9 +191,9 @@ public class Q00802_GiranAntidote extends Quest
 		final QuestState qs = getQuestState(player, true);
 		String htmltext = getNoQuestMsg(player);
 		
-		// Si Q00801 (Masque) est activement en cours, indiquer d'abord la finir
+		// Si Q00801 est active ET que le joueur n'a pas encore le masque, le renvoyer finir Q00801
 		final QuestState qs00801 = player.getQuestState("Q00801_Herborist");
-		if ((qs00801 != null) && qs00801.isStarted() && (qs00801.getCond() > 0))
+		if ((qs00801 != null) && qs00801.isStarted() && (qs00801.getCond() > 0) && !hasQuestItems(player, MASK))
 		{
 			return "900400-busy.htm";
 		}
